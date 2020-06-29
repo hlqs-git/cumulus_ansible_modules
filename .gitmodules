@@ -1,0 +1,3 @@
+[submodule "cldemo2-4.0"]
+	path = cldemo2-4.0
+	url = https://gitlab.com/cumulus-consulting/goldenturtle/cldemo2-4.0.git
