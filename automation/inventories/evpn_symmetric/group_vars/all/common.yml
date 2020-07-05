@@ -54,11 +54,11 @@ svi_profiles:
   - name: vlan4001
     id: 4001
     vrf: RED
-    hwaddress: "{{ mlag.sysmac }}"
+    hwaddress: "{{ mlag_sysmac_prefix }}:FF"
   - name: vlan4002
     id: 4002
     vrf: BLUE
-    hwaddress: "{{ mlag.sysmac }}"
+    hwaddress: "{{ mlag_sysmac_prefix }}:FF"
 mlag_bond_profiles:
   - name: mlagBondProfileA
     bridge_access: 10
