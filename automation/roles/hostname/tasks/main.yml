@@ -1,4 +1,4 @@
 ---
 - name: Update hostname
   hostname:
-    name: "{{ inventory_hostname }}"
+    name: {{ hostname|default( inventory_hostname ) }}

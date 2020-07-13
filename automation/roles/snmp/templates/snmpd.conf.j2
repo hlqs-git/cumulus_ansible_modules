@@ -1,9 +1,9 @@
 {{ ansible_managed }}
-agentAddress udp6:[::1]:161
-agentaddress {{ hostvars[inventory_hostname]['ansible_eth0']['ipv4']['address'] }}@mgmt
+{% for address in snmp.addresses %}
+agentAddress {{ address }}
+{% endfor %}
 
-
-rocommunity     neteng
+rocommunity     {{ snmp.rocommunity|default("public") }}
 
 agentxperms 777 777 snmp snmp
 agentxsocket /var/agentx/master
