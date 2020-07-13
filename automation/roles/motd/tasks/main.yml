@@ -1,10 +1,22 @@
 ---
 - name: Set MOTD
-  template:
-    src: motd.j2
+  copy:
+    content: "{{ ssh.motd }}"
     dest: /etc/motd
+  when: ssh is defined and ssh.motd is defined
 
 - name: Set pre login banner
   copy:
-    src: banner
+    content: "{{ ssh.banner }}"
     dest: /etc/issue.net
+  when: ssh is defined and ssh.banner is defined
+
+- name: Enable pre login banner
+  replace:
+    path: /etc/ssh/sshd_config
+    regexp: "^#Banner /etc/issue.net"
+    replace: "Banner /etc/issue.net"
+  notify: restart ssh
+  when: ssh is defined and ssh.banner is defined
+
+- meta: flush_handlers

@@ -29,6 +29,15 @@ ntp:
     - 1.cumulusnetworks.pool.ntp.org
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
+ssh:
+  motd: |
+    #########################################################
+    Successfully logged in to: {{ inventory_hostname }}
+    #########################################################
+  banner: |
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    Authorized Users Only!
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 tacacs:
   vrf: mgmt
   secret: tacacskey
