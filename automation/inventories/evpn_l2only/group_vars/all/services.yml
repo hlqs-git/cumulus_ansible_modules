@@ -1,4 +1,10 @@
 ---
+backup:
+  path: "../config/{{ fabric_name }}/{{ inventory_hostname }}"
+  files:
+    - "/etc/network/interfaces"
+    - "/etc/frr/frr.conf"
+    - "/etc/frr/daemons"
 dns:
   domain: cumulusnetworks.com
   search_domain:
@@ -8,6 +14,11 @@ dns:
       - "1.1.1.1"
       - "8.8.8.8"
     vrf: mgmt
+snmp:
+  addresses:
+    - "{{ hostvars[inventory_hostname]['ansible_eth0']['ipv4']['address'] }}@mgmt"
+    - "udp6:[::1]:161"
+  rocommunity: public
 syslog:
   servers:
     - 192.168.200.1
@@ -19,6 +30,7 @@ ntp:
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
 tacacs:
+  vrf: mgmt
   secret: tacacskey
   server_ips:
     - 192.168.200.1
