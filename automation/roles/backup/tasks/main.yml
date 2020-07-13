@@ -1,7 +1,7 @@
 ---
 - name: Ensures local backup dir exists
   file:
-    path: "{{ backup.path|default("../config/" + fabric_name + "/" + inventory_hostname ) }}"
+    path: '{{ backup.path|default("../config/" + fabric_name + "/" + inventory_hostname ) }}'
     recurse: True
     state: directory
     mode: '0755'
@@ -13,7 +13,7 @@
 - name: Fetch config from remote devices and save to ../config/
   fetch:
     src: "{{ item }}"
-    dest: "{{ backup.path|default("../config/" + fabric_name + "/" + inventory_hostname ) }}{{ item }}"
+    dest: '{{ backup.path|default("../config/" + fabric_name + "/" + inventory_hostname ) }}{{ item }}'
     fail_on_missing: False
     flat: True
-  loop: "{{ backup.files|default(["/etc/network/interfaces", "/etc/frr/frr.conf", "/etc/frr/daemons"]) }}"
+  loop: '{{ backup.files|default(["/etc/network/interfaces", "/etc/frr/frr.conf", "/etc/frr/daemons"]) }}'
