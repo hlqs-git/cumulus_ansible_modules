@@ -32,6 +32,12 @@ iface {{ bond.name }}
 {%     endif %}
 {%   endif %}
 {%   if bond.options is defined %}
+{%     for address in bond.options.address|default() %}
+    address {{ address }}
+{%     endfor %}
+{%     if bond.options.vrf is defined %}
+    vrf {{ bond.options.vrf }}
+{%     endif %}
 {%     if bond.options.mtu is defined %}
     mtu {{ bond.options.mtu }}
 {%     endif %}

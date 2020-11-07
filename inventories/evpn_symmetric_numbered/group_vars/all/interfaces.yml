@@ -1,0 +1,35 @@
+---
+fabric_connections_subnet: "10.1.1.0/24"
+spine1_interfaces_subnet: "{{ fabric_connections_subnet|ipsubnet( 26, 0 ) }}"
+spine2_interfaces_subnet: "{{ fabric_connections_subnet|ipsubnet( 26, 1 ) }}"
+spine3_interfaces_subnet: "{{ fabric_connections_subnet|ipsubnet( 26, 2 ) }}"
+spine4_interfaces_subnet: "{{ fabric_connections_subnet|ipsubnet( 26, 3 ) }}"
+spine_leaf_interface_subnets:
+  spine01:
+    leaf01: "{{ spine1_interfaces_subnet|ipsubnet( 31, 0 ) }}"
+    leaf02: "{{ spine1_interfaces_subnet|ipsubnet( 31, 1 ) }}"
+    leaf03: "{{ spine1_interfaces_subnet|ipsubnet( 31, 2 ) }}"
+    leaf04: "{{ spine1_interfaces_subnet|ipsubnet( 31, 3 ) }}"
+    border01: "{{ spine1_interfaces_subnet|ipsubnet( 31, 4 ) }}"
+    border02: "{{ spine1_interfaces_subnet|ipsubnet( 31, 5 ) }}"
+  spine02:
+    leaf01: "{{ spine2_interfaces_subnet|ipsubnet( 31, 0 ) }}"
+    leaf02: "{{ spine2_interfaces_subnet|ipsubnet( 31, 1 ) }}"
+    leaf03: "{{ spine2_interfaces_subnet|ipsubnet( 31, 2 ) }}"
+    leaf04: "{{ spine2_interfaces_subnet|ipsubnet( 31, 3 ) }}"
+    border01: "{{ spine2_interfaces_subnet|ipsubnet( 31, 4 ) }}"
+    border02: "{{ spine2_interfaces_subnet|ipsubnet( 31, 5 ) }}"
+  spine03:
+    leaf01: "{{ spine3_interfaces_subnet|ipsubnet( 31, 0 ) }}"
+    leaf02: "{{ spine3_interfaces_subnet|ipsubnet( 31, 1 ) }}"
+    leaf03: "{{ spine3_interfaces_subnet|ipsubnet( 31, 2 ) }}"
+    leaf04: "{{ spine3_interfaces_subnet|ipsubnet( 31, 3 ) }}"
+    border01: "{{ spine3_interfaces_subnet|ipsubnet( 31, 4 ) }}"
+    border02: "{{ spine3_interfaces_subnet|ipsubnet( 31, 5 ) }}"
+  spine04:
+    leaf01: "{{ spine4_interfaces_subnet|ipsubnet( 31, 0 ) }}"
+    leaf02: "{{ spine4_interfaces_subnet|ipsubnet( 31, 1 ) }}"
+    leaf03: "{{ spine4_interfaces_subnet|ipsubnet( 31, 2 ) }}"
+    leaf04: "{{ spine4_interfaces_subnet|ipsubnet( 31, 3 ) }}"
+    border01: "{{ spine4_interfaces_subnet|ipsubnet( 31, 4 ) }}"
+    border02: "{{ spine4_interfaces_subnet|ipsubnet( 31, 5 ) }}"

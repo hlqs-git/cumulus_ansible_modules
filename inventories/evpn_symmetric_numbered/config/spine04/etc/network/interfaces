@@ -1,0 +1,40 @@
+# Ansible Managed File
+auto lo
+iface lo inet loopback
+    address 10.10.10.104/32
+
+auto eth0
+iface eth0
+    vrf mgmt
+    address 192.168.200.24/24
+
+auto mgmt
+iface mgmt
+  vrf-table auto
+  address 127.0.0.1/8
+  address ::1/128
+
+auto swp1
+iface swp1
+    address 10.1.1.193/31
+
+auto swp2
+iface swp2
+    address 10.1.1.195/31
+
+auto swp3
+iface swp3
+    address 10.1.1.197/31
+
+auto swp4
+iface swp4
+    address 10.1.1.199/31
+
+auto swp5
+iface swp5
+    address 10.1.1.201/31
+
+auto swp6
+iface swp6
+    address 10.1.1.203/31
+

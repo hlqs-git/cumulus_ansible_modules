@@ -8,12 +8,21 @@
 auto {{ interface.name }}
 iface {{ interface.name }}
 {%   if interface.options is defined %}
+{%     for address in interface.options.address|default() %}
+    address {{ address }}
+{%     endfor %}
+{%     if interface.options.vrf is defined %}
+    vrf {{ interface.options.vrf }}
+{%     endif %}
 {%     if interface.options.mtu is defined %}
     mtu {{ interface.options.mtu }}
 {%     endif %}
-{%   for extra in interface.options.extras|default() %}
+{%     if interface.options.mtu is defined %}
+    mtu {{ interface.options.mtu }}
+{%     endif %}
+{%     for extra in interface.options.extras|default() %}
     {{ extra }}
-{%   endfor %}
-{% endif %}
+{%     endfor %}
+{%   endif %}
 
 {% endfor %}

@@ -1,0 +1,55 @@
+---
+loopback:
+  ips:
+    - "{{ vxlan_local_loopback }}"
+eth0:
+  ips:
+    - "{{ eth0_ip }}"
+interfaces:
+  - name: swp1
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf01' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf01' ]|ipaddr('prefix') }}"
+  - name: swp2
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf02' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf02' ]|ipaddr('prefix') }}"
+  - name: swp3
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf03' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf03' ]|ipaddr('prefix') }}"
+  - name: swp4
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf04' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'leaf04' ]|ipaddr('prefix') }}"
+  - name: swp5
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'border01' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'border01' ]|ipaddr('prefix') }}"
+  - name: swp6
+    options:
+      address:
+        - "{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'border02' ]|nthhost( 1 ) }}/{{ spine_leaf_interface_subnets[ inventory_hostname ][ 'border02' ]|ipaddr('prefix') }}"
+vrf:
+  - "{{ vrf_mgmt }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}000"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: underlay, remote_as: external }
+  neighbors:
+    - { interface: swp1, unnumbered: yes, peergroup: underlay }
+    - { interface: swp2, unnumbered: yes, peergroup: underlay }
+    - { interface: swp3, unnumbered: yes, peergroup: underlay }
+    - { interface: swp4, unnumbered: yes, peergroup: underlay }
+    - { interface: swp5, unnumbered: yes, peergroup: underlay }
+    - { interface: swp6, unnumbered: yes, peergroup: underlay }
+  extras:
+    - "bgp bestpath as-path multipath-relax"
+  address_family:
+    - name: ipv4_unicast
+      redistribute:
+        - { type: connected }
+    - name: l2vpn_evpn
+      neighbors:
+        - { interface: underlay, activate: yes }
