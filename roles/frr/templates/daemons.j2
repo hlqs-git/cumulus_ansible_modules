@@ -1,36 +1,23 @@
 {{ ansible_managed }}
 
-{% if bgp is defined %}
-bgpd=yes
-{% else %}
-bgpd=no
-{% endif %}
-{% if evpn_mh is defined %}
-pimd=yes
-{% else %}
-pimd=no
-{% endif %}
-{% if ospf is defined %}
-ospfd=yes
-ospf6d=yes
-{% else %}
-ospfd=no
-ospf6d=no
-{% endif %}
+{{ "bgpd=yes" if bgp is defined else "bgpd=no" }}
+{{ "ospfd=yes" if ospf is defined else "ospfd=no" }}
+{{ "ospf6d=yes" if ospf6 is defined else "ospf6d=no" }}
 ripd=no
 ripngd=no
 isisd=no
+fabricd=no
+{{ "pimd=yes" if evpn_mh is defined else "pimd=no" }}
 ldpd=no
 nhrpd=no
 eigrpd=no
 babeld=no
 sharpd=no
 pbrd=no
-bfdd=no
 fabricd=no
 vrrpd=no
 
-{% if ansible_distribution_version|default(4) <= 4 %}
+{% if ansible_distribution_major_version|int|default(4) >= 4 %}
 vtysh_enable=yes
 zebra_options="  -M cumulus_mlag -M snmp -A 127.0.0.1 -s 90000000"
 bgpd_options="   -M snmp -A 127.0.0.1"
