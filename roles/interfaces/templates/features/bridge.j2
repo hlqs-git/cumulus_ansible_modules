@@ -6,8 +6,27 @@
 {% endif %}
 auto bridge
 iface bridge
-    bridge-ports {% for port in bridge.ports %}{{ port }} {% endfor %}
+{% if bridge.interfaces is defined %}
+    bridge-ports {% for interface in bridge.interfaces %}{{ interface.name }} {% endfor %}
 
+{% endif %}
+{% if mlag is defined %}
+    bridge-ports peerlink
+{% endif %}
+{% if bonds is defined %}
+{% if bonds|selectattr('bridge', 'defined')|list %}
+    bridge-ports {{ bonds|selectattr('bridge', 'defined')|map(attribute='name')|list|join(' ') }}
+{% endif %}
+{% endif %}
+{% if interfaces is defined %}
+{% if interfaces|selectattr('bridge', 'defined')|list %}
+    bridge-ports {{ interfaces|selectattr('bridge', 'defined')|map(attribute='name')|list|join(' ') }}
+{% endif %}
+{% endif %}
+{% if vnis is defined %}
+    bridge-ports {% for vni in vnis %}{{ vni.name }} {% endfor %}
+
+{% endif %}
     bridge-vids {% for vid in bridge.vids %}{{ vid }} {% endfor %} 
     bridge-vlan-aware yes
 {% for extra in bridge.extras|default() %}

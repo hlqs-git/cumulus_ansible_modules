@@ -1,0 +1,51 @@
+---
+- hosts: dpu 
+  become: true
+  roles:
+    - { role: setup-dpu, tags: ['deploy'] }
+
+- hosts: dpu 
+  become: yes
+  user: cumulus
+  gather_facts: yes 
+  roles:
+    - { role: interfaces, tags: ['interfaces'] }
+    - { role: frr, tags: ['frr'] }
+    - { role: motd, tags: ['motd'] }
+
+- hosts: router
+  become: yes
+  user: cumulus
+  gather_facts: yes 
+  roles:
+    - { role: interfaces, tags: ['interfaces'] }
+    - { role: frr, tags: ['frr'] }
+    - { role: hostname, tags: ['hostname'] }
+    - { role: dns, tags: ['dns'] }
+    - { role: ssh, tags: ['ssh'] }
+    - { role: syslog, tags: ['syslog'] }
+    - { role: ntp, tags: ['ntp'] }
+
+- hosts: spine leaf leafmh border 
+  become: yes
+  user: cumulus
+  gather_facts: yes 
+  roles:
+    - { role: interfaces, tags: ['interfaces'] }
+    - { role: frr, tags: ['frr'] }
+    - { role: hostname, tags: ['hostname'] }
+    - { role: dns, tags: ['dns'] }
+    - { role: ssh, tags: ['ssh'] }
+    - { role: ptm, tags: ['ptm'] }
+    - { role: motd, tags: ['motd'] }
+    - { role: syslog, tags: ['syslog'] }
+    - { role: ntp, tags: ['ntp'] }
+    - { role: netq_switch, tags: ['netq_switch'] }
+
+- hosts: server 
+  become: yes
+  user: cumulus
+  gather_facts: yes 
+  roles:
+    - { role: setup-server, tags: ['deploy'] }
+    #- { role: interfaces, tags: ['interfaces'] }

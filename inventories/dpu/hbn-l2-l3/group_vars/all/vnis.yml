@@ -1,0 +1,39 @@
+---
+vni10:
+  name: vni10
+  vlan_id: 10
+  vxlan_id: 10
+  extras:
+    - "vxlan-mcastgrp {{ pim.rp_mcast_range | nthhost( 10 ) }}"
+vni20:
+  name: vni20
+  vlan_id: 20
+  vxlan_id: 20
+  extras:
+    - "vxlan-mcastgrp {{ pim.rp_mcast_range | nthhost( 20 ) }}"
+vni30:
+  name: vni30
+  vlan_id: 30
+  vxlan_id: 30
+  extras:
+    - "vxlan-mcastgrp {{ pim.rp_mcast_range | nthhost( 30 ) }}"
+vni101:
+  name: vni101
+  vlan_id: 101
+  vxlan_id: 101
+  extras:
+    - "vxlan-mcastgrp {{ pim.rp_mcast_range | nthhost( 101 ) }}"
+vni102:
+  name: vni102
+  vlan_id: 102
+  vxlan_id: 102
+  extras:
+    - "vxlan-mcastgrp {{ pim.rp_mcast_range | nthhost( 102 ) }}"
+vniRED:
+  name: vniRED
+  vlan_id: 4001
+  vxlan_id: 4001
+vniBLUE:
+  name: vniBLUE
+  vlan_id: 4002
+  vxlan_id: 4002

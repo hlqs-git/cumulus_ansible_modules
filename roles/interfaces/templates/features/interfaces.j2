@@ -6,7 +6,8 @@
 {% endif %}
 {% for interface in interfaces %}
 auto {{ interface.name }}
-iface {{ interface.name }}
+iface {{ interface.name }} {% if interface.dhcp is defined %}inet dhcp{% endif%}
+
 {%   if interface.options is defined %}
 {%     if interface.options.mtu is defined %}
     mtu {{ interface.options.mtu }}
@@ -15,5 +16,19 @@ iface {{ interface.name }}
     {{ extra }}
 {%   endfor %}
 {% endif %}
+{%   if interface.bridge is defined %}
+{%     if interface.bridge.access is defined %}
+    bridge-access {{ interface.bridge.access }}
+{%     endif %}
+{%     if interface.bridge.vids is defined %}
+    bridge-vids {{ interface.bridge.vids|join(' ') }}
+{%     endif -%}
+{%     if interface.bridge.pvid is defined %}
+    bridge-pvid {{ interface.bridge.pvid }}
+{%     endif %}
+{%   endif %}
+{%    if interface.vrf is defined %}
+    vrf {{ interface.vrf }}
+{%   endif %}
 
 {% endfor %}

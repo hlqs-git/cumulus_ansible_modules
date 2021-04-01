@@ -1,0 +1,43 @@
+---
+loopback:
+  ips:
+    - "{{ vxlan_local_loopback }}"
+  pim:
+    source: "{{ pim.source }}"
+  igmp: True
+interfaces:
+  - { name: swp1, options: "{{ spine_leaf_interface }}" }
+  - { name: swp2, options: "{{ spine_leaf_interface }}" }
+  - { name: swp3, options: "{{ spine_leaf_interface }}" }
+  - { name: swp4, options: "{{ spine_leaf_interface }}" }
+  - { name: swp5, options: "{{ spine_leaf_interface }}" }
+  - { name: swp6, options: "{{ spine_leaf_interface }}" }
+  - { name: swp63, options: "{{ spine_leaf_interface }}" }
+  - { name: swp64, options: "{{ spine_leaf_interface }}" }
+evpn_mh: True
+vrf:
+  - "{{ vrf_mgmt }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}00"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: underlay, remote_as: external }
+  neighbors:
+    - { interface: swp1, unnumbered: yes, peergroup: underlay }
+    - { interface: swp2, unnumbered: yes, peergroup: underlay }
+    - { interface: swp3, unnumbered: yes, peergroup: underlay }
+    - { interface: swp4, unnumbered: yes, peergroup: underlay }
+    - { interface: swp5, unnumbered: yes, peergroup: underlay }
+    - { interface: swp6, unnumbered: yes, peergroup: underlay }
+    - { interface: swp63, unnumbered: yes, peergroup: underlay }
+    - { interface: swp64, unnumbered: yes, peergroup: underlay }
+  address_family:
+    - name: ipv4_unicast
+      redistribute:
+        - { type: connected }
+pim:
+  source: "{{ bgp.router_id|default() }}"
+  ecmp: True
+  keep_alive: 3600
+  rp_mcast_range: 224.0.0.0/4
+  rpaddr: 10.10.100.100/32

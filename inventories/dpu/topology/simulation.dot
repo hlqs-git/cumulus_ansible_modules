@@ -1,0 +1,128 @@
+graph Host_Based_Networking {
+   "dummy1" [function="fake"]
+   "dummy2" [function="fake"]
+   "dummy3" [function="fake"]
+   "dummy4" [function="fake"]
+   "dummy5" [function="fake"]
+
+   "netq-ts"   [function="host" mgmt_ip="192.168.200.250" cpu="4" memory="8192" os="netq-ts-cloud-3.3.0" version="3.3.0" ssh_user="cumulus"]
+
+   "border01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.11"]
+   "border02" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.12"]
+   "spine01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.13"]
+   "spine02" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.14"]
+   "spine03" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.15"]
+   "spine04" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.16"]
+   "leaf01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.17"]
+   "leaf02" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.18"]
+   "leaf03" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.19"]
+   "leaf04" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.20"]
+   "leaf05" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.21"]
+   "leaf06" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.22"]
+   "fw01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.23"]
+   "fw02" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.24"]
+   "rtr01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.25"]
+   "rtr02" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.26"]
+   "server01" [function="host" os="generic/dpu" mgmt_ip="192.168.200.27"]
+   "server02" [function="host" os="generic/dpu" mgmt_ip="192.168.200.28"]
+   "server03" [function="host" os="generic/dpu" mgmt_ip="192.168.200.29"]
+   "server04" [function="host" os="generic/dpu" mgmt_ip="192.168.200.30"]
+   "server05" [function="host" os="generic/dpu" mgmt_ip="192.168.200.31"]
+   "server06" [function="host" os="generic/dpu" mgmt_ip="192.168.200.32"]
+   "server07" [function="host" os="generic/dpu" mgmt_ip="192.168.200.33"]
+   "server08" [function="host" os="generic/dpu" mgmt_ip="192.168.200.34"]
+   "dpu01" [function="host" os="generic/dpu" mgmt_ip="192.168.200.35"]
+   "dpu02" [function="host" os="generic/dpu" mgmt_ip="192.168.200.36"]
+   "dpu03" [function="host" os="generic/dpu" mgmt_ip="192.168.200.37"]
+   "dpu04" [function="host" os="generic/dpu" mgmt_ip="192.168.200.38"]
+
+   "netq-ts":"eth1" -- "dummy1":"outbound"
+   "rtr01":"swp10" -- "dummy2":"outbound"
+   "rtr02":"swp10" -- "dummy3":"outbound"
+
+   "border01":"swp1" -- "server07":"eth1"
+   "border01":"swp2" -- "server08":"eth1"
+   "border01":"swp3" -- "fw01":"swp1"
+   "border01":"swp4" -- "fw02":"swp1"
+   "border01":"swp5" -- "rtr01":"swp1"
+   "border01":"swp6" -- "rtr02":"swp1"
+   "border01":"swp51" -- "spine01":"swp63"
+   "border01":"swp52" -- "spine02":"swp63"
+   "border01":"swp53" -- "spine03":"swp63"
+   "border01":"swp54" -- "spine04":"swp63"
+
+   "border02":"swp1" -- "server07":"eth2"
+   "border02":"swp2" -- "server08":"eth2"
+   "border02":"swp3" -- "fw01":"swp2"
+   "border02":"swp4" -- "fw02":"swp2"
+   "border02":"swp5" -- "rtr01":"swp2"
+   "border02":"swp6" -- "rtr02":"swp2"
+   "border02":"swp51" -- "spine01":"swp64"
+   "border02":"swp52" -- "spine02":"swp64"
+   "border02":"swp53" -- "spine03":"swp64"
+   "border02":"swp54" -- "spine04":"swp64"
+
+   "spine01":"swp1" -- "leaf01":"swp51"
+   "spine01":"swp2" -- "leaf02":"swp51"
+   "spine01":"swp3" -- "leaf03":"swp51"
+   "spine01":"swp4" -- "leaf04":"swp51"
+   "spine01":"swp5" -- "leaf05":"swp51"
+   "spine01":"swp6" -- "leaf06":"swp51"
+   "spine02":"swp1" -- "leaf01":"swp52"
+   "spine02":"swp2" -- "leaf02":"swp52"
+   "spine02":"swp3" -- "leaf03":"swp52"
+   "spine02":"swp4" -- "leaf04":"swp52"
+   "spine02":"swp5" -- "leaf05":"swp52"
+   "spine02":"swp6" -- "leaf06":"swp52"
+   "spine03":"swp1" -- "leaf01":"swp53"
+   "spine03":"swp2" -- "leaf02":"swp53"
+   "spine03":"swp3" -- "leaf03":"swp53"
+   "spine03":"swp4" -- "leaf04":"swp53"
+   "spine03":"swp5" -- "leaf05":"swp53"
+   "spine03":"swp6" -- "leaf06":"swp53"
+   "spine04":"swp1" -- "leaf01":"swp54"
+   "spine04":"swp2" -- "leaf02":"swp54"
+   "spine04":"swp3" -- "leaf03":"swp54"
+   "spine04":"swp4" -- "leaf04":"swp54"
+   "spine04":"swp5" -- "leaf05":"swp54"
+   "spine04":"swp6" -- "leaf06":"swp54"
+
+   "leaf01":"swp1" -- "dpu01":"pf0"
+   "leaf01":"swp2" -- "dpu02":"pf0"
+   "leaf01":"swp3" -- "dpu03":"pf0"
+   "leaf02":"swp1" -- "dpu01":"pf1"
+   "leaf02":"swp2" -- "dpu02":"pf1"
+   "leaf02":"swp3" -- "dpu03":"pf1"
+
+   "leaf03":"swp1" -- "dpu04":"pf0"
+   "leaf03":"swp2" -- "dpu05":"pf0"
+   "leaf03":"swp3" -- "dpu06":"pf0"
+   "leaf04":"swp1" -- "dpu04":"pf1"
+   "leaf04":"swp2" -- "dpu05":"pf1"
+   "leaf04":"swp3" -- "dpu06":"pf1"
+
+   "leaf05":"swp1" -- "server05":"eth1"
+   "leaf05":"swp2" -- "server06":"eth1"
+   "leaf06":"swp1" -- "server05":"eth2"
+   "leaf06":"swp2" -- "server06":"eth2"
+
+   "dpu01":"pf0hpf" -- "server01":"ethpf0"
+   "dpu01":"pf0vf0" -- "server01":"ethvf0"
+   "dpu01":"pf0vf1" -- "server01":"ethvf1"
+   "dpu01":"pf0vf2" -- "server01":"ethvf2"
+
+   "dpu02":"pf0hpf" -- "server02":"ethpf0"
+   "dpu02":"pf0vf0" -- "server02":"ethvf0"
+   "dpu02":"pf0vf1" -- "server02":"ethvf1"
+   "dpu02":"pf0vf2" -- "server02":"ethvf2"
+
+   "dpu03":"pf0hpf" -- "server03":"ethpf0"
+   "dpu03":"pf0vf0" -- "server03":"ethvf0"
+   "dpu03":"pf0vf1" -- "server03":"ethvf1"
+   "dpu03":"pf0vf2" -- "server03":"ethvf2"
+
+   "dpu04":"pf0hpf" -- "server04":"ethpf0"
+   "dpu04":"pf0vf0" -- "server04":"ethvf0"
+   "dpu04":"pf0vf1" -- "server04":"ethvf1"
+   "dpu04":"pf0vf2" -- "server04":"ethvf2"
+}

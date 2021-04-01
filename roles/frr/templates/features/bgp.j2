@@ -1,6 +1,7 @@
 !
 router bgp {{ bgp.asn }}
  bgp router-id {{ bgp.router_id }}
+ bgp bestpath as-path multipath-relax
 {% for extra in bgp.extras|default() %}
  {{ extra }}
 {% endfor %}
@@ -11,31 +12,57 @@ router bgp {{ bgp.asn }}
  neighbor {{ peergroup.name }} {{ extra }}
 {%   endfor %}
 {% endfor %}
+
+{% if bgp.neighbors is defined %}
 {% for neighbor in bgp.neighbors %}
-{%   if neighbor.unnumbered is defined and neighbor.unnumbered %}
+{%   if neighbor.interface is defined %}
 {%     if neighbor.peergroup is defined %}
  neighbor {{ neighbor.interface }} interface peer-group {{ neighbor.peergroup }}
 {%     else %}
  neighbor {{ neighbor.interface }} interface remote-as {{ neighbor.remote_as }}
 {%     endif %}
 {%   endif %}
+{%   if neighbor.peer is defined %}
+{%     if neighbor.peergroup is defined %}
+ neighbor {{ neighbor.peer }} peer-group {{ neighbor.peergroup }}
+{%     else %}
+ neighbor {{ neighbor.peer }} remote-as {{ neighbor.remote_as }}
+{%     endif %}
+{%   endif %}
 {% endfor %}
+{% endif %}
  !
 {% for address_family in bgp.address_family|default() %}
  !
 {%   if address_family.name == "ipv4_unicast" %}
  address-family ipv4 unicast
+{% if address_family.extras is defined %}
+{%     for extra in address_family.extras|default() %}
+ {{ extra }}
+{%     endfor %}
+{%  endif %}
 {%     for redistribute in address_family.redistribute|default() %}
   redistribute {{ redistribute.type }}
 {%     endfor %}
+{% if address_family.neighbors is defined %}
+{%     for neighbor in address_family.neighbors|default() %}
+{%       if not neighbor.activate|default(False) %}
+  no neighbor {{ neighbor.interface }} activate
+{%       endif %}
+{%     endfor %}
+{%  endif %}
+
+
  exit-address-family
 {%   elif address_family.name == "l2vpn_evpn" %}
  address-family l2vpn evpn
+{% if address_family.neighbors is defined %}
 {%     for neighbor in address_family.neighbors|default() %}
 {%       if neighbor.activate|default(False) %}
   neighbor {{ neighbor.interface }} activate
 {%       endif %}
 {%     endfor %}
+{%   endif %}
 {%     if address_family.advertise_all_vni|default(False) %}
   advertise-all-vni
 {%     endif %}
@@ -50,14 +77,40 @@ router bgp {{ bgp.asn }}
 {% for vrf in bgp.vrfs|default() %}
 router bgp {{ bgp.asn }} vrf {{ vrf.name }}
  bgp router-id {{ vrf.router_id }}
+ bgp bestpath as-path multipath-relax
 {%   for extra in vrf.extras|default() %}
  {{ extra }}
 {%   endfor %}
+{% if vrf.neighbors is defined %}
+{% for neighbor in vrf.neighbors %}
+{%   if neighbor.interface is defined %}
+{%     if neighbor.peergroup is defined %}
+ neighbor {{ neighbor.interface }} interface peer-group {{ neighbor.peergroup }}
+{%     else %}
+ neighbor {{ neighbor.interface }} interface remote-as {{ neighbor.remote_as }}
+{%     endif %}
+{%   endif %}
+{%   if neighbor.peer is defined %}
+{%     if neighbor.peergroup is defined %}
+ neighbor {{ neighbor.peer }} peer-group {{ neighbor.peergroup }}
+{%     else %}
+ neighbor {{ neighbor.peer }} remote-as {{ neighbor.remote_as }}
+{%     endif %}
+{%   endif %}
+{% endfor %}
+{% endif %}
 {### MPBGP Address Families ###}
 {%   for address_family in vrf.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
  !
  address-family ipv4 unicast
+{% if address_family.neighbors is defined %}
+{%     for neighbor in address_family.neighbors|default() %}
+{%       if neighbor.activate|default(False) %}
+  neighbor {{ neighbor.interface }} activate
+{%       endif %}
+{%     endfor %}
+{%   endif %}
 {%       for redistribute in address_family.redistribute|default() %}
   redistribute {{ redistribute.type }}
 {%       endfor %}
