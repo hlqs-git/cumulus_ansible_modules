@@ -1,10 +1,5 @@
 ---
 - hosts: dpu 
-  become: true
-  roles:
-    - { role: setup-dpu, tags: ['deploy'] }
-
-- hosts: dpu 
   become: yes
   user: cumulus
   gather_facts: yes 
