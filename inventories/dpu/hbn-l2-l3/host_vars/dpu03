@@ -1,5 +1,5 @@
 ---
-id: 33
+id: 33 
 eth0_id: 33
 sysmac: EC
 interfaces:
@@ -7,11 +7,7 @@ interfaces:
     options: "{{ dpu_leaf_interface }}"
   - name: pf1
     options: "{{ dpu_leaf_interface }}"
-  - name: pf0vf0
+  - name: pf0hpf
     options: "{{ dpu_host_interface }}"
     bridge:
-      access: 10 
-  - name: pf0vf1
-    options: "{{ dpu_host_interface }}"
-    bridge:
-      access: 20
+      vids: [ 10, 20 ]
