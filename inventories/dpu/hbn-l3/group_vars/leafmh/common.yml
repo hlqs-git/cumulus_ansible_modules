@@ -21,7 +21,7 @@ bonds:
     es_id: 3 
     es_df_pref: "{{ es_df_pref | default( 1 ) }}"
     bridge:
-      vids: [10,20] 
+      vids: [10] 
     options:
       mtu: 9000
       extras:
@@ -33,19 +33,7 @@ bonds:
     es_id: 4
     es_df_pref: "{{ es_df_pref | default( 1 ) }}"
     bridge:
-      vids: [10,20] 
-    options:
-      mtu: 9000
-      extras:
-        - bond-lacp-bypass-allow yes
-        - mstpctl-bpduguard yes
-        - mstpctl-portadminedge yes
-  - name: bond3 
-    ports: [swp3]
-    es_id: 5 
-    es_df_pref: "{{ es_df_pref | default( 1 ) }}"
-    bridge:
-      vids: [10,20] 
+      vids: [10] 
     options:
       mtu: 9000
       extras:
@@ -54,30 +42,20 @@ bonds:
         - mstpctl-portadminedge yes
 vnis:
   - "{{ vni10 }}"
-  - "{{ vni20 }}"
-  - "{{ vni30 }}"
   - "{{ vniRED }}"
-  - "{{ vniBLUE }}"
 bridge:
   vids:
     - 10
-    - 20
-    - 30
     - 4001
-    - 4002
 evpn_mh:
   sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
   startup_delay: 10
 vlans:
   - "{{ vlan10 }}"
-  - "{{ vlan20 }}"
-  - "{{ vlan30 }}"
   - "{{ vlan4001 }}"
-  - "{{ vlan4002 }}"
 vrf:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED }}"
-  - "{{ vrf_BLUE }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
@@ -106,15 +84,6 @@ bgp:
       advertise_all_vni: yes
   vrfs:
     - name: RED
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - { type: connected }
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
-    - name: BLUE
       router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
       address_family:
         - name: ipv4_unicast

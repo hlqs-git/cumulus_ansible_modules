@@ -13,29 +13,19 @@ interfaces:
     options: "{{ dpu_leaf_interface }}"
 vnis:
   - "{{ vni10 }}"
-  - "{{ vni20 }}"
-  - "{{ vni30 }}"
   - "{{ vniRED }}"
-  - "{{ vniBLUE }}"
 bridge:
   vids:
     - 10
-    - 20
-    - 30
     - 4001
-    - 4002
 evpn_mh:
   sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
 vlans:
   - "{{ vlan10 }}"
-  - "{{ vlan20 }}"
-  - "{{ vlan30 }}"
   - "{{ vlan4001 }}"
-  - "{{ vlan4002 }}"
 vrf:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED }}"
-  - "{{ vrf_BLUE }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
@@ -62,15 +52,6 @@ bgp:
       advertise_all_vni: yes
   vrfs:
     - name: RED
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - { type: connected }
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
-    - name: BLUE
       router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
       address_family:
         - name: ipv4_unicast

@@ -10,4 +10,4 @@ interfaces:
   - name: pf0hpf
     options: "{{ dpu_host_interface }}"
     bridge:
-      vids: [ 10, 20 ]
+      vids: [ 10 ]

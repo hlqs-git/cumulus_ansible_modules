@@ -14,16 +14,14 @@ interfaces:
   - { name: swp53, options: "{{ leaf_spine_interface }}" }
   - { name: swp54, options: "{{ leaf_spine_interface }}" }
   - { name: swp5.10, options: "{{ router_interface }}", vrf: RED }
-  - { name: swp5.20, options: "{{ router_interface }}", vrf: BLUE }
   - { name: swp6.10, options: "{{ router_interface }}", vrf: RED }
-  - { name: swp6.20, options: "{{ router_interface }}", vrf: BLUE }
 bonds:
   - name: bond1
     ports: [swp1]
     es_id: 1
     es_df_pref: "{{ es_df_pref | default( 1 ) }}"
     bridge:
-      vids: [101,102]
+      vids: [101]
     options:
       mtu: 9000
       extras:
@@ -35,7 +33,7 @@ bonds:
     es_id: 2
     es_df_pref: "{{ es_df_pref | default( 1 ) }}"
     bridge:
-      vids: [101,102]
+      vids: [101]
     options:
       mtu: 9000
       extras:
@@ -44,15 +42,11 @@ bonds:
         - mstpctl-portadminedge yes
 vnis:
   - "{{ vni101 }}"
-  - "{{ vni102 }}"
   - "{{ vniRED }}"
-  - "{{ vniBLUE }}"
 bridge:
   vids:
     - 101
-    - 102
     - 4001
-    - 4002
 msdp:
   mesh:
     - border01
@@ -63,13 +57,10 @@ evpn_mh:
   sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
 vlans:
   - "{{ vlan101 }}"
-  - "{{ vlan102 }}"
   - "{{ vlan4001 }}"
-  - "{{ vlan4002 }}"
 vrf:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED_border }}"
-  - "{{ vrf_BLUE_border }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
@@ -106,19 +97,6 @@ bgp:
           neighbors:
             - { interface: swp5.10, activate: yes }
             - { interface: swp6.10, activate: yes }
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
-    - name: BLUE
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      neighbors:
-        - { interface: swp5.20, remote_as: external }
-        - { interface: swp6.20, remote_as: external }
-      address_family:
-        - name: ipv4_unicast
-          neighbors:
-            - { interface: swp5.20, activate: yes }
-            - { interface: swp6.20, activate: yes }
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"
