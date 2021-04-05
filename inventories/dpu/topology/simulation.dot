@@ -5,6 +5,8 @@ graph Host_Based_Networking {
    "dummy4" [function="fake"]
    "dummy5" [function="fake"]
 
+   "oob-mgmt-server" [function="oob-server" cpu="2" memory="4096"]
+   "oob-mgmt-switch" [function="oob-switch" mgmt_ip="192.168.200.251"]
    "netq-ts"   [function="host" mgmt_ip="192.168.200.250" cpu="4" memory="8192" os="netq-ts-cloud-3.3.0" version="3.3.0" ssh_user="cumulus"]
 
    "border01" [function="leaf" version="4.3.0" mgmt_ip="192.168.200.11"]
