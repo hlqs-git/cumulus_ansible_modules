@@ -1,0 +1,24 @@
+id: 71
+eth0_id: 71
+interfaces:
+  - { name: swp1.10, options: "{{ router_interface }}" }
+  - { name: swp1.20, options: "{{ router_interface }}" }
+  - { name: swp2.10, options: "{{ router_interface }}" }
+  - { name: swp2.20, options: "{{ router_interface }}" }
+  - { name: swp10, options: "{{ outside_interface }}", dhcp: }
+vrf:
+  - "{{ vrf_mgmt }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}{{ id }}"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: fabric, remote_as: external }
+  neighbors:
+    - { interface: swp1.10, peergroup: fabric }
+    - { interface: swp1.20, peergroup: fabric }
+    - { interface: swp2.10, peergroup: fabric }
+    - { interface: swp2.20, peergroup: fabric }
+  address_family:
+    - name: ipv4_unicast
+      extras:
+        - "neighbor fabric default-originate"

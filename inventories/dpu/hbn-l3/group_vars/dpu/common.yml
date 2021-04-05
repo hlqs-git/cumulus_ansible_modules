@@ -1,0 +1,105 @@
+---
+loopback:
+  ips:
+    - "{{ vxlan_local_loopback }}"
+  vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  pim:
+    source: "{{ pim.source }}"
+  igmp: True
+interfaces:
+  - name: pf0 
+    options: "{{ dpu_leaf_interface }}"
+  - name: pf1
+    options: "{{ dpu_leaf_interface }}"
+vnis:
+  - "{{ vni10 }}"
+  - "{{ vni20 }}"
+  - "{{ vni30 }}"
+  - "{{ vniRED }}"
+  - "{{ vniBLUE }}"
+bridge:
+  vids:
+    - 10
+    - 20
+    - 30
+    - 4001
+    - 4002
+evpn_mh:
+  sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
+vlans:
+  - "{{ vlan10 }}"
+  - "{{ vlan20 }}"
+  - "{{ vlan30 }}"
+  - "{{ vlan4001 }}"
+  - "{{ vlan4002 }}"
+vrf:
+  - "{{ vrf_mgmt }}"
+  - "{{ vrf_RED }}"
+  - "{{ vrf_BLUE }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}0{{ id }}"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: underlay, remote_as: external }
+    - name: routeserver 
+      remote_as: external
+      extras:
+        - "ebgp-multihop 255" 
+  neighbors:
+    - { interface: pf0, peergroup: underlay }
+    - { interface: pf1, peergroup: underlay }
+    - { peer: 10.10.10.63, peergroup: routeserver }
+    - { peer: 10.10.10.64, peergroup: routeserver }
+  address_family:
+    - name: ipv4_unicast
+      neighbors:
+        - { interface: routeserver, activate: no }
+      redistribute:
+        - { type: connected }
+    - name: l2vpn_evpn
+      neighbors:
+        - { interface: routeserver, activate: yes }
+      advertise_all_vni: yes
+  vrfs:
+    - name: RED
+      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+      address_family:
+        - name: ipv4_unicast
+          redistribute:
+            - { type: connected }
+        - name: l2vpn_evpn
+          extras:
+            - "advertise ipv4 unicast"
+    - name: BLUE
+      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+      address_family:
+        - name: ipv4_unicast
+          redistribute:
+            - { type: connected }
+        - name: l2vpn_evpn
+          extras:
+            - "advertise ipv4 unicast"
+pim:
+  source: "{{ bgp.router_id|default() }}"
+  ecmp: True
+  keep_alive: 3600
+  rp_mcast_range: 224.0.0.0/4
+  rpaddr: 10.10.100.100/32
+ssh:
+  banner: |-
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        NVIDIA Host Based Networking DPU
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+                                                         _
+              _______   x x x                           | |
+         ._  <_______~ x X x   ___ _   _ _ __ ___  _   _| |_   _ ___
+        (' \  ,' || `,        / __| | | | '_ ` _ \| | | | | | | / __|
+         `._:^   ||   :>     | (__| |_| | | | | | | |_| | | |_| \__ \
+             ^T~~~~~~T'       \___|\__,_|_| |_| |_|\__,_|_|\__,_|___/
+             ~"     ~"
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  motd: |-
+        #########################################################
+        Successfully logged in to: "{{ hostname|default( inventory_hostname ) }}"
+        #########################################################
+

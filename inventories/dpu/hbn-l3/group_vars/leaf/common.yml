@@ -1,0 +1,54 @@
+---
+loopback:
+  ips:
+    - "{{ vxlan_local_loopback }}"
+  pim:
+    source: "{{ pim.source }}"
+  igmp: True
+interfaces:
+  - name: swp51
+    options: "{{ leaf_spine_interface }}"
+  - name: swp52
+    options: "{{ leaf_spine_interface }}"
+  - name: swp53
+    options: "{{ leaf_spine_interface }}"
+  - name: swp54
+    options: "{{ leaf_spine_interface }}"
+  - name: swp1
+    options: "{{ leaf_spine_interface }}"
+  - name: swp2
+    options: "{{ leaf_spine_interface }}"
+  - name: swp3
+    options: "{{ leaf_spine_interface }}"
+vrf:
+  - "{{ vrf_mgmt }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}0{{ id }}"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: underlay, remote_as: external }
+    - { name: routeserver, remote_as: external }
+  neighbors:
+    - { interface: swp51, unnumbered: yes, peergroup: underlay }
+    - { interface: swp52, unnumbered: yes, peergroup: underlay }
+    - { interface: swp53, unnumbered: yes, peergroup: underlay }
+    - { interface: swp54, unnumbered: yes, peergroup: underlay }
+    - { interface: swp1, unnumbered: yes, peergroup: underlay }
+    - { interface: swp2, unnumbered: yes, peergroup: underlay }
+    - { interface: swp3, unnumbered: yes, peergroup: underlay }
+  address_family:
+    - name: ipv4_unicast
+      neighbors:
+        - { interface: routeserver, activate: no }
+      redistribute:
+        - { type: connected }
+    - name: l2vpn_evpn
+      neighbors:
+        - { interface: routeserver, activate: yes }
+      advertise_all_vni: yes
+pim:
+  source: "{{ bgp.router_id|default() }}"
+  ecmp: True
+  keep_alive: 3600
+  rp_mcast_range: 224.0.0.0/4
+  rpaddr: 10.10.100.100/32

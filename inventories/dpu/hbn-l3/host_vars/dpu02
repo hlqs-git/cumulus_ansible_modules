@@ -1,0 +1,13 @@
+---
+id: 32
+eth0_id: 32
+sysmac: EB
+interfaces:
+  - name: pf0
+    options: "{{ dpu_leaf_interface }}"
+  - name: pf1
+    options: "{{ dpu_leaf_interface }}"
+  - name: pf0hpf
+    options: "{{ dpu_host_interface }}"
+    bridge:
+      vids: [ 10, 20 ]

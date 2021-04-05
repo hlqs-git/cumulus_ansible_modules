@@ -63,14 +63,16 @@
     - /home/cumulus/libnl-genl-3-200_3.2.27-cl4.3.0u1_amd64.deb
     - /home/cumulus/libnl-route-3-200_3.2.27-cl4.3.0u1_amd64.deb
 
+- name: get version
+  shell: uname -r
+  register: kernel_version
+
 - name: Install required packages after custom packages due to dependencies
   apt:
     pkg:
     - bridge-utils
-    - linux-modules-extra-5.4.0-66-generic
-    - linux-modules-extra-5.4.0-67-generic
+    - "linux-modules-extra-{{ kernel_version.stdout }}"
     state: present
-    update_cache: yes
 
 # Sysctl settings useful for virtual environment, not applicable when offloading.
 

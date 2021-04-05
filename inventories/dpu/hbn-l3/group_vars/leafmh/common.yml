@@ -1,0 +1,131 @@
+---
+loopback:
+  ips:
+    - "{{ vxlan_local_loopback }}"
+  vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  pim:
+    source: "{{ pim.source }}"
+  igmp: True
+interfaces:
+  - name: swp51
+    options: "{{ leaf_spine_interface }}"
+  - name: swp52
+    options: "{{ leaf_spine_interface }}"
+  - name: swp53
+    options: "{{ leaf_spine_interface }}"
+  - name: swp54
+    options: "{{ leaf_spine_interface }}"
+bonds:
+  - name: bond1
+    ports: [swp1]
+    es_id: 3 
+    es_df_pref: "{{ es_df_pref | default( 1 ) }}"
+    bridge:
+      vids: [10,20] 
+    options:
+      mtu: 9000
+      extras:
+        - bond-lacp-bypass-allow yes
+        - mstpctl-bpduguard yes
+        - mstpctl-portadminedge yes
+  - name: bond2
+    ports: [swp2]
+    es_id: 4
+    es_df_pref: "{{ es_df_pref | default( 1 ) }}"
+    bridge:
+      vids: [10,20] 
+    options:
+      mtu: 9000
+      extras:
+        - bond-lacp-bypass-allow yes
+        - mstpctl-bpduguard yes
+        - mstpctl-portadminedge yes
+  - name: bond3 
+    ports: [swp3]
+    es_id: 5 
+    es_df_pref: "{{ es_df_pref | default( 1 ) }}"
+    bridge:
+      vids: [10,20] 
+    options:
+      mtu: 9000
+      extras:
+        - bond-lacp-bypass-allow yes
+        - mstpctl-bpduguard yes
+        - mstpctl-portadminedge yes
+vnis:
+  - "{{ vni10 }}"
+  - "{{ vni20 }}"
+  - "{{ vni30 }}"
+  - "{{ vniRED }}"
+  - "{{ vniBLUE }}"
+bridge:
+  vids:
+    - 10
+    - 20
+    - 30
+    - 4001
+    - 4002
+evpn_mh:
+  sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
+  startup_delay: 10
+vlans:
+  - "{{ vlan10 }}"
+  - "{{ vlan20 }}"
+  - "{{ vlan30 }}"
+  - "{{ vlan4001 }}"
+  - "{{ vlan4002 }}"
+vrf:
+  - "{{ vrf_mgmt }}"
+  - "{{ vrf_RED }}"
+  - "{{ vrf_BLUE }}"
+bgp:
+  asn: "{{ bgp_asn_prefix }}0{{ id }}"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  peergroups:
+    - { name: underlay, remote_as: external }
+    - name: routeserver
+      remote_as: external
+      extras:
+        - "ebgp-multihop 255"
+  neighbors:
+    - { interface: swp51, peergroup: underlay }
+    - { interface: swp52, peergroup: underlay }
+    - { interface: swp53, peergroup: underlay }
+    - { interface: swp54, peergroup: underlay }
+    - { peer: 10.10.10.63, peergroup: routeserver }
+    - { peer: 10.10.10.64, peergroup: routeserver }
+  address_family:
+    - name: ipv4_unicast
+      neighbors:
+        - { interface: routeserver, activate: no }
+      redistribute:
+        - { type: connected }
+    - name: l2vpn_evpn
+      neighbors:
+        - { interface: routeserver, activate: yes }
+      advertise_all_vni: yes
+  vrfs:
+    - name: RED
+      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+      address_family:
+        - name: ipv4_unicast
+          redistribute:
+            - { type: connected }
+        - name: l2vpn_evpn
+          extras:
+            - "advertise ipv4 unicast"
+    - name: BLUE
+      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+      address_family:
+        - name: ipv4_unicast
+          redistribute:
+            - { type: connected }
+        - name: l2vpn_evpn
+          extras:
+            - "advertise ipv4 unicast"
+pim:
+  source: "{{ bgp.router_id|default() }}"
+  ecmp: True
+  keep_alive: 3600
+  rp_mcast_range: 224.0.0.0/4
+  rpaddr: 10.10.100.100/32

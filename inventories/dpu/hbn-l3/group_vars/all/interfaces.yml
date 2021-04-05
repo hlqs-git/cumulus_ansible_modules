@@ -1,0 +1,24 @@
+---
+leaf_spine_interface:
+  evpn_mh_uplink: True
+  pim: True
+  extras:
+    - "alias to spine"
+spine_leaf_interface:
+  pim: True
+  extras:
+    - "alias to leaf"
+dpu_leaf_interface:
+  pim: True
+  extras:
+    - "alias to leaf"
+dpu_host_interface:
+  extras:
+    - "alias to host"
+router_interface:
+  extras:
+    - "alias router interface"
+outside_interface:
+  extras:
+    - "alias outside interface"
+    - "post-up iptables -t nat -A POSTROUTING -o $IFACE -j MASQUERADE"
