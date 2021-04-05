@@ -1,0 +1,151 @@
+---
+- hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Install required packages
+  apt:
+    pkg:
+    - python3 #for ifupdown2
+    - python3-pip
+    - dh-python
+    - python3-all
+    - python3-setuptools
+    - python3-docutils
+    - libpam-script #for mgmt vrf 
+    - libpython2-stdlib
+    - libpython2.7-minimal
+    - libpython2.7-stdlib
+    - python-is-python2
+    - python-pyinotify
+    - python2
+    - python2-minimal
+    - python2.7 
+    - python2.7-minimal
+    state: present
+    update_cache: yes
+
+- name: Remove unwanted packages 
+  apt:
+    pkg:
+    - netplan.io
+    - libnetplan0
+    - ifupdown
+    - libnl-3-200
+    - libnl-genl-3-200
+    state: absent
+    update_cache: yes
+
+- name: Remove netplan files 
+  file:
+    path: "{{ item }}"
+    state: absent
+  with_items:
+    - /usr/share/netplan
+    - /etc/netplan
+
+- name: Copy files
+  copy: src={{ item }} dest=/home/cumulus/ owner=cumulus
+  with_fileglob:
+    - files/*.deb
+
+- name: Pause for 20 seconds for dpkg timeout
+  pause:
+    seconds: 20
+
+- name: Install custom packages
+  apt: 
+    deb: "{{item}}" 
+    state: present 
+  with_items:
+    - /home/cumulus/vrf_1.3_amd64.deb
+    - /home/cumulus/mgmt-vrf_1.3_all.deb
+    - /home/cumulus/libnl-3-200_3.2.27-cl4.3.0u1_amd64.deb
+    - /home/cumulus/libnl-genl-3-200_3.2.27-cl4.3.0u1_amd64.deb
+    - /home/cumulus/libnl-route-3-200_3.2.27-cl4.3.0u1_amd64.deb
+
+- name: Install required packages after custom packages due to dependencies
+  apt:
+    pkg:
+    - bridge-utils
+    - linux-modules-extra-5.4.0-66-generic
+    - linux-modules-extra-5.4.0-67-generic
+    state: present
+    update_cache: yes
+
+# Sysctl settings useful for virtual environment, not applicable when offloading.
+
+- name: Sysctl l3mdev_accept
+  sysctl:
+    name: net.ipv4.tcp_l3mdev_accept
+    value: "1"
+    state: present
+    reload: yes 
+
+- name: Sysctl l3mdev_accept
+  sysctl:
+    name: net.ipv4.udp_l3mdev_accept
+    value: "1"
+    state: present
+    reload: yes 
+
+- name: L4 hash policy 
+  sysctl:
+    name: net.ipv4.fib_multipath_hash_policy
+    value: "1"
+    state: present
+    reload: yes 
+
+###########
+
+- name: Load the vrf module
+  modprobe:
+    name: vrf
+    state: present
+
+- name: Add vrf kernel module 
+  ansible.builtin.lineinfile:
+    path: /etc/modules
+    line: vrf 
+
+####### Things for management VRF #######
+
+- name: Disable systemd-resolved
+  systemd:
+    name: systemd-resolved.service
+    state: stopped
+    enabled: no
+
+- name: Remove resolve.conf
+  file:
+   path: /etc/resolv.conf
+   state: absent
+
+- name: Create resolv.conf
+  copy:
+    content: ""
+    dest: /etc/resolv.conf
+    force: no
+    group: sys
+    owner: root
+    mode: 0644
+
+- name: Add dns server
+  lineinfile:
+    path: /etc/resolv.conf
+    line: 'nameserver 192.168.200.1 # vrf mgmt'
+
+- name: Copy bashrc
+  copy:
+    src: .bashrc
+    dest: /home/cumulus/.bashrc
+    mode: '0644'
+
+- name: Copy default interface configuration 
+  copy:
+    src: interfaces
+    dest: /etc/network/interfaces
+
+- name: Reboot DPU after OS changes
+  reboot:
+    reboot_timeout: 300
+...
