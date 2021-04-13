@@ -1,0 +1,43 @@
+---
+- name: Configure syslog
+  template:
+    src: 11-remotesyslog.conf.j2
+    dest: /etc/rsyslog.d/11-remotesyslog.conf
+    mode: 0644
+  notify:
+    - restart syslog
+  when: syslog.servers is defined
+
+
+
+
+- name: Create a directory /usr/local/bin/prometheus
+  ansible.builtin.file:
+    path: /usr/local/bin/prometheus
+    state: directory
+    mode: '0755'
+
+- name: Download prometheus server
+  get_url:
+    url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus
+    mode: '0440'
+  when: 
+  register: 
+
+- name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus
+  ansible.builtin.unarchive:
+    src: prometheus-2.26.0.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus
+
+- name: Configure Prometheus server
+  template:
+    src: 11-my_file.conf.j2
+    dest: /usr/local/bin/prometheus/my_file.conf
+    mode: 0644
+  notify:
+    - restart syslog
+  when: syslog.servers is defined
+
+
+- meta: flush_handlers

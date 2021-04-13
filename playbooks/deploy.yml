@@ -17,6 +17,7 @@
     - { role: syslog, tags: ['syslog'] }
     - { role: ntp, tags: ['ntp'] }
     - { role: tacacs_client, tags: ['tacacs_client'] }
+    - { role: prometheus_client, tags: ['prometheus_client'] }
 #    - { role: netq_switch, tags: ['netq_switch'] }
 
 - hosts: server
@@ -32,4 +33,5 @@
   gather_facts: no
   roles:
     - { role: tacacs_server, tags: ['tacacs_server'] }
+    - { role: prometheus_server, tags: ['prometheus_server'] }
 #    - { role: netq_servers, tags: ['netq_servers'] }
