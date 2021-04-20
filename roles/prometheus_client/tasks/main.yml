@@ -51,7 +51,7 @@
 
 - name: Copy cumulus_exporter.service and node_exporter.service to a system services folder
   copy:
-    src: {{ item }}
+    src: "{{ item }}"
     dest: /etc/systemd/system/
     mode: 0644
   notify: Restart Prometheus exporters

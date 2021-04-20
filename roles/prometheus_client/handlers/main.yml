@@ -1,6 +1,6 @@
 ---
 - name: Restart Prometheus exporters 
   service:
-    name: {{ item }}
+    name: "{{ item }}"
     state: restarted
 
