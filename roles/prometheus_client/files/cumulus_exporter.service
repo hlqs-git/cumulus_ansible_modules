@@ -1,19 +1,16 @@
 [Unit]
 Description=Prometheus cumulus_exporter Service
-##Requires=syslog.socket
-##Documentation=man:rsyslogd(8)
-##Documentation=https://www.rsyslog.com/doc/
 
 [Service]
-##Type=notify
-##ExecStart=/usr/local/bin/prometheus/cumulus_exporter.py
+User=cumulus
+ExecStart=sudo /usr/bin/python3 /usr/local/bin/prometheus/cumulus_exporter.py 
 ##StandardOutput=null
-##Restart=on-failure
+Restart=always
 
 # Increase the default a bit in order to allow many simultaneous
 # files to be monitored, we might need a lot of fds.
 ##LimitNOFILE=16384
 
 [Install]
-##WantedBy=multi-user.target
+WantedBy=multi-user.target
 Alias=cumulus_exporter.service

@@ -1,7 +1,7 @@
 ---
-- name: Install promethous_client python package
+- name: Install prometheus_client python package
   pip:
-    name: promethous_client
+    name: prometheus_client
     executable: pip3
 
 - name: Create a directory /usr/local/bin/prometheus
@@ -16,7 +16,7 @@
     url: https://github.com/prometheus/node_exporter/releases/download/v1.1.2/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
     mode: '0440'
-  when: prometheus_directory.changed
+  when: prometheus_directory.changed   ##if no internet on leafXX, the task fails. If playbook runs again, it is skipped 'cause the previous task wasn't change
   register: node_exporter_tar
 
 - name: Extract node_exporter-1.1.2.linux-amd64.tar.gz into /usr/local/bin/prometheus
@@ -51,10 +51,10 @@
 
 - name: Copy cumulus_exporter.service and node_exporter.service to a system services folder
   copy:
-    src: {{item}}
+    src: {{ item }}
     dest: /etc/systemd/system/
     mode: 0644
-  notify: restart Prometheus exporters
+  notify: Restart Prometheus exporters
   with_items:
     - cumulus_exporter.service
     - node_exporter.service
