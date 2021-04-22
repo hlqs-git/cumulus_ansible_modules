@@ -16,14 +16,19 @@
 
 - name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
   ansible.builtin.unarchive:
-    src: prometheus-2.26.0.linux-amd64.tar.gz
+    src: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     remote_src: no
   when: prometheus_server_tar.changed
   register: prometheus_server_tar_extracted
 
+#- name: Move Prometheus server files to /usr/local/bin/prometheus_server
+#  command: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
+#  when: prometheus_server_tar_extracted.changed
+
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
-  command: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server
+  ansible.builtin.shell:
+    cmd: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
   when: prometheus_server_tar_extracted.changed
 
 - name: Delete prometheus-2.26.0.linux-amd64.tar.gz archive
@@ -43,7 +48,7 @@
     src: prometheus_server.service
     dest: /etc/systemd/system/
     mode: 0644
-  notify: Restart Prometheus server
+  notify: Restart Prometheus server service
 
 #- name: Configure Prometheus server
 #  template:

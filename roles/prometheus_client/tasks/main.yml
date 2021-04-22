@@ -28,7 +28,7 @@
   register: node_exporter_tar_extracted
 
 - name: Move node_exporter to /usr/local/bin/prometheus
-  command: mv /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64/node_exporter /usr/local/bin/prometheus
+  command: mv /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64/node_exporter /usr/local/bin/prometheus/
   when: node_exporter_tar_extracted.changed
 
 - name: Delete node_exporter-1.1.2.linux-amd64/ directory
