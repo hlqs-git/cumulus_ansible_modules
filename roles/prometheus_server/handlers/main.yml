@@ -3,3 +3,5 @@
   service:
     name: prometheus_server.service
     state: restarted
+  become: yes
+  become_user: cumulus
