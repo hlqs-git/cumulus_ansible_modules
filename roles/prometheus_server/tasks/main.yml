@@ -18,6 +18,7 @@
   ansible.builtin.unarchive:
     src: prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
+    remote_src: no
   when: prometheus_server_tar.changed
   register: prometheus_server_tar_extracted
 
