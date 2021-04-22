@@ -1,5 +1,5 @@
 ---
-- name: Restart Prometheus service 
+- name: Restart Prometheus server service 
   service:
     name: prometheus_server.service
     state: restarted
