@@ -1,18 +1,16 @@
 [Unit]
 Description=Prometheus server service
-Wants=network-online.target
 After=network-online.target
 
 [Service]
 User=cumulus
-Type=simple
 ExecStart=/usr/local/bin/prometheus_server/prometheus \
     --config.file /usr/local/bin/prometheus_server/prometheus.yml \
      --storage.tsdb.retention.time 7d
 #    --storage.tsdb.path /usr/local/bin/prometheus_server \
 #    --web.console.templates=/etc/prometheus/consoles \
 #    --web.console.libraries=/etc/prometheus/console_libraries
-Restart=always
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
