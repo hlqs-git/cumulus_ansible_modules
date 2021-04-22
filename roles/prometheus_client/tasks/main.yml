@@ -23,6 +23,7 @@
   ansible.builtin.unarchive:
     src: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
+    remote_src: yes
   when: node_exporter_tar.changed
   register: node_exporter_tar_extracted
 
