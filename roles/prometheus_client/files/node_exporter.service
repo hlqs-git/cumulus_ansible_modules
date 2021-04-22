@@ -3,7 +3,7 @@ Description=Prometheus node_exporter Service
 
 [Service]
 User=cumulus
-ExecStart=./usr/local/bin/prometheus/node_exporter
+ExecStart=/usr/local/bin/prometheus/node_exporter
 Restart=always
 
 [Install]
