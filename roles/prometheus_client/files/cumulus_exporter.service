@@ -3,13 +3,8 @@ Description=Prometheus cumulus_exporter Service
 
 [Service]
 User=cumulus
-ExecStart=sudo /usr/bin/python3 /usr/local/bin/prometheus/cumulus_exporter.py 
-##StandardOutput=null
+ExecStart=/usr/bin/python3 /usr/local/bin/prometheus/cumulus_exporter.py 
 Restart=always
-
-# Increase the default a bit in order to allow many simultaneous
-# files to be monitored, we might need a lot of fds.
-##LimitNOFILE=16384
 
 [Install]
 WantedBy=multi-user.target
