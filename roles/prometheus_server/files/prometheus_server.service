@@ -6,8 +6,8 @@ After=network-online.target
 User=cumulus
 ExecStart=/usr/local/bin/prometheus_server/prometheus \
     --config.file /usr/local/bin/prometheus_server/prometheus.yml \
-     --storage.tsdb.retention.time 7d
-#    --storage.tsdb.path /usr/local/bin/prometheus_server \
+     --storage.tsdb.retention.time 7d \
+     --storage.tsdb.path /usr/local/bin/prometheus_server \
 #    --web.console.templates=/etc/prometheus/consoles \
 #    --web.console.libraries=/etc/prometheus/console_libraries
 Restart=on-failure
