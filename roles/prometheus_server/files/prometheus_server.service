@@ -6,7 +6,7 @@ After=network-online.target
 [Service]
 User=cumulus
 Type=simple
-ExecStart=/usr/local/bin/prometheus_server \
+ExecStart=/usr/local/bin/prometheus_server/prometheus \
     --config.file /usr/local/bin/prometheus_server/prometheus.yml \
      --storage.tsdb.retention.time 7d
 #    --storage.tsdb.path /usr/local/bin/prometheus_server \
