@@ -1,8 +1,13 @@
 ---
+- name: Check if prometheus_client python package installed
+  command: pip3 list | grep prometheus-client
+  register: premetheus_client_check
+
 - name: Install prometheus_client python package
   pip:
     name: prometheus_client
     executable: pip3
+    when: premetheus_client_check.stdout.find('is not installed') != -1
 
 - name: Create a directory /usr/local/bin/prometheus
   ansible.builtin.file:
