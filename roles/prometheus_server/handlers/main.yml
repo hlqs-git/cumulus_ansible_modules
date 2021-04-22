@@ -1,5 +1,5 @@
 ---
-- name: restart syslog
+- name: Restart Prometheus service 
   service:
-    name: rsyslog
+    name: prometheus_server.service
     state: restarted

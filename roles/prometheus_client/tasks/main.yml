@@ -55,7 +55,7 @@
 #   shell: /usr/local/bin/prometheus/node_exporter &
 # ##will be started from the server
 
-- name: Copy cumulus_exporter.service and node_exporter.service to a system services folder
+- name: Copy cumulus_exporter.service and node_exporter.service to system services folder
   copy:
     src: "{{ item }}"
     dest: /etc/systemd/system/

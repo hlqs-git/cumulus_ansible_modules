@@ -1,43 +1,57 @@
 ---
-- name: Configure syslog
-  template:
-    src: 11-remotesyslog.conf.j2
-    dest: /etc/rsyslog.d/11-remotesyslog.conf
-    mode: 0644
-  notify:
-    - restart syslog
-  when: syslog.servers is defined
-
-
-
-
-- name: Create a directory /usr/local/bin/prometheus
+- name: Create a directory /usr/local/bin/prometheus_server
   ansible.builtin.file:
-    path: /usr/local/bin/prometheus
+    path: /usr/local/bin/prometheus_server
     state: directory
     mode: '0755'
+    register: prometheus_server_directory 
 
-- name: Download prometheus server
+- name: Download Prometheus server
   get_url:
     url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
-    dest: /usr/local/bin/prometheus
+    dest: /usr/local/bin/prometheus_server
     mode: '0440'
-  when: 
-  register: 
+  when: prometheus_server_directory.changed
+  register: prometheus_server_tar
 
-- name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus
+- name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
   ansible.builtin.unarchive:
     src: prometheus-2.26.0.linux-amd64.tar.gz
-    dest: /usr/local/bin/prometheus
+    dest: /usr/local/bin/prometheus_server
+    remote_src: yes
+  when: prometheus_server_tar.changed
+  register: prometheus_server_tar_extracted
 
-- name: Configure Prometheus server
-  template:
-    src: 11-my_file.conf.j2
-    dest: /usr/local/bin/prometheus/my_file.conf
+- name: Move Prometheus server files to /usr/local/bin/prometheus_server
+  command: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server
+  when: prometheus_server_tar_extracted.changed
+
+- name: Delete prometheus-2.26.0.linux-amd64.tar.gz archive
+  file:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+    state: absent
+
+- name: Delete prometheus-2.26.0.linux-amd64/ directory
+  file:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64
+    state: absent
+
+##what should come first??? service or configuration
+
+- name: Copy prometheus_server.service to system services folder
+  copy:
+    src: prometheus_server.service
+    dest: /etc/systemd/system/
     mode: 0644
-  notify:
-    - restart syslog
-  when: syslog.servers is defined
+  notify: Restart Prometheus server
 
+#- name: Configure Prometheus server
+#  template:
+#    src: 11-my_file.conf.j2
+#    dest: /usr/local/bin/prometheus_server/prometheus.yml
+#    mode: 0644
+#  notify:
+#    - restart syslog
+#  when: syslog.servers is defined
 
 - meta: flush_handlers
