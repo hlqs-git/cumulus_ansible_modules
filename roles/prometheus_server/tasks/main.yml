@@ -6,12 +6,17 @@
     mode: '0755'
   register: prometheus_server_directory 
 
+- name: Check if Prometheus server archive already downloded
+  stat:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+  register: prometheus_server_tar_exists
+
 - name: Download Prometheus server
   get_url:
     url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     mode: '0440'
-  when: prometheus_server_directory.changed
+  when: prometheus_server_tar_exists.stat.exists and and prometheus_server_tar_exists.stat.isreg
   register: prometheus_server_tar
 
 - name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
@@ -19,12 +24,8 @@
     src: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     remote_src: no
-  when: prometheus_server_tar.changed
+  when: prometheus_server_tar_exists.stat.exists and and prometheus_server_tar_exists.stat.isreg
   register: prometheus_server_tar_extracted
-
-#- name: Move Prometheus server files to /usr/local/bin/prometheus_server
-#  command: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
-#  when: prometheus_server_tar_extracted.changed
 
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
   ansible.builtin.shell:
@@ -43,13 +44,6 @@
 
 ##what should come first??? service or configuration
 
-- name: Copy prometheus_server.service to system services folder
-  copy:
-    src: prometheus_server.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  notify: Restart Prometheus server service
-
 #- name: Configure Prometheus server
 #  template:
 #    src: 11-my_file.conf.j2
@@ -58,5 +52,19 @@
 #  notify:
 #    - restart syslog
 #  when: syslog.servers is defined
+### copy static prom.yml config to test
+- name: Copy prometheus_server.service to system services folder
+  copy:
+    src: prometheus.yml
+    dest: /usr/local/bin/prometheus_server/
+    mode: 0644
+###
+
+- name: Copy prometheus_server.service to system services folder
+  copy:
+    src: prometheus_server.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  notify: Restart Prometheus server service
 
 - meta: flush_handlers
