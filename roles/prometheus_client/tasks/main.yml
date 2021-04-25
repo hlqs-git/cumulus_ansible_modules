@@ -1,13 +1,13 @@
 ---
-- name: Check if prometheus_client python package installed
+- name: Check if prometheus-client python package installed
   command: pip3 list | grep prometheus-client
   register: premetheus_client_check
 
-- name: Install prometheus_client python package
+- name: Install prometheus-client python package
   pip:
     name: prometheus_client
     executable: pip3
-    when: premetheus_client_check.stdout.find('is not installed') != -1
+  when: premetheus_client_check.stdout.find('') != -1
 
 - name: Create a directory /usr/local/bin/prometheus
   ansible.builtin.file:
@@ -16,20 +16,25 @@
     mode: '0755'
   register: prometheus_directory
 
-- name: Download prometheus node_exporter
+- name: Check if Prometheus node_exporter archive already downloded
+  stat:
+    path: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
+  register: node_exporter_tar_exist
+
+- name: Download Prometheus node_exporter
   get_url:
     url: https://github.com/prometheus/node_exporter/releases/download/v1.1.2/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
     mode: '0440'
-  when: prometheus_directory.changed   ##if no internet on leafXX, the task fails. If playbook runs again, it is skipped 'cause the previous task wasn't change
-  register: node_exporter_tar
+  when: node_exporter_tar_exist.stat.islnk is not defined
+  register: node_exporter_tar_download
 
 - name: Extract node_exporter-1.1.2.linux-amd64.tar.gz into /usr/local/bin/prometheus
   ansible.builtin.unarchive:
     src: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
     remote_src: yes
-  when: node_exporter_tar.changed
+  when: node_exporter_tar_download.changed
   register: node_exporter_tar_extracted
 
 - name: Move node_exporter to /usr/local/bin/prometheus
@@ -51,14 +56,6 @@
     src: cumulus_exporter.py
     dest: /usr/local/bin/prometheus
     mode: 0644
-
-# - name: Stat cumulus_exporter.py 
-#   shell: nohup python3 /usr/local/bin/prometheus/cumulus_exporter.py &
-# ##need to replace with the service here
-
-# - name: Stat cumulus_exporter.py 
-#   shell: /usr/local/bin/prometheus/node_exporter &
-# ##will be started from the server
 
 - name: Copy cumulus_exporter.service and node_exporter.service to system services folder
   copy:
