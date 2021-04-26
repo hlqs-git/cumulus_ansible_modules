@@ -1,8 +1,12 @@
 ---
+- name: Just force systemd to reread configs
+  ansible.builtin.systemd:
+    daemon_reload: yes
+
 - name: Restart Prometheus server service 
   service:
     name: prometheus_server.service
     state: restarted
-    daemon_reload: yes
   become: yes
   become_user: cumulus
+

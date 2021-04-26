@@ -1,9 +1,12 @@
 ---
+- name: Just force systemd to reread configs
+  ansible.builtin.systemd:
+    daemon_reload: yes
+
 - name: Restart Prometheus exporters 
   service:
     name: "{{ item }}"
     state: restarted
-    daemon_reload: yes
   with_items:
     - cumulus_exporter.service
     - node_exporter.service
