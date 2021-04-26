@@ -16,7 +16,7 @@
     url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     mode: '0440'
-  when: prometheus_server_tar_exists.stat.exists and and prometheus_server_tar_exists.stat.isreg
+  when: prometheus_server_tar_exists.stat.exists and prometheus_server_tar_exists.stat.isreg
   register: prometheus_server_tar
 
 - name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
@@ -24,7 +24,7 @@
     src: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     remote_src: no
-  when: prometheus_server_tar_exists.stat.exists and and prometheus_server_tar_exists.stat.isreg
+  when: prometheus_server_tar_exists.stat.exists and prometheus_server_tar_exists.stat.isreg
   register: prometheus_server_tar_extracted
 
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
@@ -53,7 +53,7 @@
 #    - restart syslog
 #  when: syslog.servers is defined
 ### copy static prom.yml config to test
-- name: Copy prometheus_server.service to system services folder
+- name: Copy prometheus.yml configuration file to Prometheus_server folder
   copy:
     src: prometheus.yml
     dest: /usr/local/bin/prometheus_server/
