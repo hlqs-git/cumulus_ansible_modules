@@ -16,16 +16,18 @@
     url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
     mode: '0440'
-  when: prometheus_server_tar_exists.stat.exists and prometheus_server_tar_exists.stat.isreg
+  when: not prometheus_server_tar_exists.stat.exists
   register: prometheus_server_tar
 
 - name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
   ansible.builtin.unarchive:
     src: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus_server
-    remote_src: no
-  when: prometheus_server_tar_exists.stat.exists and prometheus_server_tar_exists.stat.isreg
+    remote_src: yes
+  when: not prometheus_server_tar_exists.stat.exists
   register: prometheus_server_tar_extracted
+
+
 
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
   ansible.builtin.shell:
@@ -57,7 +59,9 @@
   copy:
     src: prometheus.yml
     dest: /usr/local/bin/prometheus_server/
+    remote_src: no
     mode: 0644
+  when: 
 ###
 
 - name: Copy prometheus_server.service to system services folder

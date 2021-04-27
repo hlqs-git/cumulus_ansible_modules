@@ -26,7 +26,7 @@
     url: https://github.com/prometheus/node_exporter/releases/download/v1.1.2/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
     mode: '0440'
-  when: node_exporter_tar_exists.stat.exists and node_exporter_tar_exists.stat.isreg
+  when: not node_exporter_tar_exists.stat.exists
   register: node_exporter_tar_download
 
 - name: Extract node_exporter-1.1.2.linux-amd64.tar.gz into /usr/local/bin/prometheus
@@ -34,7 +34,7 @@
     src: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
     dest: /usr/local/bin/prometheus
     remote_src: yes
-  when: node_exporter_tar_exists.stat.exists and node_exporter_tar_exists.stat.isreg
+  when: not node_exporter_tar_exists.stat.exists
   register: node_exporter_tar_extracted
 
 - name: Move node_exporter to /usr/local/bin/prometheus
@@ -50,12 +50,30 @@
   file:
     path: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
     state: absent
+  when: node_exporter_tar_exists.stat.exists
 
 - name: Copy cumulus_exporter.py exporter
   copy:
     src: cumulus_exporter.py
     dest: /usr/local/bin/prometheus
     mode: 0644
+
+- name: Check if old services exist
+  stat:
+    path: /etc/systemd/system/{{ item }}
+  register: services_exist
+  with_items:
+    - cumulus_exporter.service
+    - node_exporter.service
+
+- name: Remove old services
+  file:
+    path: /etc/systemd/system/{{ item }}
+    state: absent
+  with_items:
+    - cumulus_exporter.service
+    - node_exporter.service
+#  when: services_exist.stat.exists
 
 - name: Copy cumulus_exporter.service and node_exporter.service to system services folder
   copy:
