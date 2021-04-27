@@ -31,18 +31,13 @@ scrape_configs:
   - job_name: 'node_exporter'
     static_configs:
     - targets:
-      - 192.168.200.11:9100
-      - 192.168.200.12:9100
-      - 192.168.200.13:9100
-      - 192.168.200.14:9100
-      - 192.168.200.21:9100
-      - 192.168.200.22:9100
-      - 192.168.200.23:9100
-      - 192.168.200.24:9100
-      - 192.168.200.61:9100
-      - 192.168.200.62:9100
-      - 192.168.200.63:9100
-      - 192.168.200.64:9100
+      - targets:
+      {% for host in groups['pod1'] %}
+      {%- if host in groups['server'] -%}
+      {%- else -%}
+      - address {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9100
+      {% endif -%}
+      {% endfor %}
     relabel_configs:
     - source_labels: [__address__]
       target_label: instance
@@ -53,18 +48,13 @@ scrape_configs:
   - job_name: 'cumulus_exporter'
     static_configs:
     - targets:
-      - 192.168.200.11:9557
-      - 192.168.200.12:9557
-      - 192.168.200.13:9557
-      - 192.168.200.14:9557
-      - 192.168.200.21:9557
-      - 192.168.200.22:9557
-      - 192.168.200.23:9557
-      - 192.168.200.24:9557
-      - 192.168.200.61:9557
-      - 192.168.200.62:9557
-      - 192.168.200.63:9557
-      - 192.168.200.64:9557
+      - targets:
+      {% for host in groups['pod1'] %}
+      {%- if host in groups['server'] -%}
+      {%- else -%}
+      - address {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9557
+      {% endif -%}
+      {% endfor %}
     relabel_configs:
     - source_labels: [__address__]
       target_label: instance
