@@ -27,9 +27,9 @@
   when: not prometheus_server_tar_exists.stat.exists
   register: prometheus_server_tar_extracted
 
-- name: Check if prometheus_server contains files
-  stat:
-    
+#- name: Check if prometheus_server contains files
+#  stat:
+#    
 
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
   ansible.builtin.shell:
