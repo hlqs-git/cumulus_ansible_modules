@@ -43,6 +43,7 @@ scrape_configs:
       - 192.168.200.62:9100
       - 192.168.200.63:9100
       - 192.168.200.64:9100
+      
     relabel_configs:
     - source_labels: [__address__]
       target_label: instance
