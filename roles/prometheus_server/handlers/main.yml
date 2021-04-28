@@ -10,4 +10,5 @@
     enabled: yes
   become: yes
   become_user: cumulus
+  become_method: su
 

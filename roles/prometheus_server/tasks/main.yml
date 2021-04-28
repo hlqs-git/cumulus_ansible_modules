@@ -64,6 +64,10 @@
 #    mode: 0644
 #  when: 
 ###
+- name: Remove old services
+  file:
+    path: /etc/systemd/system/prometheus_server.service
+    state: absent
 
 - name: Copy prometheus_server.service to system services folder
   copy:
@@ -71,7 +75,7 @@
     dest: /etc/systemd/system/
     mode: 0644
   notify: Restart Prometheus server service
-  become: yes
-  become_user: cumulus
+#  become: yes
+#  become_user: cumulus
 
 - meta: flush_handlers
