@@ -20,29 +20,32 @@ clag["clag-status"] = Enum('clag_status', 'CLAG Status', \
 
 def getCLAGStatus():
     cmd = 'show clag json'
-    clag_status = json.loads(os.popen("net " + cmd).read())
-
+    nclu_cmd = os.popen("net " + cmd).read()
+    if len(nclu_cmd) <= 1:
+        return
+    
+    clag_status = json.loads(nclu_cmd)
+    
     for key in clag:
         clag[key]._metrics.clear()
-    
-#    if(!Object.keys(response.clag).length):
-        for item in clag_status:
-            if item == 'status':
-                bool_peer_status = clag_status[item]['peerAlive']       #peer status as JSON boolean (True/False)
-                str_peer_status = str(bool_peer_status)                 #convert peer status from JSON boolean to string
-                str_peer_status = str_peer_status.lower()               #lowecase string to true/false
-                clag["clag-status"].labels(backup_active=clag_status[item]['backupActive'], backup_ip=clag_status[item]['backupIp'], backup_reason=clag_status[item]['backupReason'], \
-                    linklocal=clag_status[item]['linklocal'], our_id=clag_status[item]['ourId'], our_priority=clag_status[item]['ourPriority'], our_role=clag_status[item]['ourRole'], \
-                        peer_alive=clag_status[item]['peerAlive'], peer_id=clag_status[item]['peerId'], peer_interface=clag_status[item]['peerIf'], peer_ip=clag_status[item]['peerIp'], \
-                            peer_priority=clag_status[item]['peerPriority'], peer_role=clag_status[item]['peerRole'], system_mac=clag_status[item]['sysMac'], vxlan_anycast_ip=clag_status[item]['vxlanAnycast']). \
-                                state(str_peer_status)
-            elif item == 'clagIntfs':
-                for interface in clag_status[item]:
-                    if 'peerIf' in clag_status[item][interface]:
-                        clag["clag-interfaces-state"].labels(clag_interface=interface, interface_clag_id=clag_status[item][interface]['clagId'], peer_interface=clag_status[item][interface]['peerIf'], \
-                            clag_interface_status=clag_status[item][interface]['status']).state(clag_status[item][interface]['operstate'])
-            else:
-                continue
+
+    for item in clag_status:
+        if item == 'status':
+            bool_peer_status = clag_status[item]['peerAlive']       #peer status as JSON boolean (True/False)
+            str_peer_status = str(bool_peer_status)                 #convert peer status from JSON boolean to string
+            str_peer_status = str_peer_status.lower()               #lowecase string to true/false
+            clag["clag-status"].labels(backup_active=clag_status[item]['backupActive'], backup_ip=clag_status[item]['backupIp'], backup_reason=clag_status[item]['backupReason'], \
+                linklocal=clag_status[item]['linklocal'], our_id=clag_status[item]['ourId'], our_priority=clag_status[item]['ourPriority'], our_role=clag_status[item]['ourRole'], \
+                    peer_alive=clag_status[item]['peerAlive'], peer_id=clag_status[item]['peerId'], peer_interface=clag_status[item]['peerIf'], peer_ip=clag_status[item]['peerIp'], \
+                        peer_priority=clag_status[item]['peerPriority'], peer_role=clag_status[item]['peerRole'], system_mac=clag_status[item]['sysMac'], vxlan_anycast_ip=clag_status[item]['vxlanAnycast']). \
+                            state(str_peer_status)
+        elif item == 'clagIntfs':
+            for interface in clag_status[item]:
+                if 'peerIf' in clag_status[item][interface]:
+                    clag["clag-interfaces-state"].labels(clag_interface=interface, interface_clag_id=clag_status[item][interface]['clagId'], peer_interface=clag_status[item][interface]['peerIf'], \
+                        clag_interface_status=clag_status[item][interface]['status']).state(clag_status[item][interface]['operstate'])
+        else:
+            continue
 
 #######################
 #   BGP Statistics    #
