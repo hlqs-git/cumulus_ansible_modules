@@ -32,12 +32,12 @@ scrape_configs:
     static_configs:
     - targets:
       - targets:
-      {% for host in groups['pod1'] %}
-      {%- if host in groups['server'] -%}
-      {%- else -%}
-      - address {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9100
-      {% endif -%}
-      {% endfor %}
+        {% for host in groups['pod1'] %}
+        {%- if host in groups['server'] -%}
+        {%- else -%}
+        - {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9100
+        {% endif -%}
+        {% endfor %}
     relabel_configs:
     - source_labels: [__address__]
       target_label: instance
@@ -49,12 +49,12 @@ scrape_configs:
     static_configs:
     - targets:
       - targets:
-      {% for host in groups['pod1'] %}
-      {%- if host in groups['server'] -%}
-      {%- else -%}
-      - address {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9557
-      {% endif -%}
-      {% endfor %}
+        {% for host in groups['pod1'] %}
+        {%- if host in groups['server'] -%}
+        {%- else -%}
+        - {{ hostvars[host]['eth0']['ips'][0] | ipaddr('address') }}:9557
+        {% endif -%}
+        {% endfor %}
     relabel_configs:
     - source_labels: [__address__]
       target_label: instance
