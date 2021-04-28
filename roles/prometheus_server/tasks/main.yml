@@ -27,14 +27,15 @@
   when: not prometheus_server_tar_exists.stat.exists
   register: prometheus_server_tar_extracted
 
-#- name: Check if prometheus_server contains files
-#  stat:
-#    
+- name: Check if prometheus_server exist
+  stat:
+    path: /usr/local/bin/prometheus_server/prometheus
+  register: prometheus_server_exist    
 
 - name: Move Prometheus server files to /usr/local/bin/prometheus_server
   ansible.builtin.shell:
     cmd: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
-  when: prometheus_server_tar_extracted.changed
+  when: not prometheus_server_exist.stat.exists
 
 - name: Delete prometheus-2.26.0.linux-amd64.tar.gz archive
   file:
@@ -45,8 +46,6 @@
   file:
     path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64
     state: absent
-
-##what should come first??? service or configuration
 
 - name: Configure Prometheus server
   template:
