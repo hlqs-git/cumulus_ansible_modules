@@ -48,22 +48,22 @@
 
 ##what should come first??? service or configuration
 
-#- name: Configure Prometheus server
-#  template:
-#    src: 11-my_file.conf.j2
-#    dest: /usr/local/bin/prometheus_server/prometheus.yml
-#    mode: 0644
+- name: Configure Prometheus server
+  template:
+    src: prometheus_server_config.j2
+    dest: /usr/local/bin/prometheus_server/prometheus.yml
+    mode: 0644
 #  notify:
 #    - restart syslog
 #  when: syslog.servers is defined
 ### copy static prom.yml config to test
-- name: Copy prometheus.yml configuration file to Prometheus_server folder
-  copy:
-    src: prometheus.yml
-    dest: /usr/local/bin/prometheus_server/
-    remote_src: no
-    mode: 0644
-  when: 
+#- name: Copy prometheus.yml configuration file to Prometheus_server folder
+#  copy:
+#    src: prometheus.yml
+#    dest: /usr/local/bin/prometheus_server/
+#    remote_src: no
+#    mode: 0644
+#  when: 
 ###
 
 - name: Copy prometheus_server.service to system services folder
