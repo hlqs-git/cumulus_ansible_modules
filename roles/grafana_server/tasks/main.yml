@@ -1,0 +1,69 @@
+---
+- name: Install a list of packages
+  apt:
+    pkg:
+    - apt-transport-https
+    - software-properties-common 
+    - wget
+    - adduser 
+    - libfontconfig1
+
+- name: Check if Grafana server laready installed
+  command: dpkg-query -W grafana
+  register: grafana_server_already_installed
+  changed_when: grafana_server_already_installed == 1
+  failed_when: grafana_server_already_installed > 1
+
+- name: Download Grafana server deb file
+  get_url:
+    url: https://dl.grafana.com/oss/release/grafana_7.5.5_amd64.deb
+    dest: /tmp
+    mode: '0440'
+  when: grafana_server_already_installed == 1
+  register: grafana_server_deb
+
+- name: Install Grafana server from file 
+  apt:
+    deb: /tmp/grafana_7.5.5_amd64.deb
+  when: not grafana_server_already_installed == 1 and grafana_server_deb.changed
+  register: grafana_server_installed
+#
+#  - name: Check if prometheus_server exist
+#  stat:
+#    path: /usr/local/bin/prometheus_server/prometheus
+#  register: prometheus_server_exist    
+#
+#  - name: Move Prometheus server files to /usr/local/bin/prometheus_server
+#  ansible.builtin.shell:
+#    cmd: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
+#  when: not prometheus_server_exist.stat.exists
+#
+#  - name: Delete prometheus-2.26.0.linux-amd64.tar.gz archive
+#  file:
+#    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+#    state: absent
+#
+#  - name: Delete prometheus-2.26.0.linux-amd64/ directory
+#  file:
+#    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64
+#    state: absent
+#
+#  - name: Configure Prometheus server
+#  template:
+#    src: prometheus_server_config.j2
+#    dest: /usr/local/bin/prometheus_server/prometheus.yml
+#    mode: 0644
+#
+#  - name: Remove old services
+#  file:
+#    path: /etc/systemd/system/prometheus_server.service
+#    state: absent
+#
+#  - name: Copy prometheus_server.service to system services folder
+#  copy:
+#    src: prometheus_server.service
+#    dest: /etc/systemd/system/
+#    mode: 0644
+#  notify: Restart Prometheus server service
+
+- meta: flush_handlers

@@ -34,4 +34,5 @@
   roles:
     - { role: tacacs_server, tags: ['tacacs_server'] }
     - { role: prometheus_server, tags: ['prometheus_server'] }
+    - { role: grafana_server, tags: ['grafana_server'] }
 #    - { role: netq_servers, tags: ['netq_servers'] }
