@@ -31,8 +31,12 @@
 - name: Install Grafana server  
   apt:
     deb: /tmp/grafana_7.5.5_amd64.deb
+  notify: Force systemd to reread configs and Restart Grafana server service 
+
 #  when: grafana_server_already_installed.changed and grafana_server_deb_exists.changed   ## fix conditionals 
-  register: grafana_server_installed
+#  register: grafana_server_installed
+
+
 ##
 ## Consider adding node_exporter dashboard automatically?
 ##
