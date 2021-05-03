@@ -67,4 +67,4 @@
     - Force systemd to reread configs
     - Restart Prometheus server service
 
-- meta: flush_handlers
+# - meta: flush_handlers

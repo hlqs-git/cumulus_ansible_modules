@@ -1,5 +1,5 @@
 ---
-- name: Install a list of packages
+- name: Install a list of packages for Grafana
   apt:
     pkg:
     - apt-transport-https
@@ -34,12 +34,11 @@
   notify: 
     - Force systemd to reread configs
     - Restart Grafana server service 
-
 #  when: grafana_server_already_installed.changed and grafana_server_deb_exists.changed   ## fix conditionals 
 #  register: grafana_server_installed
-
 
 ##
 ## Consider adding node_exporter dashboard automatically?
 ##
-- meta: flush_handlers
+
+# - meta: flush_handlers
