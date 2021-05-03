@@ -63,6 +63,8 @@
     src: prometheus_server.service
     dest: /etc/systemd/system/
     mode: 0644
-  notify: Restart Prometheus server service
+  notify: 
+    - Force systemd to reread configs
+    - Restart Prometheus server service
 
 - meta: flush_handlers

@@ -80,7 +80,9 @@
     src: "{{ item }}"
     dest: /etc/systemd/system/
     mode: 0644
-  notify: Restart Prometheus exporters
+  notify: 
+    - Force systemd to reread configs
+    - Restart Prometheus exporters
   with_items:
     - cumulus_exporter.service
     - node_exporter.service
