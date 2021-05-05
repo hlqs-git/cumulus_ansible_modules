@@ -1,16 +1,20 @@
 #!/usr/bin/env python
 
+import argparse
 import json
 import sys
 import os
-import requests
 from air_sdk import AirApi
 from jinja2 import Environment, FileSystemLoader
+
+def _fully_relative_path(path):
+    """ Build a file path for the artifact based on the location of this script """
+    return os.path.join(os.path.dirname(__file__), path)
 
 # return dict/json as in file
 def get_artifact(artifact_name):
     artifact = {}
-    with open(artifact_name) as json_file:
+    with open(_fully_relative_path(artifact_name)) as json_file:
         artifact = json.load(json_file)
 
     return artifact
@@ -48,22 +52,27 @@ def drop_runner_reg_instruction(node, file_str):
 
     send_file_executor_instruction(node, data)
 
+def parse_args():
+    """ Parse command line args """
+    parser = argparse.ArgumentParser(description='Push runner commands')
+    parser.add_argument('site') # positional, required
+    parser.add_argument('parent_pipeline_id') # positional, required
+    parser.add_argument('--template-path', default='cicd/templates')
+    parser.add_argument('--air-env', default='production', choices=['production', 'staging'])
+    return parser.parse_args()
+
 if __name__ == '__main__':
+    ARGS = parse_args()
+    SITE = ARGS.site
+    PARENT_PIPELINE_ID = ARGS.parent_pipeline_id
+
     #check for staging
-    if "staging" in os.getenv('CI_COMMIT_REF_NAME'):
+    if "staging" in os.getenv('CI_COMMIT_REF_NAME') or ARGS.air_env == 'staging':
         print ("ON staging branch. using air staging")
-        AIR = AirApi(api_url='https://staging.air.cumulusnetworks.com/api/', username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
+        AIR = AirApi(api_url='https://staging.air.nvidia.com/api/', username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
     else:
         print ("Didn't detect staging branch. Using air prod")
         AIR = AirApi(username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
-
-    # set SITE var from args. Bail if not passed in.
-    if len(sys.argv) > 2:
-        SITE = sys.argv[1]
-        PARENT_PIPELINE_ID = sys.argv[2]
-    else:
-        print("Arg error. Abort")
-        sys.exit(1)
 
     # this is just a json {"id":"66c9ed73-d076-4e1a-858d-61667bb60c5e"}
     SIMULATION_ID = get_artifact('simulation_duplicate_response.json')["id"]
@@ -72,7 +81,7 @@ if __name__ == '__main__':
     NETQ_TS_NODE = get_simulation_node(AIR, SIMULATION_ID, "netq-ts")
 
     #load template
-    file_loader = FileSystemLoader('cicd/templates')
+    file_loader = FileSystemLoader(_fully_relative_path(ARGS.template_path))
     env = Environment(loader=file_loader)
     template = env.get_template('runner-reg-instructions.sh.j2')
 

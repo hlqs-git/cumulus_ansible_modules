@@ -8,7 +8,7 @@ from air_sdk import AirApi
 #check for staging
 if "staging" in os.getenv('CI_COMMIT_REF_NAME'):
     print ("ON staging branch. using air staging")
-    air = AirApi(api_url='https://staging.air.cumulusnetworks.com/api/', username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
+    air = AirApi(api_url='https://staging.air.nvidia.com/api/', username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
 else:
     print ("Didn't detect staging branch. Using air prod")
     air = AirApi(username=os.getenv('AIR_USERNAME'), password=os.getenv('AIR_PASSWORD'))
