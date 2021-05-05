@@ -73,27 +73,28 @@
   with_items:
     - cumulus_exporter.service
     - node_exporter.service
-#  when: services_exist.stat.exists
-
-- name: Copy cumulus_exporter.service and node_exporter.service to /lib/systemd/system folder
-  copy:
-    src: "{{ item }}"
-    dest: /etc/systemd/system/
-    mode: 0644
-  with_items:
-    - cumulus_exporter.service
-    - node_exporter.service
+  when: services_exist.stat.exists
 
 - name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
   copy:
     src: "{{ item }}"
     dest: /etc/systemd/system/
     mode: 0644
-  notify: 
-    - Force systemd to reread configs
-    - Restart Prometheus exporters
-  with_items:
-    - cumulus_exporter.service
-    - node_exporter.service
 
-# - meta: flush_handlers
+- name: Start cumulus_exporter and node_exporter services
+  service: 
+    name: "{{ item }}"
+    state: started
+    enabled: yes
+  with_items:
+    - cumulus_exporter
+    - node_exporter
+
+#  notify: 
+#    - Force systemd to reread configs
+#    - Restart Prometheus exporters
+#  with_items:
+#    - cumulus_exporter.service
+#    - node_exporter.service
+
+#- meta: flush_handlers
