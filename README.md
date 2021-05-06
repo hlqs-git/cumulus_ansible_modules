@@ -26,6 +26,9 @@ Modules to configure a Cumulus Linux Switch
     + [syslog](roles/syslog/README.md)
     + [tacacs_client](roles/tacacs_client/README.md)
     + [tacacs_server](roles/tacacs_server/README.md)
+    + [prometheus_server](roles/prometheus_server/README.md)
+    + [prometheus_client](roles/prometheus_client/README.md)
+    + [grafana_server](roles/grafana_server/README.md)    
 
 
 ## How to Use
