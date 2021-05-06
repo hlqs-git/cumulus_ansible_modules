@@ -43,3 +43,26 @@
 
 # - meta: flush_handlers
 
+- name: Add Prometheus datasource to Grafana
+  grafana_datasource:
+    name: Prometheus
+    grafana_url: "http://localhost:3000"
+    grafana_user: admin
+    grafana_password: "admin"
+    ds_type: "prometheus"
+    url: "http://localhost:9090"
+    state: present
+
+- name: Copy Node Exporter Full dashboard to Grafana folder
+  copy:
+    src: node-exporter-full_rev22.json
+    dest: /var/lib/grafana
+    mode: 0644
+
+- name: import Node Exporter dashboard to Grafana
+  grafana_dashboard:
+    grafana_url: "http://localhost:3000"
+    grafana_user: admin
+    grafana_password: "admin"
+    state: present
+    path: /var/lib/grafana/node-exporter-full_rev22.json
