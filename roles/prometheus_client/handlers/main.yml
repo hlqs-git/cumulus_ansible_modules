@@ -13,6 +13,6 @@
     enabled: yes
     masked: no
   with_items:
-    - cumulus_exporter
-    - node_exporter
+    - cumulus_exporter.service
+    - node_exporter.service
 

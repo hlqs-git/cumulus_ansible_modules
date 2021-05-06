@@ -1,9 +1,12 @@
 [Unit]
 Description=Prometheus cumulus_exporter Service
+After=multi-user.target
 
 [Service]
+Type=idle
 User=cumulus
-ExecStart=/usr/bin/python3 /usr/local/bin/prometheus/cumulus_exporter.py 
+ExecStart=/usr/bin/python3 /usr/local/bin/prometheus/cumulus_exporter.py
+WorkingDirectory=/usr/local/bin/prometheus
 Restart=always
 
 [Install]
