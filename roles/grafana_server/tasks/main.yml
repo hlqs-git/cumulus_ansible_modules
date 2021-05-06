@@ -46,6 +46,10 @@
 #  when: grafana_installed.changed
   register: grafana_service_started
 
+- name: Pause to let the service start
+  pause:
+    seconds: 10
+
 - name: Add Prometheus datasource to Grafana
   grafana_datasource:
     name: Prometheus
