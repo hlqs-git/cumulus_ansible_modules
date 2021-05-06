@@ -80,7 +80,6 @@
     mode: 0644
   when: not prometheus_server_service_started.changed
   notify: 
-#    - Force systemd to reread configs
     - Restart Prometheus server service
-    
+
 - meta: flush_handlers

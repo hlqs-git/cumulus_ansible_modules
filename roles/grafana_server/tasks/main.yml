@@ -31,9 +31,6 @@
 - name: Install Grafana server  
   apt:
     deb: /tmp/grafana_7.5.5_amd64.deb
-  #notify: 
-  #  - Force systemd to reread configs
-  #  - Restart Grafana server service
   register: grafana_installed 
 
 - name: Start Grafana service
@@ -43,7 +40,6 @@
     name: grafana-server
     state: restarted
     enabled: yes
-#  when: grafana_installed.changed
   register: grafana_service_started
 
 - name: Pause to let the service start

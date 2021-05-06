@@ -58,23 +58,6 @@
     dest: /usr/local/bin/prometheus
     mode: 0644
 
-# - name: Check if old services exist
-#   stat:
-#     path: /etc/systemd/system/{{ item }}
-#   register: services_exist
-#   with_items:
-#     - cumulus_exporter.service
-#     - node_exporter.service
-
-# - name: Remove old services
-#   file:
-#     path: /etc/systemd/system/{{ item }}
-#     state: absent
-#   with_items:
-#     - cumulus_exporter.service
-#     - node_exporter.service
-#   when: services_exist.changed
-
 - name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
   copy:
     src: "{{ item }}"
@@ -114,7 +97,6 @@
     - node_exporter.service
   when: not exporter_services_started.changed
   notify: 
-#    - Force systemd to reread configs
     - Restart Prometheus exporters
 
 - meta: flush_handlers
