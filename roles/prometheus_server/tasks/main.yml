@@ -53,18 +53,34 @@
     dest: /usr/local/bin/prometheus_server/prometheus.yml
     mode: 0644
 
-- name: Remove old services
-  file:
-    path: /etc/systemd/system/prometheus_server.service
-    state: absent
-
 - name: Copy prometheus_server.service to system services folder
   copy:
     src: prometheus_server.service
     dest: /etc/systemd/system/
     mode: 0644
-  notify: 
-    - Force systemd to reread configs
-    - Restart Prometheus server service
 
-# - meta: flush_handlers
+- name: Start Prometheus Server service
+  service: 
+    name: prometheus_server
+    state: restarted
+    enabled: yes
+  ignore_errors: yes
+  register: prometheus_server_service_started
+
+- name: Remove old service
+  file:
+    path: /etc/systemd/system/prometheus_server.service
+    state: absent
+  when: not prometheus_server_service_started.changed
+
+- name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
+  copy:
+    src: prometheus_server.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  when: not prometheus_server_service_started.changed
+  notify: 
+#    - Force systemd to reread configs
+    - Restart Prometheus server service
+    
+- meta: flush_handlers

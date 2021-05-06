@@ -1,6 +1,6 @@
 [Unit]
 Description=Prometheus cumulus_exporter Service
-After=multi-user.target
+#After=multi-user.target
 
 [Service]
 Type=idle
@@ -10,5 +10,5 @@ WorkingDirectory=/usr/local/bin/prometheus
 Restart=always
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 Alias=cumulus_exporter.service
