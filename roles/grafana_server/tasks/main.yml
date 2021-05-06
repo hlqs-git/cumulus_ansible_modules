@@ -36,6 +36,16 @@
     - Restart Grafana server service
   register: grafana_installed 
 
+- name: Start Grafana service
+  become: yes
+  ansible.builtin.systemd:
+    daemon_reload: yes
+    name: grafana-server
+    state: restarted
+    enabled: yes
+  when: grafana_installed.changed
+  register: grafana_service_started
+
 - name: Add Prometheus datasource to Grafana
   grafana_datasource:
     name: Prometheus
@@ -45,14 +55,14 @@
     ds_type: "prometheus"
     url: "http://localhost:9090"
     state: present
-  when: grafana_installed.changed
+  when: grafana_service_started.changed
 
 - name: Copy Node Exporter Full dashboard to Grafana folder
   copy:
     src: node-exporter-full_rev22.json
     dest: /var/lib/grafana
     mode: 0644
-  when: grafana_installed.changed
+  when: grafana_service_started.changed
 
 - name: Import Node Exporter dashboard to Grafana
   grafana_dashboard:
@@ -62,4 +72,4 @@
     state: present
     path: /var/lib/grafana/node-exporter-full_rev22.json
   ignore_errors: yes
-  when: grafana_installed.changed
+  when: grafana_service_started.changed
