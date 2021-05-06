@@ -19,6 +19,7 @@ NETQ_TS_STR = "netq-ts:" + site
 
 gl = gitlab.Gitlab(URL, private_token=TOKEN)
 
+print(PROJECT_ID)
 project = gl.projects.get(PROJECT_ID)
 
 for p_runner in project.runners.list(all=True):
