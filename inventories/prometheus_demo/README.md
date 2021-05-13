@@ -1,6 +1,19 @@
-# EVPN Symmetric Inventory
+# Prometheus Server and Client Inventory
 
-This repository holds all the configurations for a standardized deployment using the following technologies:
+This repository holds all the configurations for Prometheus server, Grafana server and targets installation. 
+The demo components will be installed on all fabric devices: 
+
+On the `oob-mgmt-server`:
+
+* Proemtheus Server
+* Grafana Server 
+
+On the `leafs`, `spines`, `borders` and `fws`:
+
+* Prometheus Node Exporter
+* Cumulus Exporter
+
+The fabric topology of is based on EVPN Symmetric Mode demo which uses the a standardized deployment using the following technologies:
 
 * BGP underlay
 * VXLAN encapsulation server connectivity
@@ -130,14 +143,14 @@ Last login: Wed May 12 13:27:22 2021 from fd01:1:1:62ff::1
 cumulus@oob-mgmt-server:~$
 ```
 
-Check that Prometheus server proccess is running using the 'ps -ef' command:
+Check that Prometheus server proccess is running using the `ps -ef` command:
 ```
 cumulus@oob-mgmt-server:~$ ps -ef | grep -i prometheus
 root     14910     1  4 May12 ?        00:30:24 /usr/local/bin/prometheus_server/prometheus --config.file /usr/local/bin/prometheus_server/prometheus.yml --storage.tsdb.retention.time 7d --storage.tsdb.path /usr/local/bin/prometheus_server/
 cumulus  25077 24710  0 08:32 pts/0    00:00:00 grep --color=auto -i prometheus
 ```
 
-Verify that Prometheus server service is 'active (running)' using the 'sysmtectl' command:
+Verify that Prometheus server service is `active (running)` using the `sysmtectl` command:
 ```
 cumulus@oob-mgmt-server:~$ sudo systemctl status prometheus_server
 ● prometheus_server.service - Prometheus server service
@@ -160,14 +173,14 @@ May 13 08:26:56 oob-mgmt-server prometheus[14910]: level=info ts=2021-05-13T08:2
 May 13 08:27:00 oob-mgmt-server prometheus[14910]: level=info ts=2021-05-13T08:27:00.234Z caller=head.go:977 component=tsdb msg="WAL checkpoint complete" first=9 last=10 duration=3.715532206s
 ```
 
-Check that Grafana server proccess is running using the 'ps -ef' command:
+Check that Grafana server proccess is running using the `ps -ef` command:
 ```
 cumulus@oob-mgmt-server:~$ ps -ef | grep -i grafana
 grafana  15108     1  0 May12 ?        00:00:44 /usr/sbin/grafana-server --config=/etc/grafana/grafana.ini --pidfile=/var/run/grafana/grafana-server.pid --packaging=deb cfg:default.paths.logs=/var/log/grafana cfg:default.paths.data=/var/lib/grafana cfg:default.paths.plugins=/var/lib/grafana/plugins cfg:default.paths.provisioning=/etc/grafana/provisioning
 cumulus  25422 24710  0 08:35 pts/0    00:00:00 grep --color=auto -i grafana
 ```
 
-Verify that Grafana server service is 'active (running)' using the 'sysmtectl' command:
+Verify that Grafana server service is `active (running)` using the `sysmtectl` command:
 ```
 cumulus@oob-mgmt-server:~$ sudo systemctl status grafana-server
 ● grafana-server.service - Grafana instance
@@ -190,6 +203,15 @@ May 12 13:32:55 oob-mgmt-server grafana-server[15108]: t=2021-05-12T13:32:55+000
 May 12 13:38:59 oob-mgmt-server grafana-server[15108]: t=2021-05-12T13:38:59+0000 lvl=info msg="Successful Login" logger=http.server User=admin@localhost
 May 12 13:41:49 oob-mgmt-server grafana-server[15108]: t=2021-05-12T13:41:49+0000 lvl=info msg="Database locked, sleeping then retrying" logger=sqlstore error="database is locked" retry=0
 ```
+
+Create two HTTP type services on the `oob-mgmt-server:eth0` interfcae. On the demo dashboard, press the `+ ADD SERVICE` button:
+* Prometheus Server - Service port `9090`
+* Grafana Server - Service port `3000`
+
+![alt text](inventories\prometheus_demo\images\prometheus_server_service.PNG "Prometheus Server Service")
+
+
+
 ```
 cumulus@leaf01:mgmt-vrf:~$ net show bgp evpn vni
 Advertise Gateway Macip: Disabled
