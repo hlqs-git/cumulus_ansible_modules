@@ -20,7 +20,6 @@ The fabric topology of is based on EVPN Symmetric Mode demo which uses the a sta
 * EVPN symmetric mode control plane
 * Distributed gateway routing, with SVI as gateways living on border leafs
 
-
 ## Demo architecture
 
 ### IPAM
@@ -216,16 +215,22 @@ Open the Prometheus Server GUI using the created service.
 ![Prometheus Server GUI](images/prometheus_server_gui.PNG "Prometheus Server GUI")
 
 Go to the `Status` tab and choose `Targets`
-![Status-Targets](images/status_targets.PNG "Status-Targets")
+
+![Status Targets](images/status_targets.PNG "Status Targets")
 
 Verify that the `prometheus`, `cumulus_exporter` and `node_exporter` are all `UP`: 
+
 ![Targets](images/targets_up.PNG "Targets")
 
 Go to the `Graph` tab and query the metrics: 
-![Metrics](images/metric_select.PNG "Metrics")
 
-Note: Metric names auto complition is avalible while typing the quesry line in the GUI. It is also avalibe from the command-line by performing `curl` on the target's exporter port. 
-e.g. All avalible `cumulus_exporter` metrics:
+![Metrics](images/metric_select.png "Metrics")
+
+Note: Metric names auto complition is avalible while typing the quesry line in the GUI. 
+
+They are also avalibe from the command-line by performing `curl` on the target's exporter port. 
+
+Example of the avalible `cumulus_exporter` metrics:
 ```
 cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9557
 '''
@@ -269,175 +274,92 @@ Some of the output omitted for better presentation
 ...
 ```
 
-
-
-
-
-
 When selected, a table of all avalible metric data will be presented with their values
+
 ![Metric Values](images/metric_values.PNG "Metric Values")
 
 Query for a specific metric values using the PromQL query language. 
-e.g. 
-BGP Establushed peers - `bgp_peer_state{bgp_peer_state="Established"}`
+
+e.g. BGP Establushed peers - `bgp_peer_state{bgp_peer_state="Established"}`
+
 ![BGP Established](images/bgp_peer_state_query.PNG "BGP Established")
+
 BGP Establushed peers in EVPN address-family - `bgp_peer_state{bgp_peer_state="Established",addr_family="l2vpn evpn"}`
+
 ![BGP Established EVPN](images/bgp_peer_state_evpn_query.PNG "BGP Established EVPN")
 
 For graphical presentation of the metrics queries, switch the `Table` to the `Graph` tab
+
 ![BGP Established EVPN](images/bgp_peer_state_evpn_query_graph.PNG "BGP Established EVPN")
 
+For all avalible metrics included in the `node_exporter` checkout and `cumulus_exporter` check out the `Prometheus_client` role - https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/igor_test/roles/prometheus_client
+
+Open the Grafana Server GUI using the created service and login using user `admin` (default password is `admin`)
+**You can skip the default password change by pressing `Skip`
+
+![Grafana Server GUI](images/grafana_server_gui.PNG "Grafana Server GUI")
+
+Prometheus datasource is automatically imported into Grafana by ansible task. You can check it is there by going into the `Data Sources` in the `Configuration` tab
+
+![Grafana Prometheus Data Source](images/grafana_prom_data_source.PNG "Grafana Prometheus Data Source")
+
+Node Exporter dashboard is also automatically imported into Grafana, check it out by going into `Manage` in the `Dashboards` tab. After selecting the dashboard once, it will be avaliable in Grafana Home page (you can also add it to favorites).
+
+![Grafana Node Exporter Dashboard Select](images/grafana_node_exporter_dashboard_select.PNG "Grafana Node Exporter Dashboard Select")
+
+Examine the metrics of each device in the dashboard.
+
+![Grafana Node Exporter Dashboard](images/grafana_node_exporter_dashboard.PNG "Grafana Node Exporter Dashboard")
 
 
 
+Note: Node Exporter metrics can be seen also using the Prometheus GUI, and the command-lind by performing `curl` on the target's exporter port.
 
-
-
-
-Verify MAC entries are being learned on bridge of leaf01/leaf02:
+Example of the avalible `node_exporter` metrics in CLI:
 ```
-cumulus@leaf01:mgmt-vrf:~$ net show bridge macs dynamic
-
-VLAN      Master  Interface  MAC                TunnelDest  State   Flags          LastSeen
---------  ------  ---------  -----------------  ----------  ------  -------------  --------
-10        bridge  peerlink   00:60:08:69:97:ef                                     00:00:23
-10        bridge  peerlink   56:01:03:11:47:22              static                 00:05:04
-10        bridge  peerlink   c2:18:4f:c6:b7:58                                     00:00:37
-10        bridge  vni30010   0c:69:e0:a2:b1:9d              static                 00:05:01
-10        bridge  vni30010   4e:98:e0:81:97:d5              static                 00:05:01
-10        bridge  vni30010   7a:e6:4b:f5:63:c3                      offload        00:04:35
-10        bridge  vni30010   9e:41:ad:5e:f5:4b              static                 00:05:01
-10        bridge  vni30010   44:12:c5:47:81:78              static                 00:05:01
-10        bridge  vni30010   e6:1f:a3:8a:ee:59                      offload        00:05:01
-20        bridge  bond2      24:b9:ce:e5:de:f0                                     00:02:06
-20        bridge  bond2      26:b9:ce:e5:de:f0                                     00:00:25
-20        bridge  peerlink   6a:08:e9:37:a4:4c                                     00:00:37
-20        bridge  peerlink   56:01:03:11:47:22              static                 00:05:04
-20        bridge  vni30020   00:60:08:69:97:ef                      offload        00:05:01
-20        bridge  vni30020   0c:69:e0:a2:b1:9d              static                 00:05:01
-20        bridge  vni30020   4e:98:e0:81:97:d5              static                 00:05:01
-20        bridge  vni30020   9e:41:ad:5e:f5:4b              static                 00:05:01
-20        bridge  vni30020   14:18:d3:43:ea:7f                      offload        00:05:01
-20        bridge  vni30020   16:18:d3:43:ea:7f                      offload        00:05:01
-20        bridge  vni30020   44:12:c5:47:81:78              static                 00:05:01
-30        bridge  bond3      00:60:08:69:97:ef                                     00:00:25
-30        bridge  peerlink   56:01:03:11:47:22              static                 00:05:04
-30        bridge  peerlink   ea:63:fb:86:a8:d3                                     00:00:37
-30        bridge  vni30030   4e:98:e0:81:97:d5              static                 00:05:01
-30        bridge  vni30030   8a:1a:c0:10:68:94                      offload        00:05:01
-30        bridge  vni30030   9e:41:ad:5e:f5:4b              static                 00:05:01
-30        bridge  vni30030   f0:bb:f8:c9:f9:70                      offload        00:05:01
-30        bridge  vni30030   f2:bb:f8:c9:f9:70                      offload        00:05:01
-4001      bridge  L3VNI_RED  4e:98:e0:81:97:d5                      offload        00:04:30
-4001      bridge  L3VNI_RED  9e:41:ad:5e:f5:4b                      offload        00:05:01
-4001      bridge  peerlink   56:01:03:11:47:22              static                 00:05:04
-4002      bridge  peerlink   56:01:03:11:47:22              static                 00:05:04
-untagged          L3VNI_RED  4e:98:e0:81:97:d5  10.0.1.2            self, offload  00:04:30
-untagged          L3VNI_RED  9e:41:ad:5e:f5:4b  10.0.1.2            self, offload  00:05:01
-untagged          vni30010   0c:69:e0:a2:b1:9d  10.0.1.254  static  self           00:05:01
-untagged          vni30010   4e:98:e0:81:97:d5  10.0.1.2    static  self           00:05:01
-untagged          vni30010   7a:e6:4b:f5:63:c3  10.0.1.2            self, offload  00:04:35
-untagged          vni30010   9e:41:ad:5e:f5:4b  10.0.1.2    static  self           00:05:01
-untagged          vni30010   44:12:c5:47:81:78  10.0.1.254  static  self           00:05:01
-untagged          vni30010   e6:1f:a3:8a:ee:59  10.0.1.2            self, offload  00:05:01
-untagged          vni30020   00:60:08:69:97:ef  10.0.1.2            self, offload  00:05:01
-untagged          vni30020   0c:69:e0:a2:b1:9d  10.0.1.254  static  self           00:05:01
-untagged          vni30020   4e:98:e0:81:97:d5  10.0.1.2    static  self           00:05:01
-untagged          vni30020   9e:41:ad:5e:f5:4b  10.0.1.2    static  self           00:05:01
-untagged          vni30020   14:18:d3:43:ea:7f  10.0.1.2            self, offload  00:05:01
-untagged          vni30020   16:18:d3:43:ea:7f  10.0.1.2            self, offload  00:05:01
-untagged          vni30020   44:12:c5:47:81:78  10.0.1.254  static  self           00:05:01
-untagged          vni30030   4e:98:e0:81:97:d5  10.0.1.2    static  self           00:05:01
-untagged          vni30030   8a:1a:c0:10:68:94  10.0.1.2            self, offload  00:05:01
-untagged          vni30030   9e:41:ad:5e:f5:4b  10.0.1.2    static  self           00:05:01
-untagged          vni30030   f0:bb:f8:c9:f9:70  10.0.1.2            self, offload  00:05:01
-untagged          vni30030   f2:bb:f8:c9:f9:70  10.0.1.2            self, offload  00:05:01
-```
-
-Verify neighbor entries are being learned on leaf01/leaf02:
-```
-cumulus@leaf01:mgmt-vrf:~$ ip neighbor show
-10.1.10.101 dev vlan10 lladdr c2:18:4f:c6:b7:58 REACHABLE
-169.254.0.1 dev swp52 lladdr 6e:4b:8a:4a:70:07 PERMANENT
-10.1.20.102 dev vlan20 lladdr 24:b9:ce:e5:de:f0 REACHABLE
-10.1.10.101 dev vlan10-v0 lladdr c2:18:4f:c6:b7:58 STALE
-10.1.20.3 dev vlan20 lladdr 56:01:03:11:47:22 PERMANENT
-10.1.10.104 dev vlan10 lladdr 7a:e6:4b:f5:63:c3 offload NOARP
-10.0.1.2 dev vlan4001 lladdr 9e:41:ad:5e:f5:4b offload NOARP
-10.1.20.105 dev vlan20 lladdr 14:18:d3:43:ea:7f offload NOARP
-169.254.0.1 dev peerlink.4094 lladdr 56:01:03:11:47:22 PERMANENT
-10.1.20.102 dev vlan20-v0 lladdr 24:b9:ce:e5:de:f0 STALE
-10.1.30.3 dev vlan30 lladdr 56:01:03:11:47:22 PERMANENT
-10.1.10.3 dev vlan10 lladdr 56:01:03:11:47:22 PERMANENT
-169.254.0.1 dev swp53 lladdr 36:8e:7e:3b:50:da PERMANENT
-192.168.200.1 dev eth0 lladdr 8c:2d:5d:3e:18:d7 REACHABLE
-169.254.0.1 dev swp51 lladdr 08:39:f8:e1:75:6d PERMANENT
-169.254.0.1 dev swp54 lladdr 44:86:d1:fa:df:24 PERMANENT
-```
-
-Verify routes are learned over L3VNI for inter-VLAN routed peers:
-```
-cumulus@leaf01:mgmt-vrf:~$ net show route vrf RED
-show ip route vrf RED
-======================
-Codes: K - kernel route, C - connected, S - static, R - RIP,
-       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
-       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
-       F - PBR,
-       > - selected route, * - FIB route
-
-
-VRF RED:
-K * 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:06:16
-C * 10.1.10.0/24 is directly connected, vlan10-v0, 00:06:08
-C>* 10.1.10.0/24 is directly connected, vlan10, 00:06:08
-B>* 10.1.10.104/32 [20/0] via 10.0.1.2, vlan4001 onlink, 00:05:35
-C * 10.1.20.0/24 is directly connected, vlan20-v0, 00:06:08
-C>* 10.1.20.0/24 is directly connected, vlan20, 00:06:08
-B>* 10.1.20.105/32 [20/0] via 10.0.1.2, vlan4001 onlink, 00:06:07
-```
-
-Verify that MAC address of gateway is being populated into EVPN:
-```
-cumulus@leaf01:mgmt-vrf:~$ net show bgp l2vpn evpn route
-BGP table version is 7, local router ID is 10.10.10.1
-Status codes: s suppressed, d damped, h history, * valid, > best, i - internal
-Origin codes: i - IGP, e - EGP, ? - incomplete
-EVPN type-2 prefix: [2]:[ESI]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
-EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
-EVPN type-5 prefix: [5]:[ESI]:[EthTag]:[IPlen]:[IP]
-
-   Network          Next Hop            Metric LocPrf Weight Path
-                    Extended Community
 ...
-Route Distinguisher: 10.10.10.4:4
+Some of the output omitted for better presentation
 ...
-*  [2]:[0]:[0]:[48]:[14:18:d3:43:ea:7f]:[32]:[10.1.20.105]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30020 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*  [2]:[0]:[0]:[48]:[14:18:d3:43:ea:7f]:[32]:[10.1.20.105]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30020 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*  [2]:[0]:[0]:[48]:[14:18:d3:43:ea:7f]:[32]:[10.1.20.105]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30020 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*> [2]:[0]:[0]:[48]:[14:18:d3:43:ea:7f]:[32]:[10.1.20.105]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30020 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
+# HELP node_arp_entries ARP entries by device
+# TYPE node_arp_entries gauge
+node_arp_entries{device="eth0"} 3
+node_arp_entries{device="peerlink.4094"} 1
+node_arp_entries{device="swp51"} 1
+node_arp_entries{device="swp52"} 1
+node_arp_entries{device="swp53"} 1
+node_arp_entries{device="swp54"} 1
+node_arp_entries{device="vlan10"} 1
+node_arp_entries{device="vlan20"} 1
+node_arp_entries{device="vlan30"} 1
+# HELP node_bonding_active Number of active slaves per bonding interface.
+# TYPE node_bonding_active gauge
+node_bonding_active{master="bond1"} 1
+node_bonding_active{master="bond2"} 1
+node_bonding_active{master="bond3"} 1
+node_bonding_active{master="peerlink"} 2
+# HELP node_bonding_slaves Number of configured slaves per bonding interface.
+# TYPE node_bonding_slaves gauge
+node_bonding_slaves{master="bond1"} 1
+node_bonding_slaves{master="bond2"} 1
+node_bonding_slaves{master="bond3"} 1
+node_bonding_slaves{master="peerlink"} 2
+# HELP node_hwmon_fan_min_rpm Hardware monitor for fan revolutions per minute (min)
+# TYPE node_hwmon_fan_min_rpm gauge
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan1"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan2"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan3"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan4"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan5"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan6"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan7"} 2500
+node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan8"} 2500
 ...
-Route Distinguisher: 10.10.10.4:6
+Some of the output omitted for better presentation
 ...
-*  [2]:[0]:[0]:[48]:[7a:e6:4b:f5:63:c3]:[32]:[10.1.10.104]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30010 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*  [2]:[0]:[0]:[48]:[7a:e6:4b:f5:63:c3]:[32]:[10.1.10.104]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30010 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*  [2]:[0]:[0]:[48]:[7a:e6:4b:f5:63:c3]:[32]:[10.1.10.104]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30010 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
-*> [2]:[0]:[0]:[48]:[7a:e6:4b:f5:63:c3]:[32]:[10.1.10.104]
-                    10.0.1.2                               0 65199 65102 i
-                    RT:65102:30010 RT:65102:3004001 ET:8 Rmac:4e:98:e0:81:97:d5
 ```
+Example of the avalible `node_exporter` metrics in Prometheus GUI:
+
+![Node Exporter Prometheus GUI](images/node_exporter_prometheus_gui.PNG "Node Exporter Prometheus GUI")
+
+
 <!-- AIR:tour -->
