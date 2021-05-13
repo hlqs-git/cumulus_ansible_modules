@@ -208,7 +208,7 @@ Create two HTTP type services on the `oob-mgmt-server:eth0` interfcae. On the de
 * Prometheus Server - Service port `9090`
 * Grafana Server - Service port `3000`
 
-![alt text](inventories\prometheus_demo\images\prometheus_server_service.PNG "Prometheus Server Service")
+![alt text](images/prometheus_server_service.PNG "Prometheus Server Service")
 
 
 
