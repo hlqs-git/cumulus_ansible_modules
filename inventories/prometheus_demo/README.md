@@ -1,7 +1,17 @@
 # Prometheus Server and Client Inventory
 
 This repository holds all the configurations for Prometheus server, Grafana server and targets installation. 
-The demo components will be installed on all fabric devices: 
+
+The fabric topology of is based on EVPN Symmetric Mode demo. For more information check out https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/igor_test/inventories/evpn_symmetric
+
+
+## Prometheus Server Architecture
+
+![Prometheus Server Architechture](images/architecture.png "Prometheus Server Architechture")
+
+### Demo Architecture
+
+The demo components will be installed on all fabric devices - `switches`, `borders`, `firewalls` and the `oob-mgmt-server`.
 
 On the `oob-mgmt-server`:
 
@@ -13,68 +23,26 @@ On the `leafs`, `spines`, `borders` and `fws`:
 * Prometheus Node Exporter
 * Cumulus Exporter
 
-The fabric topology of is based on EVPN Symmetric Mode demo which uses the a standardized deployment using the following technologies:
-
-* BGP underlay
-* VXLAN encapsulation server connectivity
-* EVPN symmetric mode control plane
-* Distributed gateway routing, with SVI as gateways living on border leafs
-
-## Demo architecture
-
-### IPAM
-
-Servers are configured for access vlan. The servers use a route for 10.0.0.0/8 pointing to the firewall (10.1.<VLAN#>.1).
-
-```
-server01 - vlan 10 - 10.1.10.101
-server02 - vlan 20 - 10.1.20.102
-server03 - vlan 30 - 10.1.30.103
-server04 - vlan 10 - 10.1.10.104
-server05 - vlan 20 - 10.1.20.105
-server06 - vlan 30 - 10.1.30.106
-leaf01   - vlan 10 - 10.1.10.1/10.1.10.2 - vrf RED
-         - vlan 20 - 10.1.20.1/10.1.20.2 - vrf RED
-         - vlan 30 - 10.1.30.1/10.1.30.2 - vrf BLUE
-leaf02   - vlan 10 - 10.1.10.1/10.1.10.3 - vrf RED
-         - vlan 20 - 10.1.20.1/10.1.20.3 - vrf RED
-         - vlan 30 - 10.1.30.1/10.1.30.3 - vrf BLUE
-leaf03   - vlan 10 - 10.1.10.1/10.1.10.4 - vrf RED
-         - vlan 20 - 10.1.20.1/10.1.20.4 - vrf RED
-         - vlan 30 - 10.1.30.1/10.1.30.4 - vrf BLUE
-leaf04   - vlan 10 - 10.1.10.1/10.1.10.5 - vrf RED
-         - vlan 20 - 10.1.20.1/10.1.20.5 - vrf RED
-         - vlan 30 - 10.1.30.1/10.1.30.5 - vrf BLUE
-border01 - vlan 10 - 10.1.10.1/10.1.10.2
-         - vlan 20 - 10.1.20.1/10.1.20.2
-border02 - vlan 10 - 10.1.10.1/10.1.10.3
-         - vlan 20 - 10.1.20.1/10.1.20.3
-```
-
 ### Features
 
-This automation repo is used to demonstrate the following features:
- * BGP unnumbered underlay fabric
- * VXLAN overlay encapsulation data plane
- * EVPN overlay control plane
+The demo includes the metric pulling from the exporters running on the `Prometheus Targets` and their visualization in the `Prometheus Web Ui` and `Grafana` server using PromQL. 
 
-### PTM
+At this stage, `Pushgatway` pulling method, targets discovery using `Service discovery`, and pushing alerts to the `Alertmanager` not included.
 
-```
-cumulus@leaf01:mgmt-vrf:~$ sudo ptmctl -dl
-------------------------------------------------------------------------------------------
-port   cbl     exp            act            sysname   portID  portDescr    match   last
-       status  nbr            nbr                                           on      upd
-------------------------------------------------------------------------------------------
-swp1   pass    server01:eth1  server01:eth1  server01  eth1    eth1         IfName   2s
-swp2   pass    server02:eth1  server02:eth1  server02  eth1    eth1         IfName   2s
-swp49  pass    leaf02:swp49   leaf02:swp49   leaf02    swp49   peerlink     IfName   2s
-swp50  pass    leaf02:swp50   leaf02:swp50   leaf02    swp50   peerlink     IfName   2s
-swp51  pass    spine01:swp1   spine01:swp1   spine01   swp1    fabric link  IfName   2s
-swp52  pass    spine02:swp1   spine02:swp1   spine02   swp1    fabric link  IfName   2s
-swp53  pass    spine03:swp1   spine03:swp1   spine03   swp1    fabric link  IfName   2s
-swp54  pass    spine04:swp1   spine04:swp1   spine04   swp1    fabric link  IfName   2s
-```
+### Prometheus Server Configuration
+
+Server runtime configuration:
+* Prometheus server location on `oob-mgmt-server` - `/usr/local/bin/prometheus_server/`
+* Metrics data location on `oob-mgmt-server` - `/usr/local/bin/prometheus_server/`
+* Prometheus data storage retention time - 7 days
+
+Prometheus server general configuration set in the `prometheus.yml` file. This file includes all the targets scraped by the server, scrape interval, etc.
+
+* `prometheus.yml` location on `oob-mgmt-server` - `/usr/local/bin/prometheus_server/`
+* Scrape Interval - 5 seconds
+* Node exporter HTTP port - 9100
+* Cumulus exporter HTTP port - 9557
+
 
 ## Automation
 
@@ -224,9 +192,9 @@ Verify that the `prometheus`, `cumulus_exporter` and `node_exporter` are all `UP
 
 Go to the `Graph` tab and query the metrics: 
 
-![Metrics](images/metric_select.PNG "Metrics")
+![Metrics](images/metric_select.png "Metrics")
 
-Note: Metric names auto complition is avalible while typing the quesry line in the GUI. 
+**Note: Metric names auto complition is avalible while typing the quesry line in the GUI.** 
 
 They are also avalibe from the command-line by performing `curl` on the target's exporter port. 
 
@@ -313,7 +281,7 @@ Examine the metrics of each device in the dashboard.
 
 
 
-Note: Node Exporter metrics can be seen also using the Prometheus GUI, and the command-lind by performing `curl` on the target's exporter port.
+**Note: Node Exporter metrics can be seen also using the Prometheus GUI, and the command-lind by performing `curl` on the target's exporter port.**
 
 Example of the avalible `node_exporter` metrics in CLI:
 ```
