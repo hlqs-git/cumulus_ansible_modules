@@ -98,7 +98,7 @@ ansible pod1 -i inventories/evpn_symmetric/hosts -m ping
 
 3) Run the ansible playbook to deploy the demo to the fabric
 ```
-ansible-playbook playbooks/deploy.yml -i inventories/evpn_symmetric/hosts --diff
+ansible-playbook playbooks/deploy.yml -i inventories/prometheus_demo/hosts --diff
 ```
 
 ### Playbook Structure
@@ -216,7 +216,7 @@ Open the Prometheus Server GUI using the created service.
 
 Go to the `Status` tab and choose `Targets`
 
-![Status Targets](images/status_targets.PNG "Status Targets")
+![Status Targets](images/status_targets.png "Status Targets")
 
 Verify that the `prometheus`, `cumulus_exporter` and `node_exporter` are all `UP`: 
 
@@ -224,7 +224,7 @@ Verify that the `prometheus`, `cumulus_exporter` and `node_exporter` are all `UP
 
 Go to the `Graph` tab and query the metrics: 
 
-![Metrics](images/metric_select.png "Metrics")
+![Metrics](images/metric_select.PNG "Metrics")
 
 Note: Metric names auto complition is avalible while typing the quesry line in the GUI. 
 
@@ -301,11 +301,11 @@ Open the Grafana Server GUI using the created service and login using user `admi
 
 Prometheus datasource is automatically imported into Grafana by ansible task. You can check it is there by going into the `Data Sources` in the `Configuration` tab
 
-![Grafana Prometheus Data Source](images/grafana_prom_data_source.PNG "Grafana Prometheus Data Source")
+![Grafana Prometheus Data Source](images/grafana_prom_data_source.png "Grafana Prometheus Data Source")
 
 Node Exporter dashboard is also automatically imported into Grafana, check it out by going into `Manage` in the `Dashboards` tab. After selecting the dashboard once, it will be avaliable in Grafana Home page (you can also add it to favorites).
 
-![Grafana Node Exporter Dashboard Select](images/grafana_node_exporter_dashboard_select.PNG "Grafana Node Exporter Dashboard Select")
+![Grafana Node Exporter Dashboard Select](images/grafana_node_exporter_dashboard_select.png "Grafana Node Exporter Dashboard Select")
 
 Examine the metrics of each device in the dashboard.
 
@@ -359,7 +359,7 @@ Some of the output omitted for better presentation
 ```
 Example of the avalible `node_exporter` metrics in Prometheus GUI:
 
-![Node Exporter Prometheus GUI](images/node_exporter_prometheus_gui.PNG "Node Exporter Prometheus GUI")
+![Node Exporter Prometheus GUI](images/node_exporter_prometheus_gui.png "Node Exporter Prometheus GUI")
 
 
 <!-- AIR:tour -->
