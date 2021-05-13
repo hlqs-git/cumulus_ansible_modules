@@ -204,30 +204,95 @@ May 12 13:38:59 oob-mgmt-server grafana-server[15108]: t=2021-05-12T13:38:59+000
 May 12 13:41:49 oob-mgmt-server grafana-server[15108]: t=2021-05-12T13:41:49+0000 lvl=info msg="Database locked, sleeping then retrying" logger=sqlstore error="database is locked" retry=0
 ```
 
-Create two HTTP type services on the `oob-mgmt-server:eth0` interfcae. On the demo dashboard, press the `+ ADD SERVICE` button:
+Create two HTTP type services on the `oob-mgmt-server:eth0` interfcae. On the demo dashboard, press the `ADD SERVICE` button:
 * Prometheus Server - Service port `9090`
 * Grafana Server - Service port `3000`
 
 ![Prometheus Server Service](images/prometheus_server_service.PNG "Prometheus Server Service")
+![Grafana Server Service](images/grafana_server_service.PNG "Grafana Server Service")
 
+Open the Prometheus Server GUI using the created service.
 
+![Prometheus Server GUI](images/prometheus_server_gui.PNG "Prometheus Server GUI")
 
+Go to the `Status` tab and choose `Targets`
+![Status-Targets](images/status_targets.PNG "Status-Targets")
+
+Verify that the `prometheus`, `cumulus_exporter` and `node_exporter` are all `UP`: 
+![Targets](images/targets_up.PNG "Targets")
+
+Go to the `Graph` tab and query the metrics: 
+![Metrics](images/metric_select.PNG "Metrics")
+
+Note: Metric names auto complition is avalible while typing the quesry line in the GUI. It is also avalibe from the command-line by performing `curl` on the target's exporter port. 
+e.g. All avalible `cumulus_exporter` metrics:
 ```
-cumulus@leaf01:mgmt-vrf:~$ net show bgp evpn vni
-Advertise Gateway Macip: Disabled
-Advertise SVI Macip: Disabled
-Advertise All VNI flag: Enabled
-BUM flooding: Head-end replication
-Number of L2 VNIs: 3
-Number of L3 VNIs: 2
-Flags: * - Kernel
-  VNI        Type RD                    Import RT                 Export RT                 Tenant VRF
-* 30020      L2   10.10.10.1:4          65101:30020               65101:30020              RED
-* 30010      L2   10.10.10.1:6          65101:30010               65101:30010              RED
-* 30030      L2   10.10.10.1:5          65101:30030               65101:30030              BLUE
-* 3004001    L3   10.10.10.1:2          65101:3004001             65101:3004001            RED
-* 3004002    L3   10.10.10.1:3          65101:3004002             65101:3004002            BLUE
+cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9557
+'''
+Some of the output omitted for better presentation
+'''
+# TYPE clag_int_state gauge
+clag_int_state{clag_int_state="up",clag_interface="bond1",clag_interface_status="dual",interface_clag_id="1",peer_interface="bond1"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="bond1",clag_interface_status="dual",interface_clag_id="1",peer_interface="bond1"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="bond2",clag_interface_status="dual",interface_clag_id="2",peer_interface="bond2"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="bond2",clag_interface_status="dual",interface_clag_id="2",peer_interface="bond2"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="bond3",clag_interface_status="dual",interface_clag_id="3",peer_interface="bond3"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="bond3",clag_interface_status="dual",interface_clag_id="3",peer_interface="bond3"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="vni10",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni10"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="vni10",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni10"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="vni20",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni20"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="vni20",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni20"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="vni30",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni30"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="vni30",clag_interface_status="dual",interface_clag_id="0",peer_interface="vni30"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="vniBLUE",clag_interface_status="dual",interface_clag_id="0",peer_interface="vniBLUE"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="vniBLUE",clag_interface_status="dual",interface_clag_id="0",peer_interface="vniBLUE"} 0.0
+clag_int_state{clag_int_state="up",clag_interface="vniRED",clag_interface_status="dual",interface_clag_id="0",peer_interface="vniRED"} 1.0
+clag_int_state{clag_int_state="down",clag_interface="vniRED",clag_interface_status="dual",interface_clag_id="0",peer_interface="vniRED"} 0.0
+# HELP clag_status CLAG Status
+# TYPE clag_status gauge
+clag_status{backup_active="True",backup_ip="10.10.10.2",backup_reason="",clag_status="true",linklocal="True",our_id="44:38:39:00:00:59",our_priority="1000",our_role="primary",peer_alive="True",peer_id="44:38:39:00:00:5a",peer_interface="peerlink.4094",peer_ip="fe80::4638:39ff:fe00:5a",peer_priority="32768",peer_role="secondary",system_mac="44:38:39:be:ef:aa",vxlan_anycast_ip="10.0.1.12"} 1.0
+clag_status{backup_active="True",backup_ip="10.10.10.2",backup_reason="",clag_status="false",linklocal="True",our_id="44:38:39:00:00:59",our_priority="1000",our_role="primary",peer_alive="True",peer_id="44:38:39:00:00:5a",peer_interface="peerlink.4094",peer_ip="fe80::4638:39ff:fe00:5a",peer_priority="32768",peer_role="secondary",system_mac="44:38:39:be:ef:aa",vxlan_anycast_ip="10.0.1.12"} 0.0
+# HELP bgp_peer_pfxRcd BGP Peer Prefixes Received
+# TYPE bgp_peer_pfxRcd gauge
+bgp_peer_pfxRcd{addr_family="ipv4 unicast",peer_hostname="leaf02",peer_id="peerlink.4094",peer_id_type="interface",remote_as_num="65102"} 12.0
+bgp_peer_pfxRcd{addr_family="ipv4 unicast",peer_hostname="spine01",peer_id="swp51",peer_id_type="interface",remote_as_num="65100"} 8.0
+bgp_peer_pfxRcd{addr_family="ipv4 unicast",peer_hostname="spine02",peer_id="swp52",peer_id_type="interface",remote_as_num="65100"} 9.0
+bgp_peer_pfxRcd{addr_family="ipv4 unicast",peer_hostname="spine03",peer_id="swp53",peer_id_type="interface",remote_as_num="65100"} 9.0
+bgp_peer_pfxRcd{addr_family="ipv4 unicast",peer_hostname="spine04",peer_id="swp54",peer_id_type="interface",remote_as_num="65100"} 8.0
+bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="leaf02",peer_id="peerlink.4094",peer_id_type="interface",remote_as_num="65102"} 48.0
+bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine01",peer_id="swp51",peer_id_type="interface",remote_as_num="65100"} 48.0
+bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine02",peer_id="swp52",peer_id_type="interface",remote_as_num="65100"} 48.0
+bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine03",peer_id="swp53",peer_id_type="interface",remote_as_num="65100"} 48.0
+bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine04",peer_id="swp54",peer_id_type="interface",remote_as_num="65100"} 48.0
+...
+Some of the output omitted for better presentation
+...
 ```
+
+
+
+
+
+
+When selected, a table of all avalible metric data will be presented with their values
+![Metric Values](images/metric_values.PNG "Metric Values")
+
+Query for a specific metric values using the PromQL query language. 
+e.g. 
+BGP Establushed peers - `bgp_peer_state{bgp_peer_state="Established"}`
+![BGP Established](images/bgp_peer_state_query.PNG "BGP Established")
+BGP Establushed peers in EVPN address-family - `bgp_peer_state{bgp_peer_state="Established",addr_family="l2vpn evpn"}`
+![BGP Established EVPN](images/bgp_peer_state_evpn_query.PNG "BGP Established EVPN")
+
+For graphical presentation of the metrics queries, switch the `Table` to the `Graph` tab
+![BGP Established EVPN](images/bgp_peer_state_evpn_query_graph.PNG "BGP Established EVPN")
+
+
+
+
+
+
+
 
 Verify MAC entries are being learned on bridge of leaf01/leaf02:
 ```
