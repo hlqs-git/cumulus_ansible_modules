@@ -206,7 +206,7 @@ Example snippet of the avalible `cumulus_exporter` metrics in CLI:
 cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9557
 
 ###
-Many parts of the output omitted for better presentation
+Most of the output omitted for better presentation
 ###
 
 # TYPE clag_int_state gauge
@@ -244,7 +244,7 @@ bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine03",peer_id="swp53"
 bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine04",peer_id="swp54",peer_id_type="interface",remote_as_num="65100"} 48.0
 
 ###
-Many parts of the output omitted for better presentation
+Most of the output omitted for better presentation
 ###
 ```
 
@@ -295,7 +295,7 @@ Example snippet of the avalible `node_exporter` metrics in CLI:
 cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9100/metrics
 
 ###
-Many parts of the output omitted for better presentation
+Most of the output omitted for better presentation
 ###
 
 # HELP node_arp_entries ARP entries by device
@@ -333,7 +333,7 @@ node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan7"} 2500
 node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan8"} 2500
 
 ###
-Many parts of the output omitted for better presentation
+Most of the output omitted for better presentation
 ###
 ```
 Example snippet of the avalible `node_exporter` metrics in Prometheus GUI:
@@ -342,11 +342,11 @@ Example snippet of the avalible `node_exporter` metrics in Prometheus GUI:
 
 To query a specific key/value pair/s from the data series, we use the PromQL. 
 
-Examine of query in Proemtheus GUI:
+Example of query in Proemtheus GUI:
 
-![Query Proemtheus GUI](images/query_prometheus_gui.PNG "Query Proemtheus GUI")
+![Query Proemtheus GUI](images/query_prometheus_gui.png "Query Proemtheus GUI")
 
-Examine of query in Grafana GUI:
+Example of query in Grafana GUI:
 
-![Query Grafana GUI](images/query_grafana_gui.PNG "Query Grafana GUI")
+![Query Grafana GUI](images/query_grafana_gui.png "Query Grafana GUI")
 <!-- AIR:tour -->
