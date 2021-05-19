@@ -8,6 +8,10 @@ The fabric topology of is based on EVPN Symmetric Mode demo. For more informatio
 
 ![Prometheus Server Architechture](images/architecture.png "Prometheus Server Architechture")
 
+Prometheus is an open-source project for monitoring and alerting. Most of its componens are written in Go which makes it easier to build and deploy static binaries.
+Between its components we can find the main Prometheus Server which is responsible to scrape and store time series data from the client libraries and special exporters. There are also components such as push-gateway for short-lived jobs and alert manager to handle the alerts set by the user. 
+It is a multi-dimensional data model, where the time series data identified by metric name and key/value pairs. The date collection happes via a pull model over HTTP, or push model via intermediary gateways. The data query is done by using PromQL (Prometheus Query Language) query language, which allows us to select and aggregate time series data in real time. As Prometheus doesn't relay on distributed storage, all single servers are autonomous.
+
 ### Demo Architecture
 
 The demo components will be installed on all fabric devices - `switches`, `borders`, `firewalls` and the `oob-mgmt-server`.
@@ -336,5 +340,13 @@ Example snippet of the avalible `node_exporter` metrics in Prometheus GUI:
 
 ![Node Exporter Prometheus GUI](images/node_exporter_prometheus_gui.png "Node Exporter Prometheus GUI")
 
+To query a specific key/value pair/s from the data series, we use the PromQL. 
 
+Examine of query in Proemtheus GUI:
+
+![Query Proemtheus GUI](images/query_prometheus_gui.png "Query Proemtheus GUI")
+
+Examine of query in Proemtheus GUI:
+
+![Query Grafana GUI](images/query_grafana_gui.png "Query Grafana GUI")
 <!-- AIR:tour -->
