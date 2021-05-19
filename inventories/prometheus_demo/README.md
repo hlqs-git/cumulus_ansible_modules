@@ -4,7 +4,6 @@ This repository holds all the configurations for Prometheus server, Grafana serv
 
 The fabric topology of is based on EVPN Symmetric Mode demo. For more information check out https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/igor_test/inventories/evpn_symmetric
 
-
 ## Prometheus Server Architecture
 
 ![Prometheus Server Architechture](images/architecture.png "Prometheus Server Architechture")
@@ -23,9 +22,9 @@ On the `leafs`, `spines`, `borders` and `fws`:
 * Prometheus Node Exporter
 * Cumulus Exporter
 
-### Features
+### Prometheus Features in this Demo
 
-The demo includes the metric pulling from the exporters running on the `Prometheus Targets` and their visualization in the `Prometheus Web Ui` and `Grafana` server using PromQL. 
+The demo includes the metric pulling from the exporters running on the `Prometheus Targets` and their visualization in the `Prometheus Web Ui` and `Grafana` server using PromQL.
 
 At this stage, `Pushgatway` pulling method, targets discovery using `Service discovery`, and pushing alerts to the `Alertmanager` not included.
 
@@ -36,13 +35,13 @@ Server runtime configuration:
 * Metrics data location on `oob-mgmt-server` - `/usr/local/bin/prometheus_server/`
 * Prometheus data storage retention time - 7 days
 
-Prometheus server general configuration set in the `prometheus.yml` file. This file includes all the targets scraped by the server, scrape interval, etc.
+Prometheus server general configuration set in the `prometheus.yml` file. 
+This file includes all the targets scraped by the server, scrape interval, etc.
 
 * `prometheus.yml` location on `oob-mgmt-server` - `/usr/local/bin/prometheus_server/`
 * Scrape Interval - 5 seconds
 * Node exporter HTTP port - 9100
 * Cumulus exporter HTTP port - 9557
-
 
 ## Automation
 
@@ -194,16 +193,18 @@ Go to the `Graph` tab and query the metrics:
 
 ![Metrics](images/metric_select.png "Metrics")
 
-**Note: Metric names auto complition is avalible while typing the quesry line in the GUI.** 
+**Note: Metric names auto complition is avalible while typing it the query line in the GUI.** 
 
 They are also avalibe from the command-line by performing `curl` on the target's exporter port. 
 
-Example of the avalible `cumulus_exporter` metrics:
+Example snippet of the avalible `cumulus_exporter` metrics in CLI:
 ```
 cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9557
-'''
-Some of the output omitted for better presentation
-'''
+
+###
+Many parts of the output omitted for better presentation
+###
+
 # TYPE clag_int_state gauge
 clag_int_state{clag_int_state="up",clag_interface="bond1",clag_interface_status="dual",interface_clag_id="1",peer_interface="bond1"} 1.0
 clag_int_state{clag_int_state="down",clag_interface="bond1",clag_interface_status="dual",interface_clag_id="1",peer_interface="bond1"} 0.0
@@ -237,9 +238,10 @@ bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine01",peer_id="swp51"
 bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine02",peer_id="swp52",peer_id_type="interface",remote_as_num="65100"} 48.0
 bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine03",peer_id="swp53",peer_id_type="interface",remote_as_num="65100"} 48.0
 bgp_peer_pfxRcd{addr_family="l2vpn evpn",peer_hostname="spine04",peer_id="swp54",peer_id_type="interface",remote_as_num="65100"} 48.0
-...
-Some of the output omitted for better presentation
-...
+
+###
+Many parts of the output omitted for better presentation
+###
 ```
 
 When selected, a table of all avalible metric data will be presented with their values
@@ -248,30 +250,33 @@ When selected, a table of all avalible metric data will be presented with their 
 
 Query for a specific metric values using the PromQL query language. 
 
-e.g. BGP Establushed peers - `bgp_peer_state{bgp_peer_state="Established"}`
+e.g. BGP Established peers - `bgp_peer_state{bgp_peer_state="Established"}`
 
 ![BGP Established](images/bgp_peer_state_query.PNG "BGP Established")
 
-BGP Establushed peers in EVPN address-family - `bgp_peer_state{bgp_peer_state="Established",addr_family="l2vpn evpn"}`
+BGP Established peers in EVPN address-family - `bgp_peer_state{bgp_peer_state="Established",addr_family="l2vpn evpn"}`
 
 ![BGP Established EVPN](images/bgp_peer_state_evpn_query.PNG "BGP Established EVPN")
 
-For graphical presentation of the metrics queries, switch the `Table` to the `Graph` tab
+For graphical presentation of the metrics queries, switch the `Table` view to the `Graph`:
 
 ![BGP Established EVPN](images/bgp_peer_state_evpn_query_graph.PNG "BGP Established EVPN")
 
 For all avalible metrics included in the `node_exporter` checkout and `cumulus_exporter` check out the `Prometheus_client` role - https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/igor_test/roles/prometheus_client
 
-Open the Grafana Server GUI using the created service and login using user `admin` (default password is `admin`)
-**You can skip the default password change by pressing `Skip`
+Open the Grafana Server GUI using the created service and login using user `admin` (default password is `admin`*)
+
+*You can skip the default password change by pressing `Skip`
 
 ![Grafana Server GUI](images/grafana_server_gui.PNG "Grafana Server GUI")
 
-Prometheus datasource is automatically imported into Grafana by ansible task. You can check it is there by going into the `Data Sources` in the `Configuration` tab
+Prometheus datasource is automatically imported into Grafana by ansible task. Verify it is imported by checking the `Data Sources` in the `Configuration` tab
 
 ![Grafana Prometheus Data Source](images/grafana_prom_data_source.png "Grafana Prometheus Data Source")
 
-Node Exporter dashboard is also automatically imported into Grafana, check it out by going into `Manage` in the `Dashboards` tab. After selecting the dashboard once, it will be avaliable in Grafana Home page (you can also add it to favorites).
+Node Exporter dashboard is also automatically imported into Grafana. Verify it is present and funcitonal by selecting* `Node Exporter Full` dashboard in the `Manage` section of the `Dashboards` tab. 
+
+*After selecting the dashboard once, it will be avaliable in Grafana Home page (you can also add it to favorites).
 
 ![Grafana Node Exporter Dashboard Select](images/grafana_node_exporter_dashboard_select.png "Grafana Node Exporter Dashboard Select")
 
@@ -279,15 +284,16 @@ Examine the metrics of each device in the dashboard.
 
 ![Grafana Node Exporter Dashboard](images/grafana_node_exporter_dashboard.PNG "Grafana Node Exporter Dashboard")
 
-
-
 **Note: Node Exporter metrics can be seen also using the Prometheus GUI, and the command-lind by performing `curl` on the target's exporter port.**
 
-Example of the avalible `node_exporter` metrics in CLI:
+Example snippet of the avalible `node_exporter` metrics in CLI:
 ```
-...
-Some of the output omitted for better presentation
-...
+cumulus@oob-mgmt-server:~$ sudo curl http://leaf01:9100/metrics
+
+###
+Many parts of the output omitted for better presentation
+###
+
 # HELP node_arp_entries ARP entries by device
 # TYPE node_arp_entries gauge
 node_arp_entries{device="eth0"} 3
@@ -321,11 +327,12 @@ node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan5"} 2500
 node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan6"} 2500
 node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan7"} 2500
 node_hwmon_fan_min_rpm{chip="platform_cumulus_vx_cpld_0",sensor="fan8"} 2500
-...
-Some of the output omitted for better presentation
-...
+
+###
+Many parts of the output omitted for better presentation
+###
 ```
-Example of the avalible `node_exporter` metrics in Prometheus GUI:
+Example snippet of the avalible `node_exporter` metrics in Prometheus GUI:
 
 ![Node Exporter Prometheus GUI](images/node_exporter_prometheus_gui.png "Node Exporter Prometheus GUI")
 
