@@ -346,7 +346,7 @@ Examine of query in Proemtheus GUI:
 
 ![Query Proemtheus GUI](images/query_prometheus_gui.PNG "Query Proemtheus GUI")
 
-Examine of query in Proemtheus GUI:
+Examine of query in Grafana GUI:
 
 ![Query Grafana GUI](images/query_grafana_gui.PNG "Query Grafana GUI")
 <!-- AIR:tour -->
