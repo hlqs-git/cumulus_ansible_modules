@@ -344,9 +344,9 @@ To query a specific key/value pair/s from the data series, we use the PromQL.
 
 Examine of query in Proemtheus GUI:
 
-![Query Proemtheus GUI](images/query_prometheus_gui.png "Query Proemtheus GUI")
+![Query Proemtheus GUI](images/query_prometheus_gui.PNG "Query Proemtheus GUI")
 
 Examine of query in Proemtheus GUI:
 
-![Query Grafana GUI](images/query_grafana_gui.png "Query Grafana GUI")
+![Query Grafana GUI](images/query_grafana_gui.PNG "Query Grafana GUI")
 <!-- AIR:tour -->
