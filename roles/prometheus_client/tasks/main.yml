@@ -1,0 +1,102 @@
+---
+- name: Check if prometheus-client python package installed
+  command: pip3 list | grep prometheus-client
+  register: premetheus_client_check
+
+- name: Install prometheus-client python package
+  pip:
+    name: prometheus_client
+    executable: pip3
+  when: premetheus_client_check.stdout.find('') != -1
+
+- name: Create a directory /usr/local/bin/prometheus
+  ansible.builtin.file:
+    path: /usr/local/bin/prometheus
+    state: directory
+    mode: '0755'
+  register: prometheus_directory
+
+- name: Check if Prometheus node_exporter archive already downloded
+  stat:
+    path: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
+  register: node_exporter_tar_exists
+
+- name: Download Prometheus node_exporter
+  get_url:
+    url: https://github.com/prometheus/node_exporter/releases/download/v1.1.2/node_exporter-1.1.2.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus
+    mode: '0440'
+  when: not node_exporter_tar_exists.stat.exists
+  register: node_exporter_tar_download
+
+- name: Extract node_exporter-1.1.2.linux-amd64.tar.gz into /usr/local/bin/prometheus
+  ansible.builtin.unarchive:
+    src: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus
+    remote_src: yes
+  when: not node_exporter_tar_exists.stat.exists
+  register: node_exporter_tar_extracted
+
+- name: Move node_exporter to /usr/local/bin/prometheus
+  command: mv /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64/node_exporter /usr/local/bin/prometheus/
+  when: node_exporter_tar_extracted.changed
+
+- name: Delete node_exporter-1.1.2.linux-amd64/ directory
+  file:
+    path: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64
+    state: absent
+
+- name: Delete node_exporter-1.1.2.linux-amd64.tar.gz archive
+  file:
+    path: /usr/local/bin/prometheus/node_exporter-1.1.2.linux-amd64.tar.gz
+    state: absent
+  when: node_exporter_tar_exists.stat.exists
+
+- name: Copy cumulus_exporter.py exporter
+  copy:
+    src: cumulus_exporter.py
+    dest: /usr/local/bin/prometheus
+    mode: 0644
+
+- name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
+  copy:
+    src: "{{ item }}"
+    dest: /etc/systemd/system/
+    mode: 0644
+  with_items:
+    - cumulus_exporter.service
+    - node_exporter.service
+
+- name: Start cumulus_exporter and node_exporter services
+  service: 
+    name: "{{ item }}"
+    state: restarted
+    enabled: yes
+  with_items:
+    - cumulus_exporter
+    - node_exporter
+  ignore_errors: yes
+  register: exporter_services_started
+
+- name: Remove old services
+  file:
+    path: /etc/systemd/system/{{ item }}
+    state: absent
+  with_items:
+    - cumulus_exporter.service
+    - node_exporter.service
+  when: not exporter_services_started.changed
+
+- name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
+  copy:
+    src: "{{ item }}"
+    dest: /etc/systemd/system/
+    mode: 0644
+  with_items:
+    - cumulus_exporter.service
+    - node_exporter.service
+  when: not exporter_services_started.changed
+  notify: 
+    - Restart Prometheus exporters
+
+- meta: flush_handlers

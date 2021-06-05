@@ -1,0 +1,11 @@
+[Unit]
+Description=Prometheus node_exporter Service
+
+[Service]
+User=cumulus
+ExecStart=/usr/local/bin/prometheus/node_exporter
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+Alias=node_exporter.service

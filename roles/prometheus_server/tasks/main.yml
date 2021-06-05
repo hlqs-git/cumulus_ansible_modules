@@ -1,0 +1,85 @@
+---
+- name: Create a directory /usr/local/bin/prometheus_server
+  ansible.builtin.file:
+    path: /usr/local/bin/prometheus_server
+    state: directory
+    mode: '0755'
+  register: prometheus_server_directory 
+
+- name: Check if Prometheus server archive already downloded
+  stat:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+  register: prometheus_server_tar_exists
+
+- name: Download Prometheus server
+  get_url:
+    url: https://github.com/prometheus/prometheus/releases/download/v2.26.0/prometheus-2.26.0.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus_server
+    mode: '0440'
+  when: not prometheus_server_tar_exists.stat.exists
+  register: prometheus_server_tar
+
+- name: Extract prometheus-2.26.0.linux-amd64.tar.gz into /usr/local/bin/prometheus_server
+  ansible.builtin.unarchive:
+    src: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+    dest: /usr/local/bin/prometheus_server
+    remote_src: yes
+  when: not prometheus_server_tar_exists.stat.exists
+  register: prometheus_server_tar_extracted
+
+- name: Check if prometheus_server exist
+  stat:
+    path: /usr/local/bin/prometheus_server/prometheus
+  register: prometheus_server_exist    
+
+- name: Move Prometheus server files to /usr/local/bin/prometheus_server
+  ansible.builtin.shell:
+    cmd: mv /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64/* /usr/local/bin/prometheus_server/
+  when: not prometheus_server_exist.stat.exists
+
+- name: Delete prometheus-2.26.0.linux-amd64.tar.gz archive
+  file:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64.tar.gz
+    state: absent
+
+- name: Delete prometheus-2.26.0.linux-amd64/ directory
+  file:
+    path: /usr/local/bin/prometheus_server/prometheus-2.26.0.linux-amd64
+    state: absent
+
+- name: Configure Prometheus server
+  template:
+    src: prometheus_server_config.j2
+    dest: /usr/local/bin/prometheus_server/prometheus.yml
+    mode: 0644
+
+- name: Copy prometheus_server.service to system services folder
+  copy:
+    src: prometheus_server.service
+    dest: /etc/systemd/system/
+    mode: 0644
+
+- name: Start Prometheus Server service
+  service: 
+    name: prometheus_server
+    state: restarted
+    enabled: yes
+  ignore_errors: yes
+  register: prometheus_server_service_started
+
+- name: Remove old service
+  file:
+    path: /etc/systemd/system/prometheus_server.service
+    state: absent
+  when: not prometheus_server_service_started.changed
+
+- name: Copy cumulus_exporter.service and node_exporter.service to /etc/systemd/system folder
+  copy:
+    src: prometheus_server.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  when: not prometheus_server_service_started.changed
+  notify: 
+    - Restart Prometheus server service
+
+- meta: flush_handlers

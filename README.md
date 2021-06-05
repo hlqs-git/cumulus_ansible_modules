@@ -26,6 +26,9 @@ Modules to configure a Cumulus Linux Switch
     + [syslog](roles/syslog/README.md)
     + [tacacs_client](roles/tacacs_client/README.md)
     + [tacacs_server](roles/tacacs_server/README.md)
+    + [prometheus_server](roles/prometheus_server/README.md)
+    + [prometheus_client](roles/prometheus_client/README.md)
+    + [grafana_server](roles/grafana_server/README.md)    
 
 
 ## How to Use
@@ -35,10 +38,11 @@ Included in this repo are 3 different demos each with their own inventories:
 * [EVPN L2Only](inventories/evpn_l2only)
 * [EVPN Symmetric](inventories/evpn_symmetric)
 * [EVPN Multihoming](inventories/evpn_mh)
+* [Prometheus Demo](inventories/prometheus_demo)
 
 Push your configs with the correct inventory using the -i flag with ansible-playbook.
 ```bash
-cumulus@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook -i inventories/evpn_centralized/hosts playbooks/deploy.yml
+cumulus@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook -i inventories/prometheus_demo/hosts playbooks/deploy.yml
 ```
 
 
