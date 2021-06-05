@@ -4,7 +4,8 @@ import os
 from jinja2 import Environment, FileSystemLoader
 
 #pull inventories
-sites = os.listdir('inventories')
+#sites = os.listdir('inventories')
+sites = "prometheus_demo"
 
 #get the current parent pipeline id (I'm in the parent pipeline now)
 parent_pipeline_id = os.getenv('CI_PIPELINE_ID')
