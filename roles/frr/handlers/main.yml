@@ -17,4 +17,4 @@
   service:
     name: frr
     state: started
-    enabled: yes
+    enabled: true

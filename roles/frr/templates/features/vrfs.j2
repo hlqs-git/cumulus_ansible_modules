@@ -1,4 +1,4 @@
-{% for vrf in vrf|default() %}
+{% for vrf in vrfs|default() %}
 {%   if vrf.name == "default" %}
 {### routes for the default vrf ###}
 {%     for route in vrf.routes|default() %}

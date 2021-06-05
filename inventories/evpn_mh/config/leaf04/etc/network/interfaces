@@ -25,9 +25,8 @@ iface BLUE
 
 auto bridge
 iface bridge
-    bridge-ports bond1 bond2 bond3
-    bridge-ports vni10 vni20 vni30 vniRED vniBLUE 
-    bridge-vids 10 20 30 4001 4002  
+    bridge-ports vni10 vni20 vni30 vniRED vniBLUE bond1 bond2 bond3 
+    bridge-vids 10 20 30  
     bridge-vlan-aware yes
 
 auto vni10
@@ -38,7 +37,7 @@ iface vni10
     mstpctl-bpduguard yes
     bridge-learning off
     bridge-arp-nd-suppress on
-    vxlan-mcastgrp 224.0.0.10
+    vxlan-mcastgrp 239.1.1.10
 
 auto vni20
 iface vni20
@@ -48,7 +47,7 @@ iface vni20
     mstpctl-bpduguard yes
     bridge-learning off
     bridge-arp-nd-suppress on
-    vxlan-mcastgrp 224.0.0.20
+    vxlan-mcastgrp 239.1.1.20
 
 auto vni30
 iface vni30
@@ -58,7 +57,7 @@ iface vni30
     mstpctl-bpduguard yes
     bridge-learning off
     bridge-arp-nd-suppress on
-    vxlan-mcastgrp 224.0.0.30
+    vxlan-mcastgrp 239.1.1.30
 
 auto vniRED
 iface vniRED

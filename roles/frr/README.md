@@ -2261,6 +2261,7 @@ bgp:
       -   activate: true
           interface: underlay
   asn: '65163'
+  neighbors:
   -   interface: rp_link
       peergroup: underlay
       unnumbered: true

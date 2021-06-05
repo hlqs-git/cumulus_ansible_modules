@@ -9,7 +9,7 @@ eth0_ip: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}/{{ eth0_subnet 
 
 pim:
   source: "{{ bgp.router_id|default() }}"
-  ecmp: True
+  ecmp: true
   keep_alive: 3600
-  rp_mcast_range: 224.0.0.0/4
+  rp_mcast_range: 239.1.1.0/24
   rpaddr: 10.10.100.100/32

@@ -16,7 +16,7 @@ iface mgmt
 
 auto bridge
 iface bridge
-    bridge-ports borderBond
+    bridge-ports borderBond 
     bridge-vids 10 20  
     bridge-vlan-aware yes
 

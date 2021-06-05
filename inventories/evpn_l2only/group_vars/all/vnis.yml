@@ -1,9 +1,11 @@
 ---
 vni10:
   name: vni10
-  vlan_id: 10
+  bridge:
+    access: 10
   vxlan_id: 10
 vni20:
   name: vni20
-  vlan_id: 20
+  bridge:
+    access: 20
   vxlan_id: 20

@@ -2,3 +2,5 @@
 .DS_Store
 .ansible-test/
 __pycache__
+.cache
+.vscode

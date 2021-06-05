@@ -199,12 +199,14 @@ vlan20:
     id: 20
     name: vlan20
 vni10:
+    bridge:
+        access: 10
     name: vni10
-    vlan_id: 10
     vxlan_id: 10
 vni20:
+    bridge:
+        access: 20
     name: vni20
-    vlan_id: 20
     vxlan_id: 20
 vrf_mgmt:
     extras:

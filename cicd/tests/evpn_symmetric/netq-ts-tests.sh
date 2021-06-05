@@ -45,8 +45,7 @@ netq check clag include 2
 netq check clag include 3
 netq check clag include 4
 netq check clag include 5
-#see issue 7 in gitlab
-#netq check clag include 6
+netq check clag include 6
 netq check clag include 7
 netq check clag include 8
 netq check clag include 9
@@ -58,23 +57,28 @@ netq check bgp include 0
 netq check bgp include 1
 netq check bgp include 2
 
-echo "netq check vxlan"
-netq show vxlan
-netq check vxlan include 0
+#echo "netq check vxlan"
+#netq show vxlan
+#netq check vxlan include 0
 #see issue 8 in gitlab
 #netq check vxlan include 1
+
+# skip for now. Netq 4.0.0 cloud issue
+echo "skipping: netq check vxlan"
+#netq show vxlan
+#netq check vxlan include 0
+#netq check vxlan include 1 || echo "this check failing skip for now"
 
 echo "netq check evpn"
 netq show evpn
 netq check evpn include 0
 netq check evpn include 1
-#netq check evpn include 2
-#see issue 9 in gitlab
+netq check evpn include 2
 #netq check evpn include 3
 netq check evpn include 4
 netq check evpn include 5
 netq check evpn include 6
-netq check evpn include 7
+netq check evpn include 7 
 
 echo "netq check ntp"
 netq show ntp

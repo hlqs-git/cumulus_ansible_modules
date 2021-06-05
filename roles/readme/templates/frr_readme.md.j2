@@ -3,7 +3,7 @@
 
 Ansible template module for `/etc/frr/frr.conf` and `/etc/frr/daemons` on Cumulus Linux using FRR.
 
-{% set frr_vars = ['bgp', 'bonds', 'evpn_mh', 'interfaces', 'loopback', 'mlag', 'msdp', 'pim', 'vrf'] %}
+{% set frr_vars = ['bgp', 'bonds', 'evpn_mh', 'interfaces', 'loopback', 'mlag', 'msdp', 'pim', 'vrfs'] %}
 Variable | Choices | Type
 --- | --- | ---
 bgp|bgp variables.|dictionary
@@ -14,7 +14,7 @@ loopback|loopback interface options.|dictionary
 mlag|all mlag related variables.|dictionary
 vlans|list of all SVIs.|list of dictionaries
 vnis|list of all vnis.|list of dictionaries
-vrf|list of all vrf loopback interfaces.|list of dictionaries
+vrfs|list of all vrf loopback interfaces.|list of dictionaries
 
 ### Tasks
 * Copy module to set `/etc/frr/daemons` then restart frr daemon `systemctl restart frr` if  `/etc/frr/daemons` has changed.

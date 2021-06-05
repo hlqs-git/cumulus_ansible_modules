@@ -2,11 +2,11 @@
 - name: Ensures local backup dir exists
   file:
     path: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}'
-    recurse: True
+    recurse: true
     state: directory
-    mode: '0775'
+    mode: "0775"
   delegate_to: localhost
-  become: False
+  become: false
   tags:
     - local
 
@@ -14,23 +14,26 @@
   fetch:
     src: "{{ item }}"
     dest: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}{{ item }}'
-    fail_on_missing: False
-    flat: True
+    fail_on_missing: false
+    flat: true
   loop: '{{ backup.files|default( [ "/etc/network/interfaces", "/etc/frr/frr.conf", "/etc/frr/daemons" ] ) }}'
-  become: False
+  become: false
+
 
 - name: create dictionary with all variables
   set_fact:
     user_vars: "{{ user_vars|default({})|combine( { item.key: item.value }, recursive=True ) }}"
-  loop: "{{ hostvars[inventory_hostname]|dict2items }}"
+  loop: "{{ query('dict', hostvars[inventory_hostname]) }}"
+  loop_control:
+    label: "{{ item.key }}"
   delegate_to: localhost
-  become: False
+  become: false
   when: item.key[:8]|default('') != 'ansible_'
 
 - name: print user variables to the config directory
   copy:
     content: "{{ user_vars| to_nice_yaml( width=50, explicit_start=True, explicit_end=True) }}"
     dest: "{{ backup.path|default( '../inventories/' + fabric_name + '/config/' + inventory_hostname ) + '/ansible_vars' }}"
-    mode: '0775'
+    mode: "0775"
   delegate_to: localhost
-  become: False
+  become: false

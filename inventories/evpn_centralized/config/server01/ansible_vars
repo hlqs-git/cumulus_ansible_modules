@@ -208,7 +208,7 @@ vlan102:
 vlan102_subnet: 10.1.102.0/24
 vlan10_border:
     address:
-    - 10.1.10.2/24
+    - 10.1.10.3/24
     address_virtual:
     - 00:00:00:00:00:10 10.1.10.1/24
     id: 10
@@ -219,7 +219,7 @@ vlan20:
     name: vlan20
 vlan20_border:
     address:
-    - 10.1.20.2/24
+    - 10.1.20.3/24
     address_virtual:
     - 00:00:00:00:00:20 10.1.20.1/24
     id: 20
@@ -227,12 +227,14 @@ vlan20_border:
 vlan20_subnet: 10.1.20.0/24
 vlan30_subnet: 10.1.30.0/24
 vni10:
+    bridge:
+        access: 10
     name: vni10
-    vlan_id: 10
     vxlan_id: 10
 vni20:
+    bridge:
+        access: 20
     name: vni20
-    vlan_id: 20
     vxlan_id: 20
 vrf_default_FW:
     name: default

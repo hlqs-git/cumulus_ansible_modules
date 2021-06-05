@@ -15,14 +15,14 @@ vlan10_border:
   name: vlan10
   id: 10
   address:
-    - "{{ vlan10_subnet|nthhost( id%2+1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
+    - "{{ vlan10_subnet|nthhost( id%2+2 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
   address_virtual:
     - "{{ mac_prefix }}:10 {{ vlan10_subnet|nthhost( 1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
 vlan20_border:
   name: vlan20
   id: 20
   address:
-    - "{{ vlan20_subnet|nthhost( id%2+1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
+    - "{{ vlan20_subnet|nthhost( id%2+2 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
   address_virtual:
     - "{{ mac_prefix }}:20 {{ vlan20_subnet|nthhost( 1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
 vlan101:

@@ -3,7 +3,7 @@
 
 Ansible module for `/etc/network/interfaces` on Cumulus Linux using ifupdown2.
 
-{% set interface_vars = ['bridge', 'bonds', 'eth0', 'interfaces', 'loopback', 'mlag', 'vlans', 'vnis', 'vrf'] %}
+{% set interface_vars = ['bridge', 'bonds', 'eth0', 'interfaces', 'loopback', 'mlag', 'vlans', 'vnis', 'vrfs'] %}
 Variable | Choices | Type
 --- | --- | ---
 bridge|bridge interface variables like vids/pvid/access.|dictionary
@@ -14,7 +14,7 @@ loopback|loopback interface options.|dictionary
 mlag|all mlag related variables.|dictionary
 vlans|list of all SVIs.|list of dictionaries
 vnis|list of all vnis.|list of dictionaries
-vrf|list of all vrf loopback interfaces.|list of dictionaries
+vrfs|list of all vrf loopback interfaces.|list of dictionaries
 
 
 ### Tasks

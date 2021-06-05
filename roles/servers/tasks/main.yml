@@ -17,7 +17,8 @@
     mode: 0644
   notify: restart ntp
 
-- meta: flush_handlers
+- name: Force all notified handlers to run at this point, not waiting for normal sync points
+  meta: flush_handlers
 
 - name: Copy lldp configuration
   copy:

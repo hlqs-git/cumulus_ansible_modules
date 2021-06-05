@@ -14,14 +14,14 @@
   apt_repository:
     repo: deb https://apps3.cumulusnetworks.com/repos/deb {{ ansible_distribution_release }} netq-{{ netq.version }}
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Install NetQ
   apt:
     name:
       - netq-apps
       - netq-agent
-    state: latest # noqa 403
+    state: latest  # noqa 403
 
 - name: configure netq-agent
   command: netq config add agent server {{ netq.agent_server }}

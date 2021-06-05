@@ -1,5 +1,5 @@
 ---
-- name: restart ptmd
+- name: reload ptmd
   service:
     name: ptmd
-    state: restarted
+    state: reloaded

@@ -2,7 +2,7 @@
 - name: Configure reverse DNS name lookup setting for logins via SSH
   lineinfile:
     path: /etc/ssh/sshd_config
-    regexp: '^UseDNS'
+    regexp: "^UseDNS"
     line: 'UseDNS {{ ssh.usedns if ssh.usedns is defined else "no" }}'
   notify:
     - restart sshd
@@ -13,4 +13,5 @@
     dest: /etc/profile.d/session_timeout.sh
     mode: 0644
 
-- meta: flush_handlers
+- name: Force all notified handlers to run at this point, not waiting for normal sync points
+  meta: flush_handlers

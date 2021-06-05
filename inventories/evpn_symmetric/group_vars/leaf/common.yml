@@ -58,16 +58,24 @@ vnis:
   - "{{ vniRED }}"
   - "{{ vniBLUE }}"
 bridge:
+  ports:
+    - "{{ vni10.name }}"
+    - "{{ vni20.name }}"
+    - "{{ vni30.name }}"
+    - "{{ vniRED.name }}"
+    - "{{ vniBLUE.name }}"
+    - "peerlink"
+    - "bond1"
+    - "bond2"
+    - "bond3"
   vids:
     - 10
     - 20
     - 30
-    - 4001
-    - 4002
 mlag:
   sysmac: "{{ mlag_sysmac_prefix }}:{{ sysmac }}"
   priority: "{{ mlag_priority }}"
-  peerlinks: [ swp49, swp50 ]
+  peerlinks: [swp49, swp50]
   backup: "{{ hostvars[ mlag_neighbor ].loopback.vxlan_local_tunnel_ip | ipaddr('address') }}"
   init_delay: 10
 vlans:
@@ -76,7 +84,7 @@ vlans:
   - "{{ vlan30 }}"
   - "{{ vlan4001 }}"
   - "{{ vlan4002 }}"
-vrf:
+vrfs:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED }}"
   - "{{ vrf_BLUE }}"
@@ -84,28 +92,28 @@ bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   peergroups:
-    - { name: underlay, remote_as: external }
+    - {name: underlay, remote_as: external}
   neighbors:
-    - { interface: peerlink.4094, unnumbered: yes, peergroup: underlay }
-    - { interface: swp51, unnumbered: yes, peergroup: underlay }
-    - { interface: swp52, unnumbered: yes, peergroup: underlay }
-    - { interface: swp53, unnumbered: yes, peergroup: underlay }
-    - { interface: swp54, unnumbered: yes, peergroup: underlay }
+    - {interface: peerlink.4094, unnumbered: true, peergroup: underlay}
+    - {interface: swp51, unnumbered: true, peergroup: underlay}
+    - {interface: swp52, unnumbered: true, peergroup: underlay}
+    - {interface: swp53, unnumbered: true, peergroup: underlay}
+    - {interface: swp54, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
-        - { type: connected }
+        - {type: connected}
     - name: l2vpn_evpn
       neighbors:
-        - { interface: underlay, activate: yes }
-      advertise_all_vni: yes
+        - {interface: underlay, activate: true}
+      advertise_all_vni: true
   vrfs:
     - name: RED
       router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
       address_family:
         - name: ipv4_unicast
           redistribute:
-            - { type: connected }
+            - {type: connected}
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"
@@ -114,7 +122,7 @@ bgp:
       address_family:
         - name: ipv4_unicast
           redistribute:
-            - { type: connected }
+            - {type: connected}
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"

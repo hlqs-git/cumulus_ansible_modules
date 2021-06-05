@@ -26,10 +26,8 @@ iface BLUE
 
 auto bridge
 iface bridge
-    bridge-ports peerlink
-    bridge-ports bond1
-    bridge-ports vniRED vniBLUE 
-    bridge-vids 101 102 4001 4002  
+    bridge-ports peerlink bond1 vniRED vniBLUE 
+    bridge-vids 101 102  
     bridge-vlan-aware yes
 
 auto vniRED

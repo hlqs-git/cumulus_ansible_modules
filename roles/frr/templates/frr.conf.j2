@@ -14,8 +14,8 @@ service integrated-vtysh-config
 {% if bonds is defined %}
 {%   include './features/bonds.j2' %}
 {% endif %}
-{% if vrf is defined %}
-{%   include './features/vrf.j2' %}
+{% if vrfs is defined %}
+{%   include './features/vrfs.j2' %}
 {% endif %}
 {% if bgp is defined %}
 {%   include './features/bgp.j2' %}

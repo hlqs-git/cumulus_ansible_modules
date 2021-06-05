@@ -7,27 +7,22 @@ loopback:
   vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
   pim:
     source: "{{ pim.source }}"
-  igmp: True
+  igmp: true
 eth0:
   ips:
     - "{{ eth0_ip }}"
 interfaces:
-  - { name: swp51, options: "{{ leaf_spine_interface }}" }
-  - { name: swp52, options: "{{ leaf_spine_interface }}" }
-  - { name: swp53, options: "{{ leaf_spine_interface }}" }
-  - { name: swp54, options: "{{ leaf_spine_interface }}" }
+  - {name: swp51, options: "{{ leaf_spine_interface }}"}
+  - {name: swp52, options: "{{ leaf_spine_interface }}"}
+  - {name: swp53, options: "{{ leaf_spine_interface }}"}
+  - {name: swp54, options: "{{ leaf_spine_interface }}"}
 bonds:
-  - name: "rp_link"
-    ports: [ "swp49", "swp50" ]
-    options:
-      pim: True
-      mtu: 9216
   - name: "bond1"
-    ports: [ "swp3" ]
+    ports: ["swp3"]
     es_id: 1
     es_df_pref: "{{ es_df_pref | default( 1 ) }}"
     bridge:
-      vids: [ 101, 102 ]
+      vids: [101, 102]
     options:
       mtu: 9000
 vnis:
@@ -36,25 +31,29 @@ vnis:
   - "{{ vniRED }}"
   - "{{ vniBLUE }}"
 bridge:
+  ports:
+    - "{{ vni101.name }}"
+    - "{{ vni102.name }}"
+    - "{{ vniRED.name }}"
+    - "{{ vniBLUE.name }}"
+    - "bond1"
   vids:
     - 101
     - 102
-    - 4001
-    - 4002
 msdp:
   mesh:
     - border01
     - border02
-  source: "{{ bgp.router_id }}"
+  source: "{{ vxlan_local_loopback | ipaddr('address') }}"
 evpn_mh:
-  rp: True
+  rp: true
   sysmac: "{{ evpn_mh_sysmac_prefix }}:{{ sysmac }}"
 vlans:
   - "{{ vlan101 }}"
   - "{{ vlan102 }}"
   - "{{ vlan4001 }}"
   - "{{ vlan4002 }}"
-vrf:
+vrfs:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED_border }}"
   - "{{ vrf_BLUE_border }}"
@@ -62,28 +61,27 @@ bgp:
   asn: "{{ bgp_asn_prefix }}{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   peergroups:
-    - { name: underlay, remote_as: external }
+    - {name: underlay, remote_as: external}
   neighbors:
-    - { interface: rp_link, unnumbered: yes, peergroup: underlay }
-    - { interface: swp51, unnumbered: yes, peergroup: underlay }
-    - { interface: swp52, unnumbered: yes, peergroup: underlay }
-    - { interface: swp53, unnumbered: yes, peergroup: underlay }
-    - { interface: swp54, unnumbered: yes, peergroup: underlay }
+    - {interface: swp51, unnumbered: true, peergroup: underlay}
+    - {interface: swp52, unnumbered: true, peergroup: underlay}
+    - {interface: swp53, unnumbered: true, peergroup: underlay}
+    - {interface: swp54, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
-        - { type: connected }
+        - {type: connected}
     - name: l2vpn_evpn
       neighbors:
-        - { interface: underlay, activate: yes }
-      advertise_all_vni: yes
+        - {interface: underlay, activate: true}
+      advertise_all_vni: true
   vrfs:
     - name: RED
       router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
       address_family:
         - name: ipv4_unicast
           redistribute:
-            - { type: static }
+            - {type: static}
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"
@@ -92,7 +90,7 @@ bgp:
       address_family:
         - name: ipv4_unicast
           redistribute:
-            - { type: static }
+            - {type: static}
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"

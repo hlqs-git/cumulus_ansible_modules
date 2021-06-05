@@ -3,10 +3,10 @@
   service:
     name: ntp
     state: stopped
-    enabled: False
+    enabled: false
 
 - name: restart ntp in mgmt vrf
   service:
     name: ntp@mgmt
     state: restarted
-    enabled: True
+    enabled: true

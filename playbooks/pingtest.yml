@@ -1,8 +1,8 @@
 ---
 - name: ping
   hosts: server
-  become: yes
-  gather_facts: no
+  become: true
+  gather_facts: false
   tasks:
     - name: create list of ips to ping
       set_fact:
@@ -24,9 +24,9 @@
       retries: 3
       until: result is success
 
-    #- name: debugging
-    #  debug:
-    #    msg: "{{ item.item.value.bond.ip | to_nice_json }}"
-    #  loop: "{{ result.results }}"
-    #  loop_control:
-    #    label: "failed to ping {{ item.item.value.bond.ip | to_nice_json }}"
+# - name: debugging
+#   debug:
+#     msg: "{{ item.item.value.bond.ip | to_nice_json }}"
+#   loop: "{{ result.results }}"
+#   loop_control:
+#     label: "failed to ping {{ item.item.value.bond.ip | to_nice_json }}"

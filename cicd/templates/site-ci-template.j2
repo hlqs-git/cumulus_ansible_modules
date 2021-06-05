@@ -17,15 +17,17 @@ stages:
 duplicate snapshot:
   stage: build
   before_script:
-    - pip3 install jinja2
-    - pip3 install requests
-    - pip3 install git+https://gitlab.com/cumulus-consulting/air/cumulus_air_sdk.git
+    - python3 -m pip install jinja2
+    - python3 -m pip install requests
+    - python3 -m pip install git+https://gitlab.com/cumulus-consulting/air/cumulus_air_sdk.git
   script:
     - python3 cicd/scripts/duplicate_snapshot.py {{ site }} {{ parent_pipeline_id }}
     - python3 cicd/scripts/push_runner_commands.py {{ site }} {{ parent_pipeline_id }}
   artifacts:
     expire_in: 1 week
     untracked: true
+  when: delayed
+  start_in: {{ range(10, 60) | random }} seconds
 
 # this job might show 'stuck' until the sim comes up and the air-agent executes the commands to register the runner.
 provision:
@@ -46,7 +48,7 @@ test from oob-mgmt:
   stage: test
   retry: 2
   before_script:
-    - SCRIPT="cicd/tests/{{ site }}/oob-server-tests-{{ site }}.sh"
+    - SCRIPT="cicd/tests/{{ site }}/oob-server-tests.sh"
     - if [ -f "$SCRIPT" ]; then echo "SS script good"; else SCRIPT="cicd/tests/default/oob-server-tests.sh"; fi 
   script:
     - bash $SCRIPT   
@@ -58,7 +60,7 @@ test from netq-ts:
   stage: test    
   retry: 2
   before_script:
-    - SCRIPT="cicd/tests/{{ site }}/netq-ts-tests-{{ site }}.sh"
+    - SCRIPT="cicd/tests/{{ site }}/netq-ts-tests.sh"
     - if [ -f "$SCRIPT" ]; then echo "SS script good"; else SCRIPT="cicd/tests/default/netq-ts-tests.sh"; fi
   script:
     - sleep 30
@@ -89,9 +91,9 @@ oob-mgmt runner delete:
 cleanup and report:
   stage: cleanup
   before_script:
-    - pip3 install requests
-    - pip3 install python-gitlab
-    - pip3 install git+https://gitlab.com/cumulus-consulting/air/cumulus_air_sdk.git
+    - python3 -m pip install requests
+    - python3 -m pip install python-gitlab
+    - python3 -m pip install git+https://gitlab.com/cumulus-consulting/air/cumulus_air_sdk.git
   script:
     - python3 cicd/scripts/cleanup-runners.py {{ site }}
     - python3 cicd/scripts/cleanup_test_sim.py

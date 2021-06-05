@@ -2,8 +2,8 @@
   apt:
     name: tacacs+
     state: present
-    update_cache: yes
-    force_apt_get: True
+    update_cache: true
+    force_apt_get: true
 
 - name: apply configuration
   template:

@@ -1,10 +1,10 @@
 ---
 - hosts: spine leaf border fw
-  become: yes
+  become: true
   roles:
     - role: netq_switch
 
 - hosts: server localhost
-  become: yes
+  become: true
   roles:
     - role: netq_servers

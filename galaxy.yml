@@ -4,10 +4,10 @@ version: "1.0.0"
 readme: "README.md"
 license: "Apache-2.0"
 authors:
-    - "Cumulus Networks"
+  - "Cumulus Networks"
 tags:
-    - network
-    - evpn
-    - vxlan
-    - networking
+  - network
+  - evpn
+  - vxlan
+  - networking
 repository: "https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules"

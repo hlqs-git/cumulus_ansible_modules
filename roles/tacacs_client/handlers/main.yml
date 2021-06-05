@@ -2,16 +2,16 @@
   service:
     name: auditd
     state: restarted
-    enabled: yes
+    enabled: true
 
 - name: restart nclu
   service:
     name: netd
     state: restarted
-    enabled: yes
+    enabled: true
 
 - name: restart syslog
   service:
     name: rsyslog
     state: restarted
-    enabled: yes
+    enabled: true

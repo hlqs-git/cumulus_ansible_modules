@@ -26,9 +26,8 @@ iface BLUE
 
 auto bridge
 iface bridge
-    bridge-ports bond1
-    bridge-ports vni101 vni102 vniRED vniBLUE 
-    bridge-vids 101 102 4001 4002  
+    bridge-ports vni101 vni102 vniRED vniBLUE bond1 
+    bridge-vids 101 102  
     bridge-vlan-aware yes
 
 auto vni101
@@ -39,7 +38,7 @@ iface vni101
     mstpctl-bpduguard yes
     bridge-learning off
     bridge-arp-nd-suppress on
-    vxlan-mcastgrp 224.0.0.101
+    vxlan-mcastgrp 239.1.1.101
 
 auto vni102
 iface vni102
@@ -49,7 +48,7 @@ iface vni102
     mstpctl-bpduguard yes
     bridge-learning off
     bridge-arp-nd-suppress on
-    vxlan-mcastgrp 224.0.0.102
+    vxlan-mcastgrp 239.1.1.102
 
 auto vniRED
 iface vniRED
@@ -114,17 +113,6 @@ iface swp53
 auto swp54
 iface swp54
     alias to spine
-
-auto swp49
-iface swp49
-    alias bond member of rp_link
-auto swp50
-iface swp50
-    alias bond member of rp_link
-auto rp_link
-iface rp_link
-    bond-slaves swp49 swp50 
-    mtu 9216
 
 auto swp3
 iface swp3

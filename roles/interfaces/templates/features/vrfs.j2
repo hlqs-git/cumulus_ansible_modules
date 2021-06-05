@@ -2,9 +2,9 @@
 ###############
 # VRFs
 ###############
-{{ vrf | default() | to_nice_yaml | comment(prefix='# vrf:', postfix='') -}}
+{{ vrfs | default() | to_nice_yaml | comment(prefix='# vrf:', postfix='') -}}
 {% endif %}
-{% for vrf in vrf if vrf.name != "default" %}
+{% for vrf in vrfs if vrf.name != "default" %}
 auto {{ vrf.name }}
 iface {{ vrf.name }}
   vrf-table auto

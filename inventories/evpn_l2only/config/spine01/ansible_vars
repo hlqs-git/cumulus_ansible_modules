@@ -235,22 +235,24 @@ vlan20:
     id: 20
     name: vlan20
 vni10:
+    bridge:
+        access: 10
     name: vni10
-    vlan_id: 10
     vxlan_id: 10
 vni20:
+    bridge:
+        access: 20
     name: vni20
-    vlan_id: 20
     vxlan_id: 20
-vrf:
--   extras:
+vrf_mgmt:
+    extras:
     - address 127.0.0.1/8
     - address ::1/128
     name: mgmt
     routes:
     - 0.0.0.0/0 192.168.200.1
-vrf_mgmt:
-    extras:
+vrfs:
+-   extras:
     - address 127.0.0.1/8
     - address ::1/128
     name: mgmt

@@ -2,6 +2,8 @@ eth0:
   ips:
     - "192.168.200.61/24"
 bridge:
+  ports:
+    - "borderBond"
   vids:
     - 101
     - 102
@@ -22,6 +24,6 @@ bonds:
     options:
       pim: True
       mtu: 9000
-vrf:
+vrfs:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_default_FW }}"

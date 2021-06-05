@@ -14,15 +14,15 @@
   apt_repository:
     repo: deb https://apps3.cumulusnetworks.com/repos/deb CumulusLinux-{{ ansible_distribution_major_version }} netq-{{ netq.version }}
     state: present
-    update_cache: no
+    update_cache: false
 
 - name: Install NetQ
   apt:
     name:
       - netq-apps
       - netq-agent
-    update_cache: yes
-    state: latest # noqa 403
+    update_cache: true
+    state: latest  # noqa 403
 
 - name: configure netq-agent
   command: netq config add agent server {{ netq.agent_server }} vrf mgmt

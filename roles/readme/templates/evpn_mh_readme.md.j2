@@ -16,7 +16,7 @@ Servers are configured for access vlan. The servers use a route for 10.0.0.0/8 p
 
 #### Server IPs
 ```
-{% for device in hostvars[inventory_hostname]['evpn_mh_server01']['devices']|default([]) %}
+{% for device in hostvars[inventory_hostname]['evpn_mh_server01']['devices']|sort()|default([]) %}
 {{ device }}
   vlan {{ hostvars[inventory_hostname]['evpn_mh_' + device]['devices'][device].bond.vlan }}
     {{ hostvars[inventory_hostname]['evpn_mh_' + device]['devices'][device].bond.ip }}

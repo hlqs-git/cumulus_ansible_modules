@@ -13,10 +13,11 @@
     mode: 0755
 
 - name: Enable pre login banner
-  replace:
+  lineinfile:
     path: /etc/ssh/sshd_config
-    regexp: "^#Banner /etc/issue.net"
-    replace: "Banner /etc/issue.net"
+    regexp: "^#Banner"
+    line: "Banner /etc/issue.net"
   notify: restart ssh
 
-- meta: flush_handlers
+- name: Force all notified handlers to run at this point, not waiting for normal sync points
+  meta: flush_handlers

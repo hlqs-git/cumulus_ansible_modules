@@ -94,12 +94,19 @@ bonds:
     ports:
     - swp3
 bridge:
+    ports:
+    - vni10
+    - vni20
+    - vni30
+    - vniRED
+    - vniBLUE
+    - bond1
+    - bond2
+    - bond3
     vids:
     - 10
     - 20
     - 30
-    - 4001
-    - 4002
 discovered_interpreter_python: /usr/bin/python
 dns:
     domain: cumulusnetworks.com
@@ -249,7 +256,7 @@ ntp:
 pim:
     ecmp: true
     keep_alive: 3600
-    rp_mcast_range: 224.0.0.0/4
+    rp_mcast_range: 239.1.1.0/24
     rpaddr: 10.10.100.100/32
     source: 10.10.10.3
 playbook_dir: /home/cumulus/cumulus_ansible_modules/playbooks
@@ -378,75 +385,88 @@ vlans:
     name: vlan4002
     vrf: BLUE
 vni10:
+    bridge:
+        access: 10
     extras:
-    - vxlan-mcastgrp 224.0.0.10
+    - vxlan-mcastgrp 239.1.1.10
     name: vni10
-    vlan_id: 10
+    type: l2
     vxlan_id: 10
 vni101:
+    bridge:
+        access: 101
     extras:
-    - vxlan-mcastgrp 224.0.0.101
+    - vxlan-mcastgrp 239.1.1.101
     name: vni101
-    vlan_id: 101
+    type: l2
     vxlan_id: 101
 vni102:
+    bridge:
+        access: 102
     extras:
-    - vxlan-mcastgrp 224.0.0.102
+    - vxlan-mcastgrp 239.1.1.102
     name: vni102
-    vlan_id: 102
+    type: l2
     vxlan_id: 102
 vni20:
+    bridge:
+        access: 20
     extras:
-    - vxlan-mcastgrp 224.0.0.20
+    - vxlan-mcastgrp 239.1.1.20
     name: vni20
-    vlan_id: 20
+    type: l2
     vxlan_id: 20
 vni30:
+    bridge:
+        access: 30
     extras:
-    - vxlan-mcastgrp 224.0.0.30
+    - vxlan-mcastgrp 239.1.1.30
     name: vni30
-    vlan_id: 30
+    type: l2
     vxlan_id: 30
 vniBLUE:
+    bridge:
+        access: 4002
     name: vniBLUE
-    vlan_id: 4002
+    type: l3
     vxlan_id: 4002
 vniRED:
+    bridge:
+        access: 4001
     name: vniRED
-    vlan_id: 4001
+    type: l3
     vxlan_id: 4001
 vnis:
--   extras:
-    - vxlan-mcastgrp 224.0.0.10
+-   bridge:
+        access: 10
+    extras:
+    - vxlan-mcastgrp 239.1.1.10
     name: vni10
-    vlan_id: 10
+    type: l2
     vxlan_id: 10
--   extras:
-    - vxlan-mcastgrp 224.0.0.20
+-   bridge:
+        access: 20
+    extras:
+    - vxlan-mcastgrp 239.1.1.20
     name: vni20
-    vlan_id: 20
+    type: l2
     vxlan_id: 20
--   extras:
-    - vxlan-mcastgrp 224.0.0.30
+-   bridge:
+        access: 30
+    extras:
+    - vxlan-mcastgrp 239.1.1.30
     name: vni30
-    vlan_id: 30
+    type: l2
     vxlan_id: 30
--   name: vniRED
-    vlan_id: 4001
+-   bridge:
+        access: 4001
+    name: vniRED
+    type: l3
     vxlan_id: 4001
--   name: vniBLUE
-    vlan_id: 4002
-    vxlan_id: 4002
-vrf:
--   extras:
-    - address 127.0.0.1/8
-    - address ::1/128
-    name: mgmt
-    routes:
-    - 0.0.0.0/0 192.168.200.1
--   name: RED
-    vxlan_id: 4001
--   name: BLUE
+-   bridge:
+        access: 4002
+    name: vniBLUE
+    type: l3
     vxlan_id: 4002
 vrf_BLUE:
     name: BLUE
@@ -478,5 +498,16 @@ vrf_mgmt:
     name: mgmt
     routes:
     - 0.0.0.0/0 192.168.200.1
+vrfs:
+-   extras:
+    - address 127.0.0.1/8
+    - address ::1/128
+    name: mgmt
+    routes:
+    - 0.0.0.0/0 192.168.200.1
+-   name: RED
+    vxlan_id: 4001
+-   name: BLUE
+    vxlan_id: 4002
 vxlan_local_loopback: 10.10.10.3/32
 ...

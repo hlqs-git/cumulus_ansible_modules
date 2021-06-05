@@ -2,7 +2,7 @@
   apt:
     name: tacplus-client
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Configure Authentication and Authorization
   template:
@@ -20,34 +20,34 @@
 - name: Setup NCLU to allow show for TACACS users
   lineinfile:
     path: /etc/netd.conf
-    regexp: '^groups_with_show'
-    line: 'groups_with_show = netshow, tacacs'
+    regexp: "^groups_with_show"
+    line: "groups_with_show = netshow, tacacs"
   notify: restart nclu
 
 - name: Change Syslog Permissions so All Users can see Syslog
   lineinfile:
     path: /etc/rsyslog.conf
-    regexp: '^FileCreateMode'
-    line: 'FileCreateMode 0644'
+    regexp: "^FileCreateMode"
+    line: "FileCreateMode 0644"
   notify: restart syslog
 
 - name: Change Permissions on Pre-existing log files
   file:
     path: /var/log
     mode: u=rwX,g=rX,o=rX
-    recurse: yes
+    recurse: true
 
 - name: Fix Permissions on /var/log/audit so it will be able to start
   file:
     path: /var/log/audit
     mode: 0755
-    recurse: yes
+    recurse: true
 
 - name: Change Logrotate Permissions on FRR and Nginx so All Users can see logs that have rolled
   lineinfile:
     path: "/etc/logrotate.d/{{ item }}"
-    regexp: '^create '
-    line: 'create 0644'
+    regexp: "^create "
+    line: "create 0644"
   loop:
     - "nginx"
     - "frr"

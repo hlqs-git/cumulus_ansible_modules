@@ -11,7 +11,7 @@ generate-pipelines:
   stage: generate pipelines
   image: python:3.6
   before_script:
-    - pip3 install jinja2
+    - python3 -m pip install jinja2
   script:
     - python3 ./cicd/scripts/generate-site-pipelines.py
   artifacts:

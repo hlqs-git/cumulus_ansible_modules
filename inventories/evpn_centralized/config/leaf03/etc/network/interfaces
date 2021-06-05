@@ -18,9 +18,7 @@ iface mgmt
 
 auto bridge
 iface bridge
-    bridge-ports peerlink
-    bridge-ports bond1 bond2
-    bridge-ports vni10 vni20 
+    bridge-ports vni10 vni20 peerlink bond1 bond2 
     bridge-vids 10 20  
     bridge-vlan-aware yes
 

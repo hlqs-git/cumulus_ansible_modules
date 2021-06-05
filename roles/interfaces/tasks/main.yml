@@ -3,13 +3,27 @@
   copy:
     content: |
       {
-       "address": {"defaults": { "mtu": "9216" },
-                   "iface_defaults": {"eth0": {"mtu": "1500"}}
-                  }
+        "address":
+        {
+          "defaults":
+          { "mtu": "9216" },
+          "iface_defaults":
+          {
+            "eth0":
+            { "mtu": "1500" }
+          }
+        }
       }
     dest: /etc/network/ifupdown2/policy.d/mtu.json
     mode: 0644
   notify: apply interface changes
+
+- name: toggle evpn multihoming knob in switchd
+  lineinfile:
+    path: "/etc/cumulus/switchd.conf"
+    regexp: "^#evpn.multihoming.enable"
+    line: "evpn.multihoming.enable=TRUE"
+  notify: restart switchd
 
 - name: Configure interfaces
   template:
@@ -19,4 +33,5 @@
     mode: 0644
   notify: apply interface changes
 
-- meta: flush_handlers
+- name: Force all notified handlers to run at this point, not waiting for normal sync points
+  meta: flush_handlers

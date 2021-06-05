@@ -9,22 +9,27 @@ eth0:
   ips:
     - "{{ eth0_ip }}"
 interfaces:
-  - { name: swp51, options: "{{ leaf_spine_interface }}" }
-  - { name: swp52, options: "{{ leaf_spine_interface }}" }
-  - { name: swp53, options: "{{ leaf_spine_interface }}" }
-  - { name: swp54, options: "{{ leaf_spine_interface }}" }
+  - {name: swp51, options: "{{ leaf_spine_interface }}"}
+  - {name: swp52, options: "{{ leaf_spine_interface }}"}
+  - {name: swp53, options: "{{ leaf_spine_interface }}"}
+  - {name: swp54, options: "{{ leaf_spine_interface }}"}
 bonds:
   - name: "bond1"
-    ports: [ "swp3" ]
+    ports: ["swp3"]
     clag_id: 1
     bridge:
-      vids: [ 101, 102 ]
+      vids: [101, 102]
     options:
       mtu: 9000
 vnis:
   - "{{ vni10 }}"
   - "{{ vni20 }}"
 bridge:
+  ports:
+    - "{{ vni10.name }}"
+    - "{{ vni20.name }}"
+    - "peerlink"
+    - "bond1"
   vids:
     - 10
     - 20
@@ -33,7 +38,7 @@ bridge:
 mlag:
   sysmac: "{{ mlag_sysmac_prefix }}:{{ sysmac }}"
   priority: "{{ mlag_priority }}"
-  peerlinks: [ swp49, swp50 ]
+  peerlinks: [swp49, swp50]
   backup: "{{ hostvars[ mlag_neighbor ].loopback.vxlan_local_tunnel_ip | ipaddr('address') }}"
   init_delay: 10
 vlans:
@@ -41,25 +46,25 @@ vlans:
   - "{{ vlan20_border }}"
   - "{{ vlan101 }}"
   - "{{ vlan102 }}"
-vrf:
+vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   peergroups:
-    - { name: underlay, remote_as: external }
+    - {name: underlay, remote_as: external}
   neighbors:
-    - { interface: peerlink.4094, unnumbered: yes, peergroup: underlay }
-    - { interface: swp51, unnumbered: yes, peergroup: underlay }
-    - { interface: swp52, unnumbered: yes, peergroup: underlay }
-    - { interface: swp53, unnumbered: yes, peergroup: underlay }
-    - { interface: swp54, unnumbered: yes, peergroup: underlay }
+    - {interface: peerlink.4094, unnumbered: true, peergroup: underlay}
+    - {interface: swp51, unnumbered: true, peergroup: underlay}
+    - {interface: swp52, unnumbered: true, peergroup: underlay}
+    - {interface: swp53, unnumbered: true, peergroup: underlay}
+    - {interface: swp54, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
-        - { type: connected }
+        - {type: connected}
     - name: l2vpn_evpn
       neighbors:
-        - { interface: underlay, activate: yes }
-      advertise_all_vni: yes
-      advertise_default_gw: yes
+        - {interface: underlay, activate: true}
+      advertise_all_vni: true
+      advertise_default_gw: true

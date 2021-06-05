@@ -1,7 +1,7 @@
 ---
 - name: dump user defined vars
   hosts: all
-  gather_facts: False
+  gather_facts: false
   tasks:
     - name: create dictionary of all vars without ansible_
       set_fact:
