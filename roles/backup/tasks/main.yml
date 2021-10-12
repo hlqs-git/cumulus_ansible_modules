@@ -1,7 +1,7 @@
 ---
 - name: Ensures local backup dir exists
   file:
-    path: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}'
+    path: '{{ backup.path|default( "../inventories/" + "{{ fabric_name }}" + "/config/" + "{{ inventory_hostname }}" ) }}'
     recurse: true
     state: directory
     mode: "0775"
@@ -13,7 +13,7 @@
 - name: Fetch config from remote devices and save to the config directory
   fetch:
     src: "{{ item }}"
-    dest: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}{{ item }}'
+    dest: '{{ backup.path|default( "../inventories/" + "{{ fabric_name }}" + "/config/" + inventory_hostname ) }}{{ item }}'
     fail_on_missing: false
     flat: true
   loop: '{{ backup.files|default( [ "/etc/network/interfaces", "/etc/frr/frr.conf", "/etc/frr/daemons" ] ) }}'
@@ -32,7 +32,7 @@
 - name: print user variables to the config directory
   copy:
     content: "{{ user_vars| to_nice_yaml( width=50, explicit_start=True, explicit_end=True) }}"
-    dest: "{{ backup.path|default( '../inventories/' + fabric_name + '/config/' + inventory_hostname ) + '/ansible_vars' }}"
+    dest: '{{ backup.path|default( "../inventories/" + "{{ fabric_name }}" + "/config/" +  "{{ inventory_hostname }}" ) + "/ansible_vars" }}'
     mode: "0775"
   delegate_to: localhost
   become: false
