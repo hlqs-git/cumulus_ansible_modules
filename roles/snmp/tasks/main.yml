@@ -1,4 +1,7 @@
 ---
+- name: Collect facts for template
+  ansible.builtin.setup:
+
 - name: Setup snmpd server
   template:
     src: snmpd.conf.j2
