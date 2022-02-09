@@ -4,7 +4,7 @@
   user: cumulus
   gather_facts: false
   roles:
-    - {role: repo, tags: ["repo"]}
+#    - {role: repo, tags: ["repo"]}
     - {role: ports, tags: ["ports"]}
     - {role: interfaces, tags: ["interfaces"]}
     - {role: frr, tags: ["frr"]}
