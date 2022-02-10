@@ -1,0 +1,43 @@
+---
+- hosts: spine leaf border fw
+  become: true
+  gather_facts: false
+  vars:
+    user_password: cumulus
+    user_password_new: CumulusLinux!
+  tasks:
+    - name: check reachability
+      ping:
+      register: reachability
+      ignore_unreachable: true
+    - name: deal with expired password
+      block:
+        - name: Install pexpect
+          pip:
+            name: pexpect
+          delegate_to: localhost
+        - name: Change password on initial login
+          expect:
+            command: ssh cumulus@{{ inventory_hostname }}
+            timeout: 20
+            responses:
+              continue connecting (yes/no)?: "yes"
+              s password: "{{ user_password }}"
+              Current password: "{{ user_password }}"
+              New password: "{{ user_password_new }}"
+              Retype new password:  "{{ user_password_new }}"
+          delegate_to: localhost
+        - name: create ssh dir for authorized keys
+          ansible.builtin.file:
+            path: /home/cumulus/.ssh
+            state: directory
+            mode: '0755'
+        - name: set authorized keys for ssh
+          get_url:
+            url: http://192.168.200.1/authorized_keys
+            dest: /home/cumulus/.ssh/authorized_keys
+        - name: set no sudo password
+          ansible.builtin.shell: echo "cumulus ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/10_cumulus
+      when: reachability.unreachable is defined
+- name: Running deploy.yml
+  include: deploy.yml
