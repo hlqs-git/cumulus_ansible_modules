@@ -1,8 +1,225 @@
 # NVIDIA NetQ Flow-Analysis
 
-This environment demostrated NetQ [Flow Analisys](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
+This environment demostrated NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
 
-best-practice configurations for deploying distributed inter-VLAN routing using EVPN symmetric model. In this demo, we use the [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches.
+<!-- AIR:page -->
+
+## Demo Topology Information 
+
+### Devices
+
+The topology consist of 8 switches running Cumulus Linux 5.1 and Ubuntu servers.
+
+| __Leaf__ | __Spine__ | __Server__ | 
+| -------- | --------- | ---------- |
+| leaf01   | spine01   | server01   |
+| leaf02   | spine02   | server02   |
+| leaf02   | spine03   | server03   |
+| leaf04   | spine04   | server04   |
+|          |           | server05   |
+|          |           | server06   |
+
+<!-- AIR:page -->
+
+### IPAM
+
+__Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
+| --------- | ------------- | ------- | -------- | ---------------|
+| server01  | uplink        | RED     | 10       | 10.1.10.101/24 |
+| server02  | uplink        | RED     | 20       | 10.1.20.102/24 |
+| server03  | uplink        | BLUE    | 30       | 10.1.30.103/24 |
+| server04  | uplink        | RED     | 10       | 10.1.10.104/24 |
+| server05  | uplink        | RED     | 20       | 10.1.20.105/24 |
+| server06  | uplink        | BLUE    | 30       | 10.1.30.106/24 |
+| leaf01    | vlan10        | RED     | 10       | 10.1.10.2/24   |
+|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.2/24   |
+|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
+|           | vlan30        | BLUE    | 30       | 10.1.30.2/24   |
+|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
+|           | lo            |         |          | 10.10.10.1/32  |
+| leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   |
+|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.3/24   |
+|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
+|           | vlan30        | BLUE    | 30       | 10.1.30.3/24   |
+|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
+|           | lo            |         |          | 10.10.10.2/32  |
+| leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   |
+|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.4/24   |
+|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
+|           | vlan30        | BLUE    | 30       | 10.1.30.4/24   |
+|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
+|           | lo            |         |          | 10.10.10.3/32  |
+| leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   |
+|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.5/24   |
+|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
+|           | vlan30        | BLUE    | 30       | 10.1.30.5/24   |
+|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
+|           | lo            |         |          | 10.10.10.4/32  |
+| spine01   | lo            |         |          | 10.10.10.101/32|
+| spine02   | lo            |         |          | 10.10.10.102/32|
+| spine03   | lo            |         |          | 10.10.10.103/32|
+| spine04   | lo            |         |          | 10.10.10.104/32|
+
+Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
+
+
+
+<!-- AIR:page -->
+
+### Physical Connectivity
+
+__Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
+----------- | -------------- | --------------- | ----------------- |
+| leaf01    | swp1           | eth1(uplink)    | server01          |
+|           | swp2           | eth1(uplink)    | server02          |
+|           | swp3           | eth1(uplink)    | server03          |
+|           | swp49          | swp49           | leaf02            |
+|           | swp50          | swp50           | leaf02            |
+|           | swp51          | swp1            | spine01           |
+|           | swp52          | swp1            | spine02           |
+|           | swp53          | swp1            | spine03           |
+|           | swp54          | swp1            | spine04           |
+| leaf02    | swp1           | eth2(uplink)    | server01          |
+|           | swp2           | eth2(uplink)    | server02          |
+|           | swp3           | eth2(uplink)    | server03          |
+|           | swp49          | swp49           | leaf01            |
+|           | swp50          | swp50           | leaf01            |
+|           | swp51          | swp2            | spine01           |
+|           | swp52          | swp2            | spine02           |
+|           | swp53          | swp2            | spine03           |
+|           | swp54          | swp2            | spine04           |
+| leaf03    | swp1           | eth1(uplink)    | server04          |
+|           | swp2           | eth1(uplink)    | server05          |
+|           | swp3           | eth1(uplink)    | server06          |
+|           | swp49          | swp49           | leaf04            |
+|           | swp50          | swp50           | leaf04            |
+|           | swp51          | swp3            | spine01           |
+|           | swp52          | swp3            | spine02           |
+|           | swp53          | swp3            | spine03           |
+|           | swp54          | swp3            | spine04           |
+| leaf04    | swp1           | eth2(uplink)    | server04          |
+|           | swp2           | eth2(uplink)    | server05          |
+|           | swp3           | eth2(uplink)    | server06          |
+|           | swp49          | swp49           | leaf03            |
+|           | swp50          | swp50           | leaf03            |
+|           | swp51          | swp4            | spine01           |
+|           | swp52          | swp4            | spine02           |
+|           | swp53          | swp4            | spine03           |
+|           | swp54          | swp4            | spine04           |
+
+<!-- AIR:page -->
+
+## Demo Environment Access
+
+All environment devices access are done via the jump server - `oob-mgmt-server`.
+
+Use the default access credentials to login the `oob-mgmt-server`:
+ - Username: ***ubuntu***
+ - Password: ***nvidia***
+
+***Note:*** *Once you first login, you must change the default password.*
+
+You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
+
+Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+
+Login to the servers and firewalls using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
+
+Default servers credentials are:  
+ - Username: ***ubuntu***
+ - Password: ***nvidia*** 
+
+```bash
+ubuntu@oob-mgmt-server:~$ ssh server01
+```
+Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication. 
+
+```bash
+ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
+```
+
+
+<!-- AIR:page -->
+
+## Traffic generation
+
+All servers were pre-installed with `iperf` traffic generator to create TCP and UDP flows between servers. In addition, bash scripts were put on each server for easier traffic generation.
+
+From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `tcp_to_server05.sh` script
+```bash
+
+```
+From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the pre-defined `udp_to_server04.sh` script
+```bash
+
+```
+From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the pre-defined `tcp_to_server06.sh` script
+```bash
+
+```
+
+**Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
+
+## NetQ
+
+Open NetQ and create flow analysis job to match the generated traffic.
+
+Set the following for `server01` to `server05` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.10.101*
+ - Destination IP: *10.1.20.105* 
+ - Source Port: *None*
+ - Destination Port: 11155
+ - Protocol: *TCP*
+ - VRF: *RED*
+
+***Monitor Settings:***
+ - Name: *srv1_srv5_tcp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *Yes*
+ - Sampling rate: *Low*
+
+Set the following for `server02` to `server04` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.20.102*
+ - Destination IP: *10.1.10.104* 
+ - Source Port: *None*
+ - Destination Port: 22244
+ - Protocol: *UDP*
+ - VRF: *RED*
+
+***Monitor Settings:***
+ - Name: *srv2_srv4_udp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *No*
+ - Sampling rate: *Low*
+
+ Set the following for `server03` to `server06` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.30.103*
+ - Destination IP: *10.1.30.106* 
+ - Source Port: *None*
+ - Destination Port: 33366
+ - Protocol: *TCP*
+ - VRF: *BLUE*
+
+***Monitor Settings:***
+ - Name: *srv3_srv6_tcp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *Yes*
+ - Sampling rate: *Low*
+
 
 
 
