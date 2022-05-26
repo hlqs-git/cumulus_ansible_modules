@@ -29,22 +29,16 @@ This demo includes the following features and services:
 
 ### Devices
 
-The topology consist of 10 switches running Cumulus Linux 5.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consist of 8 switches running Cumulus Linux 5.1 and Ubuntu servers.
 
-| __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
-| -------- | ---------- | --------- | ---------- | ------------ |
-| leaf01   | border01   | spine01   | server01   | fw1          |
-| leaf02   | border02   | spine02   | server02   | fw2          |
-| leaf02   |            | spine03   | server03   |              |
-| leaf04   |            | spine04   | server04   |              |
-|          |            |           | server05   |              |
-|          |            |           | server06   |              |
-|          |            |           | server07   |              |
-|          |            |           | server08   |              |
-
-***Note:*** *`server07`, `server08`, `fw1` and `fw2` are connected to the border leaves but have no configuration. They exist in the topology for your convenience in case you want to try other technologies and configurations related to this type of EVPN environment. E.g. custom fw apps to route between VRFs or services running on the servers.*
-
-
+| __Leaf__ | __Spine__ | __Server__ | 
+| -------- | --------- | ---------- |
+| leaf01   | spine01   | server01   |
+| leaf02   | spine02   | server02   |
+| leaf02   | spine03   | server03   |
+| leaf04   | spine04   | server04   |
+|          |           | server05   |
+|          |           | server06   |
 
 <!-- AIR:page -->
 
@@ -86,14 +80,12 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 |           | vlan30        | BLUE    | 30       | 10.1.30.5/24   |
 |           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
 |           | lo            |         |          | 10.10.10.4/32  |
-| border01  | lo            |         |          | 10.10.10.63/32 |
-| border02  | lo            |         |          | 10.10.10.64/32 |
 | spine01   | lo            |         |          | 10.10.10.101/32|
 | spine02   | lo            |         |          | 10.10.10.102/32|
 | spine03   | lo            |         |          | 10.10.10.103/32|
 | spine04   | lo            |         |          | 10.10.10.104/32|
 
-***Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.***
+Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
 
 
@@ -139,26 +131,6 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp52          | swp4            | spine02           |
 |           | swp53          | swp4            | spine03           |
 |           | swp54          | swp4            | spine04           |
-| border01  | swp1           | eth1            | server07          |
-|           | swp2           | eth1            | server08          |
-|           | swp3           | eth1            | fw1               |
-|           | swp4           | eth1            | fw2               |
-|           | swp49          | swp49           | border02          |
-|           | swp50          | swp50           | border02          |
-|           | swp51          | swp5            | spine01           |
-|           | swp52          | swp5            | spine02           |
-|           | swp53          | swp5            | spine03           |
-|           | swp54          | swp5            | spine04           |
-| border02  | swp1           | eth2            | server07          |
-|           | swp2           | eth2            | server08          |
-|           | swp3           | eth2            | fw1               |
-|           | swp4           | eth2            | fw2               |
-|           | swp49          | swp49           | border01          |
-|           | swp50          | swp50           | border01          |
-|           | swp51          | swp6            | spine01           |
-|           | swp52          | swp6            | spine02           |
-|           | swp53          | swp6            | spine03           |
-|           | swp54          | swp6            | spine04           |
 
 <!-- AIR:page -->
 
@@ -195,11 +167,87 @@ ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 
 <!-- AIR:page -->
 
+## Traffic generation
+
+All servers were pre-installed with `iperf` traffic generator to create TCP and UDP flows between servers. In addition, bash scripts were put on each server for easier traffic generation.
+
+From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `tcp_to_server05.sh` script
+```bash
+
+```
+From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the pre-defined `udp_to_server04.sh` script
+```bash
+
+```
+From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the pre-defined `tcp_to_server06.sh` script
+```bash
+
+```
+
+**Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
+
+## NetQ
+
+Open NetQ and create flow analysis job to match the generated traffic.
+
+Set the following for `server01` to `server05` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.10.101*
+ - Destination IP: *10.1.20.105* 
+ - Source Port: *None*
+ - Destination Port: 11155
+ - Protocol: *TCP*
+ - VRF: *RED*
+
+***Monitor Settings:***
+ - Name: *srv1_srv5_tcp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *Yes*
+ - Sampling rate: *Low*
+
+Set the following for `server02` to `server04` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.20.102*
+ - Destination IP: *10.1.10.104* 
+ - Source Port: *None*
+ - Destination Port: 22244
+ - Protocol: *UDP*
+ - VRF: *RED*
+
+***Monitor Settings:***
+ - Name: *srv2_srv4_udp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *No*
+ - Sampling rate: *Low*
+
+ Set the following for `server03` to `server06` traffic:
+
+***Aaplication Parameters:***
+ - Source IP: *10.1.30.103*
+ - Destination IP: *10.1.30.106* 
+ - Source Port: *None*
+ - Destination Port: 33366
+ - Protocol: *TCP*
+ - VRF: *BLUE*
+
+***Monitor Settings:***
+ - Name: *srv3_srv6_tcp*
+ - Lifetime in minutes: *10*
+ - When: *Run now*
+ - Bi-directional sampling: *Yes*
+ - Sampling rate: *Low*
+
+
+
+
+
 ## Connectivity and Configuration Validation 
 
 ### Server to Server Connectivity
-
-As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used (you can use the fw for that). Thus, servers connectivity works only within the same VRF.
 
 Log into `server01`:
 ```bash

@@ -6,18 +6,6 @@ ansible_ssh_pass=CumulusLinux!
 ansible_user=ubuntu
 ansible_ssh_pass=nvidia
 
-[fw:vars]
-ansible_user=ubuntu
-ansible_ssh_pass=nvidia
-
-[border]
-border01
-border02
-
-[fw]
-fw1
-fw2
-
 [leaf]
 leaf01
 leaf02
@@ -37,15 +25,10 @@ server03
 server04
 server05
 server06
-server07
-server08
-
 
 [pod1:children]
-fw
 leaf
 spine
-border
 server
 
 [netq]

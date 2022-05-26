@@ -1,4 +1,4 @@
-# NVIDIA Cumulus Linux EVPN Demo using NVUE
+# NVIDIA NetQ Flow-Analysis
 
 This branch contains Ansible automation to configure different EVPN demo scenarios using NVUE on Cumulus Linux 5.0 and above.
 
