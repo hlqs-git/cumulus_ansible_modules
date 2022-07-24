@@ -25,6 +25,11 @@ server03
 server04
 server05
 server06
+<<<<<<< HEAD
+=======
+server07
+server08
+>>>>>>> evpn_demo_nvue
 
 [pod1:children]
 leaf

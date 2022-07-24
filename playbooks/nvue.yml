@@ -3,10 +3,9 @@
   become: true
   gather_facts: false
   roles:
-    - {role: nvue, tags: ["nvue"]}
-    - {role: snmp, tags: ["snmp"]}
-    - {role: ssh, tags: ["ssh"]}
     - {role: tacacs_client, tags: ["tacacs_client"]}
+    - {role: nvue, tags: ["nvue"]}
+    - {role: ssh, tags: ["ssh"]}
     - {role: backup, tags: ["backup"]}
   vars:
     ansible_python_interpreter: /usr/bin/python3
@@ -25,3 +24,4 @@
   gather_facts: false
   roles:
     - {role: tacacs_server, tags: ["tacacs_server"]}
+    - {role: snmp, tags: ["snmp"]}

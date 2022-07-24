@@ -1,5 +1,5 @@
 ---
-- name: Set MOTD
+- name: Set MOTD on hosts
   copy:
     content: "{{ ssh.motd }}"
     dest: /etc/motd

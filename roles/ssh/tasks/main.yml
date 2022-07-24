@@ -1,7 +1,7 @@
 ---
 - name: Configure a Session Timeout for Inactive Logins
   copy:
-    content: 'TMOUT={{ ssh.timeout if ssh.timeout is defined else "300" }}'
+    content: 'TMOUT={{ ssh.timeout if ssh.timeout is defined else "900" }}'
     dest: /etc/profile.d/session_timeout.sh
     mode: 0644
 

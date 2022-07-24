@@ -13,7 +13,7 @@
 {% if vlans is defined %}
 {%   include './features/vlans.j2' %}
 {% endif %}
-{% if vnis is defined %}
+{% if vnis is defined or vnis_vrr is defined %}
 {%   include './features/nve.j2' %}
 {% endif %}
 {% if bgp is defined %}
@@ -29,7 +29,7 @@
 {% if mlag is defined %}
 {%   include './features/peerlink.j2' %}
 {% endif %}
-{% if vnis is defined %}
+{% if vnis_vrr is defined %}
 {%   include './features/svi.j2' %}
 {% endif %}
 {%   include './features/services.j2' %}

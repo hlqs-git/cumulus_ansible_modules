@@ -1,6 +1,6 @@
 # NVIDIA NetQ Flow-Analysis
 
-This branch contains Ansible automation to configure different EVPN demo scenarios using NVUE on Cumulus Linux 5.0 and above.
+This branch contains Ansible automation to configure different EVPN demo scenarios using [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) on Cumulus Linux 5.0 and above.
 
 [![Pipeline](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/badges/master/pipeline.svg)](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/pipelines?scope=branches)
 [![License](https://img.shields.io/badge/License-Apache%202.0-83389B.svg)](https://opensource.org/licenses/Apache-2.0)
@@ -23,7 +23,6 @@ This EVPN demo repository uses the following configuration modules to configure 
 - [NVIDIA Cumulus Linux Roles](#NVIDIA-cumulus-linux-roles)
   * [Roles](#roles)
     + [nvue](roles/nvue/README.md)
-    + [snmp](roles/snmp/README.md)
     + [ssh](roles/ssh/README.md)
     + [tacacs_client](roles/tacacs_client/README.md)
     + [backup](roles/backup/README.md)
@@ -44,14 +43,16 @@ This EVPN demo repository uses the following configuration modules to configure 
 ## How to Use
 
 Included in this repository are 4 different demos each with their own inventories:
-* [EVPN Centralized](inventories/evpn_centralized) - [work in progress]
-* [EVPN L2Only](inventories/evpn_l2only) - [work in progress]
+* [EVPN Centralized](inventories/evpn_centralized)
+* [EVPN L2Only](inventories/evpn_l2only)
 * [EVPN Symmetric](inventories/evpn_symmetric)
-* [EVPN Multihoming](inventories/evpn_mh) - [work in progress]
+* [EVPN Multihoming](inventories/evpn_mh)
 
 Run the `nvue.yaml` playbook with the `ansible-playbook` command and specify the desired inventory `hosts` file using the `-i` flag:
 ```bash
+ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules.git
 ubuntu@server:~$ cd cumulus_ansible_modules-nvue/
+ubuntu@server:~/cumulus_ansible_modules$ git checkout evpn_demo_nvue
 ubuntu@server:~/cumulus_ansible_modules-nvue$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts 
 ```
 

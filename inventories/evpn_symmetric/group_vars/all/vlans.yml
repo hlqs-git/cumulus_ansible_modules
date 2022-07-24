@@ -11,8 +11,8 @@ vlan10:
   vrf: RED
   address:
     - "{{ vlan10_subnet|nthhost( id+1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
-  address_virtual:
-    - "{{ mac_prefix }}:10 {{ vlan10_subnet|nthhost( 1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
+#  address_virtual:
+#    - "{{ mac_prefix }}:10 {{ vlan10_subnet|nthhost( 1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
   address_virtual_nvue:
     - ip: "{{ vlan10_subnet|nthhost( 1 ) }}/{{ vlan10_subnet|ipaddr( 'prefix' ) }}"
       mac: "{{ mac_prefix }}:10"
@@ -22,8 +22,8 @@ vlan20:
   vrf: RED
   address:
     - "{{ vlan20_subnet|nthhost( id+1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
-  address_virtual:
-    - "{{ mac_prefix }}:20 {{ vlan20_subnet|nthhost( 1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
+#  address_virtual:
+#    - "{{ mac_prefix }}:20 {{ vlan20_subnet|nthhost( 1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
   address_virtual_nvue:
     - ip: "{{ vlan20_subnet|nthhost( 1 ) }}/{{ vlan20_subnet|ipaddr( 'prefix' ) }}"
       mac: "{{ mac_prefix }}:20"
@@ -33,8 +33,8 @@ vlan30:
   vrf: BLUE
   address:
     - "{{ vlan30_subnet|nthhost( id+1 ) }}/{{ vlan30_subnet|ipaddr( 'prefix' ) }}"
-  address_virtual:
-    - "{{ mac_prefix }}:30 {{ vlan30_subnet|nthhost( 1 ) }}/{{ vlan30_subnet|ipaddr( 'prefix' ) }}"
+#  address_virtual:
+#    - "{{ mac_prefix }}:30 {{ vlan30_subnet|nthhost( 1 ) }}/{{ vlan30_subnet|ipaddr( 'prefix' ) }}"
   address_virtual_nvue:
     - ip: "{{ vlan30_subnet|nthhost( 1 ) }}/{{ vlan30_subnet|ipaddr( 'prefix' ) }}"
       mac: "{{ mac_prefix }}:30"

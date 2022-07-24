@@ -1,8 +1,6 @@
 ---
 vrf_mgmt:
   name: mgmt
-  routes:
-    - 0.0.0.0/0 192.168.200.1
   routes_nvue:
   - prefix: 0.0.0.0/0
     via: 192.168.200.1

@@ -1,7 +1,7 @@
 ---
-- name: restart snmpd in mgmt vrf
+- name: restart snmp
   service:
-    name: snmpd
+    name: snmp
     state: restarted
     enabled: true
   changed_when: false

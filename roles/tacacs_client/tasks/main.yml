@@ -2,13 +2,14 @@
   apt:
     name: tacplus-client
     state: present
-    update_cache: true
+#    update_cache: true
 
-- name: Configure Authentication and Authorization
-  template:
-    src: tacplus_servers.j2
-    dest: /etc/tacplus_servers
-    mode: 0600
+# NVUE configuration snippet used for tacplus_servers file creation
+#- name: Configure Authentication and Authorization
+#  template:
+#    src: tacplus_servers.j2
+#    dest: /etc/tacplus_servers
+#    mode: 0600
 
 - name: Configure Accounting
   template:

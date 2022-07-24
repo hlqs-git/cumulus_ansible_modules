@@ -1,7 +1,7 @@
 
 # SSH Role
 
-Configures SSH session timeout for inactive logins.
+Configures SSH session timeout for inactive logins to 15 minutes.
 
 Variable | Choices/Defaults | Type
 --- | --- | ---
