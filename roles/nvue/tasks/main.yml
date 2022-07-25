@@ -20,14 +20,6 @@
 - name: apply snmp snippet
   ansible.builtin.shell: nv config patch ./snmp.yaml
 
-- name: create tacacs_client snippet
-  template:
-    src: "tacplus.j2"
-    dest: ./tacacs.yaml
-    owner: nvue
-    group: nvue
-    mode: 0644    
-
 - name: nvue config apply
   ansible.builtin.shell: nv config apply -y
 

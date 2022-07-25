@@ -2,12 +2,11 @@
       domain: 
         br_default:
           type: vlan-aware
+          vlan:
 {% for vlan in vlans -%}
 {%- if not "hwaddress" in vlan %}
-          vlan:
             '{{ vlan.id }}':
               vni:
                 '{{ vlan.id }}': {}
 {% endif %}
 {% endfor %}
-{% endif %}
