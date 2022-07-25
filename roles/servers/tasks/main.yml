@@ -116,7 +116,7 @@
     - inventory_hostname in groups["server"]
     
 - name: Start traffic on servers
-  ansible.builtin.command: ./traffic.sh
+  command: ./traffic.sh
   when: 
     - inventory_hostname == 'server01'
     - inventory_hostname == 'server02'
