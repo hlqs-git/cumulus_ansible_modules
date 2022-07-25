@@ -117,7 +117,4 @@
     
 - name: Start traffic on servers
   command: ./traffic.sh
-  when: 
-    - inventory_hostname == 'server01'
-    - inventory_hostname == 'server02'
-    - inventory_hostname == 'server03'
+  when: (inventory_hostname == 'server01') or (inventory_hostname == 'server02') or (inventory_hostname == 'server03')
