@@ -7,6 +7,7 @@ Configures Ubuntu servers with the following settings:
    - IP address 
    - Default-gateway 
  - iperf for traffic generation between servers (if needed for NetQ testing etc.)
+ - Scapy for traffic simulation
 
 ## Example 
 
