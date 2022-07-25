@@ -6,3 +6,9 @@
 - name: restart netq-agent
   become: true
   command: netq config restart agent
+
+- name: restart sshd
+  become: true
+  service:
+    name: sshd
+    state: restarted
