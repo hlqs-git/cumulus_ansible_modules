@@ -1,8 +1,0 @@
----
-id: 1
-eth0_id: 6
-sysmac: AA
-es_df_pref: 50000
-netq_agent_conf:
-  latency: 600
-  buffer_occ: 7
