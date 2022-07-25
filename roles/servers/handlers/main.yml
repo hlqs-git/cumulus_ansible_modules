@@ -17,6 +17,6 @@
 
 - name: start iperf-server service
   service: 
-    name: iperf-server.service
+    name: iperf-server
     state: restarted
     enabled: true

@@ -104,4 +104,5 @@
     - inventory_hostname in groups["server"]
     
 - name: Start traffic on servers
-  ansible.builtin.shell: ./traffic.sh
+  become: true
+  ansible.builtin.shell: ./home/ubuntu/traffic.sh
