@@ -1,15 +1,4 @@
 ---
-backup:
-  path: "../inventories/{{ fabric_name }}/config/{{ inventory_hostname }}" 
-backup_switch:
-  files:
-    - "/etc/nvue.d/startup.yaml" #single startup-config file
-#    - "/etc/network/interfaces"
-#    - "/etc/frr/frr.conf"
-#    - "/etc/frr/daemons"
-backup_host:
-  files:
-    - "/etc/network/interfaces"
 dns:
   domain: cumulusnetworks.com
   search_domain:
@@ -39,25 +28,6 @@ ssh:
     #########################################################
     #      You are successfully logged in to: {{ inventory_hostname }}      #
     #########################################################
-tacacs:
-  vrf: mgmt
-  secret: tacacskey
-  server_ips:
-    - 192.168.200.1
-  users:
-    - name: basicuser
-      password: password
-      group: basics
-    - name: adminuser
-      password: password
-      group: admins
-  groups:
-    # admin group can do anything on network gear
-    - name: admins
-      priv_level: 15
-    # basic group can run show commands and diagnostics but not change system configuration
-    - name: basics
-      priv_level: 1
 netq:
   version: latest
   agent_server: 192.168.200.250
