@@ -17,6 +17,7 @@
     src: server01/traffic.sh
     dest: /home/ubuntu
     owner: ubuntu
+    group: ubuntu
     mode: 0755
   when: 
     - inventory_hostname == 'server01'
@@ -26,6 +27,7 @@
     src: server02/traffic.sh
     dest: /home/ubuntu
     owner: ubuntu
+    group: ubuntu
     mode: 0755
   when: 
     - inventory_hostname == 'server02'
@@ -35,6 +37,7 @@
     src: server03/traffic.sh
     dest: /home/ubuntu
     owner: ubuntu
+    group: ubuntu
     mode: 0755
   when: 
     - inventory_hostname == 'server03'
@@ -43,6 +46,7 @@
   copy: 
     src: server04/udp_server_port_22244.sh
     dest: /home/ubuntu
+    group: ubuntu
     owner: ubuntu
     mode: 0755
   when: 
@@ -61,6 +65,7 @@
   copy: 
     src: server05/tcp_server_port_11155.sh
     dest: /home/ubuntu
+    group: ubuntu
     owner: ubuntu
     mode: 0755
   when: 
@@ -80,6 +85,7 @@
     src: server06/tcp_server_port_33366.sh
     dest: /home/ubuntu
     owner: ubuntu
+    group: ubuntu
     mode: 0755
   when: 
     - inventory_hostname == 'server06'
