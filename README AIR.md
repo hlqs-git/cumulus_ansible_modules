@@ -79,13 +79,14 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 
 In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology. You can hover iver the various elements to view data about them.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/flow_air/inventories/evpn_symmetric/images/launch_netq.png)
 
 <!-- AIR:page -->
 
 ## Demo Environment Access
 
 The topology and NetQ are preconfigured with all needed parameters to use this demo. All you need is to access NetQ in AIR by pressing `Launch NetQ` button in AIR side menu.
+
+![](images/launch_netq.png)
 
 In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
 
