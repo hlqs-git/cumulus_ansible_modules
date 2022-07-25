@@ -14,7 +14,7 @@
 
 - name: Copy iperf script to server01
   copy: 
-    src: /server01/traffic.sh
+    src: server01/traffic.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -22,7 +22,7 @@
 
 - name: Copy iperf script to server02
   copy: 
-    src: /server02/traffic.sh
+    src: server02/traffic.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -30,7 +30,7 @@
 
 - name: Copy iperf script to server03
   copy: 
-    src: /server03/traffic.sh
+    src: server03/traffic.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -38,7 +38,7 @@
 
 - name: Copy iperf-server to server04
   copy: 
-    src: /server04/udp_server_port_22244.sh
+    src: server04/udp_server_port_22244.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -46,7 +46,7 @@
   
 - name: Copy iperf-server service to server04
   copy: 
-    src: /server04/iperf-server.service
+    src: server04/iperf-server.service
     dest: /etc/systemd/system/
     mode: 0644
   when: 
@@ -55,7 +55,7 @@
 
 - name: Copy iperf-server to server05
   copy: 
-    src: /server05/tcp_server_port_11155.sh
+    src: server05/tcp_server_port_11155.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -63,7 +63,7 @@
   
 - name: Copy iperf-server service to server05
   copy: 
-    src: /server04/iperf-server.service
+    src: server04/iperf-server.service
     dest: /etc/systemd/system/
     mode: 0644
   when: 
@@ -72,7 +72,7 @@
 
 - name: Copy iperf-server to server06
   copy: 
-    src: /server06/tcp_server_port_33366.sh
+    src: server06/tcp_server_port_33366.sh
     dest: /home/ubuntu
     mode: 0001
   when: 
@@ -80,7 +80,7 @@
   
 - name: Copy iperf-server service to server06
   copy: 
-    src: /server06/iperf-server.service
+    src: server06/iperf-server.service
     dest: /etc/systemd/system/
     mode: 0644
   when: 
