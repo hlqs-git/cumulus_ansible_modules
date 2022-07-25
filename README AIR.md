@@ -77,8 +77,13 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 
 ### Physical Connectivity
 
-In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology. You can hover iver the various elements to view data about them.
+In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology.
 
+![](images/topo.png)
+
+![](images/topo_view.png)
+
+ You can hover over the various elements to view data about them.
 
 <!-- AIR:page -->
 
@@ -124,30 +129,61 @@ ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 
 <!-- AIR:page -->
 
-## Traffic generation
+## Traffic Flows
 
-All servers were pre-installed with `scapy` traffic generator to create TCP and UDP flows between servers. In addition, bash scripts were put on each server for easier traffic generation.
+All servers were pre-installed with `iperf` traffic generator to create TCP and UDP flows between servers. 
 
-From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `tcp_to_server05.sh` script
+From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `traffic.sh` script
 ```bash
 
 ```
-From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the pre-defined `udp_to_server04.sh` script
+From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the pre-defined `traffic.sh` script
 ```bash
 
 ```
-From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the pre-defined `tcp_to_server06.sh` script
+From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the pre-defined `traffic.sh` script
 ```bash
 
 ```
+
+In addition, if you want to generate traffic flows of your own and create FA jobs for them, `scapy` traffic generator is installed on all servers.  
+
 
 **Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
 
-## NetQ
+## NetQ Flow Analysis
 
-Open NetQ and create flow analysis job to match the generated traffic.
+To create a new FA job, Press on the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
-Set the following for `server01` to `server05` traffic:
+![](images/fa.png)
+
+Below you can find application and monitoring parameters to create FA job that matches the simulated traffic in this demo (you don't have to use all of them).
+
+**Note:** NetQ can run only **one** FA job at a time. So if you have a running job, stop or wait for it to finish before creating a new one.
+
+e.g.
+
+![](images/app_params.png)
+
+![](images/monitor_set.png)
+
+**Note:** If you didn't set switch access credentials prior running FA job, you will be asked to set them after you configure the first one.
+
+![](images/sw_access_creds.png)
+
+Use the default switches credentials:  
+ - Username: ***cumulus***
+ - Password: ***CumulusLinux!*** 
+
+Check out [Manage Switch Credentials](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Manage-Configuration/Provision-Network-and-Devices/Switch-Lifecycle-Management/Credential-Management/) documentation for more information.
+
+Once you press `FINISH`, the FA job card will appear on the workbench
+
+![](images/fa_card.png)
+
+#### FA Jobs Parameters
+
+`server01` to `server05` TCP traffic:
 
 ***Aaplication Parameters:***
  - Source IP: *10.1.10.101*
@@ -164,7 +200,7 @@ Set the following for `server01` to `server05` traffic:
  - Bi-directional sampling: *Yes*
  - Sampling rate: *Low*
 
-Set the following for `server02` to `server04` traffic:
+`server02` to `server04` UDP traffic:
 
 ***Aaplication Parameters:***
  - Source IP: *10.1.20.102*
@@ -181,7 +217,7 @@ Set the following for `server02` to `server04` traffic:
  - Bi-directional sampling: *No*
  - Sampling rate: *Low*
 
- Set the following for `server03` to `server06` traffic:
+`server03` to `server06` traffic:
 
 ***Aaplication Parameters:***
  - Source IP: *10.1.30.103*

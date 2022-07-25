@@ -1,0 +1,8 @@
+[Unit]
+Description=TCP server script
+
+[Service]
+ExecStart=/bin/bash /home/ubuntu/tcp_server_port_11155.sh
+
+[Install]
+WantedBy=multi-user.target
