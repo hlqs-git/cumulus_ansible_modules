@@ -2,15 +2,15 @@
 
 # NVIDIA NetQ Flow-Analysis
 
-This environment demostrated NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
+This environment demonstrates the NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
 
-NetQ Flow Analysis (FA) allows you to analyze active traffic flows of a specific application running in the network. It samples TCP or UDP data on every NVIDIA Spectrum switch running Cumulus Linux (CL) 5.0 and above. It then provides hop-by-hop latency and buffer utilization statistics across all paths that the traffic takes from host A to host B.
+NetQ Flow Analysis (FA) allows you to analyze active traffic flows of a specific application running in the network. It samples TCP or UDP data on every NVIDIA Spectrum switch running Cumulus Linux (CL) 5.0 and above. It then provides hop-by-hop latency and buffers utilization statistics across all paths that the traffic takes from host A to host B.
 
 In addition, FA monitors What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Monitoring-and-Troubleshooting/Network-Troubleshooting/Mellanox-WJH/)) events and records any drops related to the analyzed flow. 
 
-FA can function both in geenfeild and brownfeild deployments. It can analyze paths with an unsupported switch in them (e.g. spine). Unsupported switch could be NVIDIA Spectrum with an older CL version, SONiC or even other vendor. If the traffic flow takes path with two consecutive unsupported switches, FA will analyze the path up to them and stop.
+FA works both in greenfield and brownfield deployments. It can analyze traffic paths that have unsupported switches. An unsupported switch could be Spectrum with an older CL version, SONiC or another vendor. If the traffic flow takes a path with two consecutive unsupported switches, FA will analyze the path up to them and stop.
 
-In this demo, we simulate TCP and UDP traffic flows between servers. The traffic is sent over a leaf-spine topology via different paths so that you can examine those paths discovered by FA, including the avarage latency and buffer utilization. 
+In this demo, we simulate TCP and UDP traffic flows between servers. The traffic is sent over a leaf-spine topology via different paths so that you can examine those paths discovered by FA, including the average latency and buffer utilization.
 
 *NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated.
 
@@ -18,14 +18,15 @@ The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with dis
 
 Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
 
-Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment.
-The servers run Ubuntu 18.04 and preconfigured with a bond interface, static routing, and preset [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
+Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment. 
+
+The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static routing, and preset  [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
 
 <!-- AIR:page -->
 
 ## Demo Environment Access
 
-The topology and NetQ are preconfigured with all needed parameters to use this demo. All you need is to access NetQ in AIR by pressing `Launch NetQ` button in AIR side menu.
+The topology and NetQ are preconfigured with all the needed parameters to use this demo. You only need to access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
 
 ![](images/launch_netq.png)
 
@@ -43,14 +44,14 @@ Use the default access credentials to login the `oob-mgmt-server`:
 
 ***Note:*** *Once you first login, you must change the default password.*
 
-You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+You can use the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
 For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
 
-Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+Once you login to the `oob-mgmt-server`, you can access any device in the topology using its hostname.
 
 Login to the servers using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
 
-Default servers credentials are:  
+Default server credentials are:  
  - Username: ***ubuntu***
  - Password: ***nvidia*** 
 
@@ -67,9 +68,9 @@ ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 
 ## Demo Topology Information 
 
-The topology consist of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. 
+The topology consists of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. 
 
-Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
+Servers are configured to access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
 **Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
 
@@ -160,11 +161,11 @@ These bash scripts run iperf-client to start traffic streaming to the predefined
 
 ## Flow Analysis Job Creation
 
-To create a new FA job, Press on the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
+To create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
 ![](images/fa.png)
 
-On the next page, you can find application and monitoring parameters to create FA job that matches the simulated traffic in this demo (you don't have to use all of them).
+On the next page, you can find application and monitoring parameters to create an FA job that matches the simulated traffic in this demo (you don't have to use all of them).
 
 **Note:** NetQ supports only **one** FA job at a time. So before creating another job, let the running one complete or stop it manually. When a job is stopped, you get limited path information and details.
 
@@ -174,7 +175,7 @@ Here is an example of job configuration:
 
 ![](images/monitor_set.png)
 
-**Note:** NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch, so you have to specify the basic credentials first. If you didn't set the credentials prior running FA job, you will be asked to set them whe the first job is created.
+**Note:** NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch, so you have to specify the basic credentials first. If you didn't set the credentials prior to running the FA job, you will be asked to set them when the first job is created.
 
 ![](images/sw_access_creds.png)
 
@@ -184,19 +185,19 @@ Use the default switches credentials:
 
 Check out [Manage Switch Credentials](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Manage-Configuration/Provision-Network-and-Devices/Switch-Lifecycle-Management/Credential-Management/) documentation for more information.
 
-Once FA job is set, press on `FINISH`. The FA job will start and its card will appear on the workbench 
+Once the FA job is set, press `FINISH`. The FA job will start and its card will appear on the workbench 
 
 ![](images/fa_card.png)
 
-Whle data is being anaylyzed, the card will update in real-time
+While data is being analyzed, the card will update in real-time
 
 ![](images/fa_card_1.png)
 
-Hover over the job card and click on `view details` button for go the the FA dashboard 
+Hover over the job card and click on `view details` button to go the FA dashboard 
 
 ![](images/fa_card_2.png)
 
-In the dashbaord you will find all the details on the analyzed traffic flow
+In the dashboard you will find all the details on the analyzed traffic flow
 
 ![](images/fa_dash.png)
 
@@ -263,9 +264,9 @@ Use the following FA jobs parameters to analyze the predefined traffic flow:
 
 ## Automation
 
-In case you want to make configueration changes or reapply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook stored on the `oob-mgmt-server`. 
+If you want to make configuration changes or reapply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook stored on the `oob-mgmt-server`. 
 
-This playbook creates the NVUE `startup.yaml` file, which is the startup-configuration file of the switch. The servers gets configured by this playbook as well.
+This playbook creates the NVUE `startup.yaml` file, which is the startup-configuration file of the switch. The servers get configured by this playbook as well.
 
 1. Login to the `oob-mgmt-server`
 2. Enter to the `cumulus_ansible_modules` folder:
