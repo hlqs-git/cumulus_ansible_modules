@@ -117,3 +117,7 @@
     
 - name: Start traffic on servers
   ansible.builtin.command: ./traffic.sh
+  when: 
+    - inventory_hostname == 'server01'
+    - inventory_hostname == 'server02'
+    - inventory_hostname == 'server03'
