@@ -18,9 +18,8 @@ The following features and services are configured using the NVUE role:
   - [BGP unedrlay, PIM-SM, VRFs and EVPN control-plane](/roles/nvue/templates/features/bgp.j2)
   - [NVE interface and parameters](/roles/nvue/templates/features/nve.j2)
   - [SNMP Configuration](/roles/nvue/templates/snmp.j2)
-  - [TACACS+ Client](/roles/nvue/templates/tacplus.j2)
 
-Note: TACACS Client and SNMP configuration are done using [NVUE Snippets](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Snippets/).
+Note: SNMP configuration is done using [NVUE Snippets](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Snippets/).
 
 ## Example 
 
@@ -105,12 +104,6 @@ cumulus@leaf01:mgmt:~$ nv config show
               snmp:
                 action: restart
                 service: snmpd
-          tacacs-config:
-            content: |-
-              secret=tacacskey
-              server=192.168.200.1
-              vrf=mgmt
-            file: /etc/tacplus_servers
       global:
         anycast-mac: 44:38:39:BE:EF:12
       hostname: leaf01

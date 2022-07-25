@@ -1,7 +1,7 @@
 
 # MOTD Role
 
-Configures Message of the Day (MOTD) on the servers and firewalls for SSH connections 
+Configures Message of the Day (MOTD) on the servers for SSH connections 
 
 Variable | Choices/Defaults | Type
 --- | --- | ---
