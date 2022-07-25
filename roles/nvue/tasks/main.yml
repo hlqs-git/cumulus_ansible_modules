@@ -28,9 +28,6 @@
     group: nvue
     mode: 0644    
 
-- name: apply tacacs_client snippet
-  ansible.builtin.shell: nv config patch ./tacacs.yaml
-
 - name: nvue config apply
   ansible.builtin.shell: nv config apply -y
 

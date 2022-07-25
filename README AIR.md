@@ -88,6 +88,12 @@ The topology and NetQ are preconfigured with all needed parameters to use this d
 
 ![](images/launch_netq.png)
 
+Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
+
+***Note:*** *Once you first login, you must change the default password.*
+
+![](images/launch_netq_user_pass.png)
+
 In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
 
 Use the default access credentials to login the `oob-mgmt-server`:
@@ -116,12 +122,11 @@ Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ea
 ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 ```
 
-
 <!-- AIR:page -->
 
 ## Traffic generation
 
-All servers were pre-installed with `iperf` traffic generator to create TCP and UDP flows between servers. In addition, bash scripts were put on each server for easier traffic generation.
+All servers were pre-installed with `scapy` traffic generator to create TCP and UDP flows between servers. In addition, bash scripts were put on each server for easier traffic generation.
 
 From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `tcp_to_server05.sh` script
 ```bash
