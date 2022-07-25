@@ -2,26 +2,30 @@
 
 This environment demostrated NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
 
+NetQ Flow Analysis (FA) allows you to analyze active traffic flows of a specific application running in the network. It samples TCP or UDP data on every NVIDIA Spectrum switch running Cumulus Linux (CL) 5.0 and above. It then provides hop-by-hop latency and buffer utilization statistics across all paths that the traffic takes from host A to host B.
+
+In addition, FA monitors What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Monitoring-and-Troubleshooting/Network-Troubleshooting/Mellanox-WJH/)) events and records any drops related to the analyzed flow. 
+
+FA can function both in geenfeild and brownfeild deployments. It can analyze paths with an unsupported switch in them (e.g. spine). Unsupported switch could be NVIDIA Spectrum with an older CL version, SONiC or even other vendor. If the traffic flow takes path with two consecutive unsupported switches, FA will analyze the path up to them and stop.
+
+In this demo, we simulate TCP and UDP traffic flows between servers. The traffic is sent over a leaf-spine topology via different paths so that you can examine those paths discovered by FA, including the avarage latency and buffer utilization. 
+
+*NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated.
+
+The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/VXLAN-Active-Active-Mode/) to provide MLAG L2 redundancy on the ToR switches.
+
+Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
+
+Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment.
+The servers run Ubuntu 18.04 and preconfigured with a bond interface, static routing, and preset [scapy](https://scapy.net/) scripts (based on bash) to simulate the TCP and UDP traffic.
+
 <!-- AIR:page -->
 
 ## Demo Topology Information 
 
-### Devices
+The topology consist of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
-The topology consist of 8 switches running Cumulus Linux 5.1 and Ubuntu servers.
-
-| __Leaf__ | __Spine__ | __Server__ | 
-| -------- | --------- | ---------- |
-| leaf01   | spine01   | server01   |
-| leaf02   | spine02   | server02   |
-| leaf02   | spine03   | server03   |
-| leaf04   | spine04   | server04   |
-|          |           | server05   |
-|          |           | server06   |
-
-<!-- AIR:page -->
-
-### IPAM
+You can also monitor network IP addressing and Routing information in the UI or CLI. Check out [Monitor Internet Protocol Service](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Network-Layer-Protocols/Monitor-the-IP-Service/) documentation for more information.
 
 __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 | --------- | ------------- | ------- | -------- | ---------------|
@@ -37,85 +41,53 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
 |           | vlan30        | BLUE    | 30       | 10.1.30.2/24   |
 |           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
-|           | lo            |         |          | 10.10.10.1/32  |
+|           | lo            | default |          | 10.10.10.1/32  |
+|           | vxlan-anycast |         |          | 10.0.1.12/32   |
 | leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.3/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
 |           | vlan30        | BLUE    | 30       | 10.1.30.3/24   |
 |           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
-|           | lo            |         |          | 10.10.10.2/32  |
+|           | lo            | default |          | 10.10.10.2/32  |
+|           | vxlan-anycast |         |          | 10.0.1.12/32   |
 | leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.4/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
 |           | vlan30        | BLUE    | 30       | 10.1.30.4/24   |
 |           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
-|           | lo            |         |          | 10.10.10.3/32  |
+|           | lo            | default |          | 10.10.10.3/32  |
+|           | vxlan-anycast |         |          | 10.0.1.34/32   |
 | leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.5/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
 |           | vlan30        | BLUE    | 30       | 10.1.30.5/24   |
 |           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
-|           | lo            |         |          | 10.10.10.4/32  |
+|           | lo            | default |          | 10.10.10.4/32  |
+|           | vxlan-anycast |         |          | 10.0.1.34/32   |
 | spine01   | lo            |         |          | 10.10.10.101/32|
 | spine02   | lo            |         |          | 10.10.10.102/32|
 | spine03   | lo            |         |          | 10.10.10.103/32|
 | spine04   | lo            |         |          | 10.10.10.104/32|
-
-Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
-
 
 
 <!-- AIR:page -->
 
 ### Physical Connectivity
 
-__Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
------------ | -------------- | --------------- | ----------------- |
-| leaf01    | swp1           | eth1(uplink)    | server01          |
-|           | swp2           | eth1(uplink)    | server02          |
-|           | swp3           | eth1(uplink)    | server03          |
-|           | swp49          | swp49           | leaf02            |
-|           | swp50          | swp50           | leaf02            |
-|           | swp51          | swp1            | spine01           |
-|           | swp52          | swp1            | spine02           |
-|           | swp53          | swp1            | spine03           |
-|           | swp54          | swp1            | spine04           |
-| leaf02    | swp1           | eth2(uplink)    | server01          |
-|           | swp2           | eth2(uplink)    | server02          |
-|           | swp3           | eth2(uplink)    | server03          |
-|           | swp49          | swp49           | leaf01            |
-|           | swp50          | swp50           | leaf01            |
-|           | swp51          | swp2            | spine01           |
-|           | swp52          | swp2            | spine02           |
-|           | swp53          | swp2            | spine03           |
-|           | swp54          | swp2            | spine04           |
-| leaf03    | swp1           | eth1(uplink)    | server04          |
-|           | swp2           | eth1(uplink)    | server05          |
-|           | swp3           | eth1(uplink)    | server06          |
-|           | swp49          | swp49           | leaf04            |
-|           | swp50          | swp50           | leaf04            |
-|           | swp51          | swp3            | spine01           |
-|           | swp52          | swp3            | spine02           |
-|           | swp53          | swp3            | spine03           |
-|           | swp54          | swp3            | spine04           |
-| leaf04    | swp1           | eth2(uplink)    | server04          |
-|           | swp2           | eth2(uplink)    | server05          |
-|           | swp3           | eth2(uplink)    | server06          |
-|           | swp49          | swp49           | leaf03            |
-|           | swp50          | swp50           | leaf03            |
-|           | swp51          | swp4            | spine01           |
-|           | swp52          | swp4            | spine02           |
-|           | swp53          | swp4            | spine03           |
-|           | swp54          | swp4            | spine04           |
+In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology. You can hover iver the various elements to view data about them.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/flow_air/inventories/evpn_symmetric/images/launch_netq.png)
 
 <!-- AIR:page -->
 
 ## Demo Environment Access
 
-All environment devices access are done via the jump server - `oob-mgmt-server`.
+The topology and NetQ are preconfigured with all needed parameters to use this demo. All you need is to access NetQ in AIR by pressing `Launch NetQ` button in AIR side menu.
+
+In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
 
 Use the default access credentials to login the `oob-mgmt-server`:
  - Username: ***ubuntu***

@@ -14,10 +14,6 @@ Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ether
 
 Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment.
 
-<<<<<<< HEAD
-
-
-=======
 ## Features and Services
 
 This demo includes the following features and services:
@@ -33,31 +29,22 @@ This demo includes the following features and services:
  * [NTP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/Date-and-Time/Network-Time-Protocol-NTP/) service
  * [DNS](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Layer-3/VRFs/Management-VRF/#management-vrf-and-dns) service
  * [Syslog](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) service
- * [TACACS+ Client](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/Authentication-Authorization-and-Accounting/TACACS/)
  * [NVUE Snippets](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Snippets/)
->>>>>>> evpn_demo_nvue
 
-
-<<<<<<< HEAD
-=======
 ## Demo Topology Information 
 
 ### Devices
 
 The topology consist of 10 switches running Cumulus Linux 5.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
-| __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
-| -------- | ---------- | --------- | ---------- | ------------ |
-| leaf01   | border01   | spine01   | server01   | fw1          |
-| leaf02   | border02   | spine02   | server02   | fw2          |
-| leaf02   |            | spine03   | server03   |              |
-| leaf04   |            | spine04   | server04   |              |
-|          |            |           | server05   |              |
-|          |            |           | server06   |              |
-|          |            |           | server07   |              |
-|          |            |           | server08   |              |
-
-**Note:** `server07`, `server08`, `fw1` and `fw2` are connected to the border leaves but have no configuration. They exist in the topology for your convenience in case you want to try other technologies and configurations related to this type of EVPN environment. E.g. custom fw apps to route between VRFs or services running on the servers.
+| __Leaf__ | __Spine__ | __Server__ | 
+| -------- | --------- | ---------- |
+| leaf01   | spine01   | server01   |
+| leaf02   | spine02   | server02   |
+| leaf02   | spine03   | server03   |
+| leaf04   | spine04   | server04   |
+|          |           | server05   |
+|          |           | server06   |
 
 <!-- AIR:page -->
 
@@ -79,10 +66,6 @@ The topology consist of 10 switches running Cumulus Linux 5.1, 8 Ubuntu servers 
 |             | uplink        | RED     | 20       | 10.1.20.105/24    |
 | server06    | eth0          | mgmt.   |          | 192.168.200.15/24 |
 |             | uplink        | BLUE    | 30       | 10.1.30.106/24    |
-| server07    | eth0          | mgmt.   |          | 192.168.200.18/24 |
-| server08    | eth0          | mgmt.   |          | 192.168.200.19/24 |
-| fw1         | eth0          | mgmt.   |          | 192.168.200.20/24 |
-| fw2         | eth0          | mgmt.   |          | 192.168.200.21/24 |
 
 #### Switches
 
@@ -136,12 +119,6 @@ The topology consist of 10 switches running Cumulus Linux 5.1, 8 Ubuntu servers 
 |             | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24      |
 |             | lo            | default |          | 10.10.10.4/32     |
 |             | vxlan-anycast |         |          | 10.0.1.34/32      |
-| border01    | eth0          | mgmt.   |          | 192.168.200.16/24 |
-|             | lo            | default |          | 10.10.10.63/32    |
-|             | vxlan-anycast |         |          | 10.0.1.255/32     |
-| border02    | eth0          | mgmt.   |          | 192.168.200.17/24 |
-|             | lo            | default |          | 10.10.10.64/32    |
-|             | vxlan-anycast |         |          | 10.0.1.255/32     |
 | spine01     | eth0          | mgmt.   |          | 192.168.200.2/24  |
 |             | lo            | default |          | 10.10.10.101/32   |
 | spine02     | eth0          | mgmt.   |          | 192.168.200.3/24  |
@@ -197,26 +174,6 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp52          | swp4            | spine02           |
 |           | swp53          | swp4            | spine03           |
 |           | swp54          | swp4            | spine04           |
-| border01  | swp1           | eth1            | server07          |
-|           | swp2           | eth1            | server08          |
-|           | swp3           | eth1            | fw1               |
-|           | swp4           | eth1            | fw2               |
-|           | swp49          | swp49           | border02          |
-|           | swp50          | swp50           | border02          |
-|           | swp51          | swp5            | spine01           |
-|           | swp52          | swp5            | spine02           |
-|           | swp53          | swp5            | spine03           |
-|           | swp54          | swp5            | spine04           |
-| border02  | swp1           | eth2            | server07          |
-|           | swp2           | eth2            | server08          |
-|           | swp3           | eth2            | fw1               |
-|           | swp4           | eth2            | fw2               |
-|           | swp49          | swp49           | border01          |
-|           | swp50          | swp50           | border01          |
-|           | swp51          | swp6            | spine01           |
-|           | swp52          | swp6            | spine02           |
-|           | swp53          | swp6            | spine03           |
-|           | swp54          | swp6            | spine04           |
 
 <!-- AIR:page -->
 
@@ -2199,8 +2156,8 @@ Protocols and services validations:
 cumulus@oob-mgmt-server:mgmt:~$ netq check bgp
 bgp check result summary:
 
-Total nodes         : 10
-Checked nodes       : 10
+Total nodes         : 8
+Checked nodes       : 8
 Failed nodes        : 0
 Rotten nodes        : 0
 Warning nodes       : 0
@@ -2218,8 +2175,8 @@ Router ID Test               : passed
 cumulus@oob-mgmt-server:mgmt:~$ netq check mlag
 clag check result summary:
 
-Total nodes         : 6
-Checked nodes       : 6
+Total nodes         : 4
+Checked nodes       : 4
 Failed nodes        : 0
 Rotten nodes        : 0
 Warning nodes       : 0
@@ -2388,22 +2345,7 @@ Bridge interface Test       : passed
 Link MTU Consistency Test details:
 Hostname          Interface                 MTU    Peer              Peer Interface            Peer MTU Reason
 ----------------- ------------------------- ------ ----------------- ------------------------- -------- ---------------------------------------------
-border01          swp1                      9216   server07          eth1                      1500     MTU Mismatch
-border01          swp2                      9216   server08          eth1                      1500     MTU Mismatch
-border01          swp3                      9216   fw1               eth1                      1500     MTU Mismatch
-border01          swp4                      9216   fw2               eth1                      1500     MTU Mismatch
-border02          swp1                      9216   server07          eth2                      1500     MTU Mismatch
-border02          swp2                      9216   server08          eth2                      1500     MTU Mismatch
-border02          swp3                      9216   fw1               eth2                      1500     MTU Mismatch
-border02          swp4                      9216   fw2               eth2                      1500     MTU Mismatch
-fw1               eth1                      1500   border01          swp3                      9216     MTU Mismatch
-fw1               eth2                      1500   border02          swp3                      9216     MTU Mismatch
-fw2               eth1                      1500   border01          swp4                      9216     MTU Mismatch
-fw2               eth2                      1500   border02          swp4                      9216     MTU Mismatch
-server07          eth1                      1500   border01          swp1                      9216     MTU Mismatch
-server07          eth2                      1500   border02          swp1                      9216     MTU Mismatch
-server08          eth1                      1500   border01          swp2                      9216     MTU Mismatch
-server08          eth2                      1500   border02          swp2                      9216     MTU Mismatch
+FILL NEW
 ```
 
 Overlay network monitoring:
@@ -2413,10 +2355,6 @@ cumulus@oob-mgmt-server:mgmt:~$ netq show vxlan
 Matching vxlan records:
 Hostname          VNI        Protocol     VTEP IP          VLAN   Replication List                    Last Changed
 ----------------- ---------- ------------ ---------------- ------ ----------------------------------- -------------------------
-border01          4001       EVPN         10.0.1.255       4024                                       Tue Jun  7 12:34:19 2022
-border01          4002       EVPN         10.0.1.255       4036                                       Tue Jun  7 12:34:19 2022
-border02          4001       EVPN         10.0.1.255       4024                                       Tue Jun  7 12:34:18 2022
-border02          4002       EVPN         10.0.1.255       4036                                       Tue Jun  7 10:20:27 2022
 leaf01            4001       EVPN         10.0.1.12        4024                                       Tue Jun  7 10:44:45 2022
 leaf01            20         EVPN         10.0.1.12        20     10.0.1.34(leaf04, leaf03)           Tue Jun  7 10:44:45 2022
 leaf01            10         EVPN         10.0.1.12        10     10.0.1.34(leaf04, leaf03)           Tue Jun  7 10:44:45 2022
