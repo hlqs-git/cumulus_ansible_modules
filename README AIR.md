@@ -1,3 +1,5 @@
+<!-- AIR:tour -->
+
 # NVIDIA NetQ Flow-Analysis
 
 This environment demostrated NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
@@ -17,13 +19,59 @@ The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with dis
 Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
 
 Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment.
-The servers run Ubuntu 18.04 and preconfigured with a bond interface, static routing, and preset [scapy](https://scapy.net/) scripts (based on bash) to simulate the TCP and UDP traffic.
+The servers run Ubuntu 18.04 and preconfigured with a bond interface, static routing, and preset [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
+
+<!-- AIR:page -->
+
+## Demo Environment Access
+
+The topology and NetQ are preconfigured with all needed parameters to use this demo. All you need is to access NetQ in AIR by pressing `Launch NetQ` button in AIR side menu.
+
+![](images/launch_netq.png)
+
+Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
+
+![](images/launch_netq_user_pass.png)
+
+***Note:*** *Once you first login, you must change the default password.*
+
+In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
+
+Use the default access credentials to login the `oob-mgmt-server`:
+ - Username: ***ubuntu***
+ - Password: ***nvidia***
+
+***Note:*** *Once you first login, you must change the default password.*
+
+You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
+
+Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+
+Login to the servers using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
+
+Default servers credentials are:  
+ - Username: ***ubuntu***
+ - Password: ***nvidia*** 
+
+```bash
+ubuntu@oob-mgmt-server:~$ ssh server01
+```
+Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication. 
+
+```bash
+ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
+```
 
 <!-- AIR:page -->
 
 ## Demo Topology Information 
 
-The topology consist of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
+The topology consist of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. 
+
+Servers are configured for access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
+
+**Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
 
 You can also monitor network IP addressing and Routing information in the UI or CLI. Check out [Monitor Internet Protocol Service](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Network-Layer-Protocols/Monitor-the-IP-Service/) documentation for more information.
 
@@ -75,7 +123,7 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 
 <!-- AIR:page -->
 
-### Physical Connectivity
+## Physical Connectivity
 
 In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology.
 
@@ -83,85 +131,44 @@ In the workbench header, open the [Topology View](https://docs.nvidia.com/networ
 
 ![](images/topo_view.png)
 
- You can hover over the various elements to view data about them.
+You can hover over the various elements to view data about them.
 
 <!-- AIR:page -->
 
-## Demo Environment Access
+## Traffic Flows Generation
 
-The topology and NetQ are preconfigured with all needed parameters to use this demo. All you need is to access NetQ in AIR by pressing `Launch NetQ` button in AIR side menu.
+Run the preset traffic generation scripts on the iperf-clients servers - `server01`, `server02`, and `server03`:
 
-![](images/launch_netq.png)
-
-Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
-
-***Note:*** *Once you first login, you must change the default password.*
-
-![](images/launch_netq_user_pass.png)
-
-In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
-
-Use the default access credentials to login the `oob-mgmt-server`:
- - Username: ***ubuntu***
- - Password: ***nvidia***
-
-***Note:*** *Once you first login, you must change the default password.*
-
-You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
-For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
-
-Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
-
-Login to the servers and firewalls using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
-
-Default servers credentials are:  
- - Username: ***ubuntu***
- - Password: ***nvidia*** 
-
+From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the predefined `traffic.sh` script
 ```bash
-ubuntu@oob-mgmt-server:~$ ssh server01
+ubuntu@server01:~$ ./traffic.sh &
 ```
-Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication. 
-
+From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the predefined `traffic.sh` script
 ```bash
-ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
+ubuntu@server02:~$ ./traffic.sh &
 ```
-
-<!-- AIR:page -->
-
-## Traffic Flows
-
-All servers were pre-installed with `iperf` traffic generator to create TCP and UDP flows between servers. 
-
-From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the pre-defined `traffic.sh` script
+From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the predefined `traffic.sh` script
 ```bash
-
+ubuntu@server03:~$ ./traffic.sh &
 ```
-From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the pre-defined `traffic.sh` script
-```bash
+These bash scripts run iperf-client to start traffic streaming to the predefined ports on the iperf-servers: 
+- `server04`: UDP port 22244
+- `server05`: TCP port 11155
+- `server06`: TCP port 33366
 
-```
-From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the pre-defined `traffic.sh` script
-```bash
+**Note:** If you want to generate your own traffic flows and create FA jobs for them, make sure to stop the iperf-servers and change the server port/settings.
 
-```
-
-In addition, if you want to generate traffic flows of your own and create FA jobs for them, `scapy` traffic generator is installed on all servers.  
-
-
-**Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
-
-## NetQ Flow Analysis
+## Flow Analysis Job Creation
 
 To create a new FA job, Press on the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
 ![](images/fa.png)
 
-Below you can find application and monitoring parameters to create FA job that matches the simulated traffic in this demo (you don't have to use all of them).
+On the next page, you can find application and monitoring parameters to create FA job that matches the simulated traffic in this demo (you don't have to use all of them).
 
 **Note:** NetQ can run only **one** FA job at a time. So if you have a running job, stop or wait for it to finish before creating a new one.
 
-e.g.
+Here is an example of job configuration:
 
 ![](images/app_params.png)
 
@@ -177,11 +184,29 @@ Use the default switches credentials:
 
 Check out [Manage Switch Credentials](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Manage-Configuration/Provision-Network-and-Devices/Switch-Lifecycle-Management/Credential-Management/) documentation for more information.
 
-Once you press `FINISH`, the FA job card will appear on the workbench
+Once FA job is set, press on `FINISH`. The FA job will start and its card will appear on the workbench 
 
 ![](images/fa_card.png)
 
-#### FA Jobs Parameters
+Whle data is being anaylyzed, the card will update in real-time
+
+![](images/fa_card_1.png)
+
+Hover over the job card and click on `view details` button for go the the FA dashboard 
+
+![](images/fa_card_2.png)
+
+In the dashbaord you will find all the details on the analyzed traffic flow
+
+![](images/fa_dash.png)
+
+Check out [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
+
+<!-- AIR:page -->
+
+## FA Jobs Parameters
+
+Use the following FA jobs parameters to analyze the predefined traffic flow:
 
 `server01` to `server05` TCP traffic:
 
@@ -194,7 +219,7 @@ Once you press `FINISH`, the FA job card will appear on the workbench
  - VRF: *RED*
 
 ***Monitor Settings:***
- - Name: *srv1_srv5_tcp*
+ - Name: *srv1_srv5_TCP*
  - Lifetime in minutes: *10*
  - When: *Run now*
  - Bi-directional sampling: *Yes*
@@ -211,7 +236,7 @@ Once you press `FINISH`, the FA job card will appear on the workbench
  - VRF: *RED*
 
 ***Monitor Settings:***
- - Name: *srv2_srv4_udp*
+ - Name: *srv2_srv4_UDP*
  - Lifetime in minutes: *10*
  - When: *Run now*
  - Bi-directional sampling: *No*
@@ -228,107 +253,139 @@ Once you press `FINISH`, the FA job card will appear on the workbench
  - VRF: *BLUE*
 
 ***Monitor Settings:***
- - Name: *srv3_srv6_tcp*
+ - Name: *srv3_srv6_TCP*
  - Lifetime in minutes: *10*
  - When: *Run now*
  - Bi-directional sampling: *Yes*
  - Sampling rate: *Low*
 
+<!-- AIR:page -->
 
+## Automation
 
+In case you want to make configueration changes or reapply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook stored on the `oob-mgmt-server`. 
 
+This playbook creates the NVUE `startup.yaml` file, which is the startup-configuration file of the switch. The servers gets configured by this playbook as well.
 
-This branch contains Ansible automation to configure different EVPN demo scenarios using NVUE on Cumulus Linux 5.0 and above.
-
-[![Pipeline](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/badges/master/pipeline.svg)](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/pipelines?scope=branches)
-[![License](https://img.shields.io/badge/License-Apache%202.0-83389B.svg)](https://opensource.org/licenses/Apache-2.0)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
-[![Slack Status](https://img.shields.io/badge/Slack-2800+-F1446F)](https://slack.cumulusnetworks.com)
-[![Code of Conduct](https://img.shields.io/badge/Contributing-Code%20of%20Conduct-1EB5BD)](https://docs.cumulusnetworks.com/contributor-guide/#contributor-covenant-code-of-conduct)
-
-<img src="https://www.ansible.com/hubfs/2016_Images/Assets/Ansible-Mark-Large-RGB-BlackOutline.png" height="150" title="Ansible" align="right" /> 
-<img src="https://gitlab.com/cumulus-consulting/goldenturtle/cldemo2/-/raw/master/documentation/images/cumulus-logo.svg" height="150" title="NVIDIA" align="right" />
-
-This repository creates the NVUE `startup.yaml` file, which is the startup-configuration file of the switch. Thus, creating several switch configuration files is not necessary anymore. 
-
-You can still use the configuration files from the [cumulus_ansible_modules](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/master) `master` branch.<br> 
-But, be aware that once you apply NVUE commands on the switch, NVUE takes over the configuration files, erases them, and applies a new configuration based on the `startup.yaml`. 
-
-## Switch Configuration Modules
-
-This EVPN demo repository uses the following configuration modules to configure a Cumulus Linux Switch:
-
-- [NVIDIA Cumulus Linux Roles](#NVIDIA-cumulus-linux-roles)
-  * [Roles](#roles)
-    + [nvue](roles/nvue/README.md)
-    + [snmp](roles/snmp/README.md)
-    + [ssh](roles/ssh/README.md)
-    + [tacacs_client](roles/tacacs_client/README.md)
-    + [backup](roles/backup/README.md)
-
-Note: When creating these demo environments, the main playbook uses the [tacacs_server](roles/tacacs_server/README.md) role to install TACACS+ Server on the Ansible server.
-
-## Server Configuration Modules
-
-This EVPN demo repository uses the following configuration modules to configure a the Ubuntu servers for traffic testing:
-
-- [NVIDIA Cumulus Linux Roles](#NVIDIA-cumulus-linux-roles)
-  * [Roles](#roles)
-    + [servers](roles/servers/README.md)
-    + [backup](roles/backup/README.md)
-    + [motd](roles/motd/README.md)
-    + [ssh](roles/ssh/README.md)
-
-## How to Use
-
-Included in this repository are 4 different demos each with their own inventories:
-* [EVPN Centralized](inventories/evpn_centralized) - [work in progress]
-* [EVPN L2Only](inventories/evpn_l2only) - [work in progress]
-* [EVPN Symmetric](inventories/evpn_symmetric)
-* [EVPN Multihoming](inventories/evpn_mh) - [work in progress]
-
-Run the `nvue.yaml` playbook with the `ansible-playbook` command and specify the desired inventory `hosts` file using the `-i` flag:
+1. Login to the `oob-mgmt-server`
+2. Enter to the `cumulus_ansible_modules` folder:
 ```bash
-ubuntu@server:~$ cd cumulus_ansible_modules-nvue/
-ubuntu@server:~/cumulus_ansible_modules-nvue$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts 
+ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/
 ```
-
-## Requirements
-
-* NVIDIA Cumulus Linux Version
-  ```bash
-  cumulus@leaf01:mgmt:~$ nv show system
-            operational          applied  description
-  --------  -------------------  -------  ------------------------------
-  hostname  leaf01               leaf01   Static hostname for the switch
-  build     Cumulus Linux 5.1.0           system build version
-  uptime    1 day, 0:34:26                system uptime
-  timezone  Etc/UTC              Etc/UTC  system time zone
-  ```
-  or
-  ```bash
-  cumulus@leaf01:mgmt:~$ net show version
-  NCLU_VERSION=1.0-cl5.1.0u8
-  DISTRIB_ID="Cumulus Linux"
-  DISTRIB_RELEASE=5.1.0
-  DISTRIB_DESCRIPTION="Cumulus Linux 5.1.0"
-  ```
-
-* Ansible Version
-  ```bash
-  ubuntu@server:~/cumulus_ansible_modules-nvue$ ansible --version
-  ansible 2.9.27
-    config file = /home/ubuntu/cumulus_ansible_modules-nvue/ansible.cfg
-    configured module search path = [u'/home/ubuntu/.ansible/plugins/modules', u'/usr/share/ansible/plugins/modules']
-    ansible python module location = /usr/lib/python2.7/dist-packages/ansible
-    executable location = /usr/bin/ansible
-    python version = 2.7.17 (default, Mar 18 2022, 13:21:42) [GCC 7.5.0]
-  ```
-* Ubuntu Version
-  ```bash
-  ubuntu@server:~/cumulus_ansible_modules-nvue$ cat /etc/lsb-release
-  DISTRIB_ID=Ubuntu
-  DISTRIB_RELEASE=18.04
-  DISTRIB_CODENAME=bionic
-  DISTRIB_DESCRIPTION="Ubuntu 18.04.6 LTS"
-  ```
+3. Make sure you are on the `flow_air` branch:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git status | grep flow_air
+On branch flow_air
+Your branch is up to date with 'origin/flow_air'.
+```
+*In case you or on other branch, use the `git checkout` command to move the `flow_air` branch*
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git checkout evpn_demo_nvue
+```
+4. Vreify `oob-mgmt-server` still can connect to all topology devices using ansible `ping` module:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible pod1 -i inventories/evpn_symmetric/hosts -m ping
+spine01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server05 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server06 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
+5. Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
+```
+<!-- AIR:tour -->
