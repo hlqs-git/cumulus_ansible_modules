@@ -114,7 +114,3 @@
   notify: restart networking
   when: 
     - inventory_hostname in groups["server"]
-    
-- name: Start traffic on servers
-  command: ./traffic.sh
-  when: (inventory_hostname == 'server01') or (inventory_hostname == 'server02') or (inventory_hostname == 'server03')
