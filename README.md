@@ -32,7 +32,7 @@ The topology and NetQ are preconfigured with all the needed parameters to use th
 
 Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/launch_netq_user_pass.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq_user_pass.png)
 
 ***Note:*** *Once you first login, you must change the default password.*
 
@@ -128,9 +128,9 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 
 In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/topo.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo.png)
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/topo_view.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo_view.png)
 
 You can hover over the various elements to view data about them.
 
@@ -163,7 +163,7 @@ These bash scripts run iperf-client to start traffic streaming to the predefined
 
 To create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/fa.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa.png)
 
 On the next page, you can find application and monitoring parameters to create an FA job that matches the simulated traffic in this demo (you don't have to use all of them).
 
@@ -171,13 +171,13 @@ On the next page, you can find application and monitoring parameters to create a
 
 Here is an example of job configuration:
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/app_params.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/monitor_set.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/monitor_set.png)
 
 **Note:** NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch, so you have to specify the basic credentials first. If you didn't set the credentials prior to running the FA job, you will be asked to set them when the first job is created.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/sw_access_creds.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/sw_access_creds.png)
 
 Use the default switches credentials:  
  - Username: ***cumulus***
@@ -187,19 +187,19 @@ Check out [Manage Switch Credentials](https://docs.nvidia.com/networking-etherne
 
 Once the FA job is set, press `FINISH`. The FA job will start and its card will appear on the workbench 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/fa_card.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card.png)
 
 While data is being analyzed, the card will update in real-time
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/fa_card_1.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card_1.png)
 
 Hover over the job card and click on `view details` button to go the FA dashboard 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/fa_card_2.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card_2.png)
 
 In the dashboard you will find all the details on the analyzed traffic flow
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/flow_air/images/fa_dash.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_dash.png)
 
 Check out [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
 
@@ -390,4 +390,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=8
+?cache=9
