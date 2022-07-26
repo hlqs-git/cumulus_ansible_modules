@@ -28,7 +28,7 @@ The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static
 
 The topology and NetQ are preconfigured with all the needed parameters to use this demo. You only need to access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
 
-![netq](images/launch_netq.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq.png)
 
 Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
 
@@ -390,4 +390,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=2
+?cache=3
