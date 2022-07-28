@@ -12,7 +12,7 @@ FA works both in greenfield and brownfield deployments. It can analyze traffic p
 
 In this demo, we simulate TCP and UDP traffic flows between servers. The traffic is sent over a leaf-spine topology via different paths so that you can examine those paths discovered by FA, including the average latency and buffer utilization.
 
-*NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated.
+*NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated. WJH information is also not available in a virtual environment.
 
 The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/VXLAN-Active-Active-Mode/) to provide MLAG L2 redundancy on the ToR switches.
 
@@ -390,4 +390,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=10
+?cache=11
