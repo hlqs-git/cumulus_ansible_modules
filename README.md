@@ -211,7 +211,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow:
 
 `server01` to `server05` TCP traffic:
 
-***Aaplication Parameters:***
+***Application Parameters:***
  - Source IP: *10.1.10.101*
  - Destination IP: *10.1.20.105* 
  - Source Port: *None*
@@ -228,7 +228,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow:
 
 `server02` to `server04` UDP traffic:
 
-***Aaplication Parameters:***
+***Application Parameters:***
  - Source IP: *10.1.20.102*
  - Destination IP: *10.1.10.104* 
  - Source Port: *None*
@@ -245,7 +245,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow:
 
 `server03` to `server06` traffic:
 
-***Aaplication Parameters:***
+***Application Parameters:***
  - Source IP: *10.1.30.103*
  - Destination IP: *10.1.30.106* 
  - Source Port: *None*
@@ -390,4 +390,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=9
+?cache=10
