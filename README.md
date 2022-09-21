@@ -171,6 +171,8 @@ On the next page, you can find application and monitoring parameters to create a
 
 Here is an example of job configuration:
 
+**Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
+
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/monitor_set.png)
@@ -392,4 +394,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=11
+?cache=12
