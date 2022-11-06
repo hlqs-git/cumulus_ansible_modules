@@ -13,13 +13,9 @@ netq_agent_fa:
   latency: "{{ netq_agent_conf.latency }}"
   buffer_occ: "{{ netq_agent_conf.buffer_occ }}"
 interfaces:
-  - name: swp51
+  - name: swp29
     options: "{{ leaf_spine_interface }}"
-  - name: swp52
-    options: "{{ leaf_spine_interface }}"
-  - name: swp53
-    options: "{{ leaf_spine_interface }}"
-  - name: swp54
+  - name: swp30
     options: "{{ leaf_spine_interface }}"
 bonds:
   - name: bond1
@@ -44,54 +40,34 @@ bonds:
         - bond-lacp-bypass-allow yes
         - mstpctl-bpduguard yes
         - mstpctl-portadminedge yes
-  - name: bond3
-    ports: [swp3]
-    clag_id: 3
-    bridge:
-      access: 30
-    options:
-      mtu: 9000
-      extras:
-        - bond-lacp-bypass-allow yes
-        - mstpctl-bpduguard yes
-        - mstpctl-portadminedge yes
 vnis_vrr:
   - "{{ vni10 }}"
   - "{{ vni20 }}"
-  - "{{ vni30 }}"
   - "{{ vniRED }}"
-  - "{{ vniBLUE }}"
 bridge:
   ports:
     - "{{ vni10.name }}"
     - "{{ vni20.name }}"
-    - "{{ vni30.name }}"
     - "{{ vniRED.name }}"
-    - "{{ vniBLUE.name }}"
     - "peerlink"
     - "bond1"
     - "bond2"
-    - "bond3"
   vids:
     - 10
     - 20
-    - 30
 mlag:
   sysmac: "{{ mlag_sysmac_prefix }}:{{ sysmac }}"
   priority: "{{ mlag_priority }}"
-  peerlinks: [swp49, swp50]
+  peerlinks: [swp31, swp32]
   backup: "{{ hostvars[ mlag_neighbor ].loopback.vxlan_local_tunnel_ip | ipaddr('address') }}"
   init_delay: 10
 vlans:
   - "{{ vlan10 }}"
   - "{{ vlan20 }}"
-  - "{{ vlan30 }}"
   - "{{ vlan4001 }}"
-  - "{{ vlan4002 }}"
 vrfs:
   - "{{ vrf_mgmt }}"
   - "{{ vrf_RED }}"
-  - "{{ vrf_BLUE }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
@@ -99,10 +75,8 @@ bgp:
     - {name: underlay, remote_as: external}
   neighbors:
     - {interface: peerlink.4094, unnumbered: true, peergroup: underlay}
-    - {interface: swp51, unnumbered: true, peergroup: underlay}
-    - {interface: swp52, unnumbered: true, peergroup: underlay}
-    - {interface: swp53, unnumbered: true, peergroup: underlay}
-    - {interface: swp54, unnumbered: true, peergroup: underlay}
+    - {interface: swp29, unnumbered: true, peergroup: underlay}
+    - {interface: swp30, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
@@ -115,16 +89,6 @@ bgp:
   vrfs:
     - name: RED
       vxlan_id_nvue: 4001
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - {type: connected}
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
-    - name: BLUE
-      vxlan_id_nvue: 4002
       router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
       address_family:
         - name: ipv4_unicast

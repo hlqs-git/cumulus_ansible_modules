@@ -11,9 +11,3 @@ mlagBondProfileB:
     - "bond-lacp-bypass-allow yes"
     - "mstpctl-bpduguard yes"
     - "mstpctl-portadminedge yes"
-mlagBondProfileC:
-  bridge_access: 30
-  extras:
-    - "bond-lacp-bypass-allow yes"
-    - "mstpctl-bpduguard yes"
-    - "mstpctl-portadminedge yes"
