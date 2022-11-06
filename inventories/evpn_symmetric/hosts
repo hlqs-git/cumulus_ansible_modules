@@ -15,16 +15,12 @@ leaf04
 [spine]
 spine01
 spine02
-spine03
-spine04
 
 [server]
 server01
 server02
 server03
 server04
-server05
-server06
 
 [pod1:children]
 leaf
