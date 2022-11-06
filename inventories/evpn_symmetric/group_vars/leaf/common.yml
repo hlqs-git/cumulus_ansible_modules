@@ -13,9 +13,9 @@ netq_agent_fa:
   latency: "{{ netq_agent_conf.latency }}"
   buffer_occ: "{{ netq_agent_conf.buffer_occ }}"
 interfaces:
-  - name: swp29
+  - name: swp3
     options: "{{ leaf_spine_interface }}"
-  - name: swp30
+  - name: swp4
     options: "{{ leaf_spine_interface }}"
 bonds:
   - name: bond1
@@ -58,7 +58,7 @@ bridge:
 mlag:
   sysmac: "{{ mlag_sysmac_prefix }}:{{ sysmac }}"
   priority: "{{ mlag_priority }}"
-  peerlinks: [swp31, swp32]
+  peerlinks: [swp5, swp6]
   backup: "{{ hostvars[ mlag_neighbor ].loopback.vxlan_local_tunnel_ip | ipaddr('address') }}"
   init_delay: 10
 vlans:
@@ -75,8 +75,8 @@ bgp:
     - {name: underlay, remote_as: external}
   neighbors:
     - {interface: peerlink.4094, unnumbered: true, peergroup: underlay}
-    - {interface: swp29, unnumbered: true, peergroup: underlay}
-    - {interface: swp30, unnumbered: true, peergroup: underlay}
+    - {interface: swp3, unnumbered: true, peergroup: underlay}
+    - {interface: swp4, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
