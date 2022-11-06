@@ -1,7 +1,7 @@
 ---
 id: 1
 vxlan_anycast_id: 12
-eth0_id: 6
+eth0_id: 4
 sysmac: AA
 mlag_neighbor: leaf02
 netq_agent_conf:
