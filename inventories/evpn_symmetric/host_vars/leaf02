@@ -5,6 +5,3 @@ eth0_id: 5
 sysmac: AA
 mlag_priority: secondary
 mlag_neighbor: leaf01
-netq_agent_conf:
-  latency: 599
-  buffer_occ: 0
