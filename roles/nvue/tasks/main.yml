@@ -9,17 +9,6 @@
 - name: nvue config replace
   ansible.builtin.shell: nv config replace /etc/nvue.d/startup.yaml
 
-- name: create snmp snippet
-  template:
-    src: "snmp.j2"
-    dest: ./snmp.yaml
-    owner: nvue
-    group: nvue
-    mode: 0644    
-
-- name: apply snmp snippet
-  ansible.builtin.shell: nv config patch ./snmp.yaml
-
 - name: nvue config apply
   ansible.builtin.shell: nv config apply -y
 
@@ -50,6 +39,15 @@
     - /etc/issue.net
   notify: restart sshd
 
+- name: configure netq-agent on simx leafs
+  copy: 
+    src: netq.yml
+    dest: /etc/netq/netq.yml
+    mode: 0644
+  when: 
+    - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
+  notify: restart netq-agent
+  
 - name: update netq-agent config on leafs
   lineinfile:
     path: /etc/netq/netq.yml
@@ -58,6 +56,8 @@
   with_items: 
     - '  test_fa_latency: {{netq_agent_fa.latency}}'
     - '  test_fa_occ: {{netq_agent_fa.buffer_occ}}'
+  when: 
+    - inventory_hostname != 'leaf01' or inventory_hostname != 'leaf02'
   notify: restart netq-agent
 
 - name: Force all notified handlers to run at this point, not waiting for normal syn$
