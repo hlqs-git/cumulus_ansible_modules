@@ -1,5 +1,5 @@
-  netq-agent:
-    port: 31980
-    server: 192.168.200.250
-    vrf: mgmt
-    wjh: true
+netq-agent:
+  port: 31980
+  server: 192.168.200.250
+  vrf: mgmt
+  wjh: true
