@@ -60,8 +60,6 @@
   notify: restart netq-agent
   
 - name: update netq-agent config on leafs and spines
-  when: 
-    - inventory_hostname != 'leaf01' or inventory_hostname != 'leaf02'
   lineinfile:
     path: /etc/netq/netq.yml
     insertafter: 'netq-agent:'
@@ -69,6 +67,8 @@
   with_items: 
     - '  test_fa_latency: {{netq_agent_fa.latency}}'
     - '  test_fa_occ: {{netq_agent_fa.buffer_occ}}'
+  when: 
+    - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04' or inventory_hostname == 'spine01' or inventory_hostname == 'spine02'
   notify: restart netq-agent
 
 - name: Force all notified handlers to run at this point, not waiting for normal syn$
