@@ -18,6 +18,7 @@
         post-login: "#####################################################################################
                 \n#                     You are successfully logged in to: {{ inventory_hostname }}                     #
                 \n#####################################################################################"
+{% endif %}
 {% elif inventory_hostname in groups['spine'] %}
         pre-login: "######################################################################################
                 \n#  Welcome to NVIDIA Cumulus VX (TM) {{ vx_version }}                                             #
