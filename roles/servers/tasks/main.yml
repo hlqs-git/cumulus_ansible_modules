@@ -32,9 +32,9 @@
   when: 
     - inventory_hostname == 'server02'
 
-- name: Copy iperf script to server03
+- name: Copy iperf-server to server03
   copy: 
-    src: server03/traffic.sh
+    src: server03/udp_server_port_22255.sh
     dest: /home/ubuntu
     owner: ubuntu
     group: ubuntu
@@ -42,16 +42,25 @@
   when: 
     - inventory_hostname == 'server03'
 
+- name: Copy iperf-server service to server03
+  copy: 
+    src: server03/iperf-server.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  when: 
+    - inventory_hostname == 'server03'
+  notify: start iperf-server service
+
 - name: Copy iperf-server to server04
   copy: 
-    src: server04/udp_server_port_22244.sh
+    src: server04/tcp_server_port_11155.sh
     dest: /home/ubuntu
     group: ubuntu
     owner: ubuntu
     mode: 0755
   when: 
     - inventory_hostname == 'server04'
-  
+
 - name: Copy iperf-server service to server04
   copy: 
     src: server04/iperf-server.service
@@ -60,45 +69,7 @@
   when: 
     - inventory_hostname == 'server04'
   notify: start iperf-server service
-
-- name: Copy iperf-server to server05
-  copy: 
-    src: server05/tcp_server_port_11155.sh
-    dest: /home/ubuntu
-    group: ubuntu
-    owner: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server05'
   
-- name: Copy iperf-server service to server05
-  copy: 
-    src: server04/iperf-server.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server05'
-  notify: start iperf-server service
-
-- name: Copy iperf-server to server06
-  copy: 
-    src: server06/tcp_server_port_33366.sh
-    dest: /home/ubuntu
-    owner: ubuntu
-    group: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server06'
-  
-- name: Copy iperf-server service to server06
-  copy: 
-    src: server06/iperf-server.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server06'
-  notify: start iperf-server service
-
 - name: Copy lldp configuration
   copy:
     src: port_info.conf

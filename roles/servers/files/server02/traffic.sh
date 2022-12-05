@@ -1,5 +1,5 @@
 #!/bin/bash
-# UDP traffic to server04 on port 22244
+# UDP traffic to server03 on port 22255
 
-iperf -uc 10.1.10.104 -P24 -p 22244 -t 100000000
+iperf -uc 10.1.10.103 -P8 -p 22255 -t 100000000
 
