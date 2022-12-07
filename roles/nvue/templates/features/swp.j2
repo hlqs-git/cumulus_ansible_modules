@@ -1,5 +1,12 @@
 {% for interface in interfaces|default() %}
       {{ interface.name }}:
+{% if acl.name.interface is defined %}
+{% for interface in acl.name.interface %}
+        acl:
+          {{ acl.name }}:
+            {{ acl.name.int_bound_direction }}: {}
+{% endfor %}
+{% endif %}
         link:
           state:
             up: {}

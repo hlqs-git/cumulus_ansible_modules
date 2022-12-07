@@ -12,6 +12,8 @@
 - name: Force all notified handlers to run at this point, not waiting for normal sync points
   meta: flush_handlers
 
+# server01 traffic generators
+
 - name: Copy iperf script to server01
   copy: 
     src: server01/traffic.sh
@@ -22,6 +24,27 @@
   when: 
     - inventory_hostname == 'server01'
 
+- name: Copy wjh script to server01
+  copy: 
+    src: server01/wjh.sh
+    dest: /home/ubuntu
+    owner: ubuntu
+    group: ubuntu
+    mode: 0755
+  when: 
+    - inventory_hostname == 'server01'
+
+- name: Copy wjh service to server01
+  copy: 
+    src: server01/wjh.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  when: 
+    - inventory_hostname == 'server01'
+  notify: start wjh service
+
+# server02 traffic generators
+
 - name: Copy iperf script to server02
   copy: 
     src: server02/traffic.sh
@@ -31,6 +54,27 @@
     mode: 0755
   when: 
     - inventory_hostname == 'server02'
+
+- name: Copy wjh script to server02
+  copy: 
+    src: server02/wjh.sh
+    dest: /home/ubuntu
+    owner: ubuntu
+    group: ubuntu
+    mode: 0755
+  when: 
+    - inventory_hostname == 'server02'
+
+- name: Copy wjh service to server02
+  copy: 
+    src: server02/wjh.service
+    dest: /etc/systemd/system/
+    mode: 0644
+  when: 
+    - inventory_hostname == 'server02'
+  notify: start wjh service
+
+# server03 traffic generators
 
 - name: Copy iperf-server to server03
   copy: 
@@ -50,6 +94,8 @@
   when: 
     - inventory_hostname == 'server03'
   notify: start iperf-server service
+
+# server04 traffic generators
 
 - name: Copy iperf-server to server04
   copy: 
