@@ -21,8 +21,8 @@
     state: restarted
     enabled: true
 
-- name: start wjh service
-  service: 
-    name: wjh
-    state: restarted
-    enabled: true
+#- name: start wjh service
+#  service: 
+#    name: wjh
+#    state: restarted
+#    enabled: true

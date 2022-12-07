@@ -34,14 +34,14 @@
   when: 
     - inventory_hostname == 'server01'
 
-- name: Copy wjh service to server01
-  copy: 
-    src: server01/wjh.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server01'
-  notify: start wjh service
+#- name: Copy wjh service to server01
+#  copy: 
+#    src: server01/wjh.service
+#    dest: /etc/systemd/system/
+#    mode: 0644
+#  when: 
+#    - inventory_hostname == 'server01'
+#  notify: start wjh service
 
 # server02 traffic generators
 
@@ -65,14 +65,14 @@
   when: 
     - inventory_hostname == 'server02'
 
-- name: Copy wjh service to server02
-  copy: 
-    src: server02/wjh.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server02'
-  notify: start wjh service
+#- name: Copy wjh service to server02
+#  copy: 
+#    src: server02/wjh.service
+#    dest: /etc/systemd/system/
+#    mode: 0644
+#  when: 
+#    - inventory_hostname == 'server02'
+#  notify: start wjh service
 
 # server03 traffic generators
 
