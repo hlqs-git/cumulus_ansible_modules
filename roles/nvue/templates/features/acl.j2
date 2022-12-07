@@ -1,27 +1,11 @@
-{% for name in acl %}
     acl:
       {{ acl.name }}:
         rule:
-          '{{ name.rule_id }}':
+          '{{ acl.rules.id }}':
             action:
-              {{ name.rule_id.action }}: {}
+              {{ acl.rules.action }}: {}
             match:
-              {{ name.rule_id.match }}:
-              {% if name.rule_id.match.dest_ip is defined %}
-                dest-ip: {{ name.match.dest_ip }}
-              {% endif %}
-              {% if name.rule_id.match.dest_port is defined %}
-                dest-port: 
-                  {{ name.match.dest_port }}: {}
-              {% endif %}
-                protocol: {{ name.rule_id.match.protocol }}
-              {% if name.rule_id.match.src_ip is defined %}
-                source-ip: {{ name.rule_id.match.src_ip }}
-              {% endif %}
-              {% if name.rule_id.match.src_port is defined %}
-                source-port:
-                  {{ name.match.src_port }}: {}
-              {% endif %}
-        type: {{ name.type }}
-{% endfor %}
+              {{ acl.rules.match }}:
+                protocol: {{ name.rules.protocol }}
+        type: {{ acl.type }}
 
