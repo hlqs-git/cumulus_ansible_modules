@@ -1,6 +1,6 @@
 {% for interface in interfaces|default() %}
       {{ interface.name }}:
-{% if acl.name.interface is defined %}
+{% if acl.interface is defined %}
 {% for interface in acl.interface %}
         acl:
           {{ acl.name }}:
