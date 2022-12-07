@@ -7,6 +7,10 @@
   become: true
   command: netq config restart agent
 
+- name: install acl to hw
+  become: true
+  command: cl-acltool -i
+
 - name: restart sshd
   become: true
   service:

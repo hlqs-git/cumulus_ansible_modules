@@ -58,6 +58,15 @@
   when: 
     - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
   notify: restart netq-agent
+
+- name: copy icmp acl rule to leafs
+  copy: 
+    src: 10test.rules
+    dest: /etc/cumulus/acl/policy/
+    mode: 0644
+  when: 
+    - inventory_hostname in groups['leaf']
+  notify: install acl to hw
   
 - name: update netq-agent config on leafs and spines
   lineinfile:
