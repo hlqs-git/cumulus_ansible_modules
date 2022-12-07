@@ -62,7 +62,7 @@
 - name: copy icmp acl rule to leafs
   copy: 
     src: 10test.rules
-    dest: /etc/cumulus/acl/policy/
+    dest: /etc/cumulus/acl/policy.d/
     mode: 0644
   when: 
     - inventory_hostname in groups['leaf']
