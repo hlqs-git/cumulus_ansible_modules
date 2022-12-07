@@ -1,4 +1,7 @@
 - set:
+{% if acl_name is defined %}
+{%   include './features/acl.j2' %}
+{% endif %}
     system:
       hostname: {{ inventory_hostname }}
 {% if global_anycast_mac is defined %}

@@ -1,0 +1,27 @@
+---
+acl:
+  - name: DENY_TCP_TO_GW
+      rule_id: 10
+        action: deny
+        match: ip
+          dest_ip: 10.1.20.0/24
+          dest_port: ANY
+          protocol: udp
+          src_ip: 10.1.20.0/24
+          src_port: ANY
+      type: ipv4
+      interface:
+        - swp2
+      int_bound_direction: inbound
+  - name: DENY_ICMP
+      rule_id: 10
+        action: deny
+        match: ip
+          protocol: icmp
+      type: ipv4
+      interface:
+        - swp1
+        - swp2
+        - swp3
+        - swp4
+      int_bound_direction: inbound
