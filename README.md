@@ -1,14 +1,12 @@
-<!-- AIR:tour -->
-
 # NVIDIA Emulated ASIC 
 
 This environment demonstrates the NVIDIA Emulated ASIC capabilities in NVIDIA Air. 
 
 Air is a Data Center Digital Twin simulation platform where you can replicate your fabric to try and test configurations, ensure proper design before deployment, test automation, get familiar with new features, etc.
 
-Today, using the Air platform, you can try out real Spectrum ASIC hardware using the NVIDIA Emulated ASIC capability. In other words, you can access the NVIDIA Spectrum HW-specific features without owning physical switches. 
+Today, using the Air platform, you can try out Spectrum ASIC hardware using the NVIDIA Emulated ASIC capability. In other words, you can access the NVIDIA Spectrum HW-specific features without owning physical switches. 
 
-NVIDIA Emulated ASIC allows you to build your data center digital twin with real Spectrum ASIC HW and the actual Cumulus Linux NOS on top. Now, you can create your network design using real switches and not only the Cumulus VX software simulation. With Emulated ASICs, you can try actual configuration and validate its operations, run actual traffic flows and ensure the ASIC correctly handles them. And if it doesn't work as expected, you can adjust the software and hardware configuration as you would on an actual switch to create the network that best suits your needs. And all these before even going to production. 
+NVIDIA Emulated ASIC allows you to build your data center digital twin with lifelike Spectrum ASIC HW and the actual Cumulus Linux NOS on top. Now, you can create your network design using nearly realistic switches and not only the Cumulus VX software simulation. With Emulated ASICs, you can try actual configuration and validate its operations, run actual traffic flows and ensure the ASIC correctly handles them. And if it doesn't work as expected, you can adjust the software and hardware configuration as you would on an actual switch to create the network that best suits your needs. And all these before even going to production. 
 
 This demo environment covers a few scenarios to showcase the added value of using NVIDIA Emulated ASIC.
 
@@ -16,11 +14,9 @@ This demo environment covers a few scenarios to showcase the added value of usin
 - Access-Lists ([ACL](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-53/System-Configuration/Netfilter-ACLs/))
 - What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-53/Monitoring-and-Troubleshooting/Network-Troubleshooting/Mellanox-WJH/)) telemetry.
 
-<!-- AIR:page -->
-
 ## Demo Environment and Access
 
-The topology consists of 6 switches and 4 servers. The `leaf01` and `leaf02` switches are based on the Emulated ASIC capability, so they are real Spectrum switches. The others are VX based. All switches in this demo run Cumulus Linux 5.3.0. 
+The topology consists of 6 switches and 4 servers. The `leaf01` and `leaf02` switches are based on the Emulated ASIC capability, so they act as a real Spectrum switches. The others are VX based. All switches in this demo run Cumulus Linux 5.3.0. 
 
 To provide fabric connectivity, it is preconfigured with the best practices of VXLAN/EVPN deplyment - distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/VXLAN-Active-Active-Mode/) L2 ToR redundancy. 
 
@@ -28,7 +24,7 @@ To provide fabric connectivity, it is preconfigured with the best practices of V
 
 Besides the fabric underlay/overlay configuration, the ACL rules file is already placed in all leaf switches `policy.d/` folder. You will need to install it on the ACL scenario using the `cl-acltool`.
 
-All servers run Ubuntu 18.04 and are preconfigured with a bond interface named `uplink`, IP addresses, and default gateway. On `server01` and `server02`, the hosts connected to the Emulated ASIC leafs, we placed a predefined bash script called `wjh.sh`. You will use it to generate traffic for the WJH scenario.
+All servers run Ubuntu 18.04 and are preconfigured with a bond interface named `uplink`, IP addresses, and default gateway. On `server01` and `server02`, the hosts connected to the Emulated ASIC leafs, we placed a predefined bash script called `wjh.py`. You will use it to generate traffic for the WJH scenario.
 
 The first two scenarios don’t require anything but the Cumulus Linux and the Ubuntu servers CLI. For the 3rd WJH scenario, you will use the Ubuntu servers CLI to generate traffic and the NetQ GUI to showcase the WJH dashboard.
 
@@ -60,13 +56,11 @@ Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ea
 ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 ```
 
-<!-- AIR:page -->
-
 # Control plane vs. Data plane
 
 Switch ASIC handles traffic forwarding in its data plane based on the switching/routing control plane configuration. Thus, only control plane traffic (e.g. protocols control messages) should be handled by the switch CPU. 
 
-Emulated ASIC in Air uses a real switch Spectrum chip for traffic forwarding with CL on top for the control plane decisions. So the network traffic will be forwarded in its data plane. On the other hand, VX switches are pure software simulations and don't have an ASIC underneath. Their control plane is also their data plane and all traffic forwarding is handled by the CPU.
+Emulated ASIC in Air uses software emulation of HW to let you the feel of a real switch Spectrum chip for traffic forwarding with CL on top for the control plane decisions. So the network traffic will be forwarded in its data plane. On the other hand, VX switches are pure software simulations and don't have an ASIC underneath. Their control plane is also their data plane and all traffic forwarding is handled by the CPU.
 
 In this scenario, you will see the difference between the Emulated ASIC and the VX data plane operation. We will use simple ICMP messages between two servers in the fabric and capture them using `tcpdump` on the leafs. The actual switches will not capture this traffic in their CPU as it’s handled by the HW (data plane). But the VX will, so we will see it in the tcpdump output.
 
@@ -74,7 +68,7 @@ Login to `server01` and send ping to `server03`;
 ```
 ubuntu@server01:~$ ping 10.1.10.103
 ```
-Use `tcpdump` to capture the ICMP traffic on both `leaf01`/`leaf02` and `leaf03`/`leaf04` switches. Only the VX switches will show the ICMP traffic in the output.
+Use `tcpdump` to capture the ICMP traffic on the emulated switches - `leaf01` and `leaf02`, and the VX switches - `leaf03` and `leaf04`. Only the VX switches will show the ICMP traffic in the output. The captured packets may appear only on one of the switches depending on the server bond hashing.
 ```
 cumulus@leaf01:mgmt:~$ sudo tcpdump -nni any icmp and host 10.1.20.104
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
@@ -100,7 +94,7 @@ listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
 For access-lists to operate, they must be installed into the HW. Using the Emulated ASIC capability, you can now test your ACL rules in the simulation platform and ensure they answer your security needs.  
 
 An ACL policy file with a single "deny ICMP" traffic rule (`-A FORWARD --in-interface swp+ -p icmp -j DROP`) was placed in all leaf switches `/acl/policy.d/` folder. 
-Before applying this ACL to the HW, let’s check the ASIC resource utilization. As the Emulated ASIC is a real chip, we can examine its resources and their utilization using the `sudo cl-resource-query` command. 
+Before applying this ACL to the HW, let’s check the ASIC resource utilization. As the Emulated ASIC acts as a real chip, we can examine its resources and their utilization using the `sudo cl-resource-query` command. 
 
 Let's check the ACL resources on `leaf01` as an example:
 ```
@@ -137,7 +131,7 @@ Egress ACL ipv4 mangle table:           0    18B : 0 36B : 0 54B : 0
 Egress ACL ipv6 mangle table:           0    18B : 0 36B : 0 54B : 0
 ```
 
-**On VX switches, we don't have real ASIC, so no HW resources are available. Thus, this command won't show anything** 
+**On VX switches, we don't have an underlying ASIC, so no HW resources are available. Thus, this command won't show anything** 
 
 See `leaf03` as an example:
 ```
@@ -250,17 +244,14 @@ PING 10.1.20.102 (10.1.20.102) 56(84) bytes of data.
 
 ```
 ```
-cumulus@leaf01:mgmt:~$ watch -d -n 1 'net show counters'
-Every 1.0s: net show counters                                                                              
+cumulus@leaf01:mgmt:~$ watch -cd -n 1 'net show counters | grep "Iface\|\<swp1\>\|bond1"'
+Every 1.0s: net show counters | grep "Iface\|\<swp1\>\|bond1"                                                                             
 
 Kernel Interface table
 Iface             MTU    RX_OK    RX_ERR    RX_DRP    RX_OVR    TX_OK    TX_ERR    TX_DRP    TX_OVR  Flg
 --------------  -----  -------  --------  --------  --------  -------  --------  --------  --------  -----
-...
 bond1            9000      202         0        23         0       90         0         0         0  BMmRU
-...
 swp1             9000      202         0        23         0       90         0         0         0  BMsRU
-...
 ```
 
 Stop the ping command on `server01` and clear ACL counters on `leaf01` and `leaf02` using the `sudo cl-acltool -Z ip` command: 
@@ -323,35 +314,30 @@ What-Just-Happened (WJH) is a unique Nvidia Spectrum ASIC telemetry capability t
 
 Using the Emulated ASICs in Air, you can test your actual traffic flows and check how the HW behaves, whether there are any issues in the data plane, unacceptable, or even unexpected packet drops. 
 
-Run the preset `wjh.sh` script on `server01` and `server02`. It will generate traffic that should be discareded by the Emulated `leaf01` and `leaf02` switches. 
+Run the preset `wjh.py` script on `server01` and `server02`. It will generate traffic that should be discareded by the Emulated `leaf01` and `leaf02` switches. 
 ***Note***: *We don’t simulate WJH events on VX switches as they don't have underlying HW, so WJH can't operate on them* 
 
-Login to `server01` and `sefver02` and run the `wjh.sh` script and let it run for a few minutes. 
+Login to `server01` and `sefver02` and run the `wjh.py` script and let it run for a few minutes. 
 ```
-ubuntu@server01:~$ ./wjh.sh
+ubuntu@server01:~$ python wjh.py
 ```
 ```
-ubuntu@server02:~$ ./wjh.sh
+ubuntu@server02:~$ python wjh.py
 ```
-While the traffic is running, check `leaf01` and `leaf02` counters using the `watch -n 1 -d 'net show counters'` command. You should see **RX_DRP** counters increasing on several ports.
+While the traffic is running, check `leaf01` and `leaf02` counters using the `watch -cd -n 1 'net show counters | grep "Iface\|swp\|bond\|peerlink"'` command. You should see **RX_DRP** counters increasing on several ports.
 
 Here is an example from `leaf01`
 ```
 Iface             MTU    RX_OK    RX_ERR    RX_DRP    RX_OVR    TX_OK    TX_ERR    TX_DRP    TX_OVR  Flg
---------------  -----  -------  --------  --------  --------  -------  --------  --------  --------  -----
-...
 bond1            9000     2219         0      1504         0     2220         0         0         0  BMmRU
 bond2            9000     2180         0      1465         0     3618         0         0         0  BMmRU
-...
 peerlink         9216     7977         0       101         0     4231         0         0         0  BMmRU
-...
 swp1             9000     2219         0      1504         0     2220         0         0         0  BMsRU
 swp2             9000     2180         0      1465         0     3618         0         0         0  BMsRU
 swp3             9216      582         0         6         0      582         0         0         0  BMRU
 swp4             9216     1083         0         6         0      581         0         0         0  BMRU
 swp5             9216     2614         0        13         0     1537         0         0         0  BMsRU
 swp6             9216     5363         0        88         0     2694         0         0         0  BMsRU
-...
 ```
 
 Now, you can checkout the WJH events on the WJH dashboard in NetQ. Login into NetQ by pressing the `Launch NetQ` button in the Air side menu
@@ -381,8 +367,6 @@ You can also expand the WJH card to open the dashboard
 Explore the WJH events generated by the Emulated ASIC switches. Check out the [NetQ WJH documenation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-44/Manage-Configuration/Manage-Events-and-Notifications/Monitor-WJH-Events/) for more information.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/simx_test/images/wjh_dashboard.png)
-
-<!-- AIR:page -->
 
 ## Automation
 
@@ -511,5 +495,3 @@ server06 | SUCCESS => {
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
-<!-- AIR:tour -->
-?cache=1

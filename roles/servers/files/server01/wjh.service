@@ -1,8 +1,0 @@
-[Unit]
-Description=wjh events
-
-[Service]
-ExecStart=/bin/bash /home/ubuntu/wjh.sh
-
-[Install]
-WantedBy=multi-user.target
