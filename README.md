@@ -70,23 +70,28 @@ ubuntu@server01:~$ ping 10.1.10.103
 ```
 Use `tcpdump` to capture the ICMP traffic on the emulated switches - `leaf01` and `leaf02`, and the VX switches - `leaf03` and `leaf04`. Only the VX switches will show the ICMP traffic in the output. The captured packets may appear only on one of the switches depending on the server bond hashing.
 ```
-cumulus@leaf01:mgmt:~$ sudo tcpdump -nni any icmp and host 10.1.20.104
+cumulus@leaf01:mgmt:~$ sudo tcpdump -nni any icmp and host 10.1.10.103
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
 ```
 ```
-cumulus@leaf03:mgmt:~$ sudo tcpdump -nni any icmp and host 10.1.20.104
+cumulus@leaf03:mgmt:~$ sudo tcpdump -nni any icmp and host 10.1.10.103
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
-16:59:56.243228 IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243228 ethertype IPv4, IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243228 IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243228 IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243305 IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243307 ethertype IPv4, IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243314 IP 10.1.10.101 > 10.1.20.104: ICMP echo request, id 12542, seq 57, length 64
-16:59:56.243622 IP 10.1.20.104 > 10.1.10.101: ICMP echo reply, id 12542, seq 57, length 64
-16:59:56.243622 IP 10.1.20.104 > 10.1.10.101: ICMP echo reply, id 12542, seq 57, length 64
+1:06:18.462552 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 14, length 64
+11:06:18.462609 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 14, length 64
+11:06:18.462615 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 14, length 64
+11:06:18.462552 ethertype IPv4, IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 14, length 64
+11:06:18.462552 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 14, length 64
+11:06:18.463512 IP 10.1.10.103 > 10.1.10.101: ICMP echo reply, id 7902, seq 14, length 64
+11:06:18.463512 IP 10.1.10.103 > 10.1.10.101: ICMP echo reply, id 7902, seq 14, length 64
+11:06:19.464223 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 15, length 64
+11:06:19.464284 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 15, length 64
+11:06:19.464290 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 15, length 64
+11:06:19.464223 ethertype IPv4, IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 15, length 64
+11:06:19.464223 IP 10.1.10.101 > 10.1.10.103: ICMP echo request, id 7902, seq 15, length 64
+11:06:19.465363 IP 10.1.10.103 > 10.1.10.101: ICMP echo reply, id 7902, seq 15, length 64
+11:06:19.465363 IP 10.1.10.103 > 10.1.10.101: ICMP echo reply, id 7902, seq 15, length 64
 ```
 
 # Access-Lists
@@ -319,10 +324,10 @@ Run the preset `wjh.py` script on `server01` and `server02`. It will generate tr
 
 Login to `server01` and `sefver02` and run the `wjh.py` script and let it run for a few minutes. 
 ```
-ubuntu@server01:~$ python wjh.py
+ubuntu@server01:~$ sudo python wjh.py
 ```
 ```
-ubuntu@server02:~$ python wjh.py
+ubuntu@server02:~$ sudo python wjh.py
 ```
 While the traffic is running, check `leaf01` and `leaf02` counters using the `watch -cd -n 1 'net show counters | grep "Iface\|swp\|bond\|peerlink"'` command. You should see **RX_DRP** counters increasing on several ports.
 
