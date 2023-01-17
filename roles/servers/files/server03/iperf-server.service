@@ -1,8 +1,0 @@
-[Unit]
-Description=TCP server script
-
-[Service]
-ExecStart=/bin/bash /home/ubuntu/udp_server_port_22255.sh
-
-[Install]
-WantedBy=multi-user.target
