@@ -12,18 +12,6 @@
 - name: Force all notified handlers to run at this point, not waiting for normal sync points
   meta: flush_handlers
 
-# server01 traffic generators
-
-- name: Copy iperf script to server01
-  copy: 
-    src: server01/traffic.sh
-    dest: /home/ubuntu
-    owner: ubuntu
-    group: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server01'
-
 - name: Copy wjh script to server01
   copy: 
     src: server01/wjh.py
@@ -33,27 +21,6 @@
     mode: 0755
   when: 
     - inventory_hostname == 'server01'
-
-#- name: Copy wjh service to server01
-#  copy: 
-#    src: server01/wjh.service
-#    dest: /etc/systemd/system/
-#    mode: 0644
-#  when: 
-#    - inventory_hostname == 'server01'
-#  notify: start wjh service
-
-# server02 traffic generators
-
-- name: Copy iperf script to server02
-  copy: 
-    src: server02/traffic.sh
-    dest: /home/ubuntu
-    owner: ubuntu
-    group: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server02'
 
 - name: Copy wjh script to server02
   copy: 
@@ -65,57 +32,6 @@
   when: 
     - inventory_hostname == 'server02'
 
-#- name: Copy wjh service to server02
-#  copy: 
-#    src: server02/wjh.service
-#    dest: /etc/systemd/system/
-#    mode: 0644
-#  when: 
-#    - inventory_hostname == 'server02'
-#  notify: start wjh service
-
-# server03 traffic generators
-
-- name: Copy iperf-server to server03
-  copy: 
-    src: server03/udp_server_port_22255.sh
-    dest: /home/ubuntu
-    owner: ubuntu
-    group: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server03'
-
-- name: Copy iperf-server service to server03
-  copy: 
-    src: server03/iperf-server.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server03'
-  notify: start iperf-server service
-
-# server04 traffic generators
-
-- name: Copy iperf-server to server04
-  copy: 
-    src: server04/tcp_server_port_11155.sh
-    dest: /home/ubuntu
-    group: ubuntu
-    owner: ubuntu
-    mode: 0755
-  when: 
-    - inventory_hostname == 'server04'
-
-- name: Copy iperf-server service to server04
-  copy: 
-    src: server04/iperf-server.service
-    dest: /etc/systemd/system/
-    mode: 0644
-  when: 
-    - inventory_hostname == 'server04'
-  notify: start iperf-server service
-  
 - name: Copy lldp configuration
   copy:
     src: port_info.conf
