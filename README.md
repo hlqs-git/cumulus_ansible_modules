@@ -2,11 +2,11 @@
 
 # NVIDIA NetQ Flow-Analysis
 
-This environment demonstrates the NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) feature.
+This environment demonstrates the NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/) feature.
 
 NetQ Flow Analysis (FA) allows you to analyze active traffic flows of a specific application running in the network. It samples TCP or UDP data on every NVIDIA Spectrum switch running Cumulus Linux (CL) 5.0 and above. It then provides hop-by-hop latency and buffers utilization statistics across all paths that the traffic takes from host A to host B.
 
-In addition, FA monitors What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Monitoring-and-Troubleshooting/Network-Troubleshooting/Mellanox-WJH/)) events and records any drops related to the analyzed flow. 
+In addition, FA monitors What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Configuration/Manage-Events-and-Notifications/Monitor-WJH-Events/)) events and records any drops related to the analyzed flow. 
 
 FA works both in greenfield and brownfield deployments. It can analyze traffic paths that have unsupported switches. An unsupported switch could be Spectrum with an older CL version, SONiC or another vendor. If the traffic flow takes a path with two consecutive unsupported switches, FA will analyze the path up to them and stop.
 
@@ -14,13 +14,13 @@ In this demo, we simulate TCP and UDP traffic flows between servers. The traffic
 
 *NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated. WJH information is also not available in a virtual environment.
 
-The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/VXLAN-Active-Active-Mode/) to provide MLAG L2 redundancy on the ToR switches.
+The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/VXLAN-Active-Active-Mode/) to provide MLAG L2 redundancy on the ToR switches.
 
-Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
+Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
 
 Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment. 
 
-The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static routing, and preset  [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
+The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static routing, and preset [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
 
 <!-- AIR:page -->
 
@@ -74,7 +74,7 @@ Servers are configured to access VLAN on the leaf switches. They also use a defa
 
 **Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
 
-You can also monitor network IP addressing and Routing information in the UI or CLI. Check out [Monitor Internet Protocol Service](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Network-Layer-Protocols/Monitor-the-IP-Service/) documentation for more information.
+You can also monitor network IP addressing and Routing information in the UI or CLI. Check out the [Network Monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) documentation for more information.
 
 __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 | --------- | ------------- | ------- | -------- | ---------------|
@@ -126,7 +126,7 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 
 ## Physical Connectivity
 
-In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Monitor-Operations/Monitor-Using-Topology-View/) to check out the fabric topology.
+In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/Topology-View/) to check out the fabric topology.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo.png)
 
@@ -161,7 +161,31 @@ These bash scripts run iperf-client to start traffic streaming to the predefined
 
 ## Flow Analysis Job Creation
 
-To create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
+ NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch and uses the default access profile to access it. The default credentials in the access profile are set to `cumulus/cumulus`. 
+As this environment uses non-default credentials, you have to change them prior to running the FA job.
+
+To change the default access profile, go to the NetQ main menu and select `Manage Switches` 
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/manage_switches.png)
+
+Then, press on `View profile` on the `Access profiles` card:
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/view_profile.png)
+
+Now, select the `Netq-Default` profile and press on the `Pencil` to edit it.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/edit_profile.png)
+
+In the opened pop-up window, set the following credentials in the `Basic` authentication type and press `Update` to apply:
+
+ - Username: ***cumulus***
+ - Password: ***CumulusLinux!*** 
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/apply_creds.png)
+
+Check out the [Credentials and Profiles](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Configuration/Lifecycle-Management/Credential-Management/) documentation for more information.
+
+Create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa.png)
 
@@ -176,16 +200,6 @@ Here is an example of job configuration:
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/monitor_set.png)
-
-**Note:** NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch, so you have to specify the basic credentials first. If you didn't set the credentials prior to running the FA job, you will be asked to set them when the first job is created.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/sw_access_creds.png)
-
-Use the default switches credentials:  
- - Username: ***cumulus***
- - Password: ***CumulusLinux!*** 
-
-Check out [Manage Switch Credentials](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Manage-Configuration/Provision-Network-and-Devices/Switch-Lifecycle-Management/Credential-Management/) documentation for more information.
 
 Once the FA job is set, press `FINISH`. The FA job will start and its card will appear on the workbench 
 
@@ -203,7 +217,7 @@ In the dashboard you will find all the details on the analyzed traffic flow
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_dash.png)
 
-Check out [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-42/Validate-Operations/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
+Check out the [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
 
 <!-- AIR:page -->
 
@@ -394,4 +408,4 @@ server06 | SUCCESS => {
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 <!-- AIR:tour -->
-?cache=12
+?cache=13
