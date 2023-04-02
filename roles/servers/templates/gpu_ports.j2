@@ -3,14 +3,15 @@ network:
   ethernets:
 {% for int in devices[inventory_hostname] %}
     {{ int }}:
-      addresses: 
-        - [{{ devices[inventory_hostname].[int].ip | ipaddr('address')  }}]
+      addresses:
+        - {{ devices[inventory_hostname][int].ip }}
       routes:
-        - to: {{ devices[inventory_hostname].[int].route.dest }}
-          via: {{ devices[inventory_hostname].[int].route.nexthop }}
+        - to: {{ devices[inventory_hostname][int].route.dest }}
+          via: {{ devices[inventory_hostname][int].route.nexthop }}
       dhcp4: no
-{#      match:
-              macaddress: {{ devices[inventory_hostname].[int].mac }}
+{# #In case will need to match to MAC on the port and rename int
+     match:
+              macaddress: {{ devices[inventory_hostname][int].mac }}
       set-name: {{ int }}
 #}
 {% endfor %}

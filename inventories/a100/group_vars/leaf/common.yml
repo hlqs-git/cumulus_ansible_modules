@@ -114,4 +114,4 @@ bgp:
   address_family:
     - name: ipv4_unicast
       aggregate-route:
-        - {type: connected}
+        - "{{ bgp_agg_route }}"
