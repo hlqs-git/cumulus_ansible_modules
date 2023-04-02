@@ -5,10 +5,9 @@
       timezone: {{ ntp.timezone }}
 {% endif %}
 {% include './features/message.j2' %}
-
 {% if bgp is defined %}
 {%   include './features/bgp.j2' %}
-{% endif %}
+{%- endif %}
     interface:
 {% include './features/eth0.j2' %}
 {% include './features/loopback.j2' %}

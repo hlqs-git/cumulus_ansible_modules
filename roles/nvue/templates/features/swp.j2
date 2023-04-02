@@ -7,6 +7,6 @@
 {% if interface.ip is defined %}
         ip:
           address:
-            {{ address }}: {}
-{% endif %}            
+            {{ interface.ip }}: {}
+{%- endif %}            
 {%   endfor %}
