@@ -34,9 +34,9 @@
               ipv4-unicast:
 {%       for aggregate-route in address_family.aggregate-route|default() %}
                 aggregate-route:
-                  {{ aggregate-route.bgp_agg_route }}:
+                  {{ bgp.agg_route }}: {}
                     enable: on
-{%       endfor %}{# address_family.redistribute #}
+{%       endfor %}{# address_family.agg_route #}
                 enable: on
 {%   endfor %}{# bgp.address_family #}
 {% for vrf in vrfs|default() if vrf.routes_nvue is defined %}

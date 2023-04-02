@@ -6,74 +6,106 @@ eth0:
   ips:
     - "{{ eth0_ip }}"
 interfaces:
+  - name: swp1
+    ip: "{{ interfaces_ips.swp1 }}"
+  - name: swp2
+    ip: "{{ interfaces_ips.swp2 }}"
+  - name: swp3
+    ip: "{{ interfaces_ips.swp3 }}"
+  - name: swp4
+    ip: "{{ interfaces_ips.swp4 }}"
+  - name: swp5
+    ip: "{{ interfaces_ips.swp5 }}"
+  - name: swp6
+    ip: "{{ interfaces_ips.swp6 }}"
+  - name: swp7
+    ip: "{{ interfaces_ips.swp7 }}"
+  - name: swp8
+    ip: "{{ interfaces_ips.swp8 }}"
+  - name: swp9
+    ip: "{{ interfaces_ips.swp9 }}"
+  - name: swp10
+    ip: "{{ interfaces_ips.swp10 }}"
+  - name: swp11
+    ip: "{{ interfaces_ips.swp11 }}"
+  - name: swp12
+    ip: "{{ interfaces_ips.swp12 }}"
+  - name: swp13
+    ip: "{{ interfaces_ips.swp13 }}"
+  - name: swp14
+    ip: "{{ interfaces_ips.swp14 }}"
+  - name: swp15
+    ip: "{{ interfaces_ips.swp15 }}"
+  - name: swp16
+    ip: "{{ interfaces_ips.swp16 }}"
+  - name: swp17
+    ip: "{{ interfaces_ips.swp17 }}"
+  - name: swp18
+    ip: "{{ interfaces_ips.swp18 }}"
+  - name: swp19
+    ip: "{{ interfaces_ips.swp19 }}"
+  - name: swp20
+    ip: "{{ interfaces_ips.swp20 }}"
+  - name: swp21
+    ip: "{{ interfaces_ips.swp21 }}"
+  - name: swp22
+    ip: "{{ interfaces_ips.swp22 }}"
+  - name: swp23
+    ip: "{{ interfaces_ips.swp23 }}"
+  - name: swp24
+    ip: "{{ interfaces_ips.swp24 }}"
+  - name: swp25
+    ip: "{{ interfaces_ips.swp25 }}"
+  - name: swp26
+    ip: "{{ interfaces_ips.swp26 }}"
+  - name: swp27
+    ip: "{{ interfaces_ips.swp27 }}"
+  - name: swp28
+    ip: "{{ interfaces_ips.swp28 }}"
+  - name: swp29
+    ip: "{{ interfaces_ips.swp29 }}"
+  - name: swp30
+    ip: "{{ interfaces_ips.swp30 }}"
+  - name: swp31
+    ip: "{{ interfaces_ips.swp31 }}"
+  - name: swp32
+    ip: "{{ interfaces_ips.swp32 }}"
   - name: swp33
-    options: "{{ leaf_leaf_interface }}"
   - name: swp34
-    options: "{{ leaf_leaf_interface }}"
   - name: swp35
-    options: "{{ leaf_leaf_interface }}"
   - name: swp36
-    options: "{{ leaf_leaf_interface }}"
   - name: swp37
-    options: "{{ leaf_leaf_interface }}"
   - name: swp38
-    options: "{{ leaf_leaf_interface }}"
   - name: swp39
-    options: "{{ leaf_leaf_interface }}"
   - name: swp40
-    options: "{{ leaf_leaf_interface }}"
   - name: swp41
-    options: "{{ leaf_leaf_interface }}"
   - name: swp42
-    options: "{{ leaf_leaf_interface }}"
   - name: swp43
-    options: "{{ leaf_leaf_interface }}"
   - name: swp44
-    options: "{{ leaf_leaf_interface }}"
   - name: swp45
-    options: "{{ leaf_leaf_interface }}"
   - name: swp46
-    options: "{{ leaf_leaf_interface }}"
   - name: swp47
-    options: "{{ leaf_leaf_interface }}"
   - name: swp48
-    options: "{{ leaf_leaf_interface }}"
   - name: swp49
-    options: "{{ leaf_leaf_interface }}"
   - name: swp50
-    options: "{{ leaf_leaf_interface }}"
   - name: swp51
-    options: "{{ leaf_leaf_interface }}"
   - name: swp52
-    options: "{{ leaf_leaf_interface }}"
   - name: swp53
-    options: "{{ leaf_leaf_interface }}"
   - name: swp54
-    options: "{{ leaf_leaf_interface }}"
   - name: swp55
-    options: "{{ leaf_leaf_interface }}"
   - name: swp56
-    options: "{{ leaf_leaf_interface }}"
   - name: swp57
-    options: "{{ leaf_leaf_interface }}"
   - name: swp58
-    options: "{{ leaf_leaf_interface }}"
   - name: swp59
-    options: "{{ leaf_leaf_interface }}"
   - name: swp60
-    options: "{{ leaf_leaf_interface }}"
   - name: swp61
-    options: "{{ leaf_leaf_interface }}"
   - name: swp62
-    options: "{{ leaf_leaf_interface }}"
   - name: swp63
-    options: "{{ leaf_leaf_interface }}"
   - name: swp64
-    options: "{{ leaf_leaf_interface }}"
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
-#  agg_route: "{{ dgx_subntes_agg_route }}"
+  agg_route: "{{ bgp_agg_route }}"
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ local_loopback | ipaddr('address') }}"
   peergroups:
@@ -114,4 +146,4 @@ bgp:
   address_family:
     - name: ipv4_unicast
       aggregate-route:
-        - "{{ bgp_agg_route }}"
+        - {type: connected}
