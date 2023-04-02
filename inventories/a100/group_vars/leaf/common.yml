@@ -105,7 +105,6 @@ interfaces:
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
-  agg_route: "{{ bgp_agg_route }}"
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ local_loopback | ipaddr('address') }}"
   peergroups:
@@ -145,5 +144,5 @@ bgp:
     - {interface: swp64, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
-      aggregate-route:
-        - {type: connected}
+      aggregate_route:
+        - "{{ bgp_agg_route }}"

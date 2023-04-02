@@ -5,6 +5,7 @@
       timezone: {{ ntp.timezone }}
 {% endif %}
 {% include './features/message.j2' %}
+
 {% if bgp is defined %}
 {%   include './features/bgp.j2' %}
 {%- endif %}

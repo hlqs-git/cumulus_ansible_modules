@@ -241,42 +241,6 @@
           #####################################################################################
       timezone: Etc/UTC
     vrf:
-      BLUE:
-        evpn:
-          enable: on
-          vni:
-            '4002': {}
-        router:
-          bgp:
-            address-family:
-              ipv4-unicast:
-                enable: on
-                redistribute:
-                  connected:
-                    enable: on
-              l2vpn-evpn:
-                enable: on
-            autonomous-system: 65101
-            enable: on
-            router-id: 10.10.10.1
-      RED:
-        evpn:
-          enable: on
-          vni:
-            '4001': {}
-        router:
-          bgp:
-            address-family:
-              ipv4-unicast:
-                enable: on
-                redistribute:
-                  connected:
-                    enable: on
-              l2vpn-evpn:
-                enable: on
-            autonomous-system: 65101
-            enable: on
-            router-id: 10.10.10.1
       default:
         router:
           bgp:
@@ -286,8 +250,6 @@
                 redistribute:
                   connected:
                     enable: on
-              l2vpn-evpn:
-                enable: on
             autonomous-system: 65101
             enable: on
             neighbor:
@@ -308,9 +270,6 @@
                 type: unnumbered
             peer-group:
               underlay:
-                address-family:
-                  l2vpn-evpn:
-                    enable: on
                 remote-as: external
             router-id: 10.10.10.1
       mgmt:

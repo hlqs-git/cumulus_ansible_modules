@@ -1,32 +1,32 @@
 ---
-- name: Package installs
-  apt:
-    pkg:
-      - lldpd
-      - ifupdown2
-      - chrony
-      - iperf
-    state: present
+# - name: Package installs
+#   apt:
+#     pkg:
+#       - lldpd
+#       - ifupdown2
+#       - chrony
+#       - iperf
+#     state: present
 
-- name: Force all notified handlers to run at this point, not waiting for normal sync points
-  meta: flush_handlers
+# - name: Force all notified handlers to run at this point, not waiting for normal sync points
+#   meta: flush_handlers
 
-- name: Copy lldp configuration
-  copy:
-    src: port_info.conf
-    dest: /etc/lldpd.d/port_info.conf
-    mode: 0644
-  notify: restart lldpd
+# - name: Copy lldp configuration
+#   copy:
+#     src: port_info.conf
+#     dest: /etc/lldpd.d/port_info.conf
+#     mode: 0644
+#   notify: restart lldpd
 
 ### make sure to edit both dest files accoeding to the dgx netplan yaml files (e.g. 01-netcfg.yaml)
-- name: Push interfaces config to servers
+- name: Push mgmt_interface config to dgx
   template:
     src: mgmt_interface.j2
     dest: /etc/netplan/config.yaml
     mode: 0644
   notify: netplan apply
     
-- name: Push interfaces config to unused servers
+- name: Push gpu_ports config to dgx
   template:
     src: gpu_ports.j2
     dest: /etc/netplan/gpu_ports.yaml

@@ -1,6 +1,6 @@
 ---
 id: 1
-eth0_id: 6
+eth0_id: 2
 bgp_agg_route: 10.0.0.0/24
 interfaces_ips:
   swp1: 10.0.0.1/31 
