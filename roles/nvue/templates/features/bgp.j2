@@ -31,11 +31,12 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
-{%       for route in address_family.aggregate_route|default() %}
+{%       for agg_route in address_family.aggregate_route|default() %}
                 aggregate-route:
-                  {{ bgp.agg_route }}: {}
+                  {{ agg_route }}: {}
                 enable: on
 {%       endfor %}{# address_family.agg_route #}
+{%       endif %}
 {%   endfor %}{# bgp.address_family #}
 {% for vrf in vrfs|default() if vrf.routes_nvue is defined %}
       {{ vrf.name }}:
