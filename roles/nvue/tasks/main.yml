@@ -42,15 +42,5 @@
     - /etc/issue.net
   notify: restart sshd
 
-- name: update netq-agent config on leafs
-  lineinfile:
-    path: /etc/netq/netq.yml
-    insertafter: 'netq-agent:'
-    line: "{{ item }}"
-  with_items: 
-    - '  test_fa_latency: {{netq_agent_fa.latency}}'
-    - '  test_fa_occ: {{netq_agent_fa.buffer_occ}}'
-  notify: restart netq-agent
-
 - name: Force all notified handlers to run at this point, not waiting for normal syn$
   meta: flush_handlers
