@@ -18,21 +18,17 @@
     mode: 0644
   notify: restart lldpd
 
+### make sure to edit both dest files accoeding to the dgx netplan yaml files (e.g. 01-netcfg.yaml)
 - name: Push interfaces config to servers
   template:
-    src: interfaces.j2
-    dest: /etc/network/interfaces
+    src: mgmt_interface.j2
+    dest: /etc/netplan/config.yaml
     mode: 0644
-  notify: restart networking
-  when: 
-    - inventory_hostname in groups["server"]
-    - inventory_hostname != 'server07'
-    - inventory_hostname != 'server08'
+  notify: netplan apply
     
 - name: Push interfaces config to unused servers
   template:
-    src: interfaces_unused_srv.j2
-    dest: /etc/network/interfaces
+    src: gpu_ports.j2
+    dest: /etc/netplan/gpu_ports.yaml
     mode: 0644
-  notify: restart networking
-  when: (inventory_hostname in groups["fw"]) or (inventory_hostname == 'server07') or (inventory_hostname == 'server08')
+  notify: netplan apply

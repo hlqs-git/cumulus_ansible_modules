@@ -1,0 +1,117 @@
+---
+loopback:
+  ips:
+    - "{{ local_loopback }}"
+eth0:
+  ips:
+    - "{{ eth0_ip }}"
+interfaces:
+  - name: swp33
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp34
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp35
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp36
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp37
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp38
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp39
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp40
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp41
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp42
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp43
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp44
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp45
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp46
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp47
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp48
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp49
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp50
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp51
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp52
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp53
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp54
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp55
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp56
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp57
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp58
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp59
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp60
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp61
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp62
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp63
+    options: "{{ leaf_leaf_interface }}"
+  - name: swp64
+    options: "{{ leaf_leaf_interface }}"
+vrfs:
+  - "{{ vrf_mgmt }}"
+bgp:
+#  agg_route: "{{ dgx_subntes_agg_route }}"
+  asn: "{{ bgp_asn_prefix }}0{{ id }}"
+  router_id: "{{ local_loopback | ipaddr('address') }}"
+  peergroups:
+    - {name: underlay, remote_as: external}
+  neighbors:
+    - {interface: swp33, unnumbered: true, peergroup: underlay}
+    - {interface: swp34, unnumbered: true, peergroup: underlay}
+    - {interface: swp35, unnumbered: true, peergroup: underlay}
+    - {interface: swp36, unnumbered: true, peergroup: underlay}
+    - {interface: swp37, unnumbered: true, peergroup: underlay}
+    - {interface: swp38, unnumbered: true, peergroup: underlay}
+    - {interface: swp39, unnumbered: true, peergroup: underlay}
+    - {interface: swp40, unnumbered: true, peergroup: underlay}
+    - {interface: swp41, unnumbered: true, peergroup: underlay}
+    - {interface: swp42, unnumbered: true, peergroup: underlay}
+    - {interface: swp43, unnumbered: true, peergroup: underlay}
+    - {interface: swp44, unnumbered: true, peergroup: underlay}
+    - {interface: swp45, unnumbered: true, peergroup: underlay}
+    - {interface: swp46, unnumbered: true, peergroup: underlay}
+    - {interface: swp47, unnumbered: true, peergroup: underlay}
+    - {interface: swp48, unnumbered: true, peergroup: underlay}
+    - {interface: swp49, unnumbered: true, peergroup: underlay}
+    - {interface: swp50, unnumbered: true, peergroup: underlay}
+    - {interface: swp51, unnumbered: true, peergroup: underlay}
+    - {interface: swp52, unnumbered: true, peergroup: underlay}
+    - {interface: swp53, unnumbered: true, peergroup: underlay}
+    - {interface: swp54, unnumbered: true, peergroup: underlay}
+    - {interface: swp55, unnumbered: true, peergroup: underlay}
+    - {interface: swp56, unnumbered: true, peergroup: underlay}
+    - {interface: swp57, unnumbered: true, peergroup: underlay}
+    - {interface: swp58, unnumbered: true, peergroup: underlay}
+    - {interface: swp59, unnumbered: true, peergroup: underlay}
+    - {interface: swp60, unnumbered: true, peergroup: underlay}
+    - {interface: swp61, unnumbered: true, peergroup: underlay}
+    - {interface: swp62, unnumbered: true, peergroup: underlay}
+    - {interface: swp63, unnumbered: true, peergroup: underlay}
+    - {interface: swp64, unnumbered: true, peergroup: underlay}
+  address_family:
+    - name: ipv4_unicast
+      aggregate-route:
+        - {type: connected}

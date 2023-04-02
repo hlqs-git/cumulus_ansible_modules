@@ -1,0 +1,16 @@
+network:
+  renderer: networkd
+  ethernets:
+{% for int in devices[inventory_hostname] %}
+    {{ int }}:
+      addresses: 
+        - [{{ devices[inventory_hostname].[int].ip | ipaddr('address')  }}]
+      routes:
+        - to: {{ devices[inventory_hostname].[int].route.dest }}
+          via: {{ devices[inventory_hostname].[int].route.nexthop }}
+      dhcp4: no
+{#      match:
+              macaddress: {{ devices[inventory_hostname].[int].mac }}
+      set-name: {{ int }}
+#}
+{% endfor %}

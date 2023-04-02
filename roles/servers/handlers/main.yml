@@ -1,7 +1,7 @@
 ---
-- name: restart networking
+- name: netplan apply
   become: true
-  command: ifreload -a
+  command: netplan apply
 
 - name: restart lldpd
   service:
