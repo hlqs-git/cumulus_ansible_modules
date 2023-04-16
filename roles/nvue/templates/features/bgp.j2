@@ -31,9 +31,10 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
-{%       for agg_route in address_family.aggregate_route|default() %}
-                aggregate-route:
-                  {{ agg_route }}: {}
+{%       for redistribute in address_family.redistribute|default() %}
+                redistribute:
+                  {{ redistribute.type }}:
+                    enable: on
                 enable: on
 {%       endfor %}{# address_family.agg_route #}
 {%       endif %}

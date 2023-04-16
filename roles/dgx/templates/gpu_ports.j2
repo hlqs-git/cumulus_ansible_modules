@@ -8,10 +8,12 @@ network:
       routes:
         - to: {{ devices[inventory_hostname][int].route.dest }}
           via: {{ devices[inventory_hostname][int].route.nexthop }}
-          table: {{ devices[inventory_hostname][int].route.table }}
+          metric: {{ devices[inventory_hostname][int].route.metric }}
+{#
       routing-policy:
         - from: {{ devices[inventory_hostname][int].ip | ipaddr('address') }}
           table: {{ devices[inventory_hostname][int].route.table }}
+#}
       dhcp4: no
 {# #In case will need to match to MAC on the port and rename int
      match:
