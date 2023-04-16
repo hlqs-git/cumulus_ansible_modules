@@ -1,6 +1,10 @@
     router:
       bgp:
         enable: on
+{% if adaptive_routing is defined %}
+      adaptive-routing:
+        enable: on
+{%  endif %}          
     vrf:
       default:
         router:

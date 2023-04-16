@@ -2,6 +2,12 @@
 id: 2
 eth0_id: 3
 bgp_agg_route: 10.0.0.0/24
+adaptive_routing:
+#  change the value if needed
+#  link_util_threshold: 70
+roce:
+#  change the mode if needed
+#  mode: lossless
 interfaces_ips:
   swp1: 10.0.1.10/30 
   swp2: 10.0.1.14/30

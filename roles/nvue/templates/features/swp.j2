@@ -4,6 +4,14 @@
           state:
             up: {}
         type: swp
+{% if adaptive_routing is defined %}
+        router:
+          adaptive-routing:
+            enable: on
+{% if adaptive_routing.link_util_threshold is defined %}
+            link-utilization-threshold: {{ adaptive_routing.link_util_threshold }} 
+{%  endif %}            
+{%  endif %}            
 {% if interface.ip is defined %}
         ip:
           address:
