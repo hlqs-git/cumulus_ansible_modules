@@ -11,9 +11,9 @@
 # - name: Force all notified handlers to run at this point, not waiting for normal sync points
 #   meta: flush_handlers
 
-- name: Copy rp_filter configuration
+- name: Copy rp_filter configuration to sysctl.conf
   copy:
-    src: rp_filter
+    src: sysctl.conf
     dest: /etc/sysctl.conf
     mode: 0644
   notify: restart sysctl
