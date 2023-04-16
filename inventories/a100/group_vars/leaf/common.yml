@@ -144,5 +144,7 @@ bgp:
     - {interface: swp64, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
-      aggregate_route:
-        - "{{ bgp_agg_route }}"
+#      aggregate_route:
+#        - "{{ bgp_agg_route }}"
+      redistribute:
+        - {type: connected}
