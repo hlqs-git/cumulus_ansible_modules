@@ -2,785 +2,777 @@
 devices:
   dgx01:
     eth1:
-      ip: 10.0.1.1/30
+      ip: 10.0.0.0/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.1.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.1
         metric: 1
     eth2:
-      ip: 10.0.1.5/30
+      ip: 10.0.0.2/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.1.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.3
         metric: 1
     eth3:
-      ip: 10.0.1.9/30
+      ip: 10.0.0.4/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.1.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.5
         metric: 1
     eth4:
-      ip: 10.0.1.13/30
+      ip: 10.0.0.6/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.1.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.7
         metric: 1
     # eth5:
-    #   ip: 10.0.1.17/30
+    #   ip: 10.0.0.8/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.1.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.9
     #     metric: 1
     # eth6:
-    #   ip: 10.0.1.21/30
+    #   ip: 10.0.0.10/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.1.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.11
     #     metric: 1
     # eth7:
-    #   ip: 10.0.0.25/30
+    #   ip: 10.0.0.12/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.1.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.13
     #     metric: 1
     # eth8:
-    #   ip: 10.0.1.29/30
+    #   ip: 10.0.0.14/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.1.30
-    #     metric: 1      
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.15      
   dgx02:
     eth1:
-      ip: 10.0.2.1/30
+      ip: 10.0.0.16/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.2.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.17
         metric: 1
     eth2:
-      ip: 10.0.2.5/30
+      ip: 10.0.0.18/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.2.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.19
         metric: 1
     eth3:
-      ip: 10.0.2.9/30
+      ip: 10.0.0.20/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.2.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.21
         metric: 1
     eth4:
-      ip: 10.0.2.13/30
+      ip: 10.0.0.22/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.2.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.23
         metric: 1
     # eth5:
-    #   ip: 10.0.2.17/30
+    #   ip: 10.0.0.24/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.2.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.25
     #     metric: 1
     # eth6:
-    #   ip: 10.0.2.21/30
+    #   ip: 10.0.0.26/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.2.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.27
     #     metric: 1
     # eth7:
-    #   ip: 10.0.2.25/30
+    #   ip: 10.0.0.28/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.2.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.29
     #     metric: 1
     # eth8:
-    #   ip: 10.0.2.29/30
+    #   ip: 10.0.0.30/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.2.30
-    #     metric: 1      
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.31    
+    #     metric: 1
   dgx03:
     eth1:
-      ip: 10.0.3.1/30
+      ip: 10.0.0.32/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.3.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.33
         metric: 1
     eth2:
-      ip: 10.0.3.5/30
+      ip: 10.0.0.34/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.3.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.35
         metric: 1
     eth3:
-      ip: 10.0.3.9/30
+      ip: 10.0.0.36/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.3.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.37
         metric: 1
     eth4:
-      ip: 10.0.3.13/30
+      ip: 10.0.0.38/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.3.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.39
         metric: 1
     # eth5:
-    #   ip: 10.0.3.17/30
+    #   ip: 10.0.0.40/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.3.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.41
     #     metric: 1
     # eth6:
-    #   ip: 10.0.3.21/30
+    #   ip: 10.0.0.42/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.3.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.43
     #     metric: 1
     # eth7:
-    #   ip: 10.0.3.25/30
+    #   ip: 10.0.0.44/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.3.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.45
     #     metric: 1
     # eth8:
-    #   ip: 10.0.3.29/30
+    #   ip: 10.0.0.46/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.3.30        
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.47      
     #     metric: 1
   dgx04:
     eth1:
-      ip: 10.0.4.1/30
+      ip: 10.0.0.48/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.4.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.49
         metric: 1
     eth2:
-      ip: 10.0.4.5/30
+      ip: 10.0.0.50/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.4.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.51
         metric: 1
     eth3:
-      ip: 10.0.4.9/30
+      ip: 10.0.0.52/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.4.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.53
         metric: 1
     eth4:
-      ip: 10.0.4.13/30
+      ip: 10.0.0.54/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.4.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.55
         metric: 1
     # eth5:
-    #   ip: 10.0.4.17/30
+    #   ip: 10.0.0.56/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.4.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.57
     #     metric: 1
     # eth6:
-    #   ip: 10.0.4.21/30
+    #   ip: 10.0.0.58/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.4.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.59
     #     metric: 1
     # eth7:
-    #   ip: 10.0.4.25/30
+    #   ip: 10.0.0.60/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.4.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.61
     #     metric: 1
     # eth8:
-    #   ip: 10.0.4.29/30
+    #   ip: 10.0.0.62/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.4.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.63    
     #     metric: 1
   dgx05:
     eth1:
-      ip: 10.0.5.1/30
+      ip: 10.0.0.64/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.5.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.65
         metric: 1
     eth2:
-      ip: 10.0.5.5/30
+      ip: 10.0.0.66/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.5.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.67
         metric: 1
     eth3:
-      ip: 10.0.5.9/30
+      ip: 10.0.0.68/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.5.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.69
         metric: 1
     eth4:
-      ip: 10.0.5.13/30
+      ip: 10.0.0.70/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.5.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.71
         metric: 1
     # eth5:
-    #   ip: 10.0.5.17/30
+    #   ip: 10.0.0.72/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.5.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.73
     #     metric: 1
     # eth6:
-    #   ip: 10.0.5.21/30
+    #   ip: 10.0.0.74/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.5.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.75
     #     metric: 1
     # eth7:
-    #   ip: 10.0.5.25/30
+    #   ip: 10.0.0.76/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.5.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.77
     #     metric: 1
     # eth8:
-    #   ip: 10.0.5.29/30
+    #   ip: 10.0.0.78/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.5.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.79      
     #     metric: 1
   dgx06:
     eth1:
-      ip: 10.0.6.1/30
+      ip: 10.0.0.80/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.6.2
-        metric: 1
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.81
     eth2:
-      ip: 10.0.6.5/30
+      ip: 10.0.0.82/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.6.6
-        metric: 1
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.83
     eth3:
-      ip: 10.0.6.9/30
+      ip: 10.0.0.84/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.6.10
-        metric: 1
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.85
     eth4:
-      ip: 10.0.6.13/30
+      ip: 10.0.0.86/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.6.14
-        metric: 1
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.87
     # eth5:
-    #   ip: 10.0.6.17/30
+    #   ip: 10.0.0.88/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.6.18
-    #     metric: 1
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.89
     # eth6:
-    #   ip: 10.0.6.21/30
+    #   ip: 10.0.0.90/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.6.22
-    #     metric: 1
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.91
     # eth7:
-    #   ip: 10.0.6.25/30
+    #   ip: 10.0.0.92/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.6.26
-    #     metric: 1
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.93
     # eth8:
-    #   ip: 10.0.6.29/30
+    #   ip: 10.0.0.94/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.6.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.95
     #     metric: 1
   dgx07:
     eth1:
-      ip: 10.0.7.1/30
+      ip: 10.0.0.96/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.7.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.97
         metric: 1
     eth2:
-      ip: 10.0.7.5/30
+      ip: 10.0.0.98/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.7.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.99
         metric: 1
     eth3:
-      ip: 10.0.7.9/30
+      ip: 10.0.0.100/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.7.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.101
         metric: 1
     eth4:
-      ip: 10.0.7.13/30
+      ip: 10.0.0.102/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.7.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.103
         metric: 1
     # eth5:
-    #   ip: 10.0.7.17/30
+    #   ip: 10.0.0.104/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.7.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.105
     #     metric: 1
     # eth6:
-    #   ip: 10.0.7.21/30
+    #   ip: 10.0.0.106/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.7.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.107
     #     metric: 1
     # eth7:
-    #   ip: 10.0.7.25/30
+    #   ip: 10.0.0.108/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.7.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.109
     #     metric: 1
     # eth8:
-    #   ip: 10.0.7.29/30
+    #   ip: 10.0.0.110/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.7.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.111      
     #     metric: 1
   dgx08:
     eth1:
-      ip: 10.0.8.1/30
+      ip: 10.0.0.112/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.8.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.113
         metric: 1
     eth2:
-      ip: 10.0.8.5/30
+      ip: 10.0.0.114/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.8.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.115
         metric: 1
     eth3:
-      ip: 10.0.8.9/30
+      ip: 10.0.0.116/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.8.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.117
         metric: 1
     eth4:
-      ip: 10.0.8.13/30
+      ip: 10.0.0.118/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.8.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.119
         metric: 1
     # eth5:
-    #   ip: 10.0.8.17/30
+    #   ip: 10.0.0.120/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.8.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.121
     #     metric: 1
     # eth6:
-    #   ip: 10.0.8.21/30
+    #   ip: 10.0.0.122/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.8.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.123
     #     metric: 1
     # eth7:
-    #   ip: 10.0.8.25/30
+    #   ip: 10.0.0.124/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.8.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.125
     #     metric: 1
     # eth8:
-    #   ip: 10.0.8.29/30
+    #   ip: 10.0.0.126/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.8.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.127
     #     metric: 1
   dgx09:
     eth1:
-      ip: 10.0.9.1/30
+      ip: 10.0.0.128/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.9.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.129
         metric: 1
     eth2:
-      ip: 10.0.9.5/30
+      ip: 10.0.0.130/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.9.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.131
         metric: 1
     eth3:
-      ip: 10.0.9.9/30
+      ip: 10.0.0.132/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.9.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.133
         metric: 1
     eth4:
-      ip: 10.0.9.13/30
+      ip: 10.0.0.134/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.9.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.135
         metric: 1
     # eth5:
-    #   ip: 10.0.9.17/30
+    #   ip: 10.0.0.136/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.9.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.137
     #     metric: 1
     # eth6:
-    #   ip: 10.0.9.21/30
+    #   ip: 10.0.0.138/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.9.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.139
     #     metric: 1
     # eth7:
-    #   ip: 10.0.9.25/30
+    #   ip: 10.0.0.140/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.9.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.141
     #     metric: 1
     # eth8:
-    #   ip: 10.0.9.29/30
+    #   ip: 10.0.0.142/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.9.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.143      
     #     metric: 1
   dgx10:
     eth1:
-      ip: 10.0.10.1/30
+      ip: 10.0.0.144/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.10.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.145
         metric: 1
     eth2:
-      ip: 10.0.10.5/30
+      ip: 10.0.0.146/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.10.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.147
         metric: 1
     eth3:
-      ip: 10.0.10.9/30
+      ip: 10.0.0.148/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.10.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.149
         metric: 1
     eth4:
-      ip: 10.0.10.13/30
+      ip: 10.0.0.150/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.10.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.151
         metric: 1
     # eth5:
-    #   ip: 10.0.10.17/30
+    #   ip: 10.0.0.152/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.10.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.153
     #     metric: 1
     # eth6:
-    #   ip: 10.0.10.21/30
+    #   ip: 10.0.0.154/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.10.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.155
     #     metric: 1
     # eth7:
-    #   ip: 10.0.10.25/30
+    #   ip: 10.0.0.156/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.10.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.157
     #     metric: 1
     # eth8:
-    #   ip: 10.0.10.29/30
+    #   ip: 10.0.0.158/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.10.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.159
     #     metric: 1
   dgx11:
     eth1:
-      ip: 10.0.11.1/30
+      ip: 10.0.0.160/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.11.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.161
         metric: 1
     eth2:
-      ip: 10.0.11.5/30
+      ip: 10.0.0.162/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.11.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.163
         metric: 1
     eth3:
-      ip: 10.0.11.9/30
+      ip: 10.0.0.164/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.11.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.165
         metric: 1
     eth4:
-      ip: 10.0.11.13/30
+      ip: 10.0.0.166/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.11.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.167
         metric: 1
     # eth5:
-    #   ip: 10.0.11.17/30
+    #   ip: 10.0.0.168/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.11.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.169
     #     metric: 1
     # eth6:
-    #   ip: 10.0.11.21/30
+    #   ip: 10.0.0.170/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.11.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.171
     #     metric: 1
     # eth7:
-    #   ip: 10.0.11.25/30
+    #   ip: 10.0.0.172/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.11.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.173
     #     metric: 1
     # eth8:
-    #   ip: 10.0.11.29/30
+    #   ip: 10.0.0.174/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.11.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.175      
     #     metric: 1
   dgx12:
     eth1:
-      ip: 10.0.12.1/30
+      ip: 10.0.0.176/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.12.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.177
         metric: 1
     eth2:
-      ip: 10.0.12.5/30
+      ip: 10.0.0.178/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.12.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.179
         metric: 1
     eth3:
-      ip: 10.0.12.9/30
+      ip: 10.0.0.180/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.12.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.181
         metric: 1
     eth4:
-      ip: 10.0.12.13/30
+      ip: 10.0.0.182/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.12.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.183
         metric: 1
     # eth5:
-    #   ip: 10.0.12.17/30
+    #   ip: 10.0.0.184/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.12.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.185
     #     metric: 1
     # eth6:
-    #   ip: 10.0.12.21/30
+    #   ip: 10.0.0.186/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.12.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.187
     #     metric: 1
     # eth7:
-    #   ip: 10.0.12.25/30
+    #   ip: 10.0.0.188/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.12.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.189
     #     metric: 1
     # eth8:
-    #   ip: 10.0.12.29/30
+    #   ip: 10.0.0.190/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.12.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.191
     #     metric: 1
   dgx13:
     eth1:
-      ip: 10.0.13.1/30
+      ip: 10.0.0.192/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.13.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.193
         metric: 1
     eth2:
-      ip: 10.0.13.5/30
+      ip: 10.0.0.194/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.13.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.195
         metric: 1
     eth3:
-      ip: 10.0.13.9/30
+      ip: 10.0.0.196/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.13.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.197
         metric: 1
     eth4:
-      ip: 10.0.13.13/30
+      ip: 10.0.0.198/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.13.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.199
         metric: 1
     # eth5:
-    #   ip: 10.0.13.17/30
+    #   ip: 10.0.0.200/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.13.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.201
     #     metric: 1
     # eth6:
-    #   ip: 10.0.13.21/30
+    #   ip: 10.0.0.202/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.13.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.203
     #     metric: 1
     # eth7:
-    #   ip: 10.0.13.25/30
+    #  ip: 10.0.0.204/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.13.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.205
     #     metric: 1
     # eth8:
-    #   ip: 10.0.13.29/30
+    #   ip: 10.0.0.206/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.13.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.207      
     #     metric: 1
   dgx14:
     eth1:
-      ip: 10.0.14.1/30
+      ip: 10.0.0.208/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.14.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.209
         metric: 1
     eth2:
-      ip: 10.0.14.5/30
+      ip: 10.0.0.210/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.14.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.211
         metric: 1
     eth3:
-      ip: 10.0.14.9/30
+      ip: 10.0.0.212/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.14.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.213
         metric: 1
     eth4:
-      ip: 10.0.14.13/30
+      ip: 10.0.0.214/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.14.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.215
         metric: 1
     # eth5:
-    #   ip: 10.0.14.17/30
+    #   ip: 10.0.0.216/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.14.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.217
     #     metric: 1
     # eth6:
-    #   ip: 10.0.14.21/30
+    #   ip: 10.0.0.218/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.14.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.219
     #     metric: 1
     # eth7:
-    #   ip: 10.0.14.25/30
+    #   ip: 10.0.0.220/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.14.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.221
     #     metric: 1
     # eth8:
-    #   ip: 10.0.14.29/30
+    #   ip: 10.0.0.222/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.14.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.223    
     #     metric: 1
   dgx15:
     eth1:
-      ip: 10.0.15.1/30
+      ip: 10.0.0.224/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.15.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.225
         metric: 1
     eth2:
-      ip: 10.0.15.5/30
+      ip: 10.0.0.226/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.15.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.227
         metric: 1
     eth3:
-      ip: 10.0.15.9/30
+      ip: 10.0.0.228/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.15.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.229
         metric: 1
     eth4:
-      ip: 10.0.15.13/30
+      ip: 10.0.0.230/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.15.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.231
         metric: 1
     # eth5:
-    #   ip: 10.0.15.17/30
+    #   ip: 10.0.0.232/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.15.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.233
     #     metric: 1
     # eth6:
-    #   ip: 10.0.15.21/30
+    #   ip: 10.0.0.234/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.15.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.235
     #     metric: 1
     # eth7:
-    #   ip: 10.0.15.25/30
+    #   ip: 10.0.0.236/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.15.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.237
     #     metric: 1
     # eth8:
-    #   ip: 10.0.15.29/30
+    #   ip: 10.0.0.238/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.15.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.239      
     #     metric: 1
   dgx16:
     eth1:
-      ip: 10.0.16.1/30
+      ip: 10.0.0.240/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.16.2
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.241
         metric: 1
     eth2:
-      ip: 10.0.16.5/30
+      ip: 10.0.0.242/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.16.6
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.243
         metric: 1
     eth3:
-      ip: 10.0.16.9/30
+      ip: 10.0.0.244/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.16.10
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.245
         metric: 1
     eth4:
-      ip: 10.0.16.13/30
+      ip: 10.0.0.246/31
       route:
-        dest: 10.0.0.0/16
-        nexthop: 10.0.16.14
+        dest: 10.0.0.0/24
+        nexthop: 10.0.0.247
         metric: 1
     # eth5:
-    #   ip: 10.0.16.17/30
+    #   ip: 10.0.0.248/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.16.18
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.249
     #     metric: 1
     # eth6:
-    #   ip: 10.0.16.21/30
+    #   ip: 10.0.0.250/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.16.22
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.251
     #     metric: 1
     # eth7:
-    #   ip: 10.0.16.25/30
+    #   ip: 10.0.0.252/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.16.26
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.253
     #     metric: 1
     # eth8:
-    #   ip: 10.0.16.29/30
+    #   ip: 10.0.0.254/31
     #   route:
-    #     dest: 10.0.0.0/16
-    #     nexthop: 10.0.16.30  
+    #     dest: 10.0.0.0/24
+    #     nexthop: 10.0.0.255
     #     metric: 1
