@@ -4,8 +4,7 @@
   gather_facts: false
   roles:
     - {role: nvue, tags: ["nvue"]}
-#    - {role: ssh, tags: ["ssh"]}
-#    - {role: backup, tags: ["backup"]}
+    - {role: backup, tags: ["backup"]}
   vars:
     ansible_python_interpreter: /usr/bin/python3
 
@@ -14,12 +13,6 @@
   gather_facts: false
   roles:
     - {role: dgx, tags: ["dgx"]}
-#    - {role: backup, tags: ["backup"]}
+    - {role: backup, tags: ["backup"]}
     - {role: motd, tags: ["motd"]}
-#    - {role: ssh, tags: ["ssh"]}
 
-#- hosts: localhost
-#  become: true
-#  gather_facts: false
-#  roles:
-#    - {role: snmp, tags: ["snmp"]}

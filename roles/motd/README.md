@@ -10,6 +10,6 @@ ssh.motd|MOTD shown after login|String
 ## Examples
 ```
 #########################################################
-#      You are successfully logged in to: server01      #
+#      You are successfully logged in to: dgx01         #
 #########################################################
 ```

@@ -37,7 +37,7 @@ ntp:
 ssh:
   motd: |
     #########################################################
-    #      You are successfully logged in to: {{ inventory_hostname }}      #
+    #      You are successfully logged in to: {{ inventory_hostname }}         #
     #########################################################
 netq:
   version: latest

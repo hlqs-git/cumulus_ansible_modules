@@ -250,36 +250,43 @@ devices:
       route:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.81
-    eth2:
+        metric: 1
+   eth2:
       ip: 10.0.0.82/31
       route:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.83
+        metric: 1
     eth3:
       ip: 10.0.0.84/31
       route:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.85
+        metric: 1
     eth4:
       ip: 10.0.0.86/31
       route:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.87
+        metric: 1
     # eth5:
     #   ip: 10.0.0.88/31
     #   route:
     #     dest: 10.0.0.0/24
     #     nexthop: 10.0.0.89
+    #     metric: 1
     # eth6:
     #   ip: 10.0.0.90/31
     #   route:
     #     dest: 10.0.0.0/24
     #     nexthop: 10.0.0.91
+    #     metric: 1
     # eth7:
     #   ip: 10.0.0.92/31
     #   route:
     #     dest: 10.0.0.0/24
     #     nexthop: 10.0.0.93
+    #     metric: 1
     # eth8:
     #   ip: 10.0.0.94/31
     #   route:
