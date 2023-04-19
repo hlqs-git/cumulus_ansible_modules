@@ -1,135 +1,174 @@
 ---
-mlag_priority: primary
-global_anycast_mac: "{{ mlag_sysmac_prefix }}:{{ vxlan_anycast_id }}"
 loopback:
   ips:
-    - "{{ vxlan_local_loopback }}"
-  vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
-  clag_vxlan_anycast_ip: "{{ vxlan_anycast_loopback | ipaddr('address') }}"
+    - "{{ local_loopback }}"
 eth0:
   ips:
     - "{{ eth0_ip }}"
-netq_agent_fa:
-  latency: "{{ netq_agent_conf.latency }}"
-  buffer_occ: "{{ netq_agent_conf.buffer_occ }}"
 interfaces:
+  - name: swp2s0
+    ip: "{{ interfaces_ips.swp2s0 }}"
+  - name: swp2s1
+    ip: "{{ interfaces_ips.swp2s1 }}"
+  - name: swp2s2
+    ip: "{{ interfaces_ips.swp2s2 }}"
+  - name: swp2s3
+    ip: "{{ interfaces_ips.swp2s3 }}"
+  - name: swp3s0
+    ip: "{{ interfaces_ips.swp3s0 }}"
+  - name: swp3s1
+    ip: "{{ interfaces_ips.swp3s1 }}"
+  - name: swp3s2
+    ip: "{{ interfaces_ips.swp3s2 }}"
+  - name: swp3s3
+    ip: "{{ interfaces_ips.swp3s3 }}"
+  - name: swp4s0
+    ip: "{{ interfaces_ips.swp4s0 }}"
+  - name: swp4s1
+    ip: "{{ interfaces_ips.swp4s1 }}"
+  - name: swp4s2
+    ip: "{{ interfaces_ips.swp4s2 }}"
+  - name: swp4s3
+    ip: "{{ interfaces_ips.swp4s3 }}"
+  - name: swp5s0
+    ip: "{{ interfaces_ips.swp5s0 }}"
+  - name: swp5s1
+    ip: "{{ interfaces_ips.swp5s1 }}"
+  - name: swp5s2
+    ip: "{{ interfaces_ips.swp5s2 }}"
+  - name: swp5s3
+    ip: "{{ interfaces_ips.swp5s3 }}"
+  - name: swp6s0
+    ip: "{{ interfaces_ips.swp6s0 }}"
+  - name: swp6s1
+    ip: "{{ interfaces_ips.swp6s1 }}"
+  - name: swp6s2
+    ip: "{{ interfaces_ips.swp6s2 }}"
+  - name: swp6s3
+    ip: "{{ interfaces_ips.swp6s3 }}"
+  - name: swp7s0
+    ip: "{{ interfaces_ips.swp7s0 }}"
+  - name: swp7s1
+    ip: "{{ interfaces_ips.swp7s1 }}"
+  - name: swp7s2
+    ip: "{{ interfaces_ips.swp7s2 }}"
+  - name: swp7s3
+    ip: "{{ interfaces_ips.swp7s3 }}"
+  - name: swp8s0
+    ip: "{{ interfaces_ips.swp8s0 }}"
+  - name: swp8s1
+    ip: "{{ interfaces_ips.swp8s1 }}"
+  - name: swp8s2
+    ip: "{{ interfaces_ips.swp8s2 }}"
+  - name: swp8s3
+    ip: "{{ interfaces_ips.swp8s3 }}"
+  - name: swp9s0
+    ip: "{{ interfaces_ips.swp9s0 }}"
+  - name: swp9s1
+    ip: "{{ interfaces_ips.swp9s1 }}"
+  - name: swp9s2
+    ip: "{{ interfaces_ips.swp9s2 }}"
+  - name: swp9s3
+    ip: "{{ interfaces_ips.swp9s3 }}"
+  - name: swp10s0
+    ip: "{{ interfaces_ips.swp10s0 }}"
+  - name: swp10s1
+    ip: "{{ interfaces_ips.swp10s1 }}"
+  - name: swp10s2
+    ip: "{{ interfaces_ips.swp10s2 }}"
+  - name: swp10s3
+    ip: "{{ interfaces_ips.swp10s3 }}"
+  - name: swp11s0
+    ip: "{{ interfaces_ips.swp11s0 }}"
+  - name: swp11s1
+    ip: "{{ interfaces_ips.swp11s1 }}"
+  - name: swp11s2
+    ip: "{{ interfaces_ips.swp11s2 }}"
+  - name: swp11s3
+    ip: "{{ interfaces_ips.swp11s3 }}"
+  - name: swp12s0
+    ip: "{{ interfaces_ips.swp12s0 }}"
+  - name: swp12s1
+    ip: "{{ interfaces_ips.swp12s1 }}"
+  - name: swp12s2
+    ip: "{{ interfaces_ips.swp12s2 }}"
+  - name: swp12s3
+    ip: "{{ interfaces_ips.swp12s3 }}"
+  - name: swp13s0
+    ip: "{{ interfaces_ips.swp13s0 }}"
+  - name: swp13s1
+    ip: "{{ interfaces_ips.swp13s1 }}"
+  - name: swp13s2
+    ip: "{{ interfaces_ips.swp13s2 }}"
+  - name: swp13s3
+    ip: "{{ interfaces_ips.swp13s3 }}"
+  - name: swp14s0
+    ip: "{{ interfaces_ips.swp14s0 }}"
+  - name: swp14s1
+    ip: "{{ interfaces_ips.swp14s1 }}"
+  - name: swp14s2
+    ip: "{{ interfaces_ips.swp14s2 }}"
+  - name: swp14s3
+    ip: "{{ interfaces_ips.swp14s3 }}"
+  - name: swp15s0
+    ip: "{{ interfaces_ips.swp15s0 }}"
+  - name: swp15s1
+    ip: "{{ interfaces_ips.swp15s1 }}"
+  - name: swp15s2
+    ip: "{{ interfaces_ips.swp15s2 }}"
+  - name: swp15s3
+    ip: "{{ interfaces_ips.swp15s3 }}"
+  - name: swp16s0
+    ip: "{{ interfaces_ips.swp16s0 }}"
+  - name: swp16s1
+    ip: "{{ interfaces_ips.swp16s1 }}"
+  - name: swp16s2
+    ip: "{{ interfaces_ips.swp16s2 }}"
+  - name: swp16s3
+    ip: "{{ interfaces_ips.swp16s3 }}"
+  - name: swp49
+  - name: swp50
   - name: swp51
-    options: "{{ leaf_spine_interface }}"
   - name: swp52
-    options: "{{ leaf_spine_interface }}"
   - name: swp53
-    options: "{{ leaf_spine_interface }}"
   - name: swp54
-    options: "{{ leaf_spine_interface }}"
-bonds:
-  - name: bond1
-    ports: [swp1]
-    clag_id: 1
-    bridge:
-      access: 10
-    options:
-      mtu: 9216
-      extras:
-        - bond-lacp-bypass-allow yes
-        - mstpctl-bpduguard yes
-        - mstpctl-portadminedge yes
-  - name: bond2
-    ports: [swp2]
-    clag_id: 2
-    bridge:
-      access: 20
-    options:
-      mtu: 9216
-      extras:
-        - bond-lacp-bypass-allow yes
-        - mstpctl-bpduguard yes
-        - mstpctl-portadminedge yes
-  - name: bond3
-    ports: [swp3]
-    clag_id: 3
-    bridge:
-      access: 30
-    options:
-      mtu: 9216
-      extras:
-        - bond-lacp-bypass-allow yes
-        - mstpctl-bpduguard yes
-        - mstpctl-portadminedge yes
-vnis_vrr:
-  - "{{ vni10 }}"
-  - "{{ vni20 }}"
-  - "{{ vni30 }}"
-  - "{{ vniRED }}"
-  - "{{ vniBLUE }}"
-bridge:
-  ports:
-    - "{{ vni10.name }}"
-    - "{{ vni20.name }}"
-    - "{{ vni30.name }}"
-    - "{{ vniRED.name }}"
-    - "{{ vniBLUE.name }}"
-    - "peerlink"
-    - "bond1"
-    - "bond2"
-    - "bond3"
-  vids:
-    - 10
-    - 20
-    - 30
-mlag:
-  sysmac: "{{ mlag_sysmac_prefix }}:{{ sysmac }}"
-  priority: "{{ mlag_priority }}"
-  peerlinks: [swp49, swp50]
-  backup: "{{ hostvars[ mlag_neighbor ].loopback.vxlan_local_tunnel_ip | ipaddr('address') }}"
-  init_delay: 10
-vlans:
-  - "{{ vlan10 }}"
-  - "{{ vlan20 }}"
-  - "{{ vlan30 }}"
-  - "{{ vlan4001 }}"
-  - "{{ vlan4002 }}"
+  - name: swp55
+  - name: swp56
+  - name: swp57
+  - name: swp58
+  - name: swp59
+  - name: swp60
+  - name: swp61
+  - name: swp62
+  - name: swp63
+  - name: swp64
 vrfs:
   - "{{ vrf_mgmt }}"
-  - "{{ vrf_RED }}"
-  - "{{ vrf_BLUE }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
-  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  router_id: "{{ local_loopback | ipaddr('address') }}"
   peergroups:
     - {name: underlay, remote_as: external}
   neighbors:
-    - {interface: peerlink.4094, unnumbered: true, peergroup: underlay}
+    - {interface: swp49, unnumbered: true, peergroup: underlay}
+    - {interface: swp50, unnumbered: true, peergroup: underlay}
     - {interface: swp51, unnumbered: true, peergroup: underlay}
     - {interface: swp52, unnumbered: true, peergroup: underlay}
     - {interface: swp53, unnumbered: true, peergroup: underlay}
     - {interface: swp54, unnumbered: true, peergroup: underlay}
+    - {interface: swp55, unnumbered: true, peergroup: underlay}
+    - {interface: swp56, unnumbered: true, peergroup: underlay}
+    - {interface: swp57, unnumbered: true, peergroup: underlay}
+    - {interface: swp58, unnumbered: true, peergroup: underlay}
+    - {interface: swp59, unnumbered: true, peergroup: underlay}
+    - {interface: swp60, unnumbered: true, peergroup: underlay}
+    - {interface: swp61, unnumbered: true, peergroup: underlay}
+    - {interface: swp62, unnumbered: true, peergroup: underlay}
+    - {interface: swp63, unnumbered: true, peergroup: underlay}
+    - {interface: swp64, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
+#      aggregate_route:
+#        - "{{ bgp_agg_route }}"
       redistribute:
         - {type: connected}
-    - name: l2vpn_evpn
-      neighbors:
-        - {interface: underlay, activate: true}
-      advertise_all_vni: true
-      advertise_svi_ip: true
-  vrfs:
-    - name: RED
-      vxlan_id_nvue: 4001
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - {type: connected}
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
-    - name: BLUE
-      vxlan_id_nvue: 4002
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - {type: connected}
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"

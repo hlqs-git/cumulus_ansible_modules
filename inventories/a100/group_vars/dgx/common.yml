@@ -251,7 +251,7 @@ devices:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.81
         metric: 1
-   eth2:
+    eth2:
       ip: 10.0.0.82/31
       route:
         dest: 10.0.0.0/24
