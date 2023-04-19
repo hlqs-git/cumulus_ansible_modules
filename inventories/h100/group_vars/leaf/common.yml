@@ -6,6 +6,14 @@ eth0:
   ips:
     - "{{ eth0_ip }}"
 interfaces:
+  - name: swp1s0
+    ip: "{{ interfaces_ips.swp1s0 }}"
+  - name: swp1s1
+    ip: "{{ interfaces_ips.swp1s1 }}"
+  - name: swp1s2
+    ip: "{{ interfaces_ips.swp1s2 }}"
+  - name: swp1s3
+    ip: "{{ interfaces_ips.swp1s3 }}"
   - name: swp2s0
     ip: "{{ interfaces_ips.swp2s0 }}"
   - name: swp2s1

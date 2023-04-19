@@ -47,7 +47,8 @@ devices:
       ip: 10.0.0.14/31
       route:
         dest: 10.0.0.0/24
-        nexthop: 10.0.0.15      
+        nexthop: 10.0.0.15
+        metric: 1      
   dgx02:
     eth1:
       ip: 10.0.0.16/31
@@ -625,7 +626,7 @@ devices:
         nexthop: 10.0.0.203
         metric: 1
     eth7:
-     ip: 10.0.0.204/31
+      ip: 10.0.0.204/31
       route:
         dest: 10.0.0.0/24
         nexthop: 10.0.0.205
