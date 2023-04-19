@@ -13,6 +13,5 @@
   gather_facts: false
   roles:
     - {role: dgx, tags: ["dgx"]}
-    - {role: backup, tags: ["backup"]}
     - {role: motd, tags: ["motd"]}
-
+    - {role: backup, tags: ["backup"]}
