@@ -15,7 +15,7 @@
 {% for neighbor in bgp.neighbors %}
               {{ neighbor.interface }}:
                 peer-group: {{ neighbor.peergroup }}
-                type: unnumbered
+                type: numbered
 {% endfor %}{# bgp.neighbors #}
             enable: on
 {% for peergroup in bgp.peergroups|default() %}
