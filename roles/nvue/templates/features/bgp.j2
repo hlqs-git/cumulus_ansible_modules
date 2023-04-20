@@ -13,7 +13,7 @@
             autonomous-system: {{ bgp.asn }}
             neighbor:
 {% for neighbor in bgp.neighbors %}
-              {{ neighbor.interface }}:
+              {{ neighbor.ip }}:
                 peer-group: {{ neighbor.peergroup }}
                 type: numbered
 {% endfor %}{# bgp.neighbors #}

@@ -7,133 +7,133 @@ eth0:
     - "{{ eth0_ip }}"
 interfaces:
   - name: swp1
-    ip: "{{ interfaces_ips.swp1 }}"
+    ip: "{{ dgx_interfaces_ips.swp1 }}"
   - name: swp2
-    ip: "{{ interfaces_ips.swp2 }}"
+    ip: "{{ dgx_interfaces_ips.swp2 }}"
   - name: swp3
-    ip: "{{ interfaces_ips.swp3 }}"
+    ip: "{{ dgx_interfaces_ips.swp3 }}"
   - name: swp4
-    ip: "{{ interfaces_ips.swp4 }}"
+    ip: "{{ dgx_interfaces_ips.swp4 }}"
   - name: swp5
-    ip: "{{ interfaces_ips.swp5 }}"
+    ip: "{{ dgx_interfaces_ips.swp5 }}"
   - name: swp6
-    ip: "{{ interfaces_ips.swp6 }}"
+    ip: "{{ dgx_interfaces_ips.swp6 }}"
   - name: swp7
-    ip: "{{ interfaces_ips.swp7 }}"
+    ip: "{{ dgx_interfaces_ips.swp7 }}"
   - name: swp8
-    ip: "{{ interfaces_ips.swp8 }}"
+    ip: "{{ dgx_interfaces_ips.swp8 }}"
   - name: swp9
-    ip: "{{ interfaces_ips.swp9 }}"
+    ip: "{{ dgx_interfaces_ips.swp9 }}"
   - name: swp10
-    ip: "{{ interfaces_ips.swp10 }}"
+    ip: "{{ dgx_interfaces_ips.swp10 }}"
   - name: swp11
-    ip: "{{ interfaces_ips.swp11 }}"
+    ip: "{{ dgx_interfaces_ips.swp11 }}"
   - name: swp12
-    ip: "{{ interfaces_ips.swp12 }}"
+    ip: "{{ dgx_interfaces_ips.swp12 }}"
   - name: swp13
-    ip: "{{ interfaces_ips.swp13 }}"
+    ip: "{{ dgx_interfaces_ips.swp13 }}"
   - name: swp14
-    ip: "{{ interfaces_ips.swp14 }}"
+    ip: "{{ dgx_interfaces_ips.swp14 }}"
   - name: swp15
-    ip: "{{ interfaces_ips.swp15 }}"
+    ip: "{{ dgx_interfaces_ips.swp15 }}"
   - name: swp16
-    ip: "{{ interfaces_ips.swp16 }}"
+    ip: "{{ dgx_interfaces_ips.swp16 }}"
   - name: swp17
-    ip: "{{ interfaces_ips.swp17 }}"
+    ip: "{{ dgx_interfaces_ips.swp17 }}"
   - name: swp18
-    ip: "{{ interfaces_ips.swp18 }}"
+    ip: "{{ dgx_interfaces_ips.swp18 }}"
   - name: swp19
-    ip: "{{ interfaces_ips.swp19 }}"
+    ip: "{{ dgx_interfaces_ips.swp19 }}"
   - name: swp20
-    ip: "{{ interfaces_ips.swp20 }}"
+    ip: "{{ dgx_interfaces_ips.swp20 }}"
   - name: swp21
-    ip: "{{ interfaces_ips.swp21 }}"
+    ip: "{{ dgx_interfaces_ips.swp21 }}"
   - name: swp22
-    ip: "{{ interfaces_ips.swp22 }}"
+    ip: "{{ dgx_interfaces_ips.swp22 }}"
   - name: swp23
-    ip: "{{ interfaces_ips.swp23 }}"
+    ip: "{{ dgx_interfaces_ips.swp23 }}"
   - name: swp24
-    ip: "{{ interfaces_ips.swp24 }}"
+    ip: "{{ dgx_interfaces_ips.swp24 }}"
   - name: swp25
-    ip: "{{ interfaces_ips.swp25 }}"
+    ip: "{{ dgx_interfaces_ips.swp25 }}"
   - name: swp26
-    ip: "{{ interfaces_ips.swp26 }}"
+    ip: "{{ dgx_interfaces_ips.swp26 }}"
   - name: swp27
-    ip: "{{ interfaces_ips.swp27 }}"
+    ip: "{{ dgx_interfaces_ips.swp27 }}"
   - name: swp28
-    ip: "{{ interfaces_ips.swp28 }}"
+    ip: "{{ dgx_interfaces_ips.swp28 }}"
   - name: swp29
-    ip: "{{ interfaces_ips.swp29 }}"
+    ip: "{{ dgx_interfaces_ips.swp29 }}"
   - name: swp30
-    ip: "{{ interfaces_ips.swp30 }}"
+    ip: "{{ dgx_interfaces_ips.swp30 }}"
   - name: swp31
-    ip: "{{ interfaces_ips.swp31 }}"
+    ip: "{{ dgx_interfaces_ips.swp31 }}"
   - name: swp32
-    ip: "{{ interfaces_ips.swp32 }}"
+    ip: "{{ dgx_interfaces_ips.swp32 }}"
   - name: swp33
-    ip: "{{ interfaces_ips.swp33 }}"
+    ip: "{{ bgp_interfaces_ips.swp33 }}"
   - name: swp34
-    ip: "{{ interfaces_ips.swp34 }}"
+    ip: "{{ bgp_interfaces_ips.swp34 }}"
   - name: swp35
-    ip: "{{ interfaces_ips.swp35 }}"
+    ip: "{{ bgp_interfaces_ips.swp35 }}"
   - name: swp36
-    ip: "{{ interfaces_ips.swp36 }}"
+    ip: "{{ bgp_interfaces_ips.swp36 }}"
   - name: swp37
-    ip: "{{ interfaces_ips.swp37 }}"
+    ip: "{{ bgp_interfaces_ips.swp37 }}"
   - name: swp38
-    ip: "{{ interfaces_ips.swp38 }}"
+    ip: "{{ bgp_interfaces_ips.swp38 }}"
   - name: swp39
-    ip: "{{ interfaces_ips.swp39 }}"
+    ip: "{{ bgp_interfaces_ips.swp39 }}"
   - name: swp40
-    ip: "{{ interfaces_ips.swp40 }}"
+    ip: "{{ bgp_interfaces_ips.swp40 }}"
   - name: swp41
-    ip: "{{ interfaces_ips.swp41 }}"
+    ip: "{{ bgp_interfaces_ips.swp41 }}"
   - name: swp42
-    ip: "{{ interfaces_ips.swp42 }}"
+    ip: "{{ bgp_interfaces_ips.swp42 }}"
   - name: swp43
-    ip: "{{ interfaces_ips.swp43 }}"
+    ip: "{{ bgp_interfaces_ips.swp43 }}"
   - name: swp44
-    ip: "{{ interfaces_ips.swp44 }}"
+    ip: "{{ bgp_interfaces_ips.swp44 }}"
   - name: swp45
-    ip: "{{ interfaces_ips.swp45 }}"
+    ip: "{{ bgp_interfaces_ips.swp45 }}"
   - name: swp46
-    ip: "{{ interfaces_ips.swp46 }}"
+    ip: "{{ bgp_interfaces_ips.swp46 }}"
   - name: swp47
-    ip: "{{ interfaces_ips.swp47 }}"
+    ip: "{{ bgp_interfaces_ips.swp47 }}"
   - name: swp48
-    ip: "{{ interfaces_ips.swp48 }}"
+    ip: "{{ bgp_interfaces_ips.swp48 }}"
   - name: swp49
-    ip: "{{ interfaces_ips.swp49 }}"
+    ip: "{{ bgp_interfaces_ips.swp49 }}"
   - name: swp50
-    ip: "{{ interfaces_ips.swp50 }}"
+    ip: "{{ bgp_interfaces_ips.swp50 }}"
   - name: swp51
-    ip: "{{ interfaces_ips.swp51 }}"
+    ip: "{{ bgp_interfaces_ips.swp51 }}"
   - name: swp52
-    ip: "{{ interfaces_ips.swp52 }}"
+    ip: "{{ bgp_interfaces_ips.swp52 }}"
   - name: swp53
-    ip: "{{ interfaces_ips.swp53 }}"
+    ip: "{{ bgp_interfaces_ips.swp53 }}"
   - name: swp54
-    ip: "{{ interfaces_ips.swp54 }}"
+    ip: "{{ bgp_interfaces_ips.swp54 }}"
   - name: swp55
-    ip: "{{ interfaces_ips.swp55 }}"
+    ip: "{{ bgp_interfaces_ips.swp55 }}"
   - name: swp56
-    ip: "{{ interfaces_ips.swp56 }}"
+    ip: "{{ bgp_interfaces_ips.swp56 }}"
   - name: swp57
-    ip: "{{ interfaces_ips.swp57 }}"
+    ip: "{{ bgp_interfaces_ips.swp57 }}"
   - name: swp58
-    ip: "{{ interfaces_ips.swp58 }}"
+    ip: "{{ bgp_interfaces_ips.swp58 }}"
   - name: swp59
-    ip: "{{ interfaces_ips.swp59 }}"
+    ip: "{{ bgp_interfaces_ips.swp59 }}"
   - name: swp60
-    ip: "{{ interfaces_ips.swp60 }}"
+    ip: "{{ bgp_interfaces_ips.swp60 }}"
   - name: swp61
-    ip: "{{ interfaces_ips.swp61 }}"
+    ip: "{{ bgp_interfaces_ips.swp61 }}"
   - name: swp62
-    ip: "{{ interfaces_ips.swp62 }}"
+    ip: "{{ bgp_interfaces_ips.swp62 }}"
   - name: swp63
-    ip: "{{ interfaces_ips.swp63 }}"
+    ip: "{{ bgp_interfaces_ips.swp63 }}"
   - name: swp64
-    ip: "{{ interfaces_ips.swp64 }}"
+    ip: "{{ bgp_interfaces_ips.swp64 }}"
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
@@ -142,38 +142,38 @@ bgp:
   peergroups:
     - {name: underlay, remote_as: external}
   neighbors:
-    - {interface: swp33, peergroup: underlay}
-    - {interface: swp34, peergroup: underlay}
-    - {interface: swp35, peergroup: underlay}
-    - {interface: swp36, peergroup: underlay}
-    - {interface: swp37, peergroup: underlay}
-    - {interface: swp38, peergroup: underlay}
-    - {interface: swp39, peergroup: underlay}
-    - {interface: swp40, peergroup: underlay}
-    - {interface: swp41, peergroup: underlay}
-    - {interface: swp42, peergroup: underlay}
-    - {interface: swp43, peergroup: underlay}
-    - {interface: swp44, peergroup: underlay}
-    - {interface: swp45, peergroup: underlay}
-    - {interface: swp46, peergroup: underlay}
-    - {interface: swp47, peergroup: underlay}
-    - {interface: swp48, peergroup: underlay}
-    - {interface: swp49, peergroup: underlay}
-    - {interface: swp50, peergroup: underlay}
-    - {interface: swp51, peergroup: underlay}
-    - {interface: swp52, peergroup: underlay}
-    - {interface: swp53, peergroup: underlay}
-    - {interface: swp54, peergroup: underlay}
-    - {interface: swp55, peergroup: underlay}
-    - {interface: swp56, peergroup: underlay}
-    - {interface: swp57, peergroup: underlay}
-    - {interface: swp58, peergroup: underlay}
-    - {interface: swp59, peergroup: underlay}
-    - {interface: swp60, peergroup: underlay}
-    - {interface: swp61, peergroup: underlay}
-    - {interface: swp62, peergroup: underlay}
-    - {interface: swp63, peergroup: underlay}
-    - {interface: swp64, peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp34 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp35 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp36 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp37 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp38 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp39 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp40 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp41 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp42 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp43 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp44 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp45 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp46 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp47 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp48 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp49 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp50 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp51 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp52 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp53 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp54 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp55 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp56 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp57 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp58 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp59 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp60 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp61 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp62 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp63 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp64 | ipaddr('address') }}", peergroup: underlay}
   address_family:
     - name: ipv4_unicast
 #      aggregate_route:
