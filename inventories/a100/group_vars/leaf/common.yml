@@ -188,19 +188,19 @@ bfd:
   min_tx_interval: "{{ bfd.min_tx_interval }}"
 routing_policy:
   - prefix_list:
-    list_name: "{{ routing_policy.prefix_list.list_name }}"
-    type: "{{ routing_policy.prefix_list.type }}"
-    rule:
-      number: "{{ routing_policy.prefix_list.rule.number }}" 
-      action: "{{ routing_policy.prefix_list.rule.action }}"
-      match: "{{ routing_policy.prefix_list.rule.match }}"
-      max_prefix_len: "{{ routing_policy.prefix_list.rule.max_prefix_len }}"
+      list_name: "{{ routing_policy.prefix_list.list_name }}"
+      type: "{{ routing_policy.prefix_list.type }}"
+      rule:
+        number: "{{ routing_policy.prefix_list.rule.number }}" 
+        action: "{{ routing_policy.prefix_list.rule.action }}"
+        match: "{{ routing_policy.prefix_list.rule.match }}"
+        max_prefix_len: "{{ routing_policy.prefix_list.rule.max_prefix_len }}"
   - route_map:
-    map_name: "{{ routing_policy.route_map.map_name }}"
-    rule:
-      number: "{{ routing_policy.route_map.rule.number }}"
-      description: "{{ routing_policy.route_map.rule.description }}" 
-      action: "{{ routing_policy.route_map.rule.action }}"
-      match: "{{ routing_policy.route_map.rule.match }}"
-      match_list_name: "{{ routing_policy.route_map.rule.match_list_name }}"
-      type: "{{ routing_policy.route_map.rule.type }}"
+      map_name: "{{ routing_policy.route_map.map_name }}"
+      rule:
+        number: "{{ routing_policy.route_map.rule.number }}"
+        description: "{{ routing_policy.route_map.rule.description }}" 
+        action: "{{ routing_policy.route_map.rule.action }}"
+        match: "{{ routing_policy.route_map.rule.match }}"
+        match_list_name: "{{ routing_policy.route_map.rule.match_list_name }}"
+        type: "{{ routing_policy.route_map.rule.type }}"
