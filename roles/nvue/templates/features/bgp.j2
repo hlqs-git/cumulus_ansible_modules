@@ -16,24 +16,24 @@
         {{ policy.name }}:
           {{ policy.list_name }}:
             rule:
-              '{{ policy.rules.number }}':
-                action: {{ policy.rules.action }}
+              '{{ policy.rules.id }}':
+                action: {{ policy.rules.id.action }}
                 match: 
-                  {{ policy.rules.match }}:
-                    max-prefix-len: {{ policy.rules.max_prefix_len }}
+                  {{ policy.rules.id.match }}:
+                    max-prefix-len: {{ policy.rules.id.max_prefix_len }}
             type: {{ policy.type }}
 {%  endif %}
 {% if policy.name == "route_map" %}
         {{ policy.name }}:
           {{ policy.map_name }}:
             rule:
-              '{{ policy.rules.number }}':
+              '{{ policy.rules.id }}':
                 action: 
-                  {{ policy.rules.action }} {}
-                description: {{ policy.rules.description }}
+                  {{ policy.rules.id.action }} {}
+                description: {{ policy.rules.id.description }}
                 match: 
-                  {{ policy.rules.match }}: {{ policy.rules.match_list_name }}
-                  type: {{ policy.rules.type }}
+                  {{ policy.rules.id.match }}: {{ policy.rules.id.match_list_name }}
+                  type: {{ policy.rules.id.type }}
 {%  endif %}
 {% endfor %}
 {%  endif %}
