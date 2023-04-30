@@ -7,22 +7,22 @@ adaptive_routing:
 #  link_util_threshold: 70
 bgp_neighbor: leaf02
 routing_policy:
-  - filter_type: prefix-list
-    prefix_list_name: dgx_subnets
+  - prefix_list:
+    list_name: dgx_subnets
     type: ipv4
     rule:
       number: 10 
       action: permit
       match: 10.0.0.0/24
       max_prefix_len: 31
-  - filter_type: route-map
-    route_map_name: only_dgx_subnets
+  - route_map:
+    map_name: only_dgx_subnets
     rule:
       number: 10
       description: permit_only_dgx_subnets 
       action: permit
       match: ip-prefix-list
-      match_prefix_list_name: dgx_subnets
+      match_list_name: dgx_subnets
       type: ipv4
 graceful_restart:
   mode: helper-only
