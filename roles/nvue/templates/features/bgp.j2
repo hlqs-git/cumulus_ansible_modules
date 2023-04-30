@@ -12,7 +12,7 @@
 {% if routing_policy is defined %}
       policy:
 {% for policy in routing_policy %}
-{% if policy == prefix_list %}
+{% if policy[0] == prefix_list %}
         prefix-list:
           {{ policy.list_name }}:
             rule:
@@ -23,7 +23,7 @@
                     max-prefix-len: {{ policy.rule.max_prefix_len }}
             type: {{ policy.type }}
 {%  endif %}
-{% if policy == route_map %}
+{% if policy[1] == route_map %}
         route-map:
           {{ policy.map_name }}:
             rule:
