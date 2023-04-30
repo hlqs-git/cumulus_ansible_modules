@@ -11,19 +11,19 @@ prefix_list:
   - name: dgx_subnets
     type: ipv4
     rules: 
-      - 10: 
-          action: permit
-          match: 10.0.0.0/24
-          max_prefix_len: 31
+      - id: 10 
+        action: permit
+        match: 10.0.0.0/24
+        max_prefix_len: 31
 route_map:
   - name: only_dgx_subnets
     rules: 
-      - 10: 
-          description: permit_only_dgx_subnets 
-          action: permit
-          match: ip-prefix-list
-          match_list_name: dgx_subnets
-          type: ipv4
+      - id: 10 
+        description: permit_only_dgx_subnets 
+        action: permit
+        match: ip-prefix-list
+        match_list_name: dgx_subnets
+        type: ipv4
 graceful_restart:
   mode: helper-only
 bfd:
