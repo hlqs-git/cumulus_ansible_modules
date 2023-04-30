@@ -5,9 +5,30 @@ bgp_agg_route: 10.0.0.0/24
 adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
-roce:
-#  change the mode if needed
-#  mode: lossless
+bgp_neighbor: leaf02
+route_policy:
+  - prefix_list:
+    name: dgx_subnets
+    type: ipv4
+    rule:
+      number: 10 
+      action: permit
+      match: 10.0.0.0/24
+      max_prefix_len: 31
+  - route_map:
+    name: only_dgx_subnets
+    rule:
+      number: 10
+      description: permit_only_dgx_subnets 
+      action: permit
+      match: ip-prefix-list
+      type: ipv4
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
 dgx_interfaces_ips:
   swp1: 10.0.0.1/31 
   swp2: 10.0.0.5/31 
@@ -74,4 +95,6 @@ bgp_interfaces_ips:
   swp62: 192.168.0.58/31
   swp63: 192.168.0.60/31
   swp64: 192.168.0.62/31
-bgp_neighbor: leaf02
+roce:
+#  change the mode if needed
+#  mode: lossless

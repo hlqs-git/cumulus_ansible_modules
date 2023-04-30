@@ -1,10 +1,42 @@
     router:
       bgp:
         enable: on
+{% if graceful_restart is defined %}
+        graceful-restart:
+          mode: {{ graceful_restart.mode }}
+{%  endif %}          
 {% if adaptive_routing is defined %}
       adaptive-routing:
         enable: on
-{%  endif %}          
+{%  endif %}
+{% if routing_policy is defined %}
+{% for policy in routing_policy %}
+      policy:
+{% if policy.filter_type == "prefix-list" %}
+        prefix-list:
+          {{ policy.name }}:
+            rule:
+              '{{ rule.number }}':
+                action: {{ rule.action }}
+                match: 
+                  {{ rule.match }}:
+                    max-prefix-len: {{ rule.max_prefix_len }}
+          type: {{ policy.type }}
+{%  endif %}
+{% if policy.filter_type == "route-map" %}
+        route-map:
+          {{ policy.name }}:
+            rule:
+              '{{ rule.number }}':
+                action: 
+                  {{ rule.action }} {}
+                description: {{ rule.description }}
+                match: 
+                  {{ rule.match }}: {{ policy.prefix_list.name }}
+                  type: {{ rule.type }}
+{%  endif %}
+{% endfor %}
+{%  endif %}
     vrf:
       default:
         router:
@@ -15,12 +47,20 @@
 {% for neighbor in bgp.neighbors %}
               {{ neighbor.ip }}:
                 peer-group: {{ neighbor.peergroup }}
-                type: numbered
+                type: numbered 
 {% endfor %}{# bgp.neighbors #}
             enable: on
 {% for peergroup in bgp.peergroups|default() %}
             peer-group:
               {{ peergroup.name }}:
+{% if bfd is defined %}
+                bfd:
+                  detect-multiplier: {{ bfd.detect_multiplier }}
+                  enable: on
+                  min-rx-interval: {{ bfd.min_rx_interval }}
+                  min-tx-interval: {{ bfd.min_tx_interval }}
+{%  endif %}          
+                description: {{ peergroup.description }}
                 remote-as: {{ peergroup.remote_as }}
 {% for address_family in bgp.address_family|default() %}
 {%     for neighbor in address_family.neighbors|default() %}

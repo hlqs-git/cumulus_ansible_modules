@@ -140,7 +140,7 @@ bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
   router_id: "{{ local_loopback | ipaddr('address') }}"
   peergroups:
-    - {name: underlay, remote_as: external}
+    - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 | ipaddr('address') }}", peergroup: underlay}
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp34 | ipaddr('address') }}", peergroup: underlay}
@@ -180,3 +180,28 @@ bgp:
 #        - "{{ bgp_agg_route }}"
       redistribute:
         - {type: connected}
+  graceful_restart:
+    mode: "{{ graceful_restart.mode }}"
+bfd:
+  detect_multiplier: "{{ bfd.detect_multiplier }}"
+  min_rx_interval: "{{ bfd.min_rx_interval }}"
+  min_tx_interval: "{{ bfd.min_tx_interval }}"
+routing_policy:
+  - prefix_list:
+    filter_type: prefix-list
+    name: dgx_subnets
+    type: ipv4
+    rule:
+      number: 10 
+      action: permit
+      match: 10.0.0.0/24
+      max_prefix_len: 31
+  - route_map:
+    filter_type: route-map    
+    name: only_dgx_subnets
+    rule:
+      number: 10
+      description: permit_only_dgx_subnets 
+      action: permit
+      match: ip-prefix-list
+      type: ipv4
