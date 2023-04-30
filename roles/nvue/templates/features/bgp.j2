@@ -14,10 +14,10 @@
 {% if prefix_list is defined %}
         prefix-list:
 {% for list in prefix_list %}
-        {{ list.name }}:
+          {{ list.name }}:
             rule:
 {% for rule in prefix_list.rules %}
-              '{{ rule.id }}':
+              '{{ rule }}':
                 action: {{ rule.action }}
                 match: 
                   {{ rule.match }}:
@@ -29,10 +29,10 @@
 {% if route_map is defined %}
         route-map:
 {% for map in route_map %}
-        {{ map.name }}:
+          {{ map.name }}:
 {% for rule in route_map.rules %}
             rule:
-              '{{ rule.id }}':
+              '{{ rule }}':
                 action: 
                   {{ rule.action }}: {}
                 description: {{ rule.description }}

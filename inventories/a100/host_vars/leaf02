@@ -11,16 +11,14 @@ prefix_list:
   - name: dgx_subnets
     type: ipv4
     rules: 
-      - rule_10: 
-          id: 10
+      - 10: 
           action: permit
           match: 10.0.0.0/24
           max_prefix_len: 31
 route_map:
   - name: only_dgx_subnets
     rules: 
-      - rule_10: 
-          id: 10 
+      - 10: 
           description: permit_only_dgx_subnets 
           action: permit
           match: ip-prefix-list
