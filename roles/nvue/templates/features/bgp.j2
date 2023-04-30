@@ -9,7 +9,7 @@
       adaptive-routing:
         enable: on
 {%  endif %}
-{% if routing_policies is defined %}
+{% if routing_policies %}
       policy:
 {% if prefix_list is defined %}
         prefix-list:
@@ -22,7 +22,7 @@
                 match: 
                   {{ rule.match }}:
                     max-prefix-len: {{ rule.max_prefix_len }}
-            type: {{ policy.type }}
+            type: {{ list.type }}
 {% endfor %}
 {% endfor %}
 {%  endif %}
@@ -85,6 +85,7 @@
                 redistribute:
                   {{ redistribute.type }}:
                     enable: on
+                    route-map: {{ redistribute.route_map }}
                 enable: on
 {%       endfor %}{# address_family.agg_route #}
 {%       endif %}

@@ -195,10 +195,10 @@ bgp:
 #      aggregate_route:
 #        - "{{ bgp_agg_route }}"
       redistribute:
-        - {type: connected}
+        - {type: connected, route_map: only_dgx_subnets}
   graceful_restart:
-    mode: helper-only
+    mode: "{{ graceful_restart.mode }}"
 bfd:
-  detect_multiplier: 3
-  min_rx_interval: 300
-  min_tx_interval: 300
+  detect_multiplier: "{{ bfd.detect_multiplier }}"
+  min_rx_interval: "{{ bfd.min_rx_interval }}"
+  min_tx_interval: "{{ bfd.min_tx_interval }}"
