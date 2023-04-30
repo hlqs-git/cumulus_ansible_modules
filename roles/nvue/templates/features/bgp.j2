@@ -12,28 +12,28 @@
 {% if routing_policy is defined %}
       policy:
 {% for policy in routing_policy %}
-{% if policy[0] == prefix_list %}
-        prefix-list:
+{% if policy.name == "prefix-list" %}
+        {{ policy.name }}:
           {{ policy.list_name }}:
             rule:
-              '{{ policy.rule.number }}':
-                action: {{ policy.rule.action }}
+              '{{ policy.rules.number }}':
+                action: {{ policy.rules.action }}
                 match: 
-                  {{ policy.rule.match }}:
-                    max-prefix-len: {{ policy.rule.max_prefix_len }}
+                  {{ policy.rules.match }}:
+                    max-prefix-len: {{ policy.rules.max_prefix_len }}
             type: {{ policy.type }}
 {%  endif %}
-{% if policy[1] == route_map %}
-        route-map:
+{% if policy.name == "route_map" %}
+        {{ policy.name }}:
           {{ policy.map_name }}:
             rule:
-              '{{ policy.rule.number }}':
+              '{{ policy.rules.number }}':
                 action: 
-                  {{ policy.rule.action }} {}
-                description: {{ policy.rule.description }}
+                  {{ policy.rules.action }} {}
+                description: {{ policy.rules.description }}
                 match: 
-                  {{ policy.rule.match }}: {{ policy.rule.match_list_name }}
-                  type: {{ policy.rule.type }}
+                  {{ policy.rules.match }}: {{ policy.rules.match_list_name }}
+                  type: {{ policy.rules.type }}
 {%  endif %}
 {% endfor %}
 {%  endif %}

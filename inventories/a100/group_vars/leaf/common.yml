@@ -187,20 +187,20 @@ bfd:
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
 routing_policy:
-  - prefix_list:
-    list_name: "{{ routing_policy[0].list_name }}"
-    type: "{{ routing_policy[0].type }}"
-    rule:
-      number: "{{ routing_policy[0].rule.number }}" 
-      action: "{{ routing_policy[0].rule.action }}"
-      match: "{{ routing_policy[0].rule.match }}"
-      max_prefix_len: "{{ routing_policy[0].rule.max_prefix_len }}"
-  - route_map:
-    map_name: "{{ routing_policy[1].map_name }}"
-    rule:
-      number: "{{ routing_policy[1].rule.number }}"
-      description: "{{ routing_policy[1].rule.description }}" 
-      action: "{{ routing_policy[1].rule.action }}"
-      match: "{{ routing_policy[1].rule.match }}"
-      match_list_name: "{{ routing_policy[1].rule.match_list_name }}"
-      type: "{{ routing_policy[1].rule.type }}"
+  - name: "{{ prefix_list.filter_type }}"
+    list_name: "{{ prefix_list.name }}"
+    type: "{{ prefix_list.type }}"
+    rules:
+      number: "{{ prefix_list.rule }}" 
+      action: "{{ prefix_list.rule.action }}" 
+      match: "{{ prefix_list.rule.match }}" 
+      max_prefix_len: "{{ prefix_list.rule.max_prefix_len }}"
+  - name: "{{ route_map.filter_type }}"
+    map_name: "{{ route_map.name }}"
+    rules:
+      number: "{{ route_map.rule }}"
+      description: "{{ route_map.rule.description }}" 
+      action: "{{ route_map.rule.action }}"
+      match: "{{ route_map.rule.match }}" 
+      match_list_name: "{{ route_map.rule.match_list_name }}" 
+      type: "{{ route_map.rule.type }}"
