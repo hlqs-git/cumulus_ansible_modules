@@ -191,16 +191,18 @@ routing_policy:
     list_name: "{{ prefix_list.name }}"
     type: "{{ prefix_list.type }}"
     rules:
-      id: "{{ prefix_list.rules.id }}" 
-        action: "{{ prefix_list.rules.id.action }}" 
-        match: "{{ prefix_list.rules.id.match }}" 
-        max_prefix_len: "{{ prefix_list.rules.id.max_prefix_len }}"
+      - rule_10:
+          id: "{{ prefix_list.rules.rule_10.id }}" 
+          action: "{{ prefix_list.rules.rule_10.action }}" 
+          match: "{{ prefix_list.rules.rule_10.match }}" 
+          max_prefix_len: "{{ prefix_list.rules.rule_10.max_prefix_len }}"
   - name: "{{ route_map.filter_type }}"
     map_name: "{{ route_map.name }}"
     rules:
-      id: "{{ route_map.rules.id }}"
-        description: "{{ route_map.rules.id.description }}" 
-        action: "{{ route_map.rules.id.action }}"
-        match: "{{ route_map.rules.id.match }}" 
-        match_list_name: "{{ route_map.rules.id.match_list_name }}" 
-        type: "{{ route_map.rules.id.type }}"
+      - rule_10:
+          id: "{{ route_map.rules.rule_10.id }}"
+          description: "{{ route_map.rules.rule_10.description }}" 
+          action: "{{ route_map.rules.rule_10.action }}"
+          match: "{{ route_map.rules.rule_10.match }}" 
+          match_list_name: "{{ route_map.rules.rule_10.match_list_name }}" 
+          type: "{{ route_map.rules.rule_10.type }}"
