@@ -187,21 +187,20 @@ bfd:
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
 routing_policy:
-  - prefix_list:
-    filter_type: prefix-list
-    name: dgx_subnets
-    type: ipv4
+  - filter_type: "{{ routing_policy.filter_type }}"
+    prefix_list_name: "{{ routing_policy.filter_type.prefix_list_name }}"
+    type: "{{ routing_policy.filter_type.type }}"
     rule:
-      number: 10 
-      action: permit
-      match: 10.0.0.0/24
-      max_prefix_len: 31
-  - route_map:
-    filter_type: route-map    
-    name: only_dgx_subnets
+      number: "{{ routing_policy.filter_type.rule }}" 
+      action: "{{ routing_policy.filter_type.rule.action }}"
+      match: "{{ routing_policy.filter_type.rule.match }}"
+      max_prefix_len: "{{ routing_policy.filter_type.rule.max_prefix_len }}"
+  - filter_type: "{{ routing_policy.filter_type }}"    
+    route_map_name: "{{ routing_policy.filter_type.route_map_name }}"
     rule:
-      number: 10
-      description: permit_only_dgx_subnets 
-      action: permit
-      match: ip-prefix-list
-      type: ipv4
+      number: "{{ routing_policy.filter_type.rule }}"
+      description: "{{ routing_policy.filter_type.rule.description }}" 
+      action: "{{ routing_policy.filter_type.rule.action }}"
+      match: "{{ routing_policy.filter_type.rule.match }}"
+      match_prefix_list_name: "{{ routing_policy.filter_type.rule.match_prefix_list_name }}"
+      type: "{{ routing_policy.filter_type.rule.type }}"

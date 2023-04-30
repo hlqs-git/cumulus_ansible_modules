@@ -4,36 +4,36 @@
 {% if graceful_restart is defined %}
         graceful-restart:
           mode: {{ graceful_restart.mode }}
-{%  endif %}          
+{%  endif %}
 {% if adaptive_routing is defined %}
       adaptive-routing:
         enable: on
 {%  endif %}
 {% if routing_policy is defined %}
-{% for policy in routing_policy %}
       policy:
+{% for policy in routing_policy %}
 {% if policy.filter_type == "prefix-list" %}
         prefix-list:
-          {{ policy.name }}:
+          {{ policy.prefix_list_name }}:
             rule:
-              '{{ rule.number }}':
-                action: {{ rule.action }}
+              '{{ policy.rule.number }}':
+                action: {{ policy.rule.action }}
                 match: 
-                  {{ rule.match }}:
-                    max-prefix-len: {{ rule.max_prefix_len }}
-          type: {{ policy.type }}
+                  {{ policy.rule.match }}:
+                    max-prefix-len: {{ policy.rule.max_prefix_len }}
+            type: {{ policy.type }}
 {%  endif %}
 {% if policy.filter_type == "route-map" %}
         route-map:
-          {{ policy.name }}:
+          {{ policy.route_map_name }}:
             rule:
-              '{{ rule.number }}':
+              '{{ policy.rule.number }}':
                 action: 
-                  {{ rule.action }} {}
-                description: {{ rule.description }}
+                  {{ policy.rule.action }} {}
+                description: {{ policy.rule.description }}
                 match: 
-                  {{ rule.match }}: {{ policy.prefix_list.name }}
-                  type: {{ rule.type }}
+                  {{ policy.rule.match }}: {{ policy.rule.match_prefix_list_name }}
+                  type: {{ policy.rule.type }}
 {%  endif %}
 {% endfor %}
 {%  endif %}
@@ -59,7 +59,7 @@
                   enable: on
                   min-rx-interval: {{ bfd.min_rx_interval }}
                   min-tx-interval: {{ bfd.min_tx_interval }}
-{%  endif %}          
+{%  endif %}
                 description: {{ peergroup.description }}
                 remote-as: {{ peergroup.remote_as }}
 {% for address_family in bgp.address_family|default() %}
