@@ -186,23 +186,13 @@ bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
-routing_policy:
-  - name: "{{ prefix_list.filter_type }}"
-    list_name: "{{ prefix_list.name }}"
-    type: "{{ prefix_list.type }}"
-    rules:
-      - rule_10:
-          id: "{{ prefix_list.rules.rule_10.id }}" 
-          action: "{{ prefix_list.rules.rule_10.action }}" 
-          match: "{{ prefix_list.rules.rule_10.match }}" 
-          max_prefix_len: "{{ prefix_list.rules.rule_10.max_prefix_len }}"
-  - name: "{{ route_map.filter_type }}"
-    map_name: "{{ route_map.name }}"
-    rules:
-      - rule_10:
-          id: "{{ route_map.rules.rule_10.id }}"
-          description: "{{ route_map.rules.rule_10.description }}" 
-          action: "{{ route_map.rules.rule_10.action }}"
-          match: "{{ route_map.rules.rule_10.match }}" 
-          match_list_name: "{{ route_map.rules.rule_10.match_list_name }}" 
-          type: "{{ route_map.rules.rule_10.type }}"
+route_policy:
+  prefix_list:
+    - name: "{{ prefix_lists.name }}"
+      type: "{{ prefix_list.type }}"
+      rules:
+        - {id: "{{ prefix_list.rules.id }}", action: "{{ prefix_list.rules.action }}", match: "{{ prefix_list.rules.match }}", max_prefix_len: "{{ prefix_list.rules.max_prefix_len }}" }
+  route_map:
+    - name: "{{ route_map.name }}"
+      rules:
+        - {id: "{{ route_map.rules.id }}", description: "{{ route_map.rules.description }}",  action: "{{ route_map.rules.action }}", match: "{{ route_map.rules.match }}", type: "{{ route_map.rules.type }}" } 

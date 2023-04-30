@@ -9,37 +9,38 @@
       adaptive-routing:
         enable: on
 {%  endif %}
-{% if routing_policy is defined %}
+{% if route_policy is defined %}
       policy:
-{% for policy in routing_policy %}
-{% if policy.name == "prefix-list" %}
-        {{ policy.name }}:
-          {{ policy.list_name }}:
+{% if prefix_list is defined %}
+        prefix-list:
+{% for list in prefix_list %}
+        {{ list.name }}:
             rule:
-{% for rule in policy.rules %}
-              '{{ policy.rules.id }}':
-                action: {{ policy.rules.action }}
+{% for rule in prefix_list.rules %}
+              '{{ rule.id }}':
+                action: {{ rule.action }}
                 match: 
-                  {{ policy.rules.match }}:
-                    max-prefix-len: {{ policy.rules.max_prefix_len }}
+                  {{ rule.match }}:
+                    max-prefix-len: {{ rule.max_prefix_len }}
             type: {{ policy.type }}
 {% endfor %}
-{%  endif %}
-{% if policy.name == "route_map" %}
-        {{ policy.name }}:
-          {{ policy.map_name }}:
-{% for rule in policy.rules %}
+{% endfor %}
+{% if route_map is defined %}
+        route-map:
+{% for map in route_map %}
+        {{ map.name }}:
+{% for rule in route_map.rules %}
             rule:
-              '{{ policy.rules.id }}':
+              '{{ rule.id }}':
                 action: 
-                  {{ policy.rules.action }} {}
-                description: {{ policy.rules.description }}
+                  {{ rule.action }}: {}
+                description: {{ rule.description }}
                 match: 
-                  {{ policy.rules.match }}: {{ policy.rules.match_list_name }}
-                  type: {{ policy.rules.type }}
+                  {{ rule.match }}: {{ rule.match_list_name }}
+                  type: {{ rule.type }}
+{% endfor %}
 {% endfor %}
 {%  endif %}
-{% endfor %}
 {%  endif %}
     vrf:
       default:
