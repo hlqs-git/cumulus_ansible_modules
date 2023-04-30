@@ -9,7 +9,7 @@
       adaptive-routing:
         enable: on
 {%  endif %}
-{% if route_policy is defined %}
+{% if routing_policies is defined %}
       policy:
 {% if prefix_list is defined %}
         prefix-list:
@@ -25,6 +25,7 @@
             type: {{ policy.type }}
 {% endfor %}
 {% endfor %}
+{%  endif %}
 {% if route_map is defined %}
         route-map:
 {% for map in route_map %}

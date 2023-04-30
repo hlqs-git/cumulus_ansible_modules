@@ -186,13 +186,3 @@ bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
-route_policy:
-  prefix_list:
-    - name: "{{ prefix_lists.name }}"
-      type: "{{ prefix_list.type }}"
-      rules:
-        - {id: "{{ prefix_list.rules.id }}", action: "{{ prefix_list.rules.action }}", match: "{{ prefix_list.rules.match }}", max_prefix_len: "{{ prefix_list.rules.max_prefix_len }}" }
-  route_map:
-    - name: "{{ route_map.name }}"
-      rules:
-        - {id: "{{ route_map.rules.id }}", description: "{{ route_map.rules.description }}",  action: "{{ route_map.rules.action }}", match: "{{ route_map.rules.match }}", type: "{{ route_map.rules.type }}" } 

@@ -6,7 +6,8 @@ adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
 bgp_neighbor: leaf01
-prefix_lists:
+routing_policies: true
+prefix_list:
   - name: dgx_subnets
     type: ipv4
     rules: 
@@ -15,7 +16,7 @@ prefix_lists:
           action: permit
           match: 10.0.0.0/24
           max_prefix_len: 31
-route_maps:
+route_map:
   - name: only_dgx_subnets
     rules: 
       - rule_10: 

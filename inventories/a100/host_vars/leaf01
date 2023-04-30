@@ -6,6 +6,7 @@ adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
 bgp_neighbor: leaf02
+routing_policies: true
 prefix_lists:
   - name: dgx_subnets
     type: ipv4
