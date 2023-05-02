@@ -8,17 +8,14 @@ adaptive_routing:
 bgp_neighbor: leaf01
 routing_policies: true
 prefix_list:
-  - name: dgx_subnets
+  - name: dgx_and_lo_subnets
     type: ipv4
     rules: 
       - id: 10 
         action: permit
         match: 10.0.0.0/24
         max_prefix_len: 31
-  - name: loopback
-    type: ipv4
-    rules: 
-      - id: 10 
+      - id: 20 
         action: permit
         match: "{{ local_loopback }}"
         max_prefix_len: 32
@@ -26,16 +23,10 @@ route_map:
   - name: only_dgx_subnets
     rules: 
       - id: 10 
-        description: permit_only_dgx_subnets 
+        description: permit_dgx_and_lo_subnets 
         action: permit
         match: ip-prefix-list
-        match_list_name: dgx_subnets
-        type: ipv4
-      - id: 20 
-        description: permit_loopback 
-        action: permit
-        match: ip-prefix-list
-        match_list_name: loopback
+        match_list_name: dgx_and_lo_subnets
         type: ipv4
 graceful_restart:
   mode: helper-only
