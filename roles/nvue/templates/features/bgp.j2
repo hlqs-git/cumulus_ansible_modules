@@ -23,8 +23,8 @@
                 match: 
                   {{ rule.match }}:
                     max-prefix-len: {{ rule.max_prefix_len }}
-            type: {{ list.type }}
 {% endfor %}
+            type: {{ list.type }}
 {% endfor %}
 {%  endif %}
 {% if route_map is defined %}
