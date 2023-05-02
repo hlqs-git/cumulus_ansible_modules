@@ -195,7 +195,7 @@ bgp:
 #      aggregate_route:
 #        - "{{ bgp_agg_route }}"
       redistribute:
-        - {type: connected, route_map: only_dgx_subnets}
+        - {type: connected, route_map: dgx_and_lo_subnets}
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
 bfd:
