@@ -21,6 +21,7 @@ prefix_list:
       - id: 10 
         action: permit
         match: "{{ local_loopback }}"
+        max_prefix_len: 32
 route_map:
   - name: only_dgx_subnets
     rules: 

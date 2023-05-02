@@ -15,8 +15,8 @@
         prefix-list:
 {% for list in prefix_list %}
           {{ list.name }}:
-{% for rule in list.rules %}
             rule:
+{% for rule in list.rules %}
               '{{ rule.id }}':
                 action: {{ rule.action }}
                 match: 
@@ -30,8 +30,8 @@
         route-map:
 {% for map in route_map %}
           {{ map.name }}:
-{% for rule in map.rules %}
             rule:
+{% for rule in map.rules %}
               '{{ rule.id }}':
                 action: 
                   {{ rule.action }}: {}
