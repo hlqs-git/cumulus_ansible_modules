@@ -15,6 +15,12 @@ prefix_list:
         action: permit
         match: 10.0.0.0/24
         max_prefix_len: 31
+  - name: loopback
+    type: ipv4
+    rules: 
+      - id: 10 
+        action: permit
+        match: "{{ local_loopback }}"
 route_map:
   - name: only_dgx_subnets
     rules: 
@@ -23,6 +29,12 @@ route_map:
         action: permit
         match: ip-prefix-list
         match_list_name: dgx_subnets
+        type: ipv4
+      - id: 20 
+        description: permit_loopback 
+        action: permit
+        match: ip-prefix-list
+        match_list_name: loopback
         type: ipv4
 graceful_restart:
   mode: helper-only
@@ -113,8 +125,7 @@ bgp_interfaces_ips:
   swp63: 192.168.0.28/31
   swp64: 192.168.0.30/31
 roce:
-#  change the mode if needed
-#  mode: lossless
+  mode: lossless
   
   
   
