@@ -1,0 +1,104 @@
+---
+id: 2
+eth0_id: 3
+bgp_agg_route: 10.0.0.0/24
+adaptive_routing:
+#  change the value if needed
+#  link_util_threshold: 70
+bgp_neighbor: leaf01
+routing_policies: true
+prefix_list:
+  - name: dgx_and_lo_subnets
+    type: ipv4
+    rules: 
+      - id: 10 
+        action: permit
+        match: 10.0.0.0/24
+        max_prefix_len: 31
+      - id: 20 
+        action: permit
+        match: "{{ local_loopback }}"
+        max_prefix_len: 32
+route_map:
+  - name: dgx_and_lo_subnets
+    rules: 
+      - id: 10 
+        description: permit_dgx_and_lo_subnets 
+        action: permit
+        match: ip-prefix-list
+        match_list_name: dgx_and_lo_subnets
+        type: ipv4
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
+dgx_interfaces_ips:
+  swp1: 10.0.0.3/31 
+  swp2: 10.0.0.7/31 
+  swp3: 10.0.0.19/31
+  swp4: 10.0.0.23/31
+  swp5: 10.0.0.35/31
+  swp6: 10.0.0.39/31
+  swp7: 10.0.0.51/31
+  swp8: 10.0.0.55/31
+  swp9: 10.0.0.67/31
+  swp10: 10.0.0.71/31
+  swp11: 10.0.0.83/31
+  swp12: 10.0.0.87/31
+  swp13: 10.0.0.99/31
+  swp14: 10.0.0.103/31
+  swp15: 10.0.0.115/31
+  swp16: 10.0.0.119/31
+  swp17: 10.0.0.131/31
+  swp18: 10.0.0.135/31
+  swp19: 10.0.0.147/31
+  swp20: 10.0.0.151/31
+  swp21: 10.0.0.163/31
+  swp22: 10.0.0.167/31
+  swp23: 10.0.0.179/31
+  swp24: 10.0.0.183/31
+  swp25: 10.0.0.195/31
+  swp26: 10.0.0.199/31
+  swp27: 10.0.0.211/31
+  swp28: 10.0.0.215/31
+  swp29: 10.0.0.227/31
+  swp30: 10.0.0.231/31
+  swp31: 10.0.0.243/31
+  swp32: 10.0.0.247/31
+bgp_interfaces_ips:
+  swp33: 192.168.0.1/31
+  swp34: 192.168.0.3/31
+  swp35: 192.168.0.5/31
+  swp36: 192.168.0.7/31
+  swp37: 192.168.0.9/31
+  swp38: 192.168.0.11/31
+  swp39: 192.168.0.13/31
+  swp40: 192.168.0.15/31
+  swp41: 192.168.0.17/31
+  swp42: 192.168.0.19/31
+  swp43: 192.168.0.21/31
+  swp44: 192.168.0.23/31
+  swp45: 192.168.0.25/31
+  swp46: 192.168.0.27/31
+  swp47: 192.168.0.29/31
+  swp48: 192.168.0.31/31
+  swp49: 192.168.0.33/31
+  swp50: 192.168.0.35/31
+  swp51: 192.168.0.37/31
+  swp52: 192.168.0.39/31
+  swp53: 192.168.0.41/31
+  swp54: 192.168.0.43/31
+  swp55: 192.168.0.45/31
+  swp56: 192.168.0.47/31
+  swp57: 192.168.0.49/31
+  swp58: 192.168.0.51/31
+  swp59: 192.168.0.53/31
+  swp60: 192.168.0.55/31
+  swp61: 192.168.0.57/31
+  swp62: 192.168.0.59/31
+  swp63: 192.168.0.61/31
+  swp64: 192.168.0.63/31
+roce:
+  mode: lossless
