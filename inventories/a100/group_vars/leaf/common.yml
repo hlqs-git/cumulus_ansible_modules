@@ -143,37 +143,37 @@ bgp:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp34 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp35 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp36 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp37 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp38 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp39 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp40 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp41 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp42 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp43 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp44 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp45 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp46 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp47 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp48 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp49 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp50 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp51 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp52 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp53 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp54 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp55 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp56 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp57 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp58 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp59 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp60 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp61 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp62 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp63 | ipaddr('address') }}", peergroup: underlay}
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp64 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp34 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp35 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp36 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp37 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp38 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp39 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp40 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp41 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp42 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp43 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp44 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp45 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp46 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp47 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp48 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp49 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp50 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp51 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp52 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp53 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp54 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp55 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp56 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp57 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp58 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp59 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp60 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp61 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp62 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp63 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp64 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
   address_family:
     - name: ipv4_unicast
 #      aggregate_route:

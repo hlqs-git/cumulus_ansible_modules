@@ -53,11 +53,11 @@
             neighbor:
 {% for neighbor in bgp.neighbors %}
               {{ neighbor.ip }}:
+                description: {{ neighbor.description }}
                 peer-group: {{ neighbor.peergroup }}
                 type: numbered 
 {% endfor %}{# bgp.neighbors #}
             enable: on
-            description: {{ neighbor.description }}
 {% for peergroup in bgp.peergroups|default() %}
             peer-group:
               {{ peergroup.name }}:
