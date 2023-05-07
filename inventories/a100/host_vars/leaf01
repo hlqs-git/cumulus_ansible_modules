@@ -148,7 +148,7 @@ bgp_interfaces:
     bgp_peer_int: swp58
   swp59:
     ip: 192.168.0.52/31
-    bgp_peer_int: swp
+    bgp_peer_int: swp59
   swp60:
     ip: 192.168.0.54/31
     bgp_peer_int: swp60

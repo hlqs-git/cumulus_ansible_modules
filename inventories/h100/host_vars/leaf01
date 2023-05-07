@@ -99,23 +99,55 @@ dgx_interfaces_ips:
   swp16s1: 10.0.0.245/31
   swp16s2: 10.0.0.249/31
   swp16s3: 10.0.0.253/31
-bgp_interfaces_ips:  
-  swp49: 192.168.0.0/31
-  swp50: 192.168.0.2/31
-  swp51: 192.168.0.4/31
-  swp52: 192.168.0.6/31
-  swp53: 192.168.0.8/31
-  swp54: 192.168.0.10/31
-  swp55: 192.168.0.12/31
-  swp56: 192.168.0.14/31
-  swp57: 192.168.0.16/31
-  swp58: 192.168.0.18/31
-  swp59: 192.168.0.20/31
-  swp60: 192.168.0.22/31
-  swp61: 192.168.0.24/31
-  swp62: 192.168.0.26/31
-  swp63: 192.168.0.28/31
-  swp64: 192.168.0.30/31
+bgp_interfaces:  
+  swp49: 
+    ip: 192.168.0.0/31
+    bgp_peer_int: swp49
+  swp50: 
+    ip: 192.168.0.2/31
+    bgp_peer_int: swp50
+  swp51: 
+    ip: 192.168.0.4/31
+    bgp_peer_int: swp51
+  swp52: 
+    ip: 192.168.0.6/31
+    bgp_peer_int: swp52
+  swp53: 
+    ip: 192.168.0.8/31
+    bgp_peer_int: swp53
+  swp54: 
+    ip: 192.168.0.10/31
+    bgp_peer_int: swp54
+  swp55: 
+    ip: 192.168.0.12/31
+    bgp_peer_int: swp55
+  swp56: 
+    ip: 192.168.0.14/31
+    bgp_peer_int: swp56
+  swp57: 
+    ip: 192.168.0.16/31
+    bgp_peer_int: swp57
+  swp58: 
+    ip: 192.168.0.18/31
+    bgp_peer_int: swp58
+  swp59: 
+    ip: 192.168.0.20/31
+    bgp_peer_int: swp59
+  swp60: 
+    ip: 192.168.0.22/31
+    bgp_peer_int: swp60
+  swp61: 
+    ip: 192.168.0.24/31
+    bgp_peer_int: swp61
+  swp62: 
+    ip: 192.168.0.26/31
+    bgp_peer_int: swp62
+  swp63: 
+    ip: 192.168.0.28/31
+    bgp_peer_int: swp63
+  swp64: 
+    ip: 192.168.0.30/31
+    bgp_peer_int: swp64
 roce:
   mode: lossless
   
