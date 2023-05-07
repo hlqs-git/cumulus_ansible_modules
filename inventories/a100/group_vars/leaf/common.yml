@@ -142,7 +142,7 @@ bgp:
   peergroups:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
-    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 | ipaddr('address') }}", peergroup: underlay}
+    - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 | ipaddr('address') }}", description: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp33 }}", peergroup: underlay}
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp34 | ipaddr('address') }}", peergroup: underlay}
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp35 | ipaddr('address') }}", peergroup: underlay}
     - {ip: "{{ hostvars[ bgp_neighbor ].bgp_interfaces_ips.swp36 | ipaddr('address') }}", peergroup: underlay}
