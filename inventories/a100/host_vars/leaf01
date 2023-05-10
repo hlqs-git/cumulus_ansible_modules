@@ -1,10 +1,6 @@
 ---
 id: 1
 eth0_id: 2
-bgp_agg_route: 10.0.0.0/24
-adaptive_routing:
-#  change the value if needed
-#  link_util_threshold: 70
 bgp_neighbor: leaf02
 routing_policies: true
 prefix_list:
