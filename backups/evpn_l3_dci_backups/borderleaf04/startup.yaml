@@ -1,0 +1,153 @@
+- header:
+    model: VX
+    nvue-api-version: nvue_v1
+    rev-id: 1.0
+    version: Cumulus Linux 5.4.0
+- set:
+    evpn:
+      enable: on
+    interface:
+      eth0:
+        ip:
+          vrf: mgmt
+        type: eth
+      lo:
+        ip:
+          address:
+            10.10.20.11/32: {}
+        type: loopback
+      swp1:
+        type: swp
+      swp2:
+        type: swp
+      swp3:
+        type: swp
+    nve:
+      vxlan:
+        enable: on
+    router:
+      bgp:
+        autonomous-system: 65210
+        enable: on
+        router-id: 10.10.20.11
+      policy:
+        route-map:
+          control_t5:
+            rule:
+              '1':
+                action:
+                  permit: {}
+                match:
+                  evpn-route-type: ip-prefix
+              '2':
+                action:
+                  deny: {}
+    service:
+      lldp: {}
+    system:
+      config:
+        auto-save:
+          enable: on
+      global:
+        anycast-id: 20
+        fabric-id: 20
+      hostname: borderleaf04
+      message:
+        post-login: DCI ref guide - Layer3 VRF stretch topology use case
+    vrf:
+      GREEN:
+        evpn:
+          enable: on
+          vni:
+            '5002': {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+            autonomous-system: 65210
+            enable: on
+            peer-group:
+              underlay:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+            route-import:
+              from-evpn:
+                route-target:
+                  ANY:4002: {}
+                  ANY:5002: {}
+            router-id: 10.10.20.11
+      RED:
+        evpn:
+          enable: on
+          vni:
+            '5001': {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+            autonomous-system: 65210
+            enable: on
+            peer-group:
+              underlay:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+            route-import:
+              from-evpn:
+                route-target:
+                  ANY:4001: {}
+                  ANY:5001: {}
+            router-id: 10.10.20.11
+      default:
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                network:
+                  10.10.20.11/32: {}
+                redistribute:
+                  connected:
+                    enable: on
+              l2vpn-evpn:
+                enable: on
+            enable: on
+            neighbor:
+              swp1:
+                peer-group: underlay
+                type: unnumbered
+              swp2:
+                peer-group: underlay
+                type: unnumbered
+              swp3:
+                peer-group: dci_group1
+                type: unnumbered
+            peer-group:
+              dci_group1:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+                    policy:
+                      outbound:
+                        route-map: control_t5
+                remote-as: external
+              underlay:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+                remote-as: external
