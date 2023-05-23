@@ -314,3 +314,5 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$
 
 
 ```
+# LICENSE
+[Apache 2.0 License for this project](LICENSE)
