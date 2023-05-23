@@ -5,17 +5,7 @@ date: 24/05/2023
 version: 1.2
 ---
 
-# Table of Contents
-- [Topology Diagram](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#topology-diagram)
-- [Related reading material](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#related-reading-material)
-- [Features and Services](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs#features-and-services)
-- [AIR lab](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#air-lab)
-- [Ansible playbooks in repo](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#ansible-playbooks-in-repo)
-- [Scripting functions](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#scripting-functions)
-- [How to restore from a saved lab config ](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-restore-from-a-saved-lab-config)
-- [How to save / backup config from existing lab to oob-mgmt-server](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-save--backup-config-from-existing-lab-to-oob-mgmt-server)
-- [How to clean up all switch configs in AIR](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-clean-up-all-switch-configs-in-air)
-- [How to run end to end tests](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-run-end-to-end-tests)
+<!-- AIR:tour -->
 
 
 This document aims at helping the user to be able to connect and use AIR labs created for DCI Reference Guide document
@@ -41,13 +31,13 @@ This repo includes configuration of the following features and services:
  * [EVPN-MH](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Multihoming/) L2 server redundancy 
  * [SVI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Layer-2/Ethernet-Bridging-VLANs/VLAN-aware-Bridge-Mode/#vlan-layer-3-addressing) gateway and [VRR](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Layer-2/Virtual-Router-Redundancy-VRR-and-VRRP/) for L3 server redundacy
  * [BGP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Layer-3/Border-Gateway-Protocol-BGP/) underlay fabric using [BGP unnumbered](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Layer-3/Border-Gateway-Protocol-BGP/#bgp-unnumbered) interfaces
- * Management, default and custom [VRFs](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/Layer-3/VRFs/Virtual-Routing-and-Forwarding-VRF/) for mgmt., underlay and overlay traffic 
+ * Management, default and custom [VRFs](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Layer-3/VRFs/Virtual-Routing-and-Forwarding-VRF/) for mgmt., underlay and overlay traffic 
  * [VXLAN](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/) overlay encapsulation data plane
  * [EVPN](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/) overlay control plane
  * [Distributed inter-subnet routing using EVPN Symmetric control plane](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing)
 
 
-
+<!-- AIR:page -->
 
 ## AIR lab
 
@@ -98,6 +88,7 @@ Users can save their own  configuration is under 'backups2/' folder when a custo
 | backups2/evpn_l3_dci_backups       | Layer3 VRF stretch topology configs    |
 | backups2/evpn_l3_dci_route-leaking | Layer3 VRF stretch topology with route leaking configs    |
 
+<!-- AIR:page -->
 
 ## Scripting functions
 All the configuration backup and restore operations in this lab is scripted and there's a quick healthcheck function added into the main 'lab_setup.sh' bash script.
@@ -131,6 +122,8 @@ Additonally the correct restore action must be selected as a command line argume
 | -r        | restore custom config from Backups2 folder    |
 | -R        | Restore reference config from Backups folder  |
 
+
+
 ### Examples
 
 Following example restores switch and server configs `Layer2 stretch topology use case` from reference config
@@ -150,6 +143,8 @@ Following example restores switch and server configs `Layer3 VRF stretch topolog
 ```
 ./lab_setup.sh -t 3 -r
 ```
+
+<!-- AIR:page -->
 
 ## How to save / backup config from existing lab to oob-mgmt-server
 
@@ -189,6 +184,9 @@ If you'd like to start the lab from scratch and configure everything yourself, i
 ```
 ./lab_setup.sh -C
 ```
+
+<!-- AIR:page -->
+
 ## How to run end to end tests
 
 If you'd like to run a simple end to end ping test between servers attached to the fabric, there're four servers attached to the topology (please see the diagram for server01, server02, server03 and server04). Based on the selected use case (1|2|3) topology these servers have particular connecitivity in between each other. For example in use case #1 (L2 stretch), server01 and server03 are in the same broadcast domand and in the same IP subnet. Therefore they're L2 adjacent to each other and should see each others' MAC in their ARP cache, same for server02 and server04. However they cannot communicate cross VRF (server01 <==> server02 or server01 <==> server04>). Details of each use cases' connetivity options are explained in the DCI reference guide (linked top of this file).
@@ -328,5 +326,5 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$
 
 
 ```
-# LICENSE
-[Apache 2.0 License for this project](LICENSE)
+
+<!-- AIR:tour -->
