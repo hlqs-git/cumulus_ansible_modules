@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #
 # This runs as root. Users use the system as cumulus
@@ -6,12 +5,17 @@
 #
 # clone test drive automation repo for on demand test drives
 rm -rf /home/ubuntu/cumulus_ansible_modules
-git clone https://github.com/berkinkartal/cumulus_ansible_modules.git /home/ubuntu/cumulus_ansible_modules
+git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules.git /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/.ansible/
+cd /home/ubuntu/cumulus_ansible_modules
+git checkout dci_labs
+mv .screen* ../
+cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
-cat <<EOT > /etc/ansible/ansible.cfg
+sudo chmod -R 755 /etc/ansible/*
+sudo bash -c 'cat <<EOT > /etc/ansible/ansible.cfg
 
 [defaults]
 roles_path = ./roles
@@ -37,16 +41,15 @@ allow_world_readable_tmpfiles = True
 [ssh_connection]
 ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
 
+EOT'
 
-EOT
-chmod -R 755 /etc/ansible/*
 
 # disable ssh key checking
 cat <<EOT > /home/ubuntu/.ssh/config
 Host *
     StrictHostKeyChecking no
 EOT
-chown -R ubuntu:ubuntu /home/ubuntu/.ssh
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
 
 #apt update -qy
 #apt install -qy ntp
@@ -59,7 +62,7 @@ echo '
 [Unknown:vars]
 ansible_user=ubuntu
 ansible_become_pass=nvidia
-ansible_ssh_pass=nvidia' >> /etc/ansible/hosts
+ansible_ssh_pass=nvidia' | sudo tee --append /etc/ansible/hosts
 
 
 cat <<EOT > server_setup.yaml
