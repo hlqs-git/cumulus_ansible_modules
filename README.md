@@ -8,7 +8,7 @@ version: 1.2
 # Table of Contents
 - [Topology Diagram](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#topology-diagram)
 - [Related reading material](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#related-reading-material)
-- [Features and Services](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#Features and Services)
+- [Features and Services](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs#features-and-services)
 - [AIR lab](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#air-lab)
 - [Ansible playbooks in repo](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#ansible-playbooks-in-repo)
 - [Scripting functions](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#scripting-functions)
