@@ -15,7 +15,7 @@ cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
 sudo chmod -R 755 /etc/ansible/*
-sudo cat <<EOT > /etc/ansible/ansible.cfg
+sudo bash -c 'cat <<EOT > /etc/ansible/ansible.cfg
 
 [defaults]
 roles_path = ./roles
@@ -41,8 +41,7 @@ allow_world_readable_tmpfiles = True
 [ssh_connection]
 ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
 
-
-EOT
+EOT'
 
 
 # disable ssh key checking
