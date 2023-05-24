@@ -14,6 +14,7 @@ mv .screen* ../
 cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
+sudo chmod -R 755 /etc/ansible/*
 cat <<EOT > /etc/ansible/ansible.cfg
 
 [defaults]
@@ -42,7 +43,7 @@ ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=
 
 
 EOT
-sudo chmod -R 755 /etc/ansible/*
+
 
 # disable ssh key checking
 cat <<EOT > /home/ubuntu/.ssh/config
