@@ -1,4 +1,3 @@
-
 #!/bin/bash
 #
 # This runs as root. Users use the system as cumulus
@@ -59,7 +58,7 @@ echo '
 [Unknown:vars]
 ansible_user=ubuntu
 ansible_become_pass=nvidia
-ansible_ssh_pass=nvidia' >> /etc/ansible/hosts
+ansible_ssh_pass=nvidia' | sudo tee --append /etc/ansible/hosts
 
 
 cat <<EOT > server_setup.yaml
