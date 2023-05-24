@@ -15,7 +15,7 @@ cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
 sudo chmod -R 755 /etc/ansible/*
-cat <<EOT > /etc/ansible/ansible.cfg
+sudo cat <<EOT > /etc/ansible/ansible.cfg
 
 [defaults]
 roles_path = ./roles
@@ -50,7 +50,7 @@ cat <<EOT > /home/ubuntu/.ssh/config
 Host *
     StrictHostKeyChecking no
 EOT
-chown -R ubuntu:ubuntu /home/ubuntu/.ssh
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
 
 #apt update -qy
 #apt install -qy ntp
