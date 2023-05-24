@@ -8,6 +8,9 @@ rm -rf /home/ubuntu/cumulus_ansible_modules
 git clone https://github.com/berkinkartal/cumulus_ansible_modules.git /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/.ansible/
+cd /home/ubuntu/cumulus_ansible_modules
+git checkout dci_labs
+cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
 cat <<EOT > /etc/ansible/ansible.cfg
