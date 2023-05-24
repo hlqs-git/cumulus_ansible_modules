@@ -5,11 +5,12 @@
 #
 # clone test drive automation repo for on demand test drives
 rm -rf /home/ubuntu/cumulus_ansible_modules
-git clone https://github.com/berkinkartal/cumulus_ansible_modules.git /home/ubuntu/cumulus_ansible_modules
+git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules.git /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/cumulus_ansible_modules
 chown -R ubuntu:ubuntu /home/ubuntu/.ansible/
 cd /home/ubuntu/cumulus_ansible_modules
 git checkout dci_labs
+mv .screen* ../
 cd ..
 
 # add some ansible ssh convenience settings so ad hoc ansible works easily
@@ -41,7 +42,7 @@ ssh_args = -o ControlMaster=auto -o ControlPersist=60s -o StrictHostKeyChecking=
 
 
 EOT
-chmod -R 755 /etc/ansible/*
+sudo chmod -R 755 /etc/ansible/*
 
 # disable ssh key checking
 cat <<EOT > /home/ubuntu/.ssh/config
