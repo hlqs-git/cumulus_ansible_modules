@@ -45,7 +45,7 @@ This repo includes configuration of the following features and services:
 
 - Connectivity via AIR web GUI or SSH console (internet exposed worker url and TCP port for SSH connection can be found inside AIR simulation)
 - In order to connect to oob-mgmt-server, please open the AIR lab url and check for worker url and port
-- oob-mgmt-server access credentials : ubuntu/Nvidia1!
+- oob-mgmt-server access credentials : ubuntu/nvidia
 - All switches can be connected from oob-management-server using SSH public key authentication
 - Linux servers can be connected with (ubuntu/nvidia) credentials
 
