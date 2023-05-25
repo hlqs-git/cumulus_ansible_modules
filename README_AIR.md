@@ -43,10 +43,10 @@ This repo includes configuration of the following features and services:
 
 ## AIR lab
 
-- Connectivity via AIR web GUI or SSH console (needs to be enabled from "ENABLE SSH" button under console window on AIR GUI)
-- oob-mgmt-server access credentials : 'ubuntu'/'nvidia'
-- All switches can be connected from oob-management-server using SSH public key authentication (example : 'ssh cumulus@leaf01')
-- Linux servers' access credentials : 'ubuntu'/'nvidia'
+- Connectivity via AIR web GUI or SSH console (needs to be enabled from `ENABLE SSH` button under console window on AIR GUI)
+- oob-mgmt-server access credentials : `ubuntu`/`nvidia`
+- All switches can be connected from oob-management-server using SSH public key authentication (example : `ssh cumulus@leaf01`)
+- Linux servers' access credentials : `ubuntu`/`nvidia`
 
 
 ## Ansible playbooks in repo

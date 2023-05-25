@@ -48,11 +48,11 @@ This repo includes configuration of the following features and services:
 
 ## AIR lab
 
-- [NVDIA AIR Lab with generic DCI topology](https://air.nvidia.com/78798265-2a47-432a-8b69-a7f00ec7a823/Simulation)
-- Connectivity via AIR web GUI or SSH console (needs to be enabled from "ENABLE SSH" button under console window on AIR GUI)
-- oob-mgmt-server access credentials : 'ubuntu'/'nvidia'
-- All switches can be connected from oob-management-server using SSH public key authentication (example : 'ssh cumulus@leaf01')
-- Linux servers' access credentials : 'ubuntu'/'nvidia'
+- [NVDIA AIR Lab with generic DCI topology](https://air.nvidia.com/31eaa52f-b13b-46d6-b755-4d1225323c76/Simulation)
+- Connectivity via AIR web GUI or SSH console (needs to be enabled from `ENABLE SSH` button under console window on AIR GUI)
+- oob-mgmt-server access credentials : `ubuntu`/`nvidia`
+- All switches can be connected from oob-management-server using SSH public key authentication (example : `ssh cumulus@leaf01`)
+- Linux servers' access credentials : `ubuntu`/`nvidia`
 
 ## Cloning the repo
 ```
