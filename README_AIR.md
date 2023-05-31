@@ -72,7 +72,7 @@ ubuntu@oob-mgmt-server:~$ git checkout dci_labs
 ## DCI Lab scenarios
 Each section below will explain how to run each individual lab and how to diagnose
 
-### DCI Layer2 stretch topology
+### DCI Layer-2 stretch topology
   In order to run this lab, you must run the following script with given arguments:
 ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -R
@@ -314,7 +314,7 @@ server02 | CHANGED | rc=0 >>
 ```
 
 <!-- AIR:page -->
-### Layer3 VRF stretch topology
+### Layer-3 VRF stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
@@ -326,7 +326,7 @@ Please run the following script to start end to end ping that will ping over L3 
 ```
 
   <!-- AIR:page -->
-### Layer3 VRF stretch topology with route leaking
+### Layer-3 VRF stretch topology with route leaking
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R

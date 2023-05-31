@@ -11,6 +11,8 @@ version: 1.2
 - [Features and Services](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs#features-and-services)
 - [AIR lab](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#air-lab)
 - [Ansible playbooks in repo](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#ansible-playbooks-in-repo)
+- [DCI Lab scenarios](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-lab-scenarios)
+  - [DCI Layer-2 stretch topology](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-layer2-stretch-topology)
 - [Scripting functions](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#scripting-functions)
 - [How to restore from a saved lab config ](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-restore-from-a-saved-lab-config)
 - [How to save / backup config from existing lab to oob-mgmt-server](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-save--backup-config-from-existing-lab-to-oob-mgmt-server)
@@ -109,7 +111,7 @@ Users can save their own  configuration is under 'backups2/' folder when a custo
 ## DCI Lab scenarios
 Each section below will explain how to run each individual lab and how to diagnose
 
-### DCI Layer2 stretch topology
+### DCI Layer-2 stretch topology
   In order to run this lab, you must run the following script with given arguments:
 ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -R
@@ -349,7 +351,7 @@ server02 | CHANGED | rc=0 >>
 ? (192.168.200.1) at 48:b0:2d:1d:c0:50 [ether] on eth0
 ? (192.168.2.2) at 48:b0:2d:a4:01:0e [ether] on bond0
 ```
-### Layer3 VRF stretch topology
+### Layer-3 VRF stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
@@ -359,7 +361,7 @@ Please run the following script to start end to end ping that will ping over L3 
 ```
 
 ```
-### Layer3 VRF stretch topology with route leaking
+### Layer-3 VRF stretch topology with route leaking
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
