@@ -4,3 +4,9 @@ eth0_id: 2
 netq_agent_conf:
   latency: 592
   buffer_occ: 80
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
