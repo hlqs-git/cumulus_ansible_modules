@@ -68,19 +68,219 @@ ubuntu@oob-mgmt-server:~$ git checkout dci_labs
   - Layer3 VRF stretch topology
   - Layer3 VRF stretch topology with route leaking
 
+<!-- AIR:page -->
 ## DCI Lab scenarios
 Each section below will explain how to run each individual lab and how to diagnose
 
   ### DCI Layer2 stretch topology
   In order to run this lab, you must run the following script with given arguments:
-  ```
+```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -R
-  ```
+Restore reference config from backups/evpn_l2_dci_backups
+
+PLAY [DCI] *********************************************************************
+
+TASK [Restore Switch - startup.yaml] *******************************************
+Wednesday 31 May 2023  15:23:12 +0000 (0:00:00.118)       0:00:00.118 *********
+changed: [leaf02]
+changed: [spine03]
+changed: [spine01]
+changed: [spine02]
+changed: [leaf03]
+changed: [leaf04]
+changed: [borderleaf04]
+changed: [borderleaf01]
+changed: [borderleaf02]
+changed: [leaf01]
+changed: [borderleaf03]
+changed: [spine04]
+
+TASK [Config replace] **********************************************************
+Wednesday 31 May 2023  15:23:16 +0000 (0:00:04.238)       0:00:04.356 *********
+changed: [spine02]
+changed: [leaf03]
+changed: [borderleaf02]
+changed: [borderleaf04]
+changed: [spine04]
+changed: [leaf01]
+changed: [borderleaf03]
+changed: [leaf04]
+changed: [spine03]
+changed: [leaf02]
+changed: [borderleaf01]
+changed: [spine01]
+
+TASK [Switch - Config apply] ***************************************************
+Wednesday 31 May 2023  15:23:20 +0000 (0:00:04.174)       0:00:08.531 *********
+changed: [spine01]
+changed: [spine02]
+changed: [spine03]
+changed: [spine04]
+changed: [borderleaf03]
+changed: [borderleaf04]
+changed: [leaf01]
+changed: [leaf02]
+changed: [leaf03]
+changed: [borderleaf02]
+changed: [borderleaf01]
+changed: [leaf04]
+
+PLAY [server] ******************************************************************
+
+TASK [Restore Server - config.yaml] ********************************************
+Wednesday 31 May 2023  15:23:34 +0000 (0:00:14.278)       0:00:22.809 *********
+changed: [server04]
+ok: [server01]
+ok: [server02]
+changed: [server03]
+
+TASK [Server - Config apply] ***************************************************
+Wednesday 31 May 2023  15:23:38 +0000 (0:00:03.161)       0:00:25.971 *********
+changed: [server03]
+changed: [server02]
+changed: [server01]
+changed: [server04]
+
+PLAY RECAP *********************************************************************
+borderleaf01               : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+borderleaf02               : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+borderleaf03               : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+borderleaf04               : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+leaf01                     : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+leaf02                     : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+leaf03                     : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+leaf04                     : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server01                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server02                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server03                   : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server04                   : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+spine01                    : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+spine02                    : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+spine03                    : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+spine04                    : ok=3    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+Wednesday 31 May 2023  15:23:41 +0000 (0:00:03.808)       0:00:29.779 *********
+===============================================================================
+Switch - Config apply -------------------------------------------------- 14.28s
+Restore Switch - startup.yaml ------------------------------------------- 4.24s
+Config replace ---------------------------------------------------------- 4.17s
+Server - Config apply --------------------------------------------------- 3.81s
+Restore Server - config.yaml -------------------------------------------- 3.16s
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$
+```
+on leaf01:
+```
+cumulus@leaf01:mgmt:~$ net show bgp l2vpn evpn es 
+ES Flags: B - bypass, L local, R remote, I inconsistent 
+VTEP Flags: E ESR/Type-4, A active nexthop 
+ESI                            Flags RD                    #VNIs    VTEPs 
+03:00:00:00:00:00:aa:00:00:01  LR    10.10.10.1:3          1        10.10.10.2(EA) 
+03:00:00:00:00:00:aa:00:00:02  LR    10.10.10.1:4          1        10.10.10.2(EA) 
+03:00:00:00:00:00:bb:00:00:01  R     -                     1        10.10.20.1(A),10.10.20.2(A) 
+03:00:00:00:00:00:bb:00:00:02  R     -                     1        10.10.20.1(A),10.10.20.2(A) 
+cumulus@leaf01:mgmt:~$  net show bgp evpn vni 
+Advertise Gateway Macip: Disabled 
+Advertise SVI Macip: Disabled 
+Advertise All VNI flag: Enabled 
+BUM flooding: Head-end replication 
+VXLAN flooding: Enabled 
+Number of L2 VNIs: 2 
+Number of L3 VNIs: 2 
+Flags: * - Kernel 
+  VNI        Type RD                    Import RT                 Export RT                 Tenant VRF 
+* 20         L2   10.10.10.1:2          65101:20                  65101:20                 GREEN 
+* 10         L2   10.10.10.1:7          65101:10                  65101:10                 RED 
+* 4002       L3   10.10.10.1:5          65101:4002                65101:4002               GREEN 
+* 4001       L3   10.10.10.1:6          65101:4001                65101:4001               RED 
+cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table 
+    age    bridge-domain  entry-type  interface   last-update  MAC address        src-vni  vlan  vni   Summary 
+--  -----  -------------  ----------  ----------  -----------  -----------------  -------  ----  ----  ---------------------- 
+0   5      br_default     static      bond2       984          48:b0:2d:9d:31:ae           20 
+1   186    br_default     static      bond2       11241        a6:e0:55:25:f3:b2           20 
+2   14743  br_default     permanent   bond2       14743        48:b0:2d:ce:f9:6f 
+3   954    br_default                 vxlan48     954          48:b0:2d:72:28:ff           10    None 
+4   957    br_default                 vxlan48     957          48:b0:2d:a7:e2:6e           20    None 
+5   957    br_default                 vxlan48     957          48:b0:2d:82:05:04           10    None 
+6   974    br_default                 vxlan48     974          b6:4b:0f:ea:f2:02           10    None 
+7   979    br_default                 vxlan48     979          44:38:39:22:bb:08           10    None  remote-dst: 10.10.20.1 
+8   982    br_default                 vxlan48     982          44:38:39:22:bb:09           10    None  remote-dst: 10.10.20.2 
+9   982    br_default                 vxlan48     982          ee:54:69:be:3a:3f           20    None 
+10  982    br_default                 vxlan48     982          48:b0:2d:75:8e:7a           20    None 
+11  984    br_default                 vxlan48     984          48:b0:2d:7f:a9:bd           20    None  remote-dst: 10.10.10.2 
+12  984    br_default                 vxlan48     186          44:38:39:22:bb:07           20    None  remote-dst: 10.10.10.2 
+13  984    br_default                 vxlan48     984          48:b0:2d:bc:7e:83           10    None  remote-dst: 10.10.10.2 
+14  14743  br_default     permanent   vxlan48     14743        96:8b:4a:de:a2:71                 None 
+15  979                   permanent   vxlan48     11           00:00:00:00:00:00  10             None  remote-dst: 10.10.10.2 
+                                                                                                       remote-dst: 10.10.20.1 
+                                                                                                       remote-dst: 10.10.20.2 
+16  5      br_default     static      bond1       984          48:b0:2d:33:24:a3           10 
+17  126    br_default     static      bond1       11237        42:20:47:91:95:a7           10 
+18  14743  br_default     permanent   bond1       14743        48:b0:2d:3d:e9:84 
+19                        permanent   br_default               00:00:5e:00:01:0a 
+20  4359   br_default     permanent   br_default  4359         44:38:39:22:bb:06           10 
+```
+on leaf03:
+```
+cumulus@leaf03:mgmt:~$ net show bgp l2vpn evpn es 
+ES Flags: B - bypass, L local, R remote, I inconsistent 
+VTEP Flags: E ESR/Type-4, A active nexthop 
+ESI                            Flags RD                    #VNIs    VTEPs 
+03:00:00:00:00:00:aa:00:00:01  R     -                     1        10.10.10.1(A),10.10.10.2(A) 
+03:00:00:00:00:00:aa:00:00:02  R     -                     1        10.10.10.1(A),10.10.10.2(A) 
+03:00:00:00:00:00:bb:00:00:01  LR    10.10.20.1:3          1        10.10.20.2(EA) 
+03:00:00:00:00:00:bb:00:00:02  LR    10.10.20.1:4          1        10.10.20.2(EA) 
+cumulus@leaf03:mgmt:~$ net show bgp evpn vni 
+Advertise Gateway Macip: Disabled 
+Advertise SVI Macip: Disabled 
+Advertise All VNI flag: Enabled 
+BUM flooding: Head-end replication 
+VXLAN flooding: Enabled 
+Number of L2 VNIs: 4 
+Number of L3 VNIs: 2 
+Flags: * - Kernel 
+  VNI        Type RD                    Import RT                 Export RT                 Tenant VRF 
+  4001       L2   10.10.20.1:10         65201:4001                65201:4001               default 
+* 20         L2   10.10.20.1:2          65201:20                  65201:20                 GREEN 
+* 10         L2   10.10.20.1:7          65201:10                  65201:10                 RED 
+  4002       L2   10.10.20.1:11         65201:4002                65201:4002               default 
+* 4002       L3   10.10.20.1:5          65201:4002                65201:4002               GREEN 
+* 4001       L3   10.10.20.1:6          65201:4001                65201:4001               RED 
+cumulus@leaf03:mgmt:~$ nv show bridge domain br_default mac-table 
+    age    bridge-domain  entry-type  interface   last-update  MAC address        src-vni  vlan  vni   Summary 
+--  -----  -------------  ----------  ----------  -----------  -----------------  -------  ----  ----  ---------------------- 
+0   4      br_default     static      bond1       1924         48:b0:2d:72:28:ff           10 
+1   1927   br_default     static      bond1       1927         48:b0:2d:82:05:04           10 
+2   3      br_default     static      bond1       466          b6:4b:0f:ea:f2:02           10 
+3   10120  br_default     permanent   bond1       10120        48:b0:2d:7d:9c:74 
+4   1949   br_default                 vxlan48     1949         44:38:39:22:bb:09           20    None  remote-dst: 10.10.20.2 
+5   1949   br_default                 vxlan48     1949         48:b0:2d:7f:a9:bd           20    None  remote-dst: 10.10.10.2 
+6   1949   br_default                 vxlan48     1949         44:38:39:22:bb:07           20    None  remote-dst: 10.10.10.2 
+7   1949   br_default                 vxlan48     1949         48:b0:2d:bc:7e:83           10    None  remote-dst: 10.10.10.2 
+8   1949   br_default                 vxlan48     1949         48:b0:2d:9d:31:ae           20    None 
+9   1949   br_default                 vxlan48     1949         a6:e0:55:25:f3:b2           20    None 
+10  1949   br_default                 vxlan48     1939         44:38:39:22:bb:06           20    None  remote-dst: 10.10.10.1 
+11  1949   br_default                 vxlan48     466          42:20:47:91:95:a7           10    None 
+12  1949   br_default                 vxlan48     1949         48:b0:2d:33:24:a3           10    None 
+13  10120  br_default     permanent   vxlan48     10120        5e:cd:93:67:98:eb                 None 
+14  1949                  permanent   vxlan48     941          00:00:00:00:00:00  20             None  remote-dst: 10.10.10.1 
+                                                                                                       remote-dst: 10.10.10.2 
+                                                                                                       remote-dst: 10.10.20.2 
+15  1927   br_default     static      bond2       1927         48:b0:2d:a7:e2:6e           20 
+16  4      br_default     static      bond2       1949         48:b0:2d:75:8e:7a           20 
+17  158    br_default     static      bond2       1939         ee:54:69:be:3a:3f           20 
+18  10120  br_default     permanent   bond2       10120        48:b0:2d:d5:d5:91 
+19                        permanent   br_default               00:00:5e:00:01:14 
+20  1950   br_default     permanent   br_default  1950         44:38:39:22:bb:08           10 
+```
+
+<!-- AIR:page -->
   ### Layer3 VRF stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
   ```
+
+  <!-- AIR:page -->
   ### Layer3 VRF stretch topology with route leaking
   In order to run this lab, you must run the following script with given arguments:
   ```
