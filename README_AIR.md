@@ -47,6 +47,7 @@ This repo includes configuration of the following features and services:
 - oob-mgmt-server access credentials : `ubuntu`/`nvidia`
 - All switches can be connected from oob-management-server using SSH public key authentication (example : `ssh cumulus@leaf01`)
 - Linux servers' access credentials : `ubuntu`/`nvidia`
+- User is required to change password on oob-mgmt-server after logging in
 
 
 ## Ansible playbooks in repo
@@ -57,36 +58,17 @@ Repository "cumulus_ansible_modules" is cloned to the home folder (/home/ubuntu/
 ```
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$
+ubuntu@oob-mgmt-server:~$ git checkout dci_labs
 ```
-- "lab_setup.sh" : a bash script in the repository which call necessary ansible playbooks with required arguments in order to save/backup and restore existing configurations
+- "lab_setup.sh" : a bash script in the repository which calls necessary ansible playbooks with required arguments in order to save/backup and restore existing configurations
 - all configs are stored in the repo directory structure, so it's easy to revert back to previously prepared config or save your existing config
 - There's a cleanup function implemented in the script which wipes everything but the hostname of the switch
-
-Topology related information, diagram in svg and in png format, topology dot file and json file are located in 'topology/' folder
-| File Name                    | Description                        |
-| ---------------------------- | ---------------------------------- |
-| topology/DCI_Scenario-I.dot  | AIR topology file                  |
-| topology/DCI_Scenario-I.json | AIR json file                      |
-| topology/DCI_Scenario-I.svg  | AIR generated topology diagram     |
-| topology/DCI_Scenario-I.png  | png format topology diagram        |
-| topology/dci1.png            | Simple hand drawn topology         |
-
-
-
-Saved reference configuration is under 'backups/' folder
-| File Name                         | Description                        |
-| --------------------------------- | ---------------------------------- |
-| backups/evpn_l2_dci_backups       | Layer2 stretch topology configs    |
-| backups/evpn_l3_dci_backups       | Layer3 VRF stretch topology configs    |
-| backups/evpn_l3_dci_route-leaking | Layer3 VRF stretch topology with route leaking configs    |
-
-
-Users can save their own  configuration is under 'backups2/' folder when a custom change needs to be made or a previously prepared custom config must be loaded which is different than reference configuration
-| File Name                         | Description                        |
-| --------------------------------- | ---------------------------------- |
-| backups2/evpn_l2_dci_backups       | Layer2 stretch topology configs    |
-| backups2/evpn_l3_dci_backups       | Layer3 VRF stretch topology configs    |
-| backups2/evpn_l3_dci_route-leaking | Layer3 VRF stretch topology with route leaking configs    |
+- This environment covers three separate labs intended for three different use cases. 
+  - DCI Layer2 stretch topology
+  - Layer3 VRF stretch topology
+  - Layer3 VRF stretch topology with route leaking
+  
+## DCI Lab scenarios
 
 <!-- AIR:page -->
 

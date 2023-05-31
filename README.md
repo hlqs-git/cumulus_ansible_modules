@@ -48,11 +48,12 @@ This repo includes configuration of the following features and services:
 
 ## AIR lab
 
-- [NVDIA AIR Lab with generic DCI topology](https://air.nvidia.com/31eaa52f-b13b-46d6-b755-4d1225323c76/Simulation)
+- [NVDIA AIR Lab with generic DCI topology](https://air.nvidia.com/marketplace?demo_id=77b72253-0a82-4148-b34d-a07dbef8f242)
 - Connectivity via AIR web GUI or SSH console (needs to be enabled from `ENABLE SSH` button under console window on AIR GUI)
 - oob-mgmt-server access credentials : `ubuntu`/`nvidia`
 - All switches can be connected from oob-management-server using SSH public key authentication (example : `ssh cumulus@leaf01`)
 - Linux servers' access credentials : `ubuntu`/`nvidia`
+- User is required to change password on oob-mgmt-server after logging in
 
 ## Cloning the repo
 ```
@@ -70,9 +71,13 @@ Repository "cumulus_ansible_modules" is cloned to the home folder (/home/ubuntu/
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$
 ```
-- "lab_setup.sh" : a bash script in the repository which call necessary ansible playbooks with required arguments in order to save/backup and restore existing configurations
+- "lab_setup.sh" : a bash script in the repository which calls necessary ansible playbooks with required arguments in order to save/backup and restore existing configurations
 - all configs are stored in the repo directory structure, so it's easy to revert back to previously prepared config or save your existing config
 - There's a cleanup function implemented in the script which wipes everything but the hostname of the switch
+- This environment covers three separate labs intended for three different use cases. 
+  - DCI Layer2 stretch topology
+  - Layer3 VRF stretch topology
+  - Layer3 VRF stretch topology with route leaking
 
 Topology related information, diagram in svg and in png format, topology dot file and json file are located in 'topology/' folder
 | File Name                    | Description                        |
