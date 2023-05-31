@@ -72,7 +72,7 @@ ubuntu@oob-mgmt-server:~$ git checkout dci_labs
 ## DCI Lab scenarios
 Each section below will explain how to run each individual lab and how to diagnose
 
-  ### DCI Layer2 stretch topology
+### DCI Layer2 stretch topology
   In order to run this lab, you must run the following script with given arguments:
 ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -R
@@ -272,20 +272,70 @@ cumulus@leaf03:mgmt:~$ nv show bridge domain br_default mac-table
 19                        permanent   br_default               00:00:5e:00:01:14 
 20  1950   br_default     permanent   br_default  1950         44:38:39:22:bb:08           10 
 ```
+#### Testing
+Please run the following script to start end to end ping that will ping over L2 interconnect
+```
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -p
+Running tests for evpn_l2_dci_backups
+server01 | CHANGED | rc=0 >>
+PING 192.168.1.110 (192.168.1.110) from 192.168.1.10 : 56(84) bytes of data.
+64 bytes from 192.168.1.110: icmp_seq=1 ttl=64 time=3.69 ms
+64 bytes from 192.168.1.110: icmp_seq=2 ttl=64 time=2.91 ms
+64 bytes from 192.168.1.110: icmp_seq=3 ttl=64 time=3.07 ms
+64 bytes from 192.168.1.110: icmp_seq=4 ttl=64 time=3.04 ms
+
+--- 192.168.1.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 2.919/3.183/3.695/0.303 ms
+server01 | CHANGED | rc=0 >>
+? (192.168.200.1) at 48:b0:2d:1d:c0:50 [ether] on eth0
+? (192.168.1.1) at 00:00:5e:00:01:0a [ether] on bond0
+? (192.168.200.250) at 48:b0:2d:8c:15:ee [ether] on eth0
+? (192.168.1.2) at 48:b0:2d:a4:01:0e [ether] on bond0
+? (192.168.1.3) at 48:b0:2d:6e:63:22 [ether] on bond0
+? (192.168.1.110) at c2:aa:8c:78:6e:88 [ether] on bond0
+server02 | CHANGED | rc=0 >>
+PING 192.168.2.110 (192.168.2.110) from 192.168.2.10 : 56(84) bytes of data.
+64 bytes from 192.168.2.110: icmp_seq=1 ttl=64 time=3.28 ms
+64 bytes from 192.168.2.110: icmp_seq=2 ttl=64 time=2.88 ms
+64 bytes from 192.168.2.110: icmp_seq=3 ttl=64 time=2.82 ms
+64 bytes from 192.168.2.110: icmp_seq=4 ttl=64 time=2.82 ms
+
+--- 192.168.2.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 2.822/2.953/3.285/0.203 ms
+server02 | CHANGED | rc=0 >>
+? (192.168.200.250) at 48:b0:2d:8c:15:ee [ether] on eth0
+? (192.168.2.1) at 00:00:5e:00:01:0a [ether] on bond0
+? (192.168.2.110) at da:04:cf:c7:d7:45 [ether] on bond0
+? (192.168.2.3) at 48:b0:2d:6e:63:22 [ether] on bond0
+? (192.168.200.1) at 48:b0:2d:1d:c0:50 [ether] on eth0
+? (192.168.2.2) at 48:b0:2d:a4:01:0e [ether] on bond0
+```
 
 <!-- AIR:page -->
-  ### Layer3 VRF stretch topology
+### Layer3 VRF stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
   ```
+#### Testing
+Please run the following script to start end to end ping that will ping over L3 interconnect
+```
+
+```
 
   <!-- AIR:page -->
-  ### Layer3 VRF stretch topology with route leaking
+### Layer3 VRF stretch topology with route leaking
   In order to run this lab, you must run the following script with given arguments:
   ```
   ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
   ```
+#### Testing
+Please run the following script to start end to end ping that will ping over L3 interconnect with VRF route leaking
+```
+
+```
 
 <!-- AIR:page -->
 
