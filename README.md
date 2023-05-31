@@ -12,7 +12,7 @@ version: 1.2
 - [AIR lab](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#air-lab)
 - [Ansible playbooks in repo](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#ansible-playbooks-in-repo)
 - [DCI Lab scenarios](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-lab-scenarios)
-  - [DCI Layer-2 stretch topology](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-layer2-stretch-topology)
+  - [DCI Layer-2 stretch topology](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-layer-2-stretch-topology)
 - [Scripting functions](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#scripting-functions)
 - [How to restore from a saved lab config ](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-restore-from-a-saved-lab-config)
 - [How to save / backup config from existing lab to oob-mgmt-server](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-save--backup-config-from-existing-lab-to-oob-mgmt-server)
@@ -352,20 +352,174 @@ server02 | CHANGED | rc=0 >>
 ? (192.168.2.2) at 48:b0:2d:a4:01:0e [ether] on bond0
 ```
 ### Layer-3 VRF stretch topology
-  In order to run this lab, you must run the following script with given arguments:
-  ```
-  ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
-  ```
+In order to run this lab, you must run the following script with given arguments:
+```
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
+```
+on leaf01:
+```
+cumulus@leaf01:mgmt:~$ net show bgp vrf RED 
+show bgp vrf RED ipv4 unicast 
+============================= 
+BGP table version is 57, local router ID is 10.10.10.1, vrf id 19 
+Default local pref 100, local AS 65101 
+Status codes:  s suppressed, d damped, h history, * valid, > best, = multipath, 
+               i internal, r RIB-failure, S Stale, R Removed 
+Nexthop codes: @NNN nexthop's vrf id, < announce-nh-self 
+Origin codes:  i - IGP, e - EGP, ? - incomplete 
+ 
+   Network          Next Hop            Metric LocPrf Weight Path 
+*  192.168.1.0/24   10.10.10.2<                            0 65199 65102 ? 
+*                   10.10.10.2<                            0 65199 65102 ? 
+*>                  0.0.0.0                  0         32768 ? 
+*  192.168.10.0/24  10.10.20.2<                            0 65199 65110 65210 65299 65202 ? 
+*=                  10.10.20.2<                            0 65199 65110 65210 65299 65202 ? 
+*>                  10.10.20.1<                            0 65199 65110 65210 65299 65201 ? 
+*                   10.10.20.1<                            0 65199 65110 65210 65299 65201 ? 
+ 
+Displayed  2 routes and 7 total paths 
+
+show bgp vrf RED ipv6 unicast 
+============================= 
+No BGP prefixes displayed, 0 exist
+cumulus@leaf01:mgmt:~$ net show route vrf RED 
+show ip route vrf RED 
+====================== 
+Codes: K - kernel route, C - connected, S - static, R - RIP, 
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP, 
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP, 
+       F - PBR, f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 2d22h09m 
+C * 192.168.1.0/24 [0/1024] is directly connected, vlan10-v0, 2d19h15m 
+C>* 192.168.1.0/24 is directly connected, vlan10, 2d22h09m 
+B>* 192.168.10.0/24 [20/0] via 10.10.20.1, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:02:56 
+  *                        via 10.10.20.2, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:02:56 
+  
+show ipv6 route vrf RED 
+======================== 
+Codes: K - kernel route, C - connected, S - static, R - RIPng, 
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table, 
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR, 
+       f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 2d22h09m 
+C * fe80::/64 is directly connected, vlan10-v0, 2d19h15m 
+C * fe80::/64 is directly connected, vlan220_l3, 2d22h08m 
+C>* fe80::/64 is directly connected, vlan10, 2d22h09m 
+```
+on leaf03:
+```
+cumulus@leaf03:mgmt:~$ net show bgp vrf RED 
+show bgp vrf RED ipv4 unicast 
+============================= 
+BGP table version is 11, local router ID is 10.10.20.1, vrf id 19 
+Default local pref 100, local AS 65201 
+Status codes:  s suppressed, d damped, h history, * valid, > best, = multipath, 
+               i internal, r RIB-failure, S Stale, R Removed 
+Nexthop codes: @NNN nexthop's vrf id, < announce-nh-self 
+Origin codes:  i - IGP, e - EGP, ? - incomplete 
+ 
+   Network          Next Hop            Metric LocPrf Weight Path 
+*  192.168.1.0/24   10.10.10.2<                            0 65299 65210 65110 65199 65102 ? 
+*                   10.10.10.1<                            0 65299 65210 65110 65199 65101 ? 
+*=                  10.10.10.2<                            0 65299 65210 65110 65199 65102 ? 
+*>                  10.10.10.1<                            0 65299 65210 65110 65199 65101 ? 
+*  192.168.10.0/24  10.10.20.2<                            0 65299 65202 ? 
+*                   10.10.20.2<                            0 65299 65202 ? 
+*>                  0.0.0.0                  0         32768 ? 
+ 
+Displayed  2 routes and 7 total paths 
+ 
+show bgp vrf RED ipv6 unicast 
+============================= 
+No BGP prefixes displayed, 0 exist
+
+cumulus@leaf03:mgmt:~$ net show bgp vrf GREEN 
+show bgp vrf GREEN ipv4 unicast 
+=============================== 
+BGP table version is 10, local router ID is 10.10.20.1, vrf id 13 
+Default local pref 100, local AS 65201 
+Status codes:  s suppressed, d damped, h history, * valid, > best, = multipath, 
+               i internal, r RIB-failure, S Stale, R Removed 
+Nexthop codes: @NNN nexthop's vrf id, < announce-nh-self 
+Origin codes:  i - IGP, e - EGP, ? - incomplete 
+ 
+   Network          Next Hop            Metric LocPrf Weight Path 
+*  192.168.2.0/24   10.10.10.2<                            0 65299 65210 65110 65199 65102 ? 
+*                   10.10.10.1<                            0 65299 65210 65110 65199 65101 ? 
+*=                  10.10.10.2<                            0 65299 65210 65110 65199 65102 ? 
+*>                  10.10.10.1<                            0 65299 65210 65110 65199 65101 ? 
+*  192.168.20.0/24  10.10.20.2<                            0 65299 65202 ? 
+*                   10.10.20.2<                            0 65299 65202 ? 
+*>                  0.0.0.0                  0         32768 ? 
+ 
+Displayed  2 routes and 7 total paths 
+ 
+show bgp vrf GREEN ipv6 unicast 
+=============================== 
+No BGP prefixes displayed, 0 exist 
+
+```
 #### Testing
 Please run the following script to start end to end ping that will ping over L3 interconnect
 ```
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -p
+Running tests for evpn_l3_dci_backups
+server01 | CHANGED | rc=0 >>
+PING 192.168.10.110 (192.168.10.110) from 192.168.1.10 : 56(84) bytes of data.
+64 bytes from 192.168.10.110: icmp_seq=1 ttl=62 time=4.01 ms
+64 bytes from 192.168.10.110: icmp_seq=2 ttl=62 time=2.85 ms
+64 bytes from 192.168.10.110: icmp_seq=3 ttl=62 time=3.03 ms
+64 bytes from 192.168.10.110: icmp_seq=4 ttl=62 time=2.98 ms
 
+--- 192.168.10.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 2.851/3.220/4.016/0.467 ms
+server01 | CHANGED | rc=0 >>
+? (192.168.200.1) at 48:b0:2d:1d:c0:50 [ether] on eth0
+? (192.168.1.1) at 00:00:5e:00:01:0a [ether] on bond0
+? (192.168.200.250) at 48:b0:2d:8c:15:ee [ether] on eth0
+? (192.168.1.2) at 48:b0:2d:a4:01:0e [ether] on bond0
+? (192.168.1.3) at 48:b0:2d:6e:63:22 [ether] on bond0
+? (192.168.1.110) at c2:aa:8c:78:6e:88 [ether] on bond0
+server02 | CHANGED | rc=0 >>
+PING 192.168.20.110 (192.168.20.110) from 192.168.2.10 : 56(84) bytes of data.
+64 bytes from 192.168.20.110: icmp_seq=1 ttl=62 time=3.44 ms
+64 bytes from 192.168.20.110: icmp_seq=2 ttl=62 time=2.81 ms
+64 bytes from 192.168.20.110: icmp_seq=3 ttl=62 time=3.08 ms
+64 bytes from 192.168.20.110: icmp_seq=4 ttl=62 time=3.00 ms
+
+--- 192.168.20.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.818/3.087/3.447/0.235 ms
+server02 | CHANGED | rc=0 >>
+? (192.168.200.250) at 48:b0:2d:8c:15:ee [ether] on eth0
+? (192.168.2.1) at 00:00:5e:00:01:0a [ether] on bond0
+? (192.168.2.110) at da:04:cf:c7:d7:45 [ether] on bond0
+? (192.168.2.3) at 48:b0:2d:6e:63:22 [ether] on bond0
+? (192.168.200.1) at 48:b0:2d:1d:c0:50 [ether] on eth0
+? (192.168.2.2) at 48:b0:2d:a4:01:0e [ether] on bond0
 ```
 ### Layer-3 VRF stretch topology with route leaking
-  In order to run this lab, you must run the following script with given arguments:
-  ```
-  ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
-  ```
+In order to run this lab, you must run the following script with given arguments:
+```
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
+```
+on leaf01:
+```
+
+```
+on leaf03:
+```
+
+```
 #### Testing
 Please run the following script to start end to end ping that will ping over L3 interconnect with VRF route leaking
 ```
