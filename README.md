@@ -27,7 +27,6 @@ In general labs cover three main use cases:
 - Layer-3 routed VRF extension over EVPN/VXLAN fabric with Type-5 prefixes and leaking VRF routes
 
 ## Topology Diagram
-<img src="/topology/DCI_Scenario-I.png" width="800px">
 ![DCI Topology diagram](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/dci_labs/topology/DCI_Scenario-I.svg)
 
 ## Related reading material
