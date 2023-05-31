@@ -510,14 +510,150 @@ server02 | CHANGED | rc=0 >>
 ### Layer-3 VRF stretch topology with route leaking
 In order to run this lab, you must run the following script with given arguments:
 ```
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 3 -R
 ```
-on leaf01:
+on borderleaf01:
 ```
+cumulus@borderleaf01:mgmt:~$ net show route vrf RED 
+show ip route vrf RED 
+====================== 
+Codes: K - kernel route, C - connected, S - static, R - RIP, 
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP, 
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP, 
+       F - PBR, f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:45:07 
+B>* 192.168.1.0/24 [20/0] via 10.10.10.1, vlan220_l3 onlink, weight 1, 00:45:04 
+  *                       via 10.10.10.2, vlan220_l3 onlink, weight 1, 00:45:04 
+B>* 192.168.1.10/32 [20/0] via 10.10.10.1, vlan220_l3 onlink, weight 1, 00:45:04 
+  *                        via 10.10.10.2, vlan220_l3 onlink, weight 1, 00:45:04 
+B>* 192.168.2.0/24 [200/0] unreachable (blackhole), weight 1, 00:45:04 
+B>* 192.168.2.10/32 [20/0] via 10.10.10.1, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:45:04 
+  *                        via 10.10.10.2, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:45:04 
+B>* 192.168.10.0/24 [20/0] via 10.10.20.11, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:45:04 
+B>* 192.168.20.0/24 [20/0] via 10.10.20.11, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:45:04 
 
+show ipv6 route vrf RED 
+======================== 
+Codes: K - kernel route, C - connected, S - static, R - RIPng, 
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table, 
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR, 
+       f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 00:45:07 
+C>* fe80::/64 is directly connected, vlan220_l3, 00:45:07
+cumulus@borderleaf01:mgmt:~$ net show route vrf GREEN 
+show ip route vrf GREEN 
+======================== 
+Codes: K - kernel route, C - connected, S - static, R - RIP, 
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP, 
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP, 
+       F - PBR, f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF GREEN: 
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 00:45:12 
+B>* 192.168.1.0/24 [200/0] unreachable (blackhole), weight 1, 00:45:09 
+B>* 192.168.1.10/32 [20/0] via 10.10.10.1, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:45:09 
+  *                        via 10.10.10.2, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:45:09 
+B>* 192.168.2.0/24 [20/0] via 10.10.10.1, vlan370_l3 onlink, weight 1, 00:45:09 
+  *                       via 10.10.10.2, vlan370_l3 onlink, weight 1, 00:45:09 
+B>* 192.168.2.10/32 [20/0] via 10.10.10.1, vlan370_l3 onlink, weight 1, 00:45:09 
+  *                        via 10.10.10.2, vlan370_l3 onlink, weight 1, 00:45:09 
+B>* 192.168.10.0/24 [20/0] via 10.10.20.11, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:45:09 
+B>* 192.168.20.0/24 [20/0] via 10.10.20.11, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:45:09 
+
+show ipv6 route vrf GREEN 
+========================== 
+Codes: K - kernel route, C - connected, S - static, R - RIPng, 
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table, 
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR, 
+       f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF GREEN: 
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 00:45:12 
+C>* fe80::/64 is directly connected, vlan370_l3, 00:45:12
 ```
-on leaf03:
+on borderleaf04:
 ```
+cumulus@borderleaf04:mgmt:~$ net show route vrf RED 
+show ip route vrf RED 
+====================== 
+Codes: K - kernel route, C - connected, S - static, R - RIP, 
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP, 
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP, 
+       F - PBR, f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 1d03h32m 
+B>* 192.168.1.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:41:52 
+B>* 192.168.2.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:41:52 
+B>* 192.168.10.0/24 [20/0] via 10.10.20.1, vlan220_l3 onlink, weight 1, 00:41:52 
+  *                        via 10.10.20.2, vlan220_l3 onlink, weight 1, 00:41:52 
+B>* 192.168.10.110/32 [20/0] via 10.10.20.1, vlan220_l3 onlink, weight 1, 00:41:52 
+  *                          via 10.10.20.2, vlan220_l3 onlink, weight 1, 00:41:52 
+B>* 192.168.20.0/24 [200/0] unreachable (blackhole), weight 1, 00:41:52 
+B>* 192.168.20.110/32 [20/0] via 10.10.20.1, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:41:52 
+  *                          via 10.10.20.2, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:41:52 
+
+show ipv6 route vrf RED 
+======================== 
+Codes: K - kernel route, C - connected, S - static, R - RIPng, 
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table, 
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR, 
+       f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF RED: 
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 1d03h32m 
+C>* fe80::/64 is directly connected, vlan220_l3, 1d03h32m 
+
+cumulus@borderleaf04:mgmt:~$ net show route vrf GREEN 
+show ip route vrf GREEN 
+======================== 
+Codes: K - kernel route, C - connected, S - static, R - RIP, 
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP, 
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP, 
+       F - PBR, f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF GREEN: 
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 1d03h32m 
+B>* 192.168.1.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:41:57 
+B>* 192.168.2.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:41:57 
+B>* 192.168.10.0/24 [200/0] unreachable (blackhole), weight 1, 00:41:57 
+B>* 192.168.10.110/32 [20/0] via 10.10.20.1, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:41:57 
+  *                          via 10.10.20.2, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:41:57 
+B>* 192.168.20.0/24 [20/0] via 10.10.20.1, vlan370_l3 onlink, weight 1, 00:41:57 
+  *                        via 10.10.20.2, vlan370_l3 onlink, weight 1, 00:41:57 
+B>* 192.168.20.110/32 [20/0] via 10.10.20.1, vlan370_l3 onlink, weight 1, 00:41:57 
+  *                          via 10.10.20.2, vlan370_l3 onlink, weight 1, 00:41:57 
+
+show ipv6 route vrf GREEN 
+========================== 
+Codes: K - kernel route, C - connected, S - static, R - RIPng, 
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table, 
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR, 
+       f - OpenFabric, Z - FRR, 
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup 
+       t - trapped, o - offload failure 
+ 
+VRF GREEN: 
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 1d03h32m 
+C>* fe80::/64 is directly connected, vlan370_l3, 1d03h32m
 
 ```
 #### Testing
