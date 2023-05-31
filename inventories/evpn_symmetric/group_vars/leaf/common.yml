@@ -99,16 +99,6 @@ bgp:
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"
-    - name: BLUE
-      vxlan_id_nvue: 4002
-      router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
-      address_family:
-        - name: ipv4_unicast
-          redistribute:
-            - {type: connected}
-        - name: l2vpn_evpn
-          extras:
-            - "advertise ipv4 unicast"
 bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
