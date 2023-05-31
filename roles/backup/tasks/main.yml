@@ -28,7 +28,7 @@
     flat: true
   loop: '{{ backup_host.files|default( [ "/etc/network/interfaces" ] ) }}'
   become: true
-  when: inventory_hostname in groups["server"] or inventory_hostname in groups["fw"]
+  when: inventory_hostname in groups["server"]
 
 - name: create dictionary with all variables
   set_fact:
