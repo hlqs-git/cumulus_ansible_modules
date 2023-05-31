@@ -111,17 +111,17 @@ Each section below will explain how to run each individual lab and how to diagno
   ### DCI Layer2 stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
-  ./lab_setup.sh -t 1 -R
+  ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -R
   ```
   ### Layer3 VRF stretch topology
   In order to run this lab, you must run the following script with given arguments:
   ```
-  ./lab_setup.sh -t 2 -R
+  ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
   ```
   ### Layer3 VRF stretch topology with route leaking
   In order to run this lab, you must run the following script with given arguments:
   ```
-  ./lab_setup.sh -t 2 -R
+  ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -R
   ```
 
 ## Scripting functions
