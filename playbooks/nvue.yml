@@ -1,5 +1,5 @@
 ---
-- hosts: spine leaf border
+- hosts: spine leaf
   become: true
   gather_facts: false
   roles:
@@ -9,7 +9,7 @@
   vars:
     ansible_python_interpreter: /usr/bin/python3
 
-- hosts: server fw
+- hosts: server
   become: true
   gather_facts: false
   roles:

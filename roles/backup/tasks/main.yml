@@ -18,7 +18,7 @@
     flat: true
   loop: '{{ backup_switch.files|default( [ "/etc/nvue.d/startup.yaml" ] ) }}'
   become: true
-  when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
+  when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"]
   
 - name: Fetch config from remote host and save to the config directory
   fetch:
