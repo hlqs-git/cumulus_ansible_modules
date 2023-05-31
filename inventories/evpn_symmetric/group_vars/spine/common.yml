@@ -13,8 +13,6 @@ interfaces:
   - {name: swp2, options: "{{ spine_leaf_interface }}"}
   - {name: swp3, options: "{{ spine_leaf_interface }}"}
   - {name: swp4, options: "{{ spine_leaf_interface }}"}
-  - {name: swp5, options: "{{ spine_leaf_interface }}"}
-  - {name: swp6, options: "{{ spine_leaf_interface }}"}
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
@@ -29,8 +27,6 @@ bgp:
     - {interface: swp2, unnumbered: true, peergroup: underlay}
     - {interface: swp3, unnumbered: true, peergroup: underlay}
     - {interface: swp4, unnumbered: true, peergroup: underlay}
-    - {interface: swp5, unnumbered: true, peergroup: underlay}
-    - {interface: swp6, unnumbered: true, peergroup: underlay}
   address_family:
     - name: ipv4_unicast
       redistribute:

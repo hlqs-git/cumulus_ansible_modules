@@ -10,12 +10,3 @@ vrf_mgmt:
 vrf_RED:
   name: RED
   vxlan_id: 4001
-vrf_RED_border:
-  name: RED
-  vxlan_id: 4001
-vrf_BLUE:
-  name: BLUE
-  vxlan_id: 4002
-vrf_BLUE_border:
-  name: BLUE
-  vxlan_id: 4002
