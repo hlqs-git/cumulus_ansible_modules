@@ -106,6 +106,24 @@ Users can save their own  configuration is under 'backups2/' folder when a custo
 | backups2/evpn_l3_dci_route-leaking | Layer3 VRF stretch topology with route leaking configs    |
 
 
+## DCI Lab scenarios
+Each section below will explain how to run each individual lab and how to diagnose
+  ### DCI Layer2 stretch topology
+  In order to run this lab, you must run the following script with given arguments:
+  ```
+  ./lab_setup.sh -t 1 -R
+  ```
+  ### Layer3 VRF stretch topology
+    In order to run this lab, you must run the following script with given arguments:
+  ```
+  ./lab_setup.sh -t 2 -R
+  ```
+  ### Layer3 VRF stretch topology with route leaking
+    In order to run this lab, you must run the following script with given arguments:
+  ```
+  ./lab_setup.sh -t 2 -R
+  ```
+
 ## Scripting functions
 All the configuration backup and restore operations in this lab is scripted and there's a quick healthcheck function added into the main 'lab_setup.sh' bash script.
 Here's the list of functions implemented in this script:
