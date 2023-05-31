@@ -659,7 +659,122 @@ C>* fe80::/64 is directly connected, vlan370_l3, 1d03h32m
 #### Testing
 Please run the following script to start end to end ping that will ping over L3 interconnect with VRF route leaking
 ```
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 3 -p
+Running tests for evpn_l3_dci_route-leaking
+server01 | CHANGED | rc=0 >>
+PING 192.168.10.110 (192.168.10.110) from 192.168.1.10 : 56(84) bytes of data.
+64 bytes from 192.168.10.110: icmp_seq=1 ttl=61 time=3.44 ms
+64 bytes from 192.168.10.110: icmp_seq=2 ttl=61 time=2.72 ms
+64 bytes from 192.168.10.110: icmp_seq=3 ttl=61 time=3.15 ms
+64 bytes from 192.168.10.110: icmp_seq=4 ttl=61 time=2.67 ms
 
+--- 192.168.10.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.679/2.999/3.440/0.313 ms
+leaf01 | CHANGED | rc=0 >>
+show ip route vrf RED
+======================
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric, Z - FRR,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+VRF RED:
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 13:30:31
+C * 192.168.1.0/24 [0/1024] is directly connected, vlan10-v0, 13:30:31
+C>* 192.168.1.0/24 is directly connected, vlan10, 13:30:31
+B>* 192.168.2.0/24 [20/0] via 10.10.10.10, vlan220_l3 onlink, weight 1, 00:00:29
+  *                       via 10.10.10.11, vlan220_l3 onlink, weight 1, 00:00:29
+B>* 192.168.10.0/24 [20/0] via 10.10.20.10, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:00:20
+  *                        via 10.10.20.11, vxlan99 (vrf default) onlink, label 5002, weight 1, 00:00:20
+B>* 192.168.20.0/24 [20/0] via 10.10.20.10, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:00:20
+  *                        via 10.10.20.11, vxlan99 (vrf default) onlink, label 5001, weight 1, 00:00:20
+
+
+
+show ipv6 route vrf RED
+========================
+Codes: K - kernel route, C - connected, S - static, R - RIPng,
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table,
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR,
+       f - OpenFabric, Z - FRR,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+VRF RED:
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 13:30:31
+C * fe80::/64 is directly connected, vlan220_l3, 13:30:29
+C * fe80::/64 is directly connected, vlan10, 13:30:29
+C>* fe80::/64 is directly connected, vlan10-v0, 13:30:31
+server02 | CHANGED | rc=0 >>
+PING 192.168.20.110 (192.168.20.110) from 192.168.2.10 : 56(84) bytes of data.
+64 bytes from 192.168.20.110: icmp_seq=1 ttl=61 time=3.30 ms
+64 bytes from 192.168.20.110: icmp_seq=2 ttl=61 time=3.29 ms
+64 bytes from 192.168.20.110: icmp_seq=3 ttl=61 time=3.02 ms
+64 bytes from 192.168.20.110: icmp_seq=4 ttl=61 time=3.36 ms
+
+--- 192.168.20.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 3.021/3.246/3.363/0.144 ms
+server01 | CHANGED | rc=0 >>
+PING 192.168.2.10 (192.168.2.10) from 192.168.1.10 : 56(84) bytes of data.
+64 bytes from 192.168.2.10: icmp_seq=1 ttl=61 time=2.73 ms
+64 bytes from 192.168.2.10: icmp_seq=2 ttl=61 time=2.38 ms
+64 bytes from 192.168.2.10: icmp_seq=3 ttl=61 time=2.66 ms
+64 bytes from 192.168.2.10: icmp_seq=4 ttl=61 time=2.44 ms
+
+--- 192.168.2.10 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 2.384/2.557/2.733/0.147 ms
+leaf03 | CHANGED | rc=0 >>
+show ip route vrf RED
+======================
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR, f - OpenFabric, Z - FRR,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+VRF RED:
+K>* 0.0.0.0/0 [255/8192] unreachable (ICMP unreachable), 13:30:41
+B>* 192.168.1.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:00:31
+  *                       via 10.10.10.11, vxlan99 (vrf default) onlink, label 4002, weight 1, 00:00:31
+B>* 192.168.2.0/24 [20/0] via 10.10.10.10, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:00:31
+  *                       via 10.10.10.11, vxlan99 (vrf default) onlink, label 4001, weight 1, 00:00:31
+C * 192.168.10.0/24 [0/1024] is directly connected, vlan1010-v0, 00:32:04
+C>* 192.168.10.0/24 is directly connected, vlan1010, 00:32:04
+B>* 192.168.20.0/24 [20/0] via 10.10.20.10, vlan220_l3 onlink, weight 1, 00:00:39
+  *                        via 10.10.20.11, vlan220_l3 onlink, weight 1, 00:00:39
+
+
+
+show ipv6 route vrf RED
+========================
+Codes: K - kernel route, C - connected, S - static, R - RIPng,
+       O - OSPFv3, I - IS-IS, B - BGP, N - NHRP, T - Table,
+       v - VNC, V - VNC-Direct, A - Babel, D - SHARP, F - PBR,
+       f - OpenFabric, Z - FRR,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+VRF RED:
+K>* ::/0 [255/8192] unreachable (ICMP unreachable), 13:30:42
+C * fe80::/64 is directly connected, vlan1010, 00:32:03
+C * fe80::/64 is directly connected, vlan1010-v0, 00:32:05
+C>* fe80::/64 is directly connected, vlan220_l3, 13:30:40
+server02 | CHANGED | rc=0 >>
+PING 192.168.10.110 (192.168.10.110) from 192.168.2.10 : 56(84) bytes of data.
+64 bytes from 192.168.10.110: icmp_seq=1 ttl=61 time=3.42 ms
+64 bytes from 192.168.10.110: icmp_seq=2 ttl=61 time=3.45 ms
+64 bytes from 192.168.10.110: icmp_seq=3 ttl=61 time=3.43 ms
+64 bytes from 192.168.10.110: icmp_seq=4 ttl=61 time=3.03 ms
+
+--- 192.168.10.110 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 3.033/3.338/3.458/0.176 ms
 ```
 
 ## Scripting functions
