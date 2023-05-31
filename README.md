@@ -28,6 +28,7 @@ In general labs cover three main use cases:
 
 ## Topology Diagram
 <img src="/topology/DCI_Scenario-I.png" width="800px">
+![DCI Topology diagram](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/dci_labs/topology/DCI_Scenario-I.svg)
 
 ## Related reading material
 
