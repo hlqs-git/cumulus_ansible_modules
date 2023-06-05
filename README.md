@@ -13,6 +13,8 @@ version: 1.2
 - [Ansible playbooks in repo](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#ansible-playbooks-in-repo)
 - [DCI Lab scenarios](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-lab-scenarios)
   - [DCI Layer-2 stretch topology](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#dci-layer-2-stretch-topology)
+  - [Layer-3 VRF stretch topology](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#layer-3-vrf-stretch-topology)
+  - [Layer-3 VRF stretch topology with route leaking](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/tree/dci_labs?ref_type=heads#layer-3-vrf-stretch-topology-with-route-leaking)
 - [Scripting functions](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#scripting-functions)
 - [How to restore from a saved lab config ](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-restore-from-a-saved-lab-config)
 - [How to save / backup config from existing lab to oob-mgmt-server](https://github.com/berkinkartal/cumulus_ansible_modules/blob/main/README.md#how-to-save--backup-config-from-existing-lab-to-oob-mgmt-server)
