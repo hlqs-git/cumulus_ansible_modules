@@ -313,6 +313,7 @@ cumulus@leaf03:mgmt:~$ nv show bridge domain br_default mac-table
 ```
 #### Testing
 Please run the following script to start end to end ping that will ping over L2 interconnect
+**Note:** This script sometimes fails due to the general state of AIR in that moment, if that occurs please re-create this lab environment from AIR Marketplace and try again.
 ```
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 1 -p
 Running tests for evpn_l2_dci_backups
@@ -469,6 +470,7 @@ No BGP prefixes displayed, 0 exist
 ```
 #### Testing
 Please run the following script to start end to end ping that will ping over L3 interconnect
+**Note:** This script sometimes fails due to the general state of AIR in that moment, if that occurs please re-create this lab environment from AIR Marketplace and try again.
 ```
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 2 -p
 Running tests for evpn_l3_dci_backups
@@ -658,6 +660,7 @@ C>* fe80::/64 is directly connected, vlan370_l3, 1d03h32m
 ```
 #### Testing
 Please run the following script to start end to end ping that will ping over L3 interconnect with VRF route leaking
+**Note:** This script sometimes fails due to the general state of AIR in that moment, if that occurs please re-create this lab environment from AIR Marketplace and try again.
 ```
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ./lab_setup.sh -t 3 -p
 Running tests for evpn_l3_dci_route-leaking
