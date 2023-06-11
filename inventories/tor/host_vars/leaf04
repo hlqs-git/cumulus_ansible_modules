@@ -1,0 +1,276 @@
+---
+id: 1
+eth0_id: 2
+bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/21"
+adaptive_routing:
+#  change the value if needed
+#  link_util_threshold: 70
+bgp_neighbor: leaf-su01-tr02
+routing_policies: true
+prefix_list:
+  - name: dgx_and_lo_subnets
+    type: ipv4
+    rules: 
+      - id: 10 
+        action: permit
+        match: 10.0.0.0/9
+        max_prefix_len: 31
+      - id: 20 
+        action: permit
+        match: "{{ local_loopback }}"
+        max_prefix_len: 32
+route_map:
+  - name: dgx_and_lo_subnets
+    rules: 
+      - id: 10 
+        description: permit_dgx_and_lo_subnets 
+        action: permit
+        match: ip-prefix-list
+        match_list_name: dgx_and_lo_subnets
+        type: ipv4
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
+hgx_interfaces_ips:
+  swp1s0: 10.149.0.1/31 
+  swp1s1: 10.149.0.5/31 
+  swp1s2: 10.149.0.9/31 
+  swp1s3: 10.149.0.13/31 
+  swp2s0: 10.149.0.17/31 
+  swp2s1: 10.149.0.21/31 
+  swp2s2: 10.149.0.25/31 
+  swp2s3: 10.149.0.29/31 
+  swp3s0: 10.149.0.33/31
+  swp3s1: 10.149.0.37/31
+  swp3s2: 10.149.0.41/31
+  swp3s3: 10.149.0.45/31
+  swp4s0: 10.149.0.49/31
+  swp4s1: 10.149.0.53/31
+  swp4s2: 10.149.0.57/31
+  swp4s3: 10.149.0.61/31
+  swp5s0: 10.149.0.65/31
+  swp5s1: 10.149.0.69/31
+  swp5s2: 10.149.0.73/31
+  swp5s3: 10.149.0.77/31
+  swp6s0: 10.149.0.81/31
+  swp6s1: 10.149.0.85/31
+  swp6s2: 10.149.0.89/31
+  swp6s3: 10.149.0.93/31
+  swp7s0: 10.149.0.97/31
+  swp7s1: 10.149.0.101/31
+  swp7s2: 10.149.0.105/31
+  swp7s3: 10.149.0.109/31
+  swp8s0: 10.149.0.113/31
+  swp8s1: 10.149.0.117/31
+  swp8s2: 10.149.0.121/31
+  swp8s3: 10.149.0.125/31
+  swp9s0: 10.149.0.129/31
+  swp9s1: 10.149.0.133/31
+  swp9s2: 10.149.0.137/31
+  swp9s3: 10.149.0.141/31
+  swp10s0: 10.149.0.145/31
+  swp10s1: 10.149.0.149/31
+  swp10s2: 10.149.0.153/31
+  swp10s3: 10.149.0.157/31
+  swp11s0: 10.149.0.161/31
+  swp11s1: 10.149.0.165/31
+  swp11s2: 10.149.0.169/31
+  swp11s3: 10.149.0.173/31
+  swp12s0: 10.149.0.177/31
+  swp12s1: 10.149.0.181/31
+  swp12s2: 10.149.0.185/31
+  swp12s3: 10.149.0.189/31
+  swp13s0: 10.149.0.193/31
+  swp13s1: 10.149.0.197/31
+  swp13s2: 10.149.0.201/31
+  swp13s3: 10.149.0.205/31
+  swp14s0: 10.149.0.209/31
+  swp14s1: 10.149.0.213/31
+  swp14s2: 10.149.0.217/31
+  swp14s3: 10.149.0.221/31
+  swp15s0: 10.149.0.225/31
+  swp15s1: 10.149.0.229/31
+  swp15s2: 10.149.0.233/31
+  swp15s3: 10.149.0.237/31
+  swp16s0: 10.149.0.241/31
+  swp16s1: 10.149.0.245/31
+  swp16s2: 10.149.0.249/31
+  swp16s3: 10.149.0.253/31
+bgp_interfaces:  
+  swp49: 
+    ip: 10.150.0.0/31
+    bgp_peer_int: swp49
+  swp50: 
+    ip: 10.150.0.2/31
+    bgp_peer_int: swp50
+  swp51: 
+    ip: 10.150.0.4/31
+    bgp_peer_int: swp51
+  swp52: 
+    ip: 10.150.0.6/31
+    bgp_peer_int: swp52
+  swp53: 
+    ip: 10.150.0.8/31
+    bgp_peer_int: swp53
+  swp54: 
+    ip: 10.150.0.10/31
+    bgp_peer_int: swp54
+  swp55: 
+    ip: 10.150.0.12/31
+    bgp_peer_int: swp55
+  swp56: 
+    ip: 10.150.0.14/31
+    bgp_peer_int: swp56
+  swp57: 
+    ip: 10.150.0.16/31
+    bgp_peer_int: swp57
+  swp58: 
+    ip: 10.150.0.18/31
+    bgp_peer_int: swp58
+  swp59: 
+    ip: 10.150.0.20/31
+    bgp_peer_int: swp59
+  swp60: 
+    ip: 10.150.0.22/31
+    bgp_peer_int: swp60
+  swp61: 
+    ip: 10.150.0.24/31
+    bgp_peer_int: swp61
+  swp62: 
+    ip: 10.150.0.26/31
+    bgp_peer_int: swp62
+  swp63: 
+    ip: 10.150.0.28/31
+    bgp_peer_int: swp63
+  swp64: 
+    ip: 10.150.0.30/31
+    bgp_peer_int: swp64
+roce:
+  mode: lossless
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

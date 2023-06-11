@@ -1,0 +1,43 @@
+---
+devices:
+  eth1:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail01 }}.0/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr01].hgx_interfaces_ips.swp11s0.ip }}"
+  eth3:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail01 }}.42/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr01].hgx_interfaces_ips.swp11s1.ip }}"
+  eth2:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail02 }}.0/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr02].hgx_interfaces_ips.swp11s0.ip }}"
+  eth4:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail02 }}.42/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr02].hgx_interfaces_ips.swp11s1.ip }}"
+  eth5:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail03 }}.0/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr03].hgx_interfaces_ips.swp11s0.ip }}"
+  eth7:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail03 }}.42/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr03].hgx_interfaces_ips.swp11s1.ip }}"
+  eth6:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail04 }}.0/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr04].hgx_interfaces_ips.swp11s0.ip }}"
+  eth8:
+    ip: "{{ hgx_subnets_perfix.su01 }}.{{ rails.rail04 }}.42/31"
+    route: 
+      dest: "{{ dgx_subnets_summary_route }}"
+      nexthop: "{{ hostvars[leaf-su01-tr04].hgx_interfaces_ips.swp11s1.ip }}"
+

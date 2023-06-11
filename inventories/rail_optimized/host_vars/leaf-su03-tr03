@@ -1,0 +1,423 @@
+---
+id: 11
+eth0_id: 12
+bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/21"
+adaptive_routing:
+#  change the value if needed
+#  link_util_threshold: 70
+routing_policies: true
+prefix_list:
+  - name: dgx_and_lo_subnets
+    type: ipv4
+    rules: 
+      - id: 10 
+        action: permit
+        match: 10.165.0.0/24
+        max_prefix_len: 31
+      - id: 20 
+        action: permit
+        match: "{{ local_loopback }}"
+        max_prefix_len: 32
+route_map:
+  - name: dgx_and_lo_subnets
+    rules: 
+      - id: 10 
+        description: permit_dgx_and_lo_subnets 
+        action: permit
+        match: ip-prefix-list
+        match_list_name: dgx_and_lo_subnets
+        type: ipv4
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
+hgx_interfaces_ips:
+  swp1s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.1/31"
+  swp1s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.3/31"
+  swp2s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.5/31" 
+  swp2s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.7/31" 
+  swp3s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.9/31" 
+  swp3s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.11/31"
+  swp4s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.13/31"
+  swp4s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.15/31"
+  swp5s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.17/31"
+  swp5s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.19/31"
+  swp6s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.21/31"
+  swp6s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.23/31"
+  swp7s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.25/31"
+  swp7s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.27/31"
+  swp8s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.29/31"
+  swp8s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.31/31"
+  swp9s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.33/31"
+  swp9s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.35/31"
+  swp10s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.37/31"
+  swp10s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.39/31"
+  swp11s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.41/31"
+  swp11s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.43/31"
+  swp12s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.45/31"
+  swp12s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.47/31"
+  swp13s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.49/31"
+  swp13s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.51/31"
+  swp14s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.53/31"
+  swp14s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.55/31"
+  swp15s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.57/31"
+  swp15s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.59/31"
+  swp16s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.61/31"
+  swp16s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.63/31"
+  swp17s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.65/31"
+  swp17s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.67/31"
+  swp18s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.69/31"
+  swp18s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.71/31"
+  swp19s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.73/31"
+  swp19s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.75/31"
+  swp20s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.77/31"
+  swp20s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.79/31"
+  swp21s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.81/31"
+  swp21s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.83/31"
+  swp22s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.85/31"
+  swp22s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.87/31"
+  swp23s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.89/31"
+  swp23s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.91/31"
+  swp24s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.93/31"
+  swp24s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.95/31"
+  swp25s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.97/31"
+  swp25s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.99/31"
+  swp26s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.101/31"
+  swp26s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.103/31"
+  swp27s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.105/31"
+  swp27s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.107/31"
+  swp28s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.109/31"
+  swp28s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.111/31"
+  swp29s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.113/31"
+  swp29s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.115/31"
+  swp30s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.117/31"
+  swp30s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.119/31"
+  swp31s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.121/31"
+  swp31s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.123/31"
+  swp32s0: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.125/31"
+  swp32s1: "{{ hgx_subnets_perfix.su03 }}.{{ rails.rail03 }}.127/31"
+bgp_interfaces:  
+  swp33s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine01
+  swp33s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine01
+  swp34s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine01
+  swp34s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine01
+  swp35s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine01
+  swp35s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine01
+  swp36s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine01
+  swp36s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.1.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine01
+  swp37s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine02
+  swp37s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine02
+  swp38s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine02
+  swp38s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine02
+  swp39s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine02
+  swp39s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine02
+  swp40s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine02
+  swp40s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine02
+  swp41s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine03
+  swp41s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine03
+  swp42s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine03
+  swp42s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine03
+  swp43s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine03
+  swp43s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine03
+  swp44s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine03
+  swp44s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine03
+  swp45s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine04
+  swp45s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine04
+  swp46s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine04
+  swp46s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine04
+  swp47s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine04
+  swp47s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine04
+  swp48s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine04
+  swp48s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.4.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine04
+  swp49s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine05
+  swp49s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine05
+  swp50s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine05
+  swp50s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine05
+  swp51s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine05
+  swp51s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine05
+  swp52s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine05
+  swp52s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.5.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine05
+  swp53s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine06
+  swp53s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine06
+  swp54s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine06
+  swp54s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine06
+  swp55s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine06
+  swp55s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine06
+  swp56s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine06
+  swp56s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.6.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine06
+  swp57s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine07
+  swp57s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine07
+  swp58s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine07
+  swp58s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine07
+  swp59s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine07
+  swp59s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine07
+  swp60s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine07
+  swp60s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.7.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine07
+  swp61s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.160/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.161/31"
+    bgp_peer_int: swp41s0
+    bgp_neighbor: spine08
+  swp61s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.162/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.163/31"
+    bgp_peer_int: swp41s1
+    bgp_neighbor: spine08
+  swp62s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.164/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.165/31"
+    bgp_peer_int: swp42s0
+    bgp_neighbor: spine08
+  swp62s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.166/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.167/31"
+    bgp_peer_int: swp42s1
+    bgp_neighbor: spine08
+  swp63s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.168/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.169/31"
+    bgp_peer_int: swp43s0
+    bgp_neighbor: spine08
+  swp63s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.170/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.171/31"
+    bgp_peer_int: swp43s1
+    bgp_neighbor: spine08
+  swp64s0: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.172/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.173/31"
+    bgp_peer_int: swp44s0
+    bgp_neighbor: spine08
+  swp64s1: 
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.174/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.175/31"
+    bgp_peer_int: swp44s1
+    bgp_neighbor: spine08
+roce:
+  mode: lossless

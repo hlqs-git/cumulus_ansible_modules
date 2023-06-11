@@ -1,0 +1,16 @@
+---
+- hosts: leaf spine
+  become: true
+  gather_facts: false
+  roles:
+    - {role: nvue, tags: ["nvue"]}
+    - {role: backup, tags: ["backup"]}
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+- hosts: hgx 
+  become: true
+  gather_facts: false
+  roles:
+    - {role: hgx, tags: ["hgx"]}
+    - {role: motd, tags: ["motd"]}
