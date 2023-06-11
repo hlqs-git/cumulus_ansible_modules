@@ -3,41 +3,41 @@ devices:
   eth1:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail01 }}.88/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr01].hgx_interfaces_ips.swp23s0.ip }}"
   eth3:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail01 }}.90/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr01].hgx_interfaces_ips.swp23s1.ip }}"
   eth2:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail02 }}.88/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr02].hgx_interfaces_ips.swp23s0.ip }}"
   eth4:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail02 }}.90/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr02].hgx_interfaces_ips.swp23s1.ip }}"
   eth5:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail03 }}.88/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr03].hgx_interfaces_ips.swp23s0.ip }}"
   eth7:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail03 }}.90/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr03].hgx_interfaces_ips.swp23s1.ip }}"
   eth6:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail04 }}.88/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr04].hgx_interfaces_ips.swp23s0.ip }}"
   eth8:
     ip: "{{ hgx_subnets_perfix.su04 }}.{{ rails.rail04 }}.90/31"
     route: 
-      dest: "{{ dgx_subnets_summary_route }}"
+      dest: "{{ hgx_subnets_summary_route }}"
       nexthop: "{{ hostvars[leaf-su04-tr04].hgx_interfaces_ips.swp23s1.ip }}"
 
