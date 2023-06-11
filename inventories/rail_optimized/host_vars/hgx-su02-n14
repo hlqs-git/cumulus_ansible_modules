@@ -4,40 +4,40 @@ devices:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail01 }}.52/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr01].hgx_interfaces_ips.swp14s0.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr01'].hgx_interfaces_ips.swp14s0.ip }}"
   eth3:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail01 }}.54/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr01].hgx_interfaces_ips.swp14s1.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr01'].hgx_interfaces_ips.swp14s1.ip }}"
   eth2:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail02 }}.52/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr02].hgx_interfaces_ips.swp14s0.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr02'].hgx_interfaces_ips.swp14s0.ip }}"
   eth4:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail02 }}.54/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr02].hgx_interfaces_ips.swp14s1.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr02'].hgx_interfaces_ips.swp14s1.ip }}"
   eth5:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail03 }}.52/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr03].hgx_interfaces_ips.swp14s0.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr03'].hgx_interfaces_ips.swp14s0.ip }}"
   eth7:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail03 }}.54/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr03].hgx_interfaces_ips.swp14s1.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr03'].hgx_interfaces_ips.swp14s1.ip }}"
   eth6:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail04 }}.52/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr04].hgx_interfaces_ips.swp14s0.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr04'].hgx_interfaces_ips.swp14s0.ip }}"
   eth8:
     ip: "{{ hgx_subnets_perfix.su02 }}.{{ rails.rail04 }}.54/31"
     route: 
       dest: "{{ hgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars[leaf-su02-tr04].hgx_interfaces_ips.swp14s1.ip }}"
+      nexthop: "{{ hostvars['leaf-su02-tr04'].hgx_interfaces_ips.swp14s1.ip }}"
 
