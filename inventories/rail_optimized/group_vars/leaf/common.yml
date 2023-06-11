@@ -270,70 +270,70 @@ bgp:
   peergroups:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
-    - {ip: "bgp_interfaces.swp33s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp33s0.bgp_neighbor }}-{{ bgp_interfaces.swp33s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp33s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp33s1.bgp_neighbor }}-{{ bgp_interfaces.swp33s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp34s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp34s0.bgp_neighbor }}-{{ bgp_interfaces.swp34s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp34s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp34s1.bgp_neighbor }}-{{ bgp_interfaces.swp34s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp35s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp35s0.bgp_neighbor }}-{{ bgp_interfaces.swp35s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp35s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp35s1.bgp_neighbor }}-{{ bgp_interfaces.swp35s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp36s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp36s0.bgp_neighbor }}-{{ bgp_interfaces.swp36s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp36s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp36s1.bgp_neighbor }}-{{ bgp_interfaces.swp36s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp37s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp37s0.bgp_neighbor }}-{{ bgp_interfaces.swp37s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp37s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp37s1.bgp_neighbor }}-{{ bgp_interfaces.swp37s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp38s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp38s0.bgp_neighbor }}-{{ bgp_interfaces.swp38s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp38s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp38s1.bgp_neighbor }}-{{ bgp_interfaces.swp38s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp39s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp39s0.bgp_neighbor }}-{{ bgp_interfaces.swp39s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp39s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp39s1.bgp_neighbor }}-{{ bgp_interfaces.swp39s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp40s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp40s0.bgp_neighbor }}-{{ bgp_interfaces.swp40s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp40s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp40s1.bgp_neighbor }}-{{ bgp_interfaces.swp40s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp41s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp41s0.bgp_neighbor }}-{{ bgp_interfaces.swp41s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp41s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp41s1.bgp_neighbor }}-{{ bgp_interfaces.swp41s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp42s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp42s0.bgp_neighbor }}-{{ bgp_interfaces.swp42s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp42s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp42s1.bgp_neighbor }}-{{ bgp_interfaces.swp42s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp43s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp43s0.bgp_neighbor }}-{{ bgp_interfaces.swp43s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp43s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp43s1.bgp_neighbor }}-{{ bgp_interfaces.swp43s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp44s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp44s0.bgp_neighbor }}-{{ bgp_interfaces.swp44s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp44s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp44s1.bgp_neighbor }}-{{ bgp_interfaces.swp44s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp45s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp45s0.bgp_neighbor }}-{{ bgp_interfaces.swp45s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp45s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp45s1.bgp_neighbor }}-{{ bgp_interfaces.swp45s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp46s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp46s0.bgp_neighbor }}-{{ bgp_interfaces.swp46s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp46s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp46s1.bgp_neighbor }}-{{ bgp_interfaces.swp46s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp47s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp47s0.bgp_neighbor }}-{{ bgp_interfaces.swp47s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp47s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp47s1.bgp_neighbor }}-{{ bgp_interfaces.swp47s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp48s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp48s0.bgp_neighbor }}-{{ bgp_interfaces.swp48s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp48s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp48s1.bgp_neighbor }}-{{ bgp_interfaces.swp48s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp49s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp49s0.bgp_neighbor }}-{{ bgp_interfaces.swp49s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp49s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp49s1.bgp_neighbor }}-{{ bgp_interfaces.swp49s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp50s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp50s0.bgp_neighbor }}-{{ bgp_interfaces.swp50s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp50s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp50s1.bgp_neighbor }}-{{ bgp_interfaces.swp50s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp51s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp51s0.bgp_neighbor }}-{{ bgp_interfaces.swp51s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp51s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp51s1.bgp_neighbor }}-{{ bgp_interfaces.swp51s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp52s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp52s0.bgp_neighbor }}-{{ bgp_interfaces.swp52s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp52s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp52s1.bgp_neighbor }}-{{ bgp_interfaces.swp52s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp53s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp53s0.bgp_neighbor }}-{{ bgp_interfaces.swp53s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp53s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp53s1.bgp_neighbor }}-{{ bgp_interfaces.swp53s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp54s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp54s0.bgp_neighbor }}-{{ bgp_interfaces.swp54s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp54s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp54s1.bgp_neighbor }}-{{ bgp_interfaces.swp54s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp55s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp55s0.bgp_neighbor }}-{{ bgp_interfaces.swp55s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp55s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp55s1.bgp_neighbor }}-{{ bgp_interfaces.swp55s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp56s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp56s0.bgp_neighbor }}-{{ bgp_interfaces.swp56s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp56s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp56s1.bgp_neighbor }}-{{ bgp_interfaces.swp56s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp57s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp57s0.bgp_neighbor }}-{{ bgp_interfaces.swp57s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp57s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp57s1.bgp_neighbor }}-{{ bgp_interfaces.swp57s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp58s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp58s0.bgp_neighbor }}-{{ bgp_interfaces.swp58s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp58s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp58s1.bgp_neighbor }}-{{ bgp_interfaces.swp58s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp59s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp59s0.bgp_neighbor }}-{{ bgp_interfaces.swp59s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp59s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp59s1.bgp_neighbor }}-{{ bgp_interfaces.swp59s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp60s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp60s0.bgp_neighbor }}-{{ bgp_interfaces.swp60s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp60s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp60s1.bgp_neighbor }}-{{ bgp_interfaces.swp60s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp61s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp61s0.bgp_neighbor }}-{{ bgp_interfaces.swp61s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp61s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp61s1.bgp_neighbor }}-{{ bgp_interfaces.swp61s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp62s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp62s0.bgp_neighbor }}-{{ bgp_interfaces.swp62s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp62s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp62s1.bgp_neighbor }}-{{ bgp_interfaces.swp62s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp63s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s0.bgp_neighbor }}-{{ bgp_interfaces.swp63s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp63s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s1.bgp_neighbor }}-{{ bgp_interfaces.swp63s1.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
-    - {ip: "bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp33s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp33s0.bgp_neighbor }}-{{ bgp_interfaces.swp33s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp33s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp33s1.bgp_neighbor }}-{{ bgp_interfaces.swp33s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp34s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp34s0.bgp_neighbor }}-{{ bgp_interfaces.swp34s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp34s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp34s1.bgp_neighbor }}-{{ bgp_interfaces.swp34s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp35s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp35s0.bgp_neighbor }}-{{ bgp_interfaces.swp35s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp35s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp35s1.bgp_neighbor }}-{{ bgp_interfaces.swp35s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp36s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp36s0.bgp_neighbor }}-{{ bgp_interfaces.swp36s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp36s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp36s1.bgp_neighbor }}-{{ bgp_interfaces.swp36s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp37s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp37s0.bgp_neighbor }}-{{ bgp_interfaces.swp37s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp37s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp37s1.bgp_neighbor }}-{{ bgp_interfaces.swp37s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp38s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp38s0.bgp_neighbor }}-{{ bgp_interfaces.swp38s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp38s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp38s1.bgp_neighbor }}-{{ bgp_interfaces.swp38s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp39s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp39s0.bgp_neighbor }}-{{ bgp_interfaces.swp39s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp39s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp39s1.bgp_neighbor }}-{{ bgp_interfaces.swp39s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp40s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp40s0.bgp_neighbor }}-{{ bgp_interfaces.swp40s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp40s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp40s1.bgp_neighbor }}-{{ bgp_interfaces.swp40s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp41s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp41s0.bgp_neighbor }}-{{ bgp_interfaces.swp41s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp41s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp41s1.bgp_neighbor }}-{{ bgp_interfaces.swp41s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp42s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp42s0.bgp_neighbor }}-{{ bgp_interfaces.swp42s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp42s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp42s1.bgp_neighbor }}-{{ bgp_interfaces.swp42s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp43s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp43s0.bgp_neighbor }}-{{ bgp_interfaces.swp43s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp43s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp43s1.bgp_neighbor }}-{{ bgp_interfaces.swp43s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp44s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp44s0.bgp_neighbor }}-{{ bgp_interfaces.swp44s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp44s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp44s1.bgp_neighbor }}-{{ bgp_interfaces.swp44s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp45s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp45s0.bgp_neighbor }}-{{ bgp_interfaces.swp45s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp45s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp45s1.bgp_neighbor }}-{{ bgp_interfaces.swp45s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp46s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp46s0.bgp_neighbor }}-{{ bgp_interfaces.swp46s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp46s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp46s1.bgp_neighbor }}-{{ bgp_interfaces.swp46s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp47s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp47s0.bgp_neighbor }}-{{ bgp_interfaces.swp47s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp47s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp47s1.bgp_neighbor }}-{{ bgp_interfaces.swp47s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp48s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp48s0.bgp_neighbor }}-{{ bgp_interfaces.swp48s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp48s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp48s1.bgp_neighbor }}-{{ bgp_interfaces.swp48s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp49s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp49s0.bgp_neighbor }}-{{ bgp_interfaces.swp49s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp49s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp49s1.bgp_neighbor }}-{{ bgp_interfaces.swp49s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp50s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp50s0.bgp_neighbor }}-{{ bgp_interfaces.swp50s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp50s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp50s1.bgp_neighbor }}-{{ bgp_interfaces.swp50s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp51s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp51s0.bgp_neighbor }}-{{ bgp_interfaces.swp51s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp51s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp51s1.bgp_neighbor }}-{{ bgp_interfaces.swp51s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp52s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp52s0.bgp_neighbor }}-{{ bgp_interfaces.swp52s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp52s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp52s1.bgp_neighbor }}-{{ bgp_interfaces.swp52s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp53s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp53s0.bgp_neighbor }}-{{ bgp_interfaces.swp53s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp53s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp53s1.bgp_neighbor }}-{{ bgp_interfaces.swp53s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp54s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp54s0.bgp_neighbor }}-{{ bgp_interfaces.swp54s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp54s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp54s1.bgp_neighbor }}-{{ bgp_interfaces.swp54s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp55s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp55s0.bgp_neighbor }}-{{ bgp_interfaces.swp55s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp55s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp55s1.bgp_neighbor }}-{{ bgp_interfaces.swp55s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp56s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp56s0.bgp_neighbor }}-{{ bgp_interfaces.swp56s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp56s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp56s1.bgp_neighbor }}-{{ bgp_interfaces.swp56s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp57s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp57s0.bgp_neighbor }}-{{ bgp_interfaces.swp57s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp57s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp57s1.bgp_neighbor }}-{{ bgp_interfaces.swp57s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp58s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp58s0.bgp_neighbor }}-{{ bgp_interfaces.swp58s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp58s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp58s1.bgp_neighbor }}-{{ bgp_interfaces.swp58s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp59s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp59s0.bgp_neighbor }}-{{ bgp_interfaces.swp59s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp59s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp59s1.bgp_neighbor }}-{{ bgp_interfaces.swp59s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp60s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp60s0.bgp_neighbor }}-{{ bgp_interfaces.swp60s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp60s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp60s1.bgp_neighbor }}-{{ bgp_interfaces.swp60s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp61s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp61s0.bgp_neighbor }}-{{ bgp_interfaces.swp61s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp61s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp61s1.bgp_neighbor }}-{{ bgp_interfaces.swp61s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp62s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp62s0.bgp_neighbor }}-{{ bgp_interfaces.swp62s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp62s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp62s1.bgp_neighbor }}-{{ bgp_interfaces.swp62s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp63s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s0.bgp_neighbor }}-{{ bgp_interfaces.swp63s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp63s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s1.bgp_neighbor }}-{{ bgp_interfaces.swp63s1.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
+    - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
   address_family:
     - name: ipv4_unicast
 #      aggregate_route:
