@@ -1,6 +1,6 @@
 - name: Drop the rail-optimized config yaml
   template:
-    src: "nvue_rail.j2"
+    src: "nvue.j2"
     dest: /etc/nvue.d/startup.yaml
     owner: nvue
     group: nvue
