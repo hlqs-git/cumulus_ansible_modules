@@ -1,11 +1,11 @@
 ---
- - name: Package installs
-   apt:
-     pkg:
-       - lldpd
-       - ifupdown2
-       - chrony
-     state: present
+- name: Package installs
+  apt:
+    pkg:
+      - lldpd
+      - ifupdown2
+      - chrony
+    state: present
 
 # - name: Force all notified handlers to run at this point, not waiting for normal sync points
 #   meta: flush_handlers
