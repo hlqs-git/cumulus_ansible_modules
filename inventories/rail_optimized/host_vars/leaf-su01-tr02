@@ -181,7 +181,7 @@ bgp_interfaces:
     bgp_neighbor: spine02
   swp41s0: 
     ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.16/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.17/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.3.17/31"
     bgp_peer_int: swp5s0
     bgp_neighbor: spine03
   swp41s1: 
@@ -386,17 +386,17 @@ bgp_interfaces:
     bgp_neighbor: spine08
   swp61s1: 
     ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.18/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.19/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.19/31"
     bgp_peer_int: swp5s1
     bgp_neighbor: spine08
   swp62s0: 
     ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.20/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.21/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.21/31"
     bgp_peer_int: swp6s0
     bgp_neighbor: spine08
   swp62s1: 
     ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.22/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.23/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.23/31"
     bgp_peer_int: swp6s1
     bgp_neighbor: spine08
   swp63s0: 

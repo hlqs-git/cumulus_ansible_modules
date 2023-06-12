@@ -404,9 +404,9 @@ bgp:
     - name: ipv4_unicast
       redistribute:
         - {type: connected}
-    - name: l2vpn_evpn
-      neighbors:
-        - {interface: underlay, activate: true}
+    # - name: l2vpn_evpn
+    #   neighbors:
+    #     - {interface: underlay, activate: true}
 bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
