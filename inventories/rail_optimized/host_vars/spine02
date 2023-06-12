@@ -7,25 +7,21 @@ adaptive_routing:
 #  link_util_threshold: 70
 routing_policies: true
 prefix_list:
-  - name: dgx_and_lo_subnets
+  - name: lo_subnet
     type: ipv4
     rules: 
       - id: 10 
         action: permit
-        match: 10.149.2.0/24
-        max_prefix_len: 31
-      - id: 20 
-        action: permit
         match: "{{ local_loopback }}"
         max_prefix_len: 32
 route_map:
-  - name: dgx_and_lo_subnets
+  - name: lo_subnet
     rules: 
       - id: 10 
-        description: permit_dgx_and_lo_subnets 
+        description: permit_lo_subnet
         action: permit
         match: ip-prefix-list
-        match_list_name: dgx_and_lo_subnets
+        match_list_name: lo_subnet
         type: ipv4
 graceful_restart:
   mode: helper-only
@@ -131,7 +127,7 @@ bgp_interfaces:
     bgp_neighbor: leaf-su01-tr03
   swp10s1: 
     ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.39/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.28/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.38/31"
     bgp_peer_int: swp38s1
     bgp_neighbor: leaf-su01-tr03
   swp11s0: 

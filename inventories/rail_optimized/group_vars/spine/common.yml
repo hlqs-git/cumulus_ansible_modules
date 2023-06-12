@@ -270,7 +270,7 @@ bgp:
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
   peergroups:
-    - {name: underlay, remote_as: external}
+    - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
     - {ip: "{{ bgp_interfaces.swp1s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp1s0.bgp_neighbor }}-{{ bgp_interfaces.swp1s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp1s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp1s1.bgp_neighbor }}-{{ bgp_interfaces.swp1s1.bgp_peer_int }}", peergroup: underlay}
@@ -403,7 +403,7 @@ bgp:
   address_family:
     - name: ipv4_unicast
       redistribute:
-        - {type: connected}
+        - {type: connected, route_map: lo_subnet}
     # - name: l2vpn_evpn
     #   neighbors:
     #     - {interface: underlay, activate: true}

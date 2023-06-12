@@ -1,6 +1,6 @@
-- name: Drop the nvue yaml
+- name: Drop the rail-optimized config yaml
   template:
-    src: "nvue.j2"
+    src: "nvue_rail.j2"
     dest: /etc/nvue.d/startup.yaml
     owner: nvue
     group: nvue
@@ -14,33 +14,6 @@
 
 - name: nvue config save
   ansible.builtin.shell: nv config save
-
-- name: Update console banner 
-  lineinfile:
-    path: "{{ item }}"
-    regexp: 'Note'
-    state: absent
-  with_items:
-    - /etc/issue 
-
-- name: Update default creds in console banner
-  replace:
-    path: "{{ item }}"
-    regexp:  '# Password: cumulus                                                        #'
-    replace: "# Password: CumulusLinux!                                                  #"
-  with_items:
-    - /etc/issue 
-
-- name: cleanup of pre and post-login banners
-  lineinfile:
-    path: "{{ item }}"
-    regexp: '(NVUE|md5sum|Note)'
-    line: '\1\2\3'
-    state: absent
-  with_items:
-    - /etc/motd
-    - /etc/issue.net
-  notify: restart sshd
 
 - name: Force all notified handlers to run at this point, not waiting for normal syn$
   meta: flush_handlers
