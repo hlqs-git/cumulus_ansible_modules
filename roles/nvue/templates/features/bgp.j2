@@ -85,6 +85,7 @@
               ipv4-unicast:
                 aggregate-route:
                   {{ address_family.aggregate_address }}: {}
+                    summary-only: on
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
