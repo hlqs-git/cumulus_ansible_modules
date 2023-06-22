@@ -400,8 +400,7 @@ bgp:
     - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
   address_family:
     - name: ipv4_unicast
-      aggregate_route:
-        - agg_address: "{{ hgx_subnets_summary_route }}"
+      aggregate_address: "{{ hgx_subnets_summary }}"
       redistribute:
         - {type: connected, route_map: dgx_and_lo_subnets}
   # vrfs:

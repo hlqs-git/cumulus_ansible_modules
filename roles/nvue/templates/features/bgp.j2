@@ -83,9 +83,8 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
-{%       if aggregate_route is defined %}
                 aggregate-route:
-                  {{ aggregate_route.agg_address }}: {}
+                  {{ aggregate_address }}: {}
 {%  endif %}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
