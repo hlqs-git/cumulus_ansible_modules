@@ -84,7 +84,7 @@
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
                 aggregate-route:
-                  {{ aggregate_address.hgx_subnets }}: {}
+                  {{ address_family.aggregate_address }}: {}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
