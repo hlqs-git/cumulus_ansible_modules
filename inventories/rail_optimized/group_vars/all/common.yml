@@ -9,14 +9,15 @@ eth0_ip_snmp: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}"
 vx_version: 5.5
 bgp_gpu_subnet_prefix: 
   pod01: 10.150
+## HGX related IP info
 hgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
   su01: 10.1
   su02: 10.2
   su03: 10.3
   su04: 10.4
-rails:
-  rail01: 1
-  rail02: 2
-  rail03: 3
-  rail04: 4
+su_leaf:
+  tr01: 1
+  tr02: 2
+  tr03: 3
+  tr04: 4
 hgx_subnets_summary_route: 10.0.0.0/13
