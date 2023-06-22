@@ -3,7 +3,7 @@
   apt:
     pkg:
       - lldpd
-      - ifupdown2
+#      - ifupdown2
       - chrony
     state: present
 
