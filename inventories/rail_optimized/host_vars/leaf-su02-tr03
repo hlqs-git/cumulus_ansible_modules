@@ -385,18 +385,18 @@ bgp_interfaces:
     bgp_peer_int: swp25s0
     bgp_neighbor: spine08
   swp61s1: 
-    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.98/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.99/31"
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.98/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.99/31"
     bgp_peer_int: swp25s1
     bgp_neighbor: spine08
   swp62s0: 
-    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.100/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.101/31"
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.100/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.101/31"
     bgp_peer_int: swp26s0
     bgp_neighbor: spine08
   swp62s1: 
-    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.102/31"
-    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.2.103/31"
+    ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.102/31"
+    bgp_peer_ip: "{{ bgp_gpu_subnet_prefix.pod01 }}.8.103/31"
     bgp_peer_int: swp26s1
     bgp_neighbor: spine08
   swp63s0: 
