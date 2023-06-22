@@ -18,7 +18,7 @@
     flat: true
   loop: '{{ backup_switch.files|default( [ "/etc/nvue.d/startup.yaml" ] ) }}'
   become: true
-  when: inventory_hostname in groups["leaf"]
+  when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"]
   
 - name: Fetch gpu_ports netplan config from remote host and save to the config directory
   fetch:
@@ -28,7 +28,7 @@
     flat: true
   loop: '{{ backup_host.files|default( [ "/etc/netplan/gpu_config.yaml" ] ) }}'
   become: true
-  when: inventory_hostname in groups["dgx"]
+  when: inventory_hostname in groups["hgx"]
 
 - name: Fetch mgmt_interface netplan config from remote host and save to the config directory
   fetch:
@@ -38,7 +38,7 @@
     flat: true
   loop: '{{ backup_host.files|default( [ "/etc/netplan/mgmt_interface.yaml" ] ) }}'
   become: true
-  when: inventory_hostname in groups["dgx"]
+  when: inventory_hostname in groups["hgx"]
 
 - name: create dictionary with all variables
   set_fact:

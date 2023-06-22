@@ -136,132 +136,196 @@ interfaces:
     ip: "{{ hgx_interfaces_ips.swp32s1 }}"
   - name: swp33s0
     ip: "{{ bgp_interfaces.swp33s0.ip }}"
+    ar: true
   - name: swp33s1
     ip: "{{ bgp_interfaces.swp33s1.ip }}"
+    ar: true
   - name: swp34s0
     ip: "{{ bgp_interfaces.swp34s0.ip }}"
+    ar: true
   - name: swp34s1
     ip: "{{ bgp_interfaces.swp34s1.ip }}"
+    ar: true
   - name: swp35s0
     ip: "{{ bgp_interfaces.swp35s0.ip }}"
+    ar: true
   - name: swp35s1
     ip: "{{ bgp_interfaces.swp35s1.ip }}"
+    ar: true
   - name: swp36s0
     ip: "{{ bgp_interfaces.swp36s0.ip }}"
+    ar: true
   - name: swp36s1
     ip: "{{ bgp_interfaces.swp36s1.ip }}"
+    ar: true
   - name: swp37s0
     ip: "{{ bgp_interfaces.swp37s0.ip }}"
+    ar: true
   - name: swp37s1
     ip: "{{ bgp_interfaces.swp37s1.ip }}"
+    ar: true
   - name: swp38s0
     ip: "{{ bgp_interfaces.swp38s0.ip }}"
+    ar: true
   - name: swp38s1
     ip: "{{ bgp_interfaces.swp38s1.ip }}"
+    ar: true
   - name: swp39s0
     ip: "{{ bgp_interfaces.swp39s0.ip }}"
+    ar: true
   - name: swp39s1
     ip: "{{ bgp_interfaces.swp39s1.ip }}"
+    ar: true
   - name: swp40s0
     ip: "{{ bgp_interfaces.swp40s0.ip }}"
+    ar: true
   - name: swp40s1
     ip: "{{ bgp_interfaces.swp40s1.ip }}"
+    ar: true
   - name: swp41s0
     ip: "{{ bgp_interfaces.swp41s0.ip }}"
+    ar: true
   - name: swp41s1
     ip: "{{ bgp_interfaces.swp41s1.ip }}"
+    ar: true
   - name: swp42s0
     ip: "{{ bgp_interfaces.swp42s0.ip }}"
+    ar: true
   - name: swp42s1
     ip: "{{ bgp_interfaces.swp42s1.ip }}"
+    ar: true
   - name: swp43s0
     ip: "{{ bgp_interfaces.swp43s0.ip }}"
+    ar: true
   - name: swp43s1
     ip: "{{ bgp_interfaces.swp43s1.ip }}"
+    ar: true
   - name: swp44s0
     ip: "{{ bgp_interfaces.swp44s0.ip }}"
+    ar: true
   - name: swp44s1
     ip: "{{ bgp_interfaces.swp44s1.ip }}"
+    ar: true
   - name: swp45s0
     ip: "{{ bgp_interfaces.swp45s0.ip }}"
+    ar: true
   - name: swp45s1
     ip: "{{ bgp_interfaces.swp45s1.ip }}"
+    ar: true
   - name: swp46s0
     ip: "{{ bgp_interfaces.swp46s0.ip }}"
+    ar: true
   - name: swp46s1
     ip: "{{ bgp_interfaces.swp46s1.ip }}"
+    ar: true
   - name: swp47s0
     ip: "{{ bgp_interfaces.swp47s0.ip }}"
+    ar: true
   - name: swp47s1
     ip: "{{ bgp_interfaces.swp47s1.ip }}"
+    ar: true
   - name: swp48s0
     ip: "{{ bgp_interfaces.swp48s0.ip }}"
+    ar: true
   - name: swp48s1
     ip: "{{ bgp_interfaces.swp48s1.ip }}"
+    ar: true
   - name: swp49s0
     ip: "{{ bgp_interfaces.swp49s0.ip }}"
+    ar: true
   - name: swp49s1
     ip: "{{ bgp_interfaces.swp49s1.ip }}"
+    ar: true
   - name: swp50s0
     ip: "{{ bgp_interfaces.swp50s0.ip }}"
+    ar: true
   - name: swp50s1
     ip: "{{ bgp_interfaces.swp50s1.ip }}"
+    ar: true
   - name: swp51s0
     ip: "{{ bgp_interfaces.swp51s0.ip }}"
+    ar: true
   - name: swp51s1
     ip: "{{ bgp_interfaces.swp51s1.ip }}"
+    ar: true
   - name: swp52s0
     ip: "{{ bgp_interfaces.swp52s0.ip }}"
+    ar: true
   - name: swp52s1
     ip: "{{ bgp_interfaces.swp52s1.ip }}"
+    ar: true
   - name: swp53s0
     ip: "{{ bgp_interfaces.swp53s0.ip }}"
+    ar: true
   - name: swp53s1
     ip: "{{ bgp_interfaces.swp53s1.ip }}"
+    ar: true
   - name: swp54s0
     ip: "{{ bgp_interfaces.swp54s0.ip }}"
+    ar: true
   - name: swp54s1
     ip: "{{ bgp_interfaces.swp54s1.ip }}"
+    ar: true
   - name: swp55s0
     ip: "{{ bgp_interfaces.swp55s0.ip }}"
+    ar: true
   - name: swp55s1
     ip: "{{ bgp_interfaces.swp55s1.ip }}"
+    ar: true
   - name: swp56s0
     ip: "{{ bgp_interfaces.swp56s0.ip }}"
+    ar: true
   - name: swp56s1
     ip: "{{ bgp_interfaces.swp56s1.ip }}"
+    ar: true
   - name: swp57s0
     ip: "{{ bgp_interfaces.swp57s0.ip }}"
+    ar: true
   - name: swp57s1
     ip: "{{ bgp_interfaces.swp57s1.ip }}"
+    ar: true
   - name: swp58s0
     ip: "{{ bgp_interfaces.swp58s0.ip }}"
+    ar: true
   - name: swp58s1
     ip: "{{ bgp_interfaces.swp58s1.ip }}"
+    ar: true
   - name: swp59s0
     ip: "{{ bgp_interfaces.swp59s0.ip }}"
+    ar: true
   - name: swp59s1
     ip: "{{ bgp_interfaces.swp59s1.ip }}"
+    ar: true
   - name: swp60s0
     ip: "{{ bgp_interfaces.swp60s0.ip }}"
+    ar: true
   - name: swp60s1
     ip: "{{ bgp_interfaces.swp60s1.ip }}"
+    ar: true
   - name: swp61s0
     ip: "{{ bgp_interfaces.swp61s0.ip }}"
+    ar: true
   - name: swp61s1
     ip: "{{ bgp_interfaces.swp61s1.ip }}"
+    ar: true
   - name: swp62s0
     ip: "{{ bgp_interfaces.swp62s0.ip }}"
+    ar: true
   - name: swp62s1
     ip: "{{ bgp_interfaces.swp62s1.ip }}"
+    ar: true
   - name: swp63s0
     ip: "{{ bgp_interfaces.swp63s0.ip }}"
+    ar: true
   - name: swp63s1
     ip: "{{ bgp_interfaces.swp63s1.ip }}"
+    ar: true
   - name: swp64s0
     ip: "{{ bgp_interfaces.swp64s0.ip }}"
+    ar: true
   - name: swp64s1
     ip: "{{ bgp_interfaces.swp64s1.ip }}"
+    ar: true
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
@@ -367,7 +431,7 @@ bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
-vrfs:
-  - "{{ vrf_mgmt }}"
-  - "{{ vrf_RED }}"
-  - "{{ vrf_BLUE }}"
+#vrfs:
+#  - "{{ vrf_mgmt }}"
+#  - "{{ vrf_RED }}"
+#  - "{{ vrf_BLUE }}"
