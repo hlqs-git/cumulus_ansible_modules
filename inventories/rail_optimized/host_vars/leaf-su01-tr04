@@ -1,7 +1,7 @@
 ---
 id: 4
 eth0_id: 5
-bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/21"
+bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
@@ -12,7 +12,7 @@ prefix_list:
     rules: 
       - id: 10 
         action: permit
-        match: 10.0.0.0/9
+        match: 10.0.0.0/13        
         max_prefix_len: 31
       - id: 20 
         action: permit

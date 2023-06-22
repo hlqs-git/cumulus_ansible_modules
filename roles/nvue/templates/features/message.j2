@@ -1,7 +1,7 @@
       message:
 {% if inventory_hostname in groups['leaf'] %}
         post-login: "#####################################################################################
-                \n#                     You are successfully logged in to: {{ inventory_hostname }}                     #
+                \n#                  You are successfully logged in to: {{ inventory_hostname }}                #
                 \n#####################################################################################"
 {% elif inventory_hostname in groups['spine'] %}
         post-login: "######################################################################################

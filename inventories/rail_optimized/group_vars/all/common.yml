@@ -7,8 +7,6 @@ eth0_subnet: 192.168.200.0/24
 eth0_ip: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}/{{ eth0_subnet | ipaddr('prefix') }}"
 eth0_ip_snmp: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}"
 vx_version: 5.5
-# dgx_subnet_perfix: 10.149
-# hgx_subnets_summary_route: 10.149.0.0/16
 bgp_gpu_subnet_prefix: 
   pod01: 10.150
 hgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
@@ -16,7 +14,7 @@ hgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
   su02: 10.2
   su03: 10.3
   su04: 10.4
-hgx_subnets_summary_route: 10.0.0.0/9
+hgx_subnets_summary_route: 10.0.0.0/13
 rails:
   rail01: 1
   rail02: 2

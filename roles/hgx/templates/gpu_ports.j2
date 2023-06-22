@@ -7,7 +7,7 @@ network:
         - {{ devices[int].ip }}
       routes:
         - to: {{ devices[int].route.dest }}
-          via: {{ devices[int].route.nexthop }}
+          via: {{ devices[int].route.nexthop | ipaddr('address') }}
 {#
       routing-policy:
         - from: {{ devices[int].ip | ipaddr('address') }}

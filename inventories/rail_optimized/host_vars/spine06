@@ -1,7 +1,7 @@
 ---
 id: 106
 eth0_id: 23
-bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/21"
+bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70

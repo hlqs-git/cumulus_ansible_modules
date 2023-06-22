@@ -47,7 +47,7 @@
     vrf:
       default:
         router:
-          bgp:
+          bgp:            
             router-id: {{ bgp.router_id }}
             autonomous-system: {{ bgp.asn }}
             neighbor:
@@ -83,6 +83,10 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
+{%       if hgx_subnets_summary_route is defined %}
+                aggregate-route:
+                  {{ hgx_subnets_summary_route }}: {}
+{%  endif %}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:

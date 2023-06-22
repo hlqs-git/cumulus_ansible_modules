@@ -3,6 +3,7 @@
   apt:
     pkg:
       - lldpd
+      - net-tools
 #      - ifupdown2
       - chrony
     state: present
