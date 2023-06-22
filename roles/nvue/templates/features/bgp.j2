@@ -84,15 +84,14 @@
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
                 aggregate-route:
-                  {{ aggregate_address }}: {}
-{%  endif %}
+                  {{ aggregate_address.hgx_subnets }}: {}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
                     enable: on
                     route-map: {{ redistribute.route_map }}
                 enable: on
-{%       endfor %}{# address_family.agg_route #}
+{%       endfor %}
 {%       endif %}
 {%   endfor %}{# bgp.address_family #}
 {% for vrf in vrfs|default() if vrf.routes_nvue is defined %}
