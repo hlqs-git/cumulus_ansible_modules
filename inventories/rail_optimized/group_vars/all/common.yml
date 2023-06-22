@@ -14,7 +14,6 @@ hgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
   su02: 10.2
   su03: 10.3
   su04: 10.4
-hgx_subnets_summary_route: 10.0.0.0/13
 rails:
   rail01: 1
   rail02: 2
