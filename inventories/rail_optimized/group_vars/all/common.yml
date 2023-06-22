@@ -19,3 +19,4 @@ rails:
   rail02: 2
   rail03: 3
   rail04: 4
+hgx_subnets_summary_route: 10.0.0.0/13
