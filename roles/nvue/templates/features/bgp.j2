@@ -83,9 +83,11 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
+{% if inventory_hostname in groups['leaf'] %}
                 aggregate-route:
                   {{ address_family.aggregate_address }}:
                     summary-only: on
+{%       endif %}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
