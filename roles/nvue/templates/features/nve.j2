@@ -1,13 +1,8 @@
     nve:
       vxlan:
-{% if loopback.vxlan_local_tunnel_ip is defined %}
         enable: on
         source:
           address: {{ loopback.vxlan_local_tunnel_ip }}
-{% else %}
-        enable: off
-{% endif %}
 {#
-
         arp-nd-suppress: {{ bridge.arp_nd_suppress|default('on') }}
 #}
