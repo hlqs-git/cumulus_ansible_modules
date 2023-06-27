@@ -1,6 +1,6 @@
 ---
 fabric_name: SuperPOD Rail-Optimized
-bgp_asn_prefix: 651
+bgp_asn_prefix: 65
 id: 9999
 vxlan_local_loopback: "10.10.10.{{ id }}/32"
 eth0_subnet: 192.168.200.0/24
@@ -9,8 +9,8 @@ eth0_ip_snmp: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}"
 vx_version: 5.5
 bgp_gpu_subnet_prefix: 
   pod01: 10.150
-## HGX related IP info
-hgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
+## dgx related IP info
+dgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
   su01: 10.1
   su02: 10.2
   su03: 10.3
@@ -20,4 +20,4 @@ su_leaf:
   tr02: 2
   tr03: 3
   tr04: 4
-hgx_subnets_summary_route: 10.0.0.0/13
+dgx_subnets_summary_route: 10.0.0.0/13

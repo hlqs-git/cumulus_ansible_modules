@@ -33,7 +33,7 @@ bfd:
   detect_multiplier: 3
   min_rx_interval: 300
   min_tx_interval: 300
-hgx_interfaces_ips:
+dgx_interfaces_ips:
   swp1s0: 10.149.0.3/31 
   swp1s1: 10.149.0.7/31 
   swp1s2: 10.149.0.11/31 

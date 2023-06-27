@@ -8,9 +8,9 @@
   vars:
     ansible_python_interpreter: /usr/bin/python3
 
-- hosts: hgx 
+- hosts: dgx 
   become: true
   gather_facts: false
   roles:
-    - {role: hgx, tags: ["hgx"]}
+    - {role: dgx, tags: ["dgx"]}
     - {role: motd, tags: ["motd"]}

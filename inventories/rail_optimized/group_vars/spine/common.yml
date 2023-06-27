@@ -393,7 +393,7 @@ interfaces:
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
-  asn: "{{ bgp_asn_prefix }}00"
+  asn: "{{ bgp_asn_prefix }}100"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
@@ -532,7 +532,7 @@ bgp:
     - name: ipv4_unicast
       redistribute:
         - {type: connected, route_map: lo_subnet}
-    # - name: l2vpn_evpn
+     - name: l2vpn_evpn
     #   neighbors:
     #     - {interface: underlay, activate: true}
 bfd:

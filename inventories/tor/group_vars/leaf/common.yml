@@ -7,133 +7,133 @@ eth0:
     - "{{ eth0_ip }}"
 interfaces:
   - name: swp1s0
-    ip: "{{ hgx_interfaces_ips.swp1s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp1s0 }}"
   - name: swp1s1
-    ip: "{{ hgx_interfaces_ips.swp1s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp1s1 }}"
   - name: swp1s2
-    ip: "{{ hgx_interfaces_ips.swp1s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp1s2 }}"
   - name: swp1s3
-    ip: "{{ hgx_interfaces_ips.swp1s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp1s3 }}"
   - name: swp2s0
-    ip: "{{ hgx_interfaces_ips.swp2s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp2s0 }}"
   - name: swp2s1
-    ip: "{{ hgx_interfaces_ips.swp2s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp2s1 }}"
   - name: swp2s2
-    ip: "{{ hgx_interfaces_ips.swp2s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp2s2 }}"
   - name: swp2s3
-    ip: "{{ hgx_interfaces_ips.swp2s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp2s3 }}"
   - name: swp3s0
-    ip: "{{ hgx_interfaces_ips.swp3s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp3s0 }}"
   - name: swp3s1
-    ip: "{{ hgx_interfaces_ips.swp3s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp3s1 }}"
   - name: swp3s2
-    ip: "{{ hgx_interfaces_ips.swp3s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp3s2 }}"
   - name: swp3s3
-    ip: "{{ hgx_interfaces_ips.swp3s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp3s3 }}"
   - name: swp4s0
-    ip: "{{ hgx_interfaces_ips.swp4s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp4s0 }}"
   - name: swp4s1
-    ip: "{{ hgx_interfaces_ips.swp4s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp4s1 }}"
   - name: swp4s2
-    ip: "{{ hgx_interfaces_ips.swp4s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp4s2 }}"
   - name: swp4s3
-    ip: "{{ hgx_interfaces_ips.swp4s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp4s3 }}"
   - name: swp5s0
-    ip: "{{ hgx_interfaces_ips.swp5s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp5s0 }}"
   - name: swp5s1
-    ip: "{{ hgx_interfaces_ips.swp5s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp5s1 }}"
   - name: swp5s2
-    ip: "{{ hgx_interfaces_ips.swp5s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp5s2 }}"
   - name: swp5s3
-    ip: "{{ hgx_interfaces_ips.swp5s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp5s3 }}"
   - name: swp6s0
-    ip: "{{ hgx_interfaces_ips.swp6s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp6s0 }}"
   - name: swp6s1
-    ip: "{{ hgx_interfaces_ips.swp6s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp6s1 }}"
   - name: swp6s2
-    ip: "{{ hgx_interfaces_ips.swp6s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp6s2 }}"
   - name: swp6s3
-    ip: "{{ hgx_interfaces_ips.swp6s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp6s3 }}"
   - name: swp7s0
-    ip: "{{ hgx_interfaces_ips.swp7s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp7s0 }}"
   - name: swp7s1
-    ip: "{{ hgx_interfaces_ips.swp7s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp7s1 }}"
   - name: swp7s2
-    ip: "{{ hgx_interfaces_ips.swp7s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp7s2 }}"
   - name: swp7s3
-    ip: "{{ hgx_interfaces_ips.swp7s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp7s3 }}"
   - name: swp8s0
-    ip: "{{ hgx_interfaces_ips.swp8s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp8s0 }}"
   - name: swp8s1
-    ip: "{{ hgx_interfaces_ips.swp8s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp8s1 }}"
   - name: swp8s2
-    ip: "{{ hgx_interfaces_ips.swp8s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp8s2 }}"
   - name: swp8s3
-    ip: "{{ hgx_interfaces_ips.swp8s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp8s3 }}"
   - name: swp9s0
-    ip: "{{ hgx_interfaces_ips.swp9s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp9s0 }}"
   - name: swp9s1
-    ip: "{{ hgx_interfaces_ips.swp9s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp9s1 }}"
   - name: swp9s2
-    ip: "{{ hgx_interfaces_ips.swp9s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp9s2 }}"
   - name: swp9s3
-    ip: "{{ hgx_interfaces_ips.swp9s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp9s3 }}"
   - name: swp10s0
-    ip: "{{ hgx_interfaces_ips.swp10s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp10s0 }}"
   - name: swp10s1
-    ip: "{{ hgx_interfaces_ips.swp10s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp10s1 }}"
   - name: swp10s2
-    ip: "{{ hgx_interfaces_ips.swp10s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp10s2 }}"
   - name: swp10s3
-    ip: "{{ hgx_interfaces_ips.swp10s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp10s3 }}"
   - name: swp11s0
-    ip: "{{ hgx_interfaces_ips.swp11s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp11s0 }}"
   - name: swp11s1
-    ip: "{{ hgx_interfaces_ips.swp11s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp11s1 }}"
   - name: swp11s2
-    ip: "{{ hgx_interfaces_ips.swp11s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp11s2 }}"
   - name: swp11s3
-    ip: "{{ hgx_interfaces_ips.swp11s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp11s3 }}"
   - name: swp12s0
-    ip: "{{ hgx_interfaces_ips.swp12s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp12s0 }}"
   - name: swp12s1
-    ip: "{{ hgx_interfaces_ips.swp12s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp12s1 }}"
   - name: swp12s2
-    ip: "{{ hgx_interfaces_ips.swp12s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp12s2 }}"
   - name: swp12s3
-    ip: "{{ hgx_interfaces_ips.swp12s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp12s3 }}"
   - name: swp13s0
-    ip: "{{ hgx_interfaces_ips.swp13s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp13s0 }}"
   - name: swp13s1
-    ip: "{{ hgx_interfaces_ips.swp13s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp13s1 }}"
   - name: swp13s2
-    ip: "{{ hgx_interfaces_ips.swp13s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp13s2 }}"
   - name: swp13s3
-    ip: "{{ hgx_interfaces_ips.swp13s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp13s3 }}"
   - name: swp14s0
-    ip: "{{ hgx_interfaces_ips.swp14s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp14s0 }}"
   - name: swp14s1
-    ip: "{{ hgx_interfaces_ips.swp14s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp14s1 }}"
   - name: swp14s2
-    ip: "{{ hgx_interfaces_ips.swp14s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp14s2 }}"
   - name: swp14s3
-    ip: "{{ hgx_interfaces_ips.swp14s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp14s3 }}"
   - name: swp15s0
-    ip: "{{ hgx_interfaces_ips.swp15s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp15s0 }}"
   - name: swp15s1
-    ip: "{{ hgx_interfaces_ips.swp15s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp15s1 }}"
   - name: swp15s2
-    ip: "{{ hgx_interfaces_ips.swp15s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp15s2 }}"
   - name: swp15s3
-    ip: "{{ hgx_interfaces_ips.swp15s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp15s3 }}"
   - name: swp16s0
-    ip: "{{ hgx_interfaces_ips.swp16s0 }}"
+    ip: "{{ dgx_interfaces_ips.swp16s0 }}"
   - name: swp16s1
-    ip: "{{ hgx_interfaces_ips.swp16s1 }}"
+    ip: "{{ dgx_interfaces_ips.swp16s1 }}"
   - name: swp16s2
-    ip: "{{ hgx_interfaces_ips.swp16s2 }}"
+    ip: "{{ dgx_interfaces_ips.swp16s2 }}"
   - name: swp16s3
-    ip: "{{ hgx_interfaces_ips.swp16s3 }}"
+    ip: "{{ dgx_interfaces_ips.swp16s3 }}"
   - name: swp49
     ip: "{{ bgp_interfaces.swp49.ip }}"
   - name: swp50
