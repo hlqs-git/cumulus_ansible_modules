@@ -1,7 +1,7 @@
 # ---
 # loopback:
 #   ips:
-#     - "{{ local_loopback }}"
+#     - "{{ vxlan_local_loopback }}"
 # eth0:
 #   ips:
 #     - "{{ eth0_ip }}"
@@ -170,7 +170,7 @@
 #   - "{{ vrf_mgmt }}"
 # bgp:
 #   asn: "{{ bgp_asn_prefix }}0{{ id }}"
-#   router_id: "{{ local_loopback | ipaddr('address') }}"
+#   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
 #   peergroups:
 #     - {name: underlay, remote_as: external}
 #   neighbors:

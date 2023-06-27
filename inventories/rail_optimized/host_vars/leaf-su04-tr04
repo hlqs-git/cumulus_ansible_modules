@@ -17,7 +17,7 @@ prefix_list:
         max_prefix_len: 31
       - id: 20 
         action: permit
-        match: "{{ local_loopback }}"
+        match: "{{ vxlan_local_loopback }}"
         max_prefix_len: 32
 route_map:
   - name: dgx_and_lo_subnets

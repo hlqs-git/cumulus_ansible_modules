@@ -97,15 +97,47 @@
 {%       endfor %}
 {%       endif %}
 {%   endfor %}{# bgp.address_family #}
-{% for vrf in vrfs|default() if vrf.routes_nvue is defined %}
+{% for vrf in bgp.vrfs|default() %}
       {{ vrf.name }}:
         router:
-{%     for route in vrf.routes_nvue|default() %}
+          bgp:
+            autonomous-system: {{ bgp.asn }}
+            enable: on
+            router-id: {{ vrf.router_id }}
+            address-family:
+{%   for address_family in vrf.address_family|default() %}
+{%     if address_family.name == "ipv4_unicast" %}
+              ipv4-unicast:
+{%       for redistribute in address_family.redistribute|default() %}
+                redistribute:
+                  {{ redistribute.type }}:
+                    enable: on
+{%       endfor %}{# address_family.redistribute #}
+                enable: on
+{%       for route_export in address_family.route_export|default() %}
+                route-export:
+                  {{ route_export.type }}:
+                    enable: on
+{%       endfor %}{# address_family.route_export #}
+{%     elif address_family.name == "l2vpn_evpn" %}
+              l2vpn-evpn:
+                enable: on
+{%     endif %}{# address_family.name #}
+{%   endfor %}{# vrf.address_family #}
+        evpn:
+          vni:
+            '{{ vrf.vxlan_id }}': {}
+          enable: on
+{%   endfor %}{# bgp.vrfs #}
+{% for vrf in vrfs|default() if vrf.routes is defined %}
+      {{ vrf.name }}:
+        router:
+{%     for route in vrf.routes|default() %}
           static:
             {{ route.prefix }}:
               via:
                 {{ route.via }}:
                   type: ipv4-address
               address-family: ipv4-unicast
-{%     endfor %}{# vrf.routes_nvue #}
+{%     endfor %}{# vrf.routes #}
 {% endfor %}{# vrfs #}

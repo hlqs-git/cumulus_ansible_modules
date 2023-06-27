@@ -1,139 +1,204 @@
 ---
 loopback:
   ips:
-    - "{{ local_loopback }}"
+    - "{{ vxlan_local_loopback }}"
+  vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
 eth0:
   ips:
     - "{{ eth0_ip }}"
 interfaces:
   - name: swp1s0
     ip: "{{ hgx_interfaces_ips.swp1s0 }}"
+    vrf: "{{ vrf_1.name }}"
   - name: swp1s1
     ip: "{{ hgx_interfaces_ips.swp1s1 }}"
+    vrf: "{{ vrf_2.name }}"
   - name: swp2s0
     ip: "{{ hgx_interfaces_ips.swp2s0 }}"
+    vrf: "{{ vrf_3.name }}"
   - name: swp2s1
     ip: "{{ hgx_interfaces_ips.swp2s1 }}"
+    vrf: "{{ vrf_4.name }}"
   - name: swp3s0
     ip: "{{ hgx_interfaces_ips.swp3s0 }}"
+    vrf: "{{ vrf_5.name }}"
   - name: swp3s1
     ip: "{{ hgx_interfaces_ips.swp3s1 }}"
+    vrf: "{{ vrf_6.name }}"
   - name: swp4s0
     ip: "{{ hgx_interfaces_ips.swp4s0 }}"
+    vrf: "{{ vrf_7.name }}"
   - name: swp4s1
     ip: "{{ hgx_interfaces_ips.swp4s1 }}"
+    vrf: "{{ vrf_8.name }}"
   - name: swp5s0
     ip: "{{ hgx_interfaces_ips.swp5s0 }}"
+    vrf: "{{ vrf_9.name }}"
   - name: swp5s1
     ip: "{{ hgx_interfaces_ips.swp5s1 }}"
+    vrf: "{{ vrf_10.name }}"
   - name: swp6s0
     ip: "{{ hgx_interfaces_ips.swp6s0 }}"
+    vrf: "{{ vrf_11.name }}"
   - name: swp6s1
     ip: "{{ hgx_interfaces_ips.swp6s1 }}"
+    vrf: "{{ vrf_12.name }}"
   - name: swp7s0
     ip: "{{ hgx_interfaces_ips.swp7s0 }}"
+    vrf: "{{ vrf_13.name }}"
   - name: swp7s1
     ip: "{{ hgx_interfaces_ips.swp7s1 }}"
+    vrf: "{{ vrf_14.name }}"
   - name: swp8s0
     ip: "{{ hgx_interfaces_ips.swp8s0 }}"
+    vrf: "{{ vrf_15.name }}"
   - name: swp8s1
     ip: "{{ hgx_interfaces_ips.swp8s1 }}"
+    vrf: "{{ vrf_16.name }}"
   - name: swp9s0
     ip: "{{ hgx_interfaces_ips.swp9s0 }}"
+    vrf: "{{ vrf_17.name }}"
   - name: swp9s1
     ip: "{{ hgx_interfaces_ips.swp9s1 }}"
+    vrf: "{{ vrf_18.name }}"
   - name: swp10s0
     ip: "{{ hgx_interfaces_ips.swp10s0 }}"
+    vrf: "{{ vrf_19.name }}"
   - name: swp10s1
     ip: "{{ hgx_interfaces_ips.swp10s1 }}"
+    vrf: "{{ vrf_20.name }}"
   - name: swp11s0
     ip: "{{ hgx_interfaces_ips.swp11s0 }}"
+    vrf: "{{ vrf_21.name }}"
   - name: swp11s1
     ip: "{{ hgx_interfaces_ips.swp11s1 }}"
+    vrf: "{{ vrf_22.name }}"
   - name: swp12s0
     ip: "{{ hgx_interfaces_ips.swp12s0 }}"
+    vrf: "{{ vrf_23.name }}"
   - name: swp12s1
     ip: "{{ hgx_interfaces_ips.swp12s1 }}"
+    vrf: "{{ vrf_24.name }}"
   - name: swp13s0
     ip: "{{ hgx_interfaces_ips.swp13s0 }}"
+    vrf: "{{ vrf_25.name }}"
   - name: swp13s1
     ip: "{{ hgx_interfaces_ips.swp13s1 }}"
+    vrf: "{{ vrf_26.name }}"
   - name: swp14s0
     ip: "{{ hgx_interfaces_ips.swp14s0 }}"
+    vrf: "{{ vrf_27.name }}"
   - name: swp14s1
     ip: "{{ hgx_interfaces_ips.swp14s1 }}"
+    vrf: "{{ vrf_28.name }}"
   - name: swp15s0
     ip: "{{ hgx_interfaces_ips.swp15s0 }}"
+    vrf: "{{ vrf_29.name }}"
   - name: swp15s1
     ip: "{{ hgx_interfaces_ips.swp15s1 }}"
+    vrf: "{{ vrf_30.name }}"
   - name: swp16s0
     ip: "{{ hgx_interfaces_ips.swp16s0 }}"
+    vrf: "{{ vrf_31.name }}"
   - name: swp16s1
     ip: "{{ hgx_interfaces_ips.swp16s1 }}"
+    vrf: "{{ vrf_32.name }}"
   - name: swp17s0
     ip: "{{ hgx_interfaces_ips.swp17s0 }}"
+    vrf: "{{ vrf_33.name }}"
   - name: swp17s1
     ip: "{{ hgx_interfaces_ips.swp17s1 }}"
+    vrf: "{{ vrf_34.name }}"
   - name: swp18s0
     ip: "{{ hgx_interfaces_ips.swp18s0 }}"
+    vrf: "{{ vrf_35.name }}"
   - name: swp18s1
     ip: "{{ hgx_interfaces_ips.swp18s1 }}"
+    vrf: "{{ vrf_36.name }}"
   - name: swp19s0
     ip: "{{ hgx_interfaces_ips.swp19s0 }}"
+    vrf: "{{ vrf_37.name }}"
   - name: swp19s1
     ip: "{{ hgx_interfaces_ips.swp19s1 }}"
+    vrf: "{{ vrf_38.name }}"
   - name: swp20s0
     ip: "{{ hgx_interfaces_ips.swp20s0 }}"
+    vrf: "{{ vrf_39.name }}"
   - name: swp20s1
     ip: "{{ hgx_interfaces_ips.swp20s1 }}"
+    vrf: "{{ vrf_40.name }}"
   - name: swp21s0
     ip: "{{ hgx_interfaces_ips.swp21s0 }}"
+    vrf: "{{ vrf_41.name }}"
   - name: swp21s1
     ip: "{{ hgx_interfaces_ips.swp21s1 }}"
+    vrf: "{{ vrf_42.name }}"
   - name: swp22s0
     ip: "{{ hgx_interfaces_ips.swp22s0 }}"
+    vrf: "{{ vrf_43.name }}"
   - name: swp22s1
     ip: "{{ hgx_interfaces_ips.swp22s1 }}"
+    vrf: "{{ vrf_44.name }}"
   - name: swp23s0
     ip: "{{ hgx_interfaces_ips.swp23s0 }}"
+    vrf: "{{ vrf_45.name }}"
   - name: swp23s1
     ip: "{{ hgx_interfaces_ips.swp23s1 }}"
+    vrf: "{{ vrf_46.name }}"
   - name: swp24s0
     ip: "{{ hgx_interfaces_ips.swp24s0 }}"
+    vrf: "{{ vrf_47.name }}"
   - name: swp24s1
     ip: "{{ hgx_interfaces_ips.swp24s1 }}"
+    vrf: "{{ vrf_48.name }}"
   - name: swp25s0
     ip: "{{ hgx_interfaces_ips.swp25s0 }}"
+    vrf: "{{ vrf_49.name }}"
   - name: swp25s1
     ip: "{{ hgx_interfaces_ips.swp25s1 }}"
+    vrf: "{{ vrf_50.name }}"
   - name: swp26s0
     ip: "{{ hgx_interfaces_ips.swp26s0 }}"
+    vrf: "{{ vrf_51.name }}"
   - name: swp26s1
     ip: "{{ hgx_interfaces_ips.swp26s1 }}"
+    vrf: "{{ vrf_52.name }}"
   - name: swp27s0
     ip: "{{ hgx_interfaces_ips.swp27s0 }}"
+    vrf: "{{ vrf_53.name }}"
   - name: swp27s1
     ip: "{{ hgx_interfaces_ips.swp27s1 }}"
+    vrf: "{{ vrf_54.name }}"
   - name: swp28s0
     ip: "{{ hgx_interfaces_ips.swp28s0 }}"
+    vrf: "{{ vrf_55.name }}"
   - name: swp28s1
     ip: "{{ hgx_interfaces_ips.swp28s1 }}"
+    vrf: "{{ vrf_56.name }}"
   - name: swp29s0
     ip: "{{ hgx_interfaces_ips.swp29s0 }}"
+    vrf: "{{ vrf_57.name }}"
   - name: swp29s1
     ip: "{{ hgx_interfaces_ips.swp29s1 }}"
+    vrf: "{{ vrf_58.name }}"
   - name: swp30s0
     ip: "{{ hgx_interfaces_ips.swp30s0 }}"
+    vrf: "{{ vrf_59.name }}"
   - name: swp30s1
     ip: "{{ hgx_interfaces_ips.swp30s1 }}"
+    vrf: "{{ vrf_60.name }}"
   - name: swp31s0
     ip: "{{ hgx_interfaces_ips.swp31s0 }}"
+    vrf: "{{ vrf_61.name }}"
   - name: swp31s1
     ip: "{{ hgx_interfaces_ips.swp31s1 }}"
+    vrf: "{{ vrf_62.name }}"
   - name: swp32s0
     ip: "{{ hgx_interfaces_ips.swp32s0 }}"
+    vrf: "{{ vrf_63.name }}"
   - name: swp32s1
     ip: "{{ hgx_interfaces_ips.swp32s1 }}"
+    vrf: "{{ vrf_64.name }}"
   - name: swp33s0
     ip: "{{ bgp_interfaces.swp33s0.ip }}"
     ar: true
@@ -330,7 +395,7 @@ vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
   asn: "{{ bgp_asn_prefix }}0{{ id }}"
-  router_id: "{{ local_loopback | ipaddr('address') }}"
+  router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   peergroups:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
   neighbors:
@@ -403,34 +468,87 @@ bgp:
       aggregate_address: "{{ hgx_subnets_summary }}"
       redistribute:
         - {type: connected, route_map: dgx_and_lo_subnets}
-  # vrfs:
-  #   - name: RED
-  #     vxlan_id_nvue: 4001
-  #     router_id: "{{ local_loopback | ipaddr('address') }}"
-  #     address_family:
-  #       - name: ipv4_unicast
-  #         redistribute:
-  #           - {type: connected}
-  #       - name: l2vpn_evpn
-  #         extras:
-  #           - "advertise ipv4 unicast"
-  #   - name: BLUE
-  #     vxlan_id_nvue: 4002
-  #     router_id: "{{ local_loopback | ipaddr('address') }}"
-  #     address_family:
-  #       - name: ipv4_unicast
-  #         redistribute:
-  #           - {type: connected}
-  #       - name: l2vpn_evpn
-  #         extras:
-  #           - "advertise ipv4 unicast"
+  vrfs:
+    - "{{ vrf_1 }}"
+    - "{{ vrf_2 }}"
+    - "{{ vrf_3 }}"
+    - "{{ vrf_4 }}"
+    - "{{ vrf_5 }}"
+    - "{{ vrf_6 }}"
+    - "{{ vrf_7 }}"
+    - "{{ vrf_8 }}"
+    - "{{ vrf_9 }}"
+    - "{{ vrf_10 }}"
+    - "{{ vrf_11 }}"
+    - "{{ vrf_12 }}"
+    - "{{ vrf_13 }}"
+    - "{{ vrf_14 }}"
+    - "{{ vrf_15 }}"
+    - "{{ vrf_16 }}"
+    - "{{ vrf_17 }}"
+    - "{{ vrf_18 }}"
+    - "{{ vrf_19 }}"
+    - "{{ vrf_20 }}"
+    - "{{ vrf_21 }}"
+    - "{{ vrf_22 }}"
+    - "{{ vrf_23 }}"
+    - "{{ vrf_24 }}"
+    - "{{ vrf_25 }}"
+    - "{{ vrf_26 }}"
+    - "{{ vrf_27 }}"
+    - "{{ vrf_28 }}"
+    - "{{ vrf_29 }}"
+    - "{{ vrf_28 }}"
+    - "{{ vrf_29 }}"
+    - "{{ vrf_30 }}"
+    - "{{ vrf_31 }}"
+    - "{{ vrf_32 }}"
+    - "{{ vrf_33 }}"
+    - "{{ vrf_34 }}"
+    - "{{ vrf_35 }}"
+    - "{{ vrf_36 }}"
+    - "{{ vrf_37 }}"
+    - "{{ vrf_38 }}"
+    - "{{ vrf_39 }}"
+    - "{{ vrf_40 }}"
+    - "{{ vrf_41 }}"
+    - "{{ vrf_42 }}"
+    - "{{ vrf_43 }}"
+    - "{{ vrf_44 }}"
+    - "{{ vrf_45 }}"
+    - "{{ vrf_46 }}"
+    - "{{ vrf_47 }}"
+    - "{{ vrf_48 }}"
+    - "{{ vrf_49 }}"
+    - "{{ vrf_50 }}"
+    - "{{ vrf_51 }}"
+    - "{{ vrf_52 }}"
+    - "{{ vrf_53 }}"
+    - "{{ vrf_54 }}"
+    - "{{ vrf_55 }}"
+    - "{{ vrf_56 }}"
+    - "{{ vrf_57 }}"
+    - "{{ vrf_58 }}"
+    - "{{ vrf_59 }}"
+    - "{{ vrf_60 }}"
+    - "{{ vrf_61 }}"
+    - "{{ vrf_62 }}"
+    - "{{ vrf_63 }}"
+    - "{{ vrf_64 }}"
+  vrf_params:
+    router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+    address_family:
+      - name: ipv4_unicast
+        redistribute:
+          - {type: connected}
+        route_export:
+          - {type: to-evpn}
+      - name: l2vpn_evpn
+        extras:
+          - "advertise ipv4 unicast"
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
 bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
   min_tx_interval: "{{ bfd.min_tx_interval }}"
-#vrfs:
-#  - "{{ vrf_mgmt }}"
-#  - "{{ vrf_RED }}"
-#  - "{{ vrf_BLUE }}"

@@ -1,6 +1,7 @@
 ---
 id: 101
 eth0_id: 18
+route_server: true
 bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 adaptive_routing:
 #  change the value if needed
@@ -12,7 +13,7 @@ prefix_list:
     rules: 
       - id: 10 
         action: permit
-        match: "{{ local_loopback }}"
+        match: "{{ vxlan_local_loopback }}"
         max_prefix_len: 32
 route_map:
   - name: lo_subnet

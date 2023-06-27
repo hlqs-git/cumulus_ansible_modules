@@ -1,21 +1,201 @@
 ---
 vrf_mgmt:
   name: mgmt
-  routes_nvue:
+  routes:
   - prefix: 0.0.0.0/0
     via: 192.168.200.1
   extras:
     - "address 127.0.0.1/8"
     - "address ::1/128"
-# vrf_RED:
-#   name: RED
-#   vxlan_id: 4001
-# vrf_RED_border:
-#   name: RED
-#   vxlan_id: 4001
-# vrf_BLUE:
-#   name: BLUE
-#   vxlan_id: 4002
-# vrf_BLUE_border:
-#   name: BLUE
-#   vxlan_id: 4002
+vrf_1:
+  name: tenant1
+  vxlan_id: 4001
+vrf_2:
+  name: tenant2
+  vxlan_id: 4002
+vrf_3:
+  name: tenant3
+  vxlan_id: 4003
+vrf_4:
+  name: tenant4
+  vxlan_id: 4004
+vrf_5:
+  name: tenant5
+  vxlan_id: 4005
+vrf_6:
+  name: tenant6
+  vxlan_id: 4006
+vrf_7:
+  name: tenant7
+  vxlan_id: 4007
+vrf_8:
+  name: tenant8
+  vxlan_id: 4008
+vrf_9:
+  name: tenant9
+  vxlan_id: 4009
+vrf_10:
+  name: tenant10
+  vxlan_id: 4010
+vrf_11:
+  name: tenant11
+  vxlan_id: 4011
+vrf_12:
+  name: tenant12
+  vxlan_id: 4012
+vrf_13:
+  name: tenant13
+  vxlan_id: 4013
+vrf_14:
+  name: tenant14
+  vxlan_id: 4014
+vrf_15:
+  name: tenant15
+  vxlan_id: 4015
+vrf_16:
+  name: tenant16
+  vxlan_id: 4016
+vrf_17:
+  name: tenant17
+  vxlan_id: 4017
+vrf_18:
+  name: tenant18
+  vxlan_id: 4018
+vrf_19:
+  name: tenant19
+  vxlan_id: 4019
+vrf_20:
+  name: tenant20
+  vxlan_id: 4020
+vrf_21:
+  name: tenant21
+  vxlan_id: 4021
+vrf_22:
+  name: tenant22
+  vxlan_id: 4022
+vrf_23:
+  name: tenant23
+  vxlan_id: 4023
+vrf_24:
+  name: tenant24
+  vxlan_id: 4024
+vrf_25:
+  name: tenant25
+  vxlan_id: 4025
+vrf_26:
+  name: tenant26
+  vxlan_id: 4026
+vrf_27:
+  name: tenant27
+  vxlan_id: 4027
+vrf_28:
+  name: tenant28
+  vxlan_id: 4028
+vrf_29:
+  name: tenant29
+  vxlan_id: 4029
+vrf_30:
+  name: tenant30
+  vxlan_id: 4030
+vrf_31:
+  name: tenant31
+  vxlan_id: 4031
+vrf_32:
+  name: tenant32
+  vxlan_id: 4032
+vrf_33:
+  name: tenant33
+  vxlan_id: 4033
+vrf_34:
+  name: tenant34
+  vxlan_id: 4034
+vrf_35:
+  name: tenant35
+  vxlan_id: 4035
+vrf_36:
+  name: tenant36
+  vxlan_id: 4036
+vrf_37:
+  name: tenant37
+  vxlan_id: 4037
+vrf_38:
+  name: tenant38
+  vxlan_id: 4038
+vrf_39:
+  name: tenant39
+  vxlan_id: 4039
+vrf_40:
+  name: tenant40
+  vxlan_id: 4040
+vrf_41:
+  name: tenant41
+  vxlan_id: 4041
+vrf_42:
+  name: tenant42
+  vxlan_id: 4042
+vrf_43:
+  name: tenant43
+  vxlan_id: 4043
+vrf_44:
+  name: tenant44
+  vxlan_id: 4044
+vrf_45:
+  name: tenant45
+  vxlan_id: 4045
+vrf_46:
+  name: tenant46
+  vxlan_id: 4046
+vrf_47:
+  name: tenant47
+  vxlan_id: 4047
+vrf_48:
+  name: tenant48
+  vxlan_id: 4048
+vrf_49:
+  name: tenant49
+  vxlan_id: 4049
+vrf_50:
+  name: tenant50
+  vxlan_id: 4050
+vrf_51:
+  name: tenant51
+  vxlan_id: 4051
+vrf_52:
+  name: tenant52
+  vxlan_id: 4052
+vrf_53:
+  name: tenant53
+  vxlan_id: 4053
+vrf_54:
+  name: tenant54
+  vxlan_id: 4054
+vrf_55:
+  name: tenant55
+  vxlan_id: 4055
+vrf_56:
+  name: tenant56
+  vxlan_id: 4056
+vrf_57:
+  name: tenant57
+  vxlan_id: 4057
+vrf_58:
+  name: tenant58
+  vxlan_id: 4058
+vrf_59:
+  name: tenant59
+  vxlan_id: 4059
+vrf_60:
+  name: tenant60
+  vxlan_id: 4060
+vrf_61:
+  name: tenant61
+  vxlan_id: 4061
+vrf_62:
+  name: tenant62
+  vxlan_id: 4062
+vrf_63:
+  name: tenant63
+  vxlan_id: 4063
+vrf_64:
+  name: tenant64
+  vxlan_id: 4064

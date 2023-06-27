@@ -1,7 +1,0 @@
----
-leaf_leaf_interface:
-  extras:
-    - "alias to spine"
-leaf_dgx_interface:
-  extras:
-    - "alias to leaf"

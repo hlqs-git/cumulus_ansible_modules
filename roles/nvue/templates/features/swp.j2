@@ -18,5 +18,8 @@
         ip:
           address:
             {{ interface.ip }}: {}
-{%  endif %}            
+{%  endif %}
+{% if interface.vrf is defined %}
+          vrf: {{ interface.vrf }}
+{%  endif %}
 {%-   endfor %}

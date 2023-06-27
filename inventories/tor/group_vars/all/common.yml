@@ -2,7 +2,7 @@
 fabric_name: a100
 bgp_asn_prefix: 651
 id: 9999
-local_loopback: "10.10.10.{{ id }}/32"
+vxlan_local_loopback: "10.10.10.{{ id }}/32"
 eth0_subnet: 192.168.200.0/24
 eth0_ip: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}/{{ eth0_subnet | ipaddr('prefix') }}"
 eth0_ip_snmp: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}"
