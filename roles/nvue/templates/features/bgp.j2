@@ -103,9 +103,9 @@
           bgp:
             autonomous-system: {{ bgp.asn }}
             enable: on
-            router-id: {{ vrf.router_id }}
+            router-id: {{ bgp.vrf_params.router_id }}
             address-family:
-{%   for address_family in vrf.address_family|default() %}
+{%   for address_family in bgp.vrf_params.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
 {%       for redistribute in address_family.redistribute|default() %}
