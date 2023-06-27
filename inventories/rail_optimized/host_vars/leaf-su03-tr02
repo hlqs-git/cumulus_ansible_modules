@@ -1,6 +1,7 @@
 ---
 id: 10
 eth0_id: 11
+vtep: true
 bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 hgx_subnets_summary: 10.3.2.0/25
 adaptive_routing:
