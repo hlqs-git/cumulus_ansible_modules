@@ -16,8 +16,8 @@ dgx_subnets_perfix: ## full ip address examples 10.1.1.0/31, 10.4.3.0/31
   su03: 10.3
   su04: 10.4
 su_leaf:
-  tr01: 1
-  tr02: 2
-  tr03: 3
-  tr04: 4
+  sw01: 1
+  sw02: 2
+  sw03: 3
+  sw04: 4
 dgx_subnets_summary_route: 10.0.0.0/13

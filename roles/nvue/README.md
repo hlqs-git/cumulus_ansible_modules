@@ -21,7 +21,7 @@ The following features and services are configured using the NVUE role:
 ## Example 
 
 ```bash
-cumulus@leaf-su01-tr01:mgmt:~$ nv config show -o commands
+cumulus@leaf-su01-sw01:mgmt:~$ nv config show -o commands
 nv set interface eth0 ip address 192.168.200.2/24
 nv set interface eth0 ip vrf mgmt
 nv set interface eth0 type eth
@@ -76,9 +76,9 @@ nv set service snmp-server listening-address all vrf mgmt
 nv set service snmp-server listening-address all-v6 vrf mgmt
 nv set service snmp-server readonly-community public access any
 nv set service syslog mgmt server 192.168.200.1
-nv set system hostname leaf-su01-tr01
+nv set system hostname leaf-su01-sw01
 nv set system message post-login '#####################################################################################
-#                     You are successfully logged in to: leaf-su01-tr01                     #
+#                     You are successfully logged in to: leaf-su01-sw01                     #
 #####################################################################################'
 nv set system message pre-login '#####################################################################################
 #  Welcome to NVIDIA Cumulus VX (TM) 5.4                                            #

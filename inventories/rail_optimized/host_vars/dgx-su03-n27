@@ -1,43 +1,43 @@
 ---
 devices:
   eth1:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr01 }}.104/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw01 }}.104/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr01'].dgx_interfaces_ips.swp27s0 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw01'].dgx_interfaces_ips.swp27s0 }}"
   eth3:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr01 }}.106/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw01 }}.106/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr01'].dgx_interfaces_ips.swp27s1 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw01'].dgx_interfaces_ips.swp27s1 }}"
   eth2:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr02 }}.104/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw02 }}.104/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr02'].dgx_interfaces_ips.swp27s0 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw02'].dgx_interfaces_ips.swp27s0 }}"
   eth4:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr02 }}.106/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw02 }}.106/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr02'].dgx_interfaces_ips.swp27s1 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw02'].dgx_interfaces_ips.swp27s1 }}"
   eth5:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr03 }}.104/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw03 }}.104/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr03'].dgx_interfaces_ips.swp27s0 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw03'].dgx_interfaces_ips.swp27s0 }}"
   eth7:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr03 }}.106/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw03 }}.106/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr03'].dgx_interfaces_ips.swp27s1 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw03'].dgx_interfaces_ips.swp27s1 }}"
   eth6:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr04 }}.104/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw04 }}.104/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr04'].dgx_interfaces_ips.swp27s0 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw04'].dgx_interfaces_ips.swp27s0 }}"
   eth8:
-    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.tr04 }}.106/31"
+    ip: "{{ dgx_subnets_perfix.su03 }}.{{ su_leaf.sw04 }}.106/31"
     route: 
       dest: "{{ dgx_subnets_summary_route }}"
-      nexthop: "{{ hostvars['leaf-su03-tr04'].dgx_interfaces_ips.swp27s1 }}"
+      nexthop: "{{ hostvars['leaf-su03-sw04'].dgx_interfaces_ips.swp27s1 }}"
 
