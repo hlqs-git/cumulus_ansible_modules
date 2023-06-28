@@ -1,4 +1,6 @@
-    
+
+    evpn:
+      enable: on
     router:
       bgp:
         enable: on
@@ -73,6 +75,7 @@
 {% for address_family in bgp.address_family|default() %}
 {%     for neighbor in address_family.neighbors|default() %}
 {%       if neighbor.activate|default(False) %}
+                address-family:
                   {{ address_family.name|replace('_', '-') }}:
                     enable: on
 {%       endif %}
@@ -95,6 +98,9 @@
                     route-map: {{ redistribute.route_map }}
                 enable: on
 {%       endfor %}
+{%     elif address_family.name == "l2vpn_evpn" %}
+              l2vpn-evpn:
+                enable: on
 {%       endif %}
 {%   endfor %}{# bgp.address_family #}
 {% for vrf in bgp.vrfs|default() %}
