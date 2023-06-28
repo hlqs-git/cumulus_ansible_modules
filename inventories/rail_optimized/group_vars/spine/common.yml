@@ -532,7 +532,7 @@ bgp:
     - name: ipv4_unicast
       redistribute:
         - {type: connected, route_map: lo_subnet}
-     - name: l2vpn_evpn
+    - name: l2vpn_evpn
     #   neighbors:
     #     - {interface: underlay, activate: true}
 bfd:
