@@ -1,6 +1,5 @@
 ---
 id: 11
-bgp_asn_id: 11
 eth0_id: 12
 vtep: true
 bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"

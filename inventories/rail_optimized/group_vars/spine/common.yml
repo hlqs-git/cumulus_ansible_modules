@@ -393,7 +393,7 @@ interfaces:
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
-  asn: "{{ bgp_asn_prefix }}100"
+  asn: "{{ bgp_asn_prefix.spine }}100"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
