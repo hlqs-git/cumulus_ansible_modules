@@ -469,6 +469,8 @@ bgp:
       redistribute:
         - {type: connected, route_map: dgx_and_lo_subnets}
     - name: l2vpn_evpn
+      neighbors:
+        - {interface: underlay, activate: true}    
   vrfs:
     - "{{ vrf_1 }}"
     - "{{ vrf_2 }}"
