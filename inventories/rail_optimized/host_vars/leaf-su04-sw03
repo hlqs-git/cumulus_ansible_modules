@@ -31,10 +31,14 @@ route_map:
         type: ipv4
 graceful_restart:
   mode: helper-only
-bfd:
+underlay_bfd:
   detect_multiplier: 3
   min_rx_interval: 300
   min_tx_interval: 300
+overlay_bfd:
+  detect_multiplier: 3
+  min_rx_interval: 1000
+  min_tx_interval: 1000
 dgx_interfaces_ips:
   swp1s0: "{{ dgx_subnets_perfix.su04 }}.{{ su_leaf.sw03 }}.1/31"
   swp1s1: "{{ dgx_subnets_perfix.su04 }}.{{ su_leaf.sw03 }}.3/31"

@@ -399,6 +399,7 @@ bgp:
     mode: "{{ graceful_restart.mode }}"
   peergroups:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
+    - {name: overlay, description: overlay_interconnect ,remote_as: external, ttl: 2, src: lo}
   neighbors:
     - {ip: "{{ bgp_interfaces.swp1s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp1s0.bgp_neighbor }}-{{ bgp_interfaces.swp1s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp1s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp1s1.bgp_neighbor }}-{{ bgp_interfaces.swp1s1.bgp_peer_int }}", peergroup: underlay}
@@ -528,14 +529,36 @@ bgp:
     - {ip: "{{ bgp_interfaces.swp63s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s1.bgp_neighbor }}-{{ bgp_interfaces.swp63s1.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
+  rs_neighbors: 
+    - {ip: "{{ hostvars['leaf-su01-sw01'].lo | ipaddr('address') }}", description: "to-leaf-su01-sw01-lo-{{ hostvars['leaf-su01-sw01'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw02'].lo | ipaddr('address') }}", description: "to-leaf-su01-sw02-lo-{{ hostvars['leaf-su01-sw02'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw03'].lo | ipaddr('address') }}", description: "to-leaf-su01-sw03-lo-{{ hostvars['leaf-su01-sw03'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw04'].lo | ipaddr('address') }}", description: "to-leaf-su01-sw04-lo-{{ hostvars['leaf-su01-sw04'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw01'].lo | ipaddr('address') }}", description: "to-leaf-su02-sw01-lo-{{ hostvars['leaf-su02-sw01'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw02'].lo | ipaddr('address') }}", description: "to-leaf-su02-sw02-lo-{{ hostvars['leaf-su02-sw02'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw03'].lo | ipaddr('address') }}", description: "to-leaf-su02-sw03-lo-{{ hostvars['leaf-su02-sw03'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw04'].lo | ipaddr('address') }}", description: "to-leaf-su02-sw04-lo-{{ hostvars['leaf-su02-sw04'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw01'].lo | ipaddr('address') }}", description: "to-leaf-su03-sw01-lo-{{ hostvars['leaf-su03-sw01'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw02'].lo | ipaddr('address') }}", description: "to-leaf-su03-sw02-lo-{{ hostvars['leaf-su03-sw02'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw03'].lo | ipaddr('address') }}", description: "to-leaf-su03-sw03-lo-{{ hostvars['leaf-su03-sw03'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw04'].lo | ipaddr('address') }}", description: "to-leaf-su03-sw04-lo-{{ hostvars['leaf-su03-sw04'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw01'].lo | ipaddr('address') }}", description: "to-leaf-su04-sw01-lo-{{ hostvars['leaf-su04-sw01'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw02'].lo | ipaddr('address') }}", description: "to-leaf-su04-sw02-lo-{{ hostvars['leaf-su04-sw02'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw03'].lo | ipaddr('address') }}", description: "to-leaf-su04-sw03-lo-{{ hostvars['leaf-su04-sw03'].lo | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw04'].lo | ipaddr('address') }}", description: "to-leaf-su04-sw04-lo-{{ hostvars['leaf-su04-sw04'].lo | ipaddr('address') }}", peergroup: overlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
         - {type: connected, route_map: lo_subnet}
     - name: l2vpn_evpn
       neighbors:
-        - {interface: underlay, activate: true}
-bfd:
-  detect_multiplier: "{{ bfd.detect_multiplier }}"
-  min_rx_interval: "{{ bfd.min_rx_interval }}"
-  min_tx_interval: "{{ bfd.min_tx_interval }}"
+        - {interface: underlay, activate: false}
+        - {interface: overlay, activate: true}
+underlay_bfd:
+  detect_multiplier: "{{ underlay_bfd.detect_multiplier }}"
+  min_rx_interval: "{{ underlay_bfd.min_rx_interval }}"
+  min_tx_interval: "{{ underlay_bfd.min_tx_interval }}"
+overlay_bfd:
+  detect_multiplier: "{{ overlay_bfd.detect_multiplier }}"
+  min_rx_interval: "{{ overlay_bfd.min_rx_interval }}"
+  min_tx_interval: "{{ overlay_bfd.min_tx_interval }}"

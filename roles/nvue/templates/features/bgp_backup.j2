@@ -119,7 +119,7 @@
 {%   endfor %}{# vrf.address_family #}
         evpn:
           vni:
-            '{{ vrf.vxlan_id }}': {}
+            '{{ vrf.vni }}': {}
           enable: on
 {%   endfor %}{# bgp.vrfs #}
 {% for vrf in vrfs|default() if vrf.routes_nvue is defined %}

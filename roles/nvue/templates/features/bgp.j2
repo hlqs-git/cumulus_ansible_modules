@@ -60,15 +60,34 @@
                 type: numbered 
 {% endfor %}{# bgp.neighbors #}
             enable: on
+{% for neighbor in bgp.rs_neighbors %}
+              {{ neighbor.ip }}:
+                description: {{ neighbor.description }}
+                peer-group: {{ neighbor.peergroup }}
+                type: numbered 
+{% endfor %}{# bgp.rs_neighbors #}
+            enable: on
 {% for peergroup in bgp.peergroups|default() %}
             peer-group:
               {{ peergroup.name }}:
-{% if bfd is defined %}
+{% if peergroup.name == "underlay" %}
+{% if underlay_bfd is defined %}
                 bfd:
-                  detect-multiplier: {{ bfd.detect_multiplier }}
+                  detect-multiplier: {{ underlay_bfd.detect_multiplier }}
                   enable: on
-                  min-rx-interval: {{ bfd.min_rx_interval }}
-                  min-tx-interval: {{ bfd.min_tx_interval }}
+                  min-rx-interval: {{ underlay_bfd.min_rx_interval }}
+                  min-tx-interval: {{ underlay_bfd.min_tx_interval }}
+{%  endif %}
+{% if peergroup.name == "overlay" %}
+{% if overlay_bfd is defined %}
+                bfd:
+                  detect-multiplier: {{ overlay_bfd.detect_multiplier }}
+                  enable: on
+                  min-rx-interval: {{ overlay_bfd.min_rx_interval }}
+                  min-tx-interval: {{ overlay_bfd.min_tx_interval }}
+                multihop-ttl: {{ peergroup.ttl }}
+                update-source: {{ peergroup.src }}
+{%  endif %}
 {%  endif %}
                 description: {{ peergroup.description }}
                 remote-as: {{ peergroup.remote_as }}
@@ -86,11 +105,13 @@
 {%   for address_family in bgp.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
+{# ONLY FOR L3 FABRIC W/O EVPN 
 {% if inventory_hostname in groups['leaf'] %}
                 aggregate-route:
                   {{ address_family.aggregate_address }}:
                     summary-only: on
 {%       endif %}
+#}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
@@ -109,11 +130,17 @@
           bgp:
             autonomous-system: {{ bgp.asn }}
             enable: on
+            rd: {{ bgp.vrf_params.router_id }}:{{ vrf.vni }}
             router-id: {{ bgp.vrf_params.router_id }}
             address-family:
 {%   for address_family in bgp.vrf_params.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}
               ipv4-unicast:
+{% if inventory_hostname in groups['leaf'] %}
+                aggregate-route:
+                  {{ address_family.aggregate_address }}:
+                    summary-only: on
+{%       endif %}
 {%       for redistribute in address_family.redistribute|default() %}
                 redistribute:
                   {{ redistribute.type }}:
@@ -132,7 +159,7 @@
 {%   endfor %}{# vrf.address_family #}
         evpn:
           vni:
-            '{{ vrf.vxlan_id }}': {}
+            '{{ vrf.vni }}': {}
           enable: on
 {%   endfor %}{# bgp.vrfs #}
 {% for vrf in vrfs|default() if vrf.routes is defined %}

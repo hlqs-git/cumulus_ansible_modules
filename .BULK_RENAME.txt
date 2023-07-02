@@ -3,7 +3,6 @@ c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\Dockerfile
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\all\common.yml
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\all\services.yml
-c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\all\vnis.yml
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\all\vrfs.yml
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\leaf\common.yml
 c:\Users\igormir\OneDrive - NVIDIA Corporation\Desktop\Work\Git\cumulus_ansible_modules\inventories\rail_optimized\group_vars\spine\common.yml

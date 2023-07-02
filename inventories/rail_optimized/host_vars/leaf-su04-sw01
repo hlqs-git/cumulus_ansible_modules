@@ -2,6 +2,7 @@
 id: 41
 eth0_id: 14
 vtep: true
+lo: "{{ vxlan_local_loopback }}"
 bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 dgx_subnets_summary: 10.4.1.0/25
 adaptive_routing:
@@ -31,10 +32,14 @@ route_map:
         type: ipv4
 graceful_restart:
   mode: helper-only
-bfd:
+underlay_bfd:
   detect_multiplier: 3
   min_rx_interval: 300
   min_tx_interval: 300
+overlay_bfd:
+  detect_multiplier: 3
+  min_rx_interval: 1000
+  min_tx_interval: 1000
 dgx_interfaces_ips:
   swp1s0: "{{ dgx_subnets_perfix.su04 }}.{{ su_leaf.sw01 }}.1/31"
   swp1s1: "{{ dgx_subnets_perfix.su04 }}.{{ su_leaf.sw01 }}.3/31"
