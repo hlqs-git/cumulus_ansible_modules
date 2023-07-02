@@ -394,7 +394,7 @@ interfaces:
 vrfs:
   - "{{ vrf_mgmt }}"
 bgp:
-  asn: "{{ bgp_asn_prefix.leaf }}0{{ id }}"
+  asn: "{{ bgp_asn_prefix.leaf }}{{ id }}"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   peergroups:
     - {name: underlay, description: underlay_interconnect ,remote_as: external}
@@ -465,8 +465,8 @@ bgp:
     - {ip: "{{ bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
   rs_neighbors: ## create a line per RS and set it's hostname
-    - {ip: "{{ hostvars['spine01'].route_server.lo_for_bgp_peering | ipaddr('address') }}", description: "to-route-server-{{ route_server.id }}-lo-{{ route_server.lo_for_bgp_peering | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['spine02'].route_server.lo_for_bgp_peering | ipaddr('address') }}", description: "to-route-server-{{ route_server.id }}-lo-{{ route_server.lo_for_bgp_peering | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['spine01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-rs-{{ hostvars['spine01'].route_server_id }}-lo-{{ hostvars['spine01'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['spine02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-rs-{{ hostvars['spine02'].route_server_id }}-lo-{{ hostvars['spine02'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
   address_family:
     - name: ipv4_unicast
 ##  Agg route only for non EVPN scenario
@@ -475,7 +475,7 @@ bgp:
         - {type: connected, route_map: dgx_and_lo_subnets}
     - name: l2vpn_evpn
       neighbors:
-        - {interface: underlay, activate: false}   
+#        - {interface: underlay, activate: false}   
         - {interface: overlay, activate: true}
   vrfs:
     - "{{ vrf_1 }}"
@@ -552,7 +552,8 @@ bgp:
         route_export:
           - {type: to-evpn}
       - name: l2vpn_evpn
-        - {interface: overlay, activate: true}
+        neighbors:
+          - {interface: overlay, activate: true}
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
 underlay_bfd:

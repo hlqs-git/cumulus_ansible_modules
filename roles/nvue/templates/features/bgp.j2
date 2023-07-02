@@ -85,9 +85,10 @@
                   enable: on
                   min-rx-interval: {{ overlay_bfd.min_rx_interval }}
                   min-tx-interval: {{ overlay_bfd.min_tx_interval }}
+{%  endif %}
+                
                 multihop-ttl: {{ peergroup.ttl }}
                 update-source: {{ peergroup.src }}
-{%  endif %}
 {%  endif %}
                 description: {{ peergroup.description }}
                 remote-as: {{ peergroup.remote_as }}
@@ -97,6 +98,9 @@
                 address-family:
                   {{ address_family.name|replace('_', '-') }}:
                     enable: on
+{%       if neighbor.rs_clinet|default(False) %}
+                    route-server-client: on
+{%       endif %}
 {%       endif %}
 {%     endfor %}{# address_family.neighbors #}
 {% endfor %}{# bgp.address_family #}

@@ -1,9 +1,7 @@
 ---
 id: 105
 eth0_id: 22
-# route_server:
-#   id: 5
-#   lo_for_bgp_peering: "{{ vxlan_local_loopback }}" 
+# route_server_id: 5
 bgp_agg_route: "{{ bgp_gpu_subnet_prefix.pod01 }}.0.0/20"
 adaptive_routing:
 #  change the value if needed
