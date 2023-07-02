@@ -59,7 +59,7 @@
                 peer-group: {{ neighbor.peergroup }}
                 type: numbered 
 {% endfor %}{# bgp.neighbors #}
-            enable: on
+{# remove the rs_neighbors if not EVPN #}
 {% for neighbor in bgp.rs_neighbors %}
               {{ neighbor.ip }}:
                 description: {{ neighbor.description }}
@@ -67,8 +67,8 @@
                 type: numbered 
 {% endfor %}{# bgp.rs_neighbors #}
             enable: on
-{% for peergroup in bgp.peergroups|default() %}
             peer-group:
+{% for peergroup in bgp.peergroups|default() %}
               {{ peergroup.name }}:
 {% if peergroup.name == "underlay" %}
 {% if underlay_bfd is defined %}
@@ -78,7 +78,7 @@
                   min-rx-interval: {{ underlay_bfd.min_rx_interval }}
                   min-tx-interval: {{ underlay_bfd.min_tx_interval }}
 {%  endif %}
-{% if peergroup.name == "overlay" %}
+{% elif peergroup.name == "overlay" %}
 {% if overlay_bfd is defined %}
                 bfd:
                   detect-multiplier: {{ overlay_bfd.detect_multiplier }}
@@ -94,12 +94,15 @@
                 remote-as: {{ peergroup.remote_as }}
 {% for address_family in bgp.address_family|default() %}
 {%     for neighbor in address_family.neighbors|default() %}
+{# only for evpn AF on onverlay peer-group #}
+{% if peergroup.name == "overlay" %}
 {%       if neighbor.activate|default(False) %}
                 address-family:
                   {{ address_family.name|replace('_', '-') }}:
                     enable: on
-{%       if neighbor.rs_clinet|default(False) %}
+{%       if neighbor.rs_client|default(False) %}
                     route-server-client: on
+{%       endif %}
 {%       endif %}
 {%       endif %}
 {%     endfor %}{# address_family.neighbors #}

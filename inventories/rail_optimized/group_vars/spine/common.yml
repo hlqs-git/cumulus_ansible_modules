@@ -530,22 +530,22 @@ bgp:
     - {ip: "{{ bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
   rs_neighbors: 
-    - {ip: "{{ hostvars['leaf-su01-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw01'] }}-{{ hostvars['leaf-su01-sw01'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su01-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw02'] }}-{{ hostvars['leaf-su01-sw02'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su01-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw03'] }}-{{ hostvars['leaf-su01-sw03'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su01-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw04'] }}-{{ hostvars['leaf-su01-sw04'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su02-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw01'] }}-{{ hostvars['leaf-su02-sw01'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su02-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw02'] }}-{{ hostvars['leaf-su02-sw02'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su02-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw03'] }}-{{ hostvars['leaf-su02-sw03'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su02-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw04'] }}-{{ hostvars['leaf-su02-sw04'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su03-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw01'] }}-{{ hostvars['leaf-su03-sw01'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su03-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw02'] }}-{{ hostvars['leaf-su03-sw02'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su03-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw03'] }}-{{ hostvars['leaf-su03-sw03'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su03-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw04'] }}-{{ hostvars['leaf-su03-sw04'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su04-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw01'] }}-{{ hostvars['leaf-su04-sw01'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su04-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw02'] }}-{{ hostvars['leaf-su04-sw02'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su04-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw03'] }}-{{ hostvars['leaf-su04-sw03'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
-    - {ip: "{{ hostvars['leaf-su04-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw04'] }}-{{ hostvars['leaf-su04-sw04'].vxlan_local_loopback | ipaddr('address') }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw01'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw02'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw03'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su01-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw04'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw01'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw02'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw03'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su02-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su02-sw04'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw01'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw02'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw03'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su03-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su03-sw04'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw01'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw02'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw03'].inventory_hostname }}-loopback }}", peergroup: overlay}
+    - {ip: "{{ hostvars['leaf-su04-sw04'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su04-sw04'].inventory_hostname }}-loopback }}", peergroup: overlay}
   address_family:
     - name: ipv4_unicast
       redistribute:
