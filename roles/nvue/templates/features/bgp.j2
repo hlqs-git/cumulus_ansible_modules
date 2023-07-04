@@ -8,6 +8,9 @@
         graceful-restart:
           mode: {{ graceful_restart.mode }}
 {%  endif %}
+{% if graceful_shutdown is true %}
+        graceful-shutdown: on
+{%  endif %}
 {% if adaptive_routing is defined %}
       adaptive-routing:
         enable: on
@@ -40,7 +43,7 @@
                   {{ rule.action }}: {}
                 description: {{ rule.description }}
                 match: 
-                  {{ rule.match }}: {{ rule.match_list_name }}
+                  {{ rule.match }}: {{ rule.match_param }}
                   type: {{ rule.type }}
 {% endfor %}
 {% endfor %}
@@ -152,6 +155,7 @@
                 redistribute:
                   {{ redistribute.type }}:
                     enable: on
+                    route-map: {{ redistribute.route_map }}
 {%       endfor %}{# address_family.redistribute #}
                 enable: on
 {%       for route_export in address_family.route_export|default() %}

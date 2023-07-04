@@ -8,22 +8,14 @@ adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
 routing_policies: true
-prefix_list:
-  - name: lo_subnet
-    type: ipv4
-    rules: 
-      - id: 10 
-        action: permit
-        match: "{{ vxlan_local_loopback }}"
-        max_prefix_len: 32
 route_map:
   - name: lo_subnet
     rules: 
       - id: 10 
         description: permit_lo_subnet
         action: permit
-        match: ip-prefix-list
-        match_list_name: lo_subnet
+        match: interface
+        match_param: lo
         type: ipv4
 graceful_restart:
   mode: helper-only

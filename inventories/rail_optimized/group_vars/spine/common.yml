@@ -397,6 +397,7 @@ bgp:
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
   graceful_restart:
     mode: "{{ graceful_restart.mode }}"
+  graceful_shutdown: true
   peergroups:
     - {name: underlay, description: underlay_switch_interconnect ,remote_as: external}
     - {name: overlay, description: overlay_interconnect ,remote_as: external, ttl: 2, src: lo}

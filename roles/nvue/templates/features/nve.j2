@@ -1,8 +1,7 @@
+{% if inventory_hostname in groups['leaf'] %}
     nve:
       vxlan:
         enable: on
         source:
           address: {{ loopback.vxlan_local_tunnel_ip }}
-{#
-        arp-nd-suppress: {{ bridge.arp_nd_suppress|default('on') }}
-#}
+{% endif %}

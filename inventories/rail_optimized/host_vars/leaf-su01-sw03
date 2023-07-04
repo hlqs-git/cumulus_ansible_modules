@@ -8,26 +8,35 @@ adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
 routing_policies: true
+routing_policies: true
 prefix_list:
-  - name: dgx_and_lo_subnets
+  - name: dgx_subnet
     type: ipv4
     rules: 
       - id: 10 
         action: permit
         match: 10.0.0.0/13        
         max_prefix_len: 31
-      - id: 20 
-        action: permit
-        match: "{{ vxlan_local_loopback }}"
-        max_prefix_len: 32
+      # - id: 20 
+      #   action: permit
+      #   match: "{{ vxlan_local_loopback }}"
+      #   max_prefix_len: 32
 route_map:
-  - name: dgx_and_lo_subnets
+  - name: dgx_subnets
     rules: 
       - id: 10 
-        description: permit_dgx_and_lo_subnets 
+        description: permit_dgx_subnet 
         action: permit
         match: ip-prefix-list
-        match_list_name: dgx_and_lo_subnets
+        match_param: dgx_subnet
+        type: ipv4
+  - name: lo_subnet
+    rules: 
+      - id: 10 
+        description: permit_lo_subnet 
+        action: permit
+        match: interface
+        match_param: lo
         type: ipv4
 graceful_restart:
   mode: helper-only
