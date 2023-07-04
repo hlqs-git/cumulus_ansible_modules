@@ -8,7 +8,6 @@ adaptive_routing:
 #  change the value if needed
 #  link_util_threshold: 70
 routing_policies: true
-routing_policies: true
 prefix_list:
   - name: dgx_subnet
     type: ipv4
