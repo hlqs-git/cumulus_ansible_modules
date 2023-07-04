@@ -89,7 +89,6 @@
                   min-rx-interval: {{ overlay_bfd.min_rx_interval }}
                   min-tx-interval: {{ overlay_bfd.min_tx_interval }}
 {%  endif %}
-                
                 multihop-ttl: {{ peergroup.ttl }}
                 update-source: {{ peergroup.src }}
 {%  endif %}
@@ -100,9 +99,14 @@
 {# only for evpn AF on onverlay peer-group #}
 {% if peergroup.name == "overlay" %}
 {%       if neighbor.activate|default(False) %}
+{%       if address_family.name == "l2vpn_evpn" %}
                 address-family:
                   {{ address_family.name|replace('_', '-') }}:
                     enable: on
+{% else %}
+                  {{ address_family.name|replace('_', '-') }}:
+                    enable: off
+{%       endif %}
 {%       if neighbor.rs_client|default(False) %}
                     route-server-client: on
 {%       endif %}

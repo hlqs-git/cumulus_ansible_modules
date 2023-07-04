@@ -475,11 +475,9 @@ bgp:
 #        - {type: connected, route_map: dgx_and_lo_subnets}
         - {type: connected, route_map: lo_subnet}
       neighbors:
-        - {interface: underlay, activate: true}   
         - {interface: overlay, activate: false}
     - name: l2vpn_evpn
       neighbors:
-        - {interface: underlay, activate: false}   
         - {interface: overlay, activate: true}
   vrfs:
     - "{{ vrf_1 }}"
@@ -552,7 +550,7 @@ bgp:
       - name: ipv4_unicast
         aggregate_address: "{{ dgx_subnets_summary }}"
         redistribute:
-          - {type: connected, route_map: dgx_subnet}
+          - {type: connected, route_map: dgx_subnets}
         route_export:
           - {type: to-evpn}
       - name: l2vpn_evpn
