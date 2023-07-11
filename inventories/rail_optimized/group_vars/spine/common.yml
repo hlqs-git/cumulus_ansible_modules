@@ -530,7 +530,7 @@ bgp:
     - {ip: "{{ bgp_interfaces.swp63s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp63s1.bgp_neighbor }}-{{ bgp_interfaces.swp63s1.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s0.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s0.bgp_neighbor }}-{{ bgp_interfaces.swp64s0.bgp_peer_int }}", peergroup: underlay}
     - {ip: "{{ bgp_interfaces.swp64s1.bgp_peer_ip | ipaddr('address') }}", description: "to-{{ bgp_interfaces.swp64s1.bgp_neighbor }}-{{ bgp_interfaces.swp64s1.bgp_peer_int }}", peergroup: underlay}
-  rs_neighbors: 
+  rs_neighbors:
     - {ip: "{{ hostvars['leaf-su01-sw01'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw01'].inventory_hostname }}-loopback }}", peergroup: overlay}
     - {ip: "{{ hostvars['leaf-su01-sw02'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw02'].inventory_hostname }}-loopback }}", peergroup: overlay}
     - {ip: "{{ hostvars['leaf-su01-sw03'].vxlan_local_loopback | ipaddr('address') }}", description: "to-{{ hostvars['leaf-su01-sw03'].inventory_hostname }}-loopback }}", peergroup: overlay}
@@ -552,7 +552,7 @@ bgp:
       redistribute:
         - {type: connected, route_map: lo_subnet}
       neighbors:
-#        - {interface: overlay, activate: false}
+        - {interface: underlay, activate: true}
     - name: l2vpn_evpn
       neighbors:
 #        - {interface: underlay, activate: false}

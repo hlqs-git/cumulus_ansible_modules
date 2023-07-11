@@ -475,7 +475,7 @@ bgp:
 #        - {type: connected, route_map: dgx_and_lo_subnets}
         - {type: connected, route_map: lo_subnet}
       neighbors:
-#        - {interface: underlay, activate: true}
+        - {interface: underlay, activate: true}
     - name: l2vpn_evpn
       neighbors:
         - {interface: overlay, activate: true}
