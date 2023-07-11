@@ -8,6 +8,7 @@ network:
       routes:
         - to: {{ devices[int].route.dest }}
           via: {{ devices[int].route.nexthop | ipaddr('address') }}
+          metric: 1
 {#
       routing-policy:
         - from: {{ devices[int].ip | ipaddr('address') }}
