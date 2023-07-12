@@ -4,7 +4,7 @@
   gather_facts: false
   roles:
     - {role: nvue, tags: ["nvue"]}
-    - {role: backup, tags: ["backup"]}
+#    - {role: backup, tags: ["backup"]}
   vars:
     ansible_python_interpreter: /usr/bin/python3
 

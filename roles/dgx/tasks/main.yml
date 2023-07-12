@@ -4,6 +4,7 @@
     pkg:
       - lldpd
       - net-tools
+      - traceroute
 #      - ifupdown2
       - chrony
     state: present
