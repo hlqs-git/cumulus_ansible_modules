@@ -51,6 +51,7 @@
   notify: restart sshd
 
 - name: update netq-agent config on leafs
+  tags: netq-agnet
   lineinfile:
     path: /etc/netq/netq.yml
     insertafter: 'netq-agent:'
