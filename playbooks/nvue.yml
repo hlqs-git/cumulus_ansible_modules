@@ -3,7 +3,7 @@
   become: true
   gather_facts: false
   roles:
-    - {role: nvue, tags: ["nvue"]}
+    - {role: nvue}
   vars:
     ansible_python_interpreter: /usr/bin/python3
 
