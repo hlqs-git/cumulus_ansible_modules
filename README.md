@@ -36,15 +36,21 @@ Then, in the pop-up window, you will get your NetQ username and temporary passwo
 
 ***Note:*** *Once you first login, you must change the default password.*
 
-In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
+Enable the simulated FA latency and buffer occupency data by running the `nvue,yml` ansible-playbook with the `netq-agent` tag.
 
-Use the default access credentials to login the `oob-mgmt-server`:
+Login the `oob-mgmt-server` using the default access credentials:
  - Username: ***ubuntu***
  - Password: ***nvidia***
 
 ***Note:*** *Once you first login, you must change the default password.*
 
-You can use the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+Once you logged in, go to the `cumulus_ansible_modules` folder and run the `nvue.yml` playbook with the `netq-agent` tag:
+```bash
+ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/                           
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts --tags netq-agent
+```
+
+To check out switch configuration, make changes or use NetQ CLI, you can access the switches via the `oob-mgmt-server` jump server,  the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
 For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
 
 Once you login to the `oob-mgmt-server`, you can access any device in the topology using its hostname.
