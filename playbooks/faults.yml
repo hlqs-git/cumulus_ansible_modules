@@ -1,0 +1,10 @@
+---
+- hosts: spine leaf
+  become: true
+  gather_facts: false
+  roles:
+    - {role: faults}
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+
