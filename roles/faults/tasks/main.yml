@@ -1,24 +1,42 @@
-### faults to apply 
-
-- name: Add VLAN access misconfiguration on leaf01
+---
+- name: VLAN access misconfiguration on leaf01
   tags: fault01
   ansible.builtin.shell: nv set interface bond1 bridge domain br_default access 20
-  when: 
+  when:
     - inventory_hostname == 'leaf01'
   notify: config apply
 
-- name: Add VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+- name: FIX VLAN access misconfiguration on leaf01
+  tags: fault01-fix
+  ansible.builtin.shell: nv set interface bond1 bridge domain br_default access 10
+  when:
+    - inventory_hostname == 'leaf01'
+  notify: config apply
+
+- name: VLAN to VNI mapping misconfiguration on leaf03 and leaf04
   tags: fault02
-  ansible.builtin.shell: 
-    - nv unset bridge domain br_default vlan 20 vni 20
-    - nv set bridge domain br_default vlan 20 vni 200
-  when: 
+  ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 20 && nv set bridge domain br_default vlan 20 vni 200
+  when:
     - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
   notify: config apply
 
-- name: Add VRF to VNI mapping misconfiguration on leaf02 
+- name: FIX VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+  tags: fault02-fix
+  ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 200 && nv set bridge domain br_default vlan 20 vni 20
+  when:
+    - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
+  notify: config apply
+
+- name: VRF to VNI mapping misconfiguration on leaf02
   tags: fault03
   ansible.builtin.shell: nv set vrf RED evpn vni 4002
-  when: 
+  when:
+    - inventory_hostname == 'leaf02'
+  notify: config apply
+
+- name: FIX VRF to VNI mapping misconfiguration on leaf02
+  tags: fault03-fix
+  ansible.builtin.shell: nv set vrf RED evpn vni 4001
+  when:
     - inventory_hostname == 'leaf02'
   notify: config apply

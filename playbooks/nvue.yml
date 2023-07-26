@@ -14,4 +14,10 @@
     - {role: servers, tags: ["servers"]}
     - {role: motd, tags: ["motd"]}
 
+- hosts: localhost
+  become: true
+  gather_facts: false
+  roles:
+    - {role: snmp, tags: ["snmp"]}
+
 

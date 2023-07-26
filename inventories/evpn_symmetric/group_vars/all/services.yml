@@ -8,11 +8,13 @@ dns:
       - "1.1.1.1"
       - "8.8.8.8"
     vrf: mgmt
-snmp:
-  addresses:
-    - "{{ eth0_ip_snmp }}@mgmt"
-    - "udp6:[::1]:161"
+snmp_server:
+  listening_address:
+    - "all"
+    - "all-v6"
   rocommunity: public
+  rocommunity_access: any
+  vrf: mgmt
 syslog:
   servers:
     - 192.168.200.1
@@ -36,4 +38,3 @@ netq:
   cli_secret_key: long-key-1234567890
   cli_premises: CITC
   cli_port: 443
-

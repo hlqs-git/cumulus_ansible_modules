@@ -21,7 +21,7 @@ auto uplink
 iface uplink inet static
   address {{ devices[inventory_hostname].bond.ip | ipaddr('address')  }}
   netmask {{ devices[inventory_hostname].bond.ip | ipaddr('netmask')  }}
-  mtu 9000
+  mtu 9216
   bond-slaves eth1 eth2
   bond-mode 802.3ad
   bond-miimon 100

@@ -9,19 +9,11 @@
 - name: nvue config replace
   ansible.builtin.shell: nv config replace /etc/nvue.d/startup.yaml
 
-- name: create snmp snippet
-  template:
-    src: "snmp.j2"
-    dest: ./snmp.yaml
-    owner: nvue
-    group: nvue
-    mode: 0644    
-
-- name: apply snmp snippet
-  ansible.builtin.shell: nv config patch ./snmp.yaml
-
 - name: nvue config apply
   ansible.builtin.shell: nv config apply -y
+
+- name: nvue config save
+  ansible.builtin.shell: nv config save
 
 - name: Update console banner 
   lineinfile:
@@ -39,7 +31,7 @@
   with_items:
     - /etc/issue 
 
-- name: cleanup of pre and post login banners
+- name: cleanup of pre and post-login banners
   lineinfile:
     path: "{{ item }}"
     regexp: '(NVUE|md5sum|Note)'

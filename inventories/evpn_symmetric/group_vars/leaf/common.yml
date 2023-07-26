@@ -28,7 +28,7 @@ bonds:
     bridge:
       access: 10
     options:
-      mtu: 9000
+      mtu: 9216
       extras:
         - bond-lacp-bypass-allow yes
         - mstpctl-bpduguard yes
@@ -39,7 +39,7 @@ bonds:
     bridge:
       access: 20
     options:
-      mtu: 9000
+      mtu: 9216
       extras:
         - bond-lacp-bypass-allow yes
         - mstpctl-bpduguard yes

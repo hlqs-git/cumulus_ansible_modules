@@ -14,9 +14,3 @@
     name: chrony
     state: restarted
     enabled: true
-
-- name: start iperf-server service
-  service: 
-    name: iperf-server
-    state: restarted
-    enabled: true

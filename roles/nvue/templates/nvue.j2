@@ -34,6 +34,8 @@
 {% endif %}
 {%   include './features/services.j2' %}
 {%   include './features/ntp_switch.j2' %}
+{%   include './features/snmp_server.j2' %}
+
 {%   include './features/syslog.j2' %}
 {% if mlag is defined %}
 {%   include './features/mlag.j2' %}
