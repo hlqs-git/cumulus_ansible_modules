@@ -1,54 +1,52 @@
 <!-- AIR:tour -->
 
-# NVIDIA NetQ Flow-Analysis
+# Network Troubleshooting with NVIDIA NetQ
 
-This environment demonstrates the NetQ [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/) feature.
+NVIDIA [NetQ](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/)™ is a highly scalable, modern network operations toolset that provides [monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/), troubleshooting, and [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) of your Cumulus and SONiC fabrics in real time. NetQ utilizes telemetry and delivers actionable insights about the health of your data center network, integrating the fabric into your DevOps ecosystem.
 
-NetQ Flow Analysis (FA) allows you to analyze active traffic flows of a specific application running in the network. It samples TCP or UDP data on every NVIDIA Spectrum switch running Cumulus Linux (CL) 5.0 and above. It then provides hop-by-hop latency and buffers utilization statistics across all paths that the traffic takes from host A to host B.
+This demo shows how you can easily validate and troubleshoot fabric configuration using NetQ and quickly fix issues to minimize network downtime.
 
-In addition, FA monitors What Just Happened ([WJH](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Configuration/Manage-Events-and-Notifications/Monitor-WJH-Events/)) events and records any drops related to the analyzed flow. 
+The environment is set with the best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model for a [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches.
 
-FA works both in greenfield and brownfield deployments. It can analyze traffic paths that have unsupported switches. An unsupported switch could be Spectrum with an older CL version, SONiC or another vendor. If the traffic flow takes a path with two consecutive unsupported switches, FA will analyze the path up to them and stop.
+With NetQ, you can monitor the physical layer, device inventory, underlay and overlay networks, validate services and protocols, and much more. In addition, you can leverage NetQ to [verify network connectivity](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Verify-Network-Connectivity/) using the powerful NetQ Trace feature. 
 
-In this demo, we simulate TCP and UDP traffic flows between servers. The traffic is sent over a leaf-spine topology via different paths so that you can examine those paths discovered by FA, including the average latency and buffer utilization.
+NetQ is available in both [CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-Command-Line-Overview/#) and [GUI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-User-Interface-Overview/). So you can access the UI from the Air sidebar or use the NetQ CLI commands directly from the switches/servers. 
 
-*NOTE:* As this demo runs on a virtual environment using Cumulus VX, latency and buffer figures are also simulated. WJH information is also not available in a virtual environment.
-
-The switches in this demo run Cumulus Linux 5.1.0 and are preconfigured with distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model and [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/VXLAN-Active-Active-Mode/) to provide MLAG L2 redundancy on the ToR switches.
-
-Check out [Cumulus Linux documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/) for more information and examples.
-
-Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curtain-of-evpn-traffic-flows/) to deeper understand the EVPN traffic flows in a virtualized environment. 
-
-The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static routing, and preset [iperf](https://iperf.fr/) scripts (based on bash) to simulate the TCP and UDP traffic.
+Check out these NetQ Validations demo videos:
+- [Network Validation Using the GUI](https://nvdam.widen.net/s/pgt6pwjwmh/ethernet-switches-video-how-to-netq-validation-using-gui-2499417)
+- [Network Validation Using the CLI](https://nvdam.widen.net/s/km87wfkd7s/ethernet-switches-video-how-to-netq-network-validation-2499390)
 
 <!-- AIR:page -->
 
 ## Demo Environment Access
 
-The topology and NetQ are preconfigured with all the needed parameters to use this demo. You only need to access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
+The fabric is preconfigured to VXLAN Active-Active mode with Symmetric EVPN IRB. NetQ and NetQ agents are preconfigured with all the needed parameters to use this demo. You only need to access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/launch_netq.png)
 
-Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
+Then, in the pop-up window, you will get your NetQ username and temporary password. Press `LAUNCH` and enter your credentials to login into NetQ (*Once you first login, you must change the default password.*).
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq_user_pass.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/launch_netq_user_pass.png)
 
-***Note:*** *Once you first login, you must change the default password.*
+**Note:** Depending on AIR platform usage, in some cases, you will see that NetQ agents are in a "rotten" state or have no information on the outputs below. If so, wait a few minutes to let NetQ get operational and collect all information and try again. 
 
-In case you want to check out switch configuration, make changes or use NetQ CLI, you can access the switches via the jump server - `oob-mgmt-server`.
-
-Use the default access credentials to login the `oob-mgmt-server`:
+Use the default access credentials to login the `oob-mgmt-server` (*Once you first login, you must change the default password.*):
  - Username: ***ubuntu***
  - Password: ***nvidia***
 
-***Note:*** *Once you first login, you must change the default password.*
+Once you login to the `oob-mgmt-server`, you can access any device from it.
 
-You can use the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+You can work from the web-integrated console, use pop-up consoles, or create an SSH service on the `oob-mgmt-server` and access them from it.  
 For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
 
-Once you login to the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+To access fabric devices from the `oob-mgmt-server`:
 
+Switches: 
+The switches were preset to passwordless authentication from the `oob-mgmt-server`. so just use `cumulus` username - `ssh cumulus@<hostname>` to easily access them. 
+```bash
+ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
+```
+Servers:
 Login to the servers using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
 
 Default server credentials are:  
@@ -58,62 +56,51 @@ Default server credentials are:
 ```bash
 ubuntu@oob-mgmt-server:~$ ssh server01
 ```
-Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication. 
-
-```bash
-ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
-```
-
 <!-- AIR:page -->
 
 ## Demo Topology Information 
 
-The topology consists of 8 switches and 6 servers. Each switch has MLAG, 3 VLANs (+VRR), VXLAN and BGP-EVPN configuration. Below you can find the IP addressing and VRF information for each switch/server. 
-
+The topology consists of 8 switches and 4 servers. Each leaf pair is set to MLAG with 2 VLANs (+VRRs), VXLAN and BGP-EVPN configuration. 
 Servers are configured to access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
-**Note:** As `server01`, `server02`, `server04`, `server05` are in VRF `RED` and `server03`, `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used. Thus, servers connectivity works only within the same VRF.
+Open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/Topology-View/) from the main workbench header and check out the fabric topology and connectivity information. You can hover over the various elements to view data about them.
 
-You can also monitor network IP addressing and Routing information in the UI or CLI. Check out the [Network Monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) documentation for more information.
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/topo.png)
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/topo_view.png)
+
+You can also monitor network IP addressing and Routing information. Check out the [Network Monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) documentation for more information.
+
+#### Detailed VLANs. IP addressing and VRF information for each switch/server. 
 
 __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 | --------- | ------------- | ------- | -------- | ---------------|
 | server01  | uplink        | RED     | 10       | 10.1.10.101/24 |
 | server02  | uplink        | RED     | 20       | 10.1.20.102/24 |
-| server03  | uplink        | BLUE    | 30       | 10.1.30.103/24 |
 | server04  | uplink        | RED     | 10       | 10.1.10.104/24 |
 | server05  | uplink        | RED     | 20       | 10.1.20.105/24 |
-| server06  | uplink        | BLUE    | 30       | 10.1.30.106/24 |
 | leaf01    | vlan10        | RED     | 10       | 10.1.10.2/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.2/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | vlan30        | BLUE    | 30       | 10.1.30.2/24   |
-|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
 |           | lo            | default |          | 10.10.10.1/32  |
 |           | vxlan-anycast |         |          | 10.0.1.12/32   |
 | leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.3/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | vlan30        | BLUE    | 30       | 10.1.30.3/24   |
-|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
 |           | lo            | default |          | 10.10.10.2/32  |
 |           | vxlan-anycast |         |          | 10.0.1.12/32   |
 | leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.4/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | vlan30        | BLUE    | 30       | 10.1.30.4/24   |
-|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
 |           | lo            | default |          | 10.10.10.3/32  |
 |           | vxlan-anycast |         |          | 10.0.1.34/32   |
 | leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   |
 |           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.5/24   |
 |           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | vlan30        | BLUE    | 30       | 10.1.30.5/24   |
-|           | vlan30-v0     | BLUE    | 30       | 10.1.30.1/24   |
 |           | lo            | default |          | 10.10.10.4/32  |
 |           | vxlan-anycast |         |          | 10.0.1.34/32   |
 | spine01   | lo            |         |          | 10.10.10.101/32|
@@ -121,43 +108,175 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 | spine03   | lo            |         |          | 10.10.10.103/32|
 | spine04   | lo            |         |          | 10.10.10.104/32|
 
+<!-- AIR:page -->
+
+## Fabric Validation
+
+Before we insert faults into our fabric, let's validate that everything is set and working correctly. For that, we will use the NetQ Validations feature.
+
+Go to NetQ, press the `Validation` button on the workbench header and select `Create a validation`:
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validations.png)
+
+Set the new validation to run on all switches in the fabric:
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/new_validation.png)
+
+As the fabric is set to EVPN Symmetric IRB model with Active-Active ToRs, let's select the most important validations to run - `BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN` and press `Next` at the bottom of the screen:
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/select_validation.png)
+
+Run the validations `Now` and put the results on the `NetQ Workbench`:
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/run_validations.png)
+
+All selected validations cards should appear on the main workbench. Check that all validations have passed.
+
+e.g.
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/initial_validation.png)
+
 
 <!-- AIR:page -->
 
-## Physical Connectivity
+## Faults Generation
 
-In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/Topology-View/) to check out the fabric topology.
+To simulate faults in this fabric, you should run the preset playbook from the `oob-mgmt-server`.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo.png)
+Once you logged in, you should go to the `cumulus_ansible_modules` folder and run the `faults.yml` playbook with a specific fault tag.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo_view.png)
-
-You can hover over the various elements to view data about them.
-
-<!-- AIR:page -->
-
-## Traffic Flows Generation
-
-Run the preset traffic generation scripts on the iperf-clients servers - `server01`, `server02`, and `server03`:
-
-From `server01` generate TCP traffic to `server05` on  VRF `RED` by executing the predefined `traffic.sh` script
+e.g.
 ```bash
-ubuntu@server01:~$ ./traffic.sh &
+ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/                           
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
-From `server02` generate UDP traffic to `server04` on VRF `RED` by executing the predefined `traffic.sh` script
-```bash
-ubuntu@server02:~$ ./traffic.sh &
-```
-From `server03` generate TCP traffic to `server06` on VRF `BLUE` by executing the predefined `traffic.sh` script
-```bash
-ubuntu@server03:~$ ./traffic.sh &
-```
-These bash scripts run iperf-client to start traffic streaming to the predefined ports on the iperf-servers: 
-- `server04`: UDP port 22244
-- `server05`: TCP port 11155
-- `server06`: TCP port 33366
+For your convenience, we added a quick-fix option for easier fault resolution. But we recommend fixing them yourself and having hands-on practice with [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/).
 
-**Note:** If you want to generate your own traffic flows and create FA jobs for them, make sure to stop the iperf-servers and change the server port/settings.
+e.g.
+```bash
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
+```
+
+### Fault No1
+
+Run the first fault - `fault01`:
+
+```bash
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
+```
+
+Go back to NetQ and run the same set of validations.
+
+You can see that MLAG and VLAN validations failed:
+
+
+Let's check why?
+
+Press on the validation check details to see the fail reason:
+
+
+We 
+
+
+To fix the issue, login to `leaf01` (from the `oob-mgmt-server` or console) and check the misconfiguration:
+```bash
+cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
+...
+nv set interface bond1-2 bridge domain br_default access 20
+...
+```
+Check bond1 VLAN configuration of `bond1` on `leaf02`:
+```bash
+cumulus@leaf02:mgmt:~$ nv config show -o commands | grep bond1
+...
+nv set interface bond1 bridge domain br_default access 10
+...
+```
+Fix the access VLAN setting on bond1
+```bash
+cumulus@leaf01:mgmt:~$ nv set interface bond1 bridge domain br_default access 10
+cumulus@leaf01:mgmt:~$ nv config apply
+cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
+...
+nv set interface bond1 bridge domain br_default access 10
+...
+```
+
+Go back to NetQ. rerun the `MLAG` and `VLAN` validations and verify that all checks passesd 
+
+You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
+```bash
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
+```
+
+### Fault No2
+
+Run the first fault - `fault02`:
+
+```bash
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
+```
+
+Go back to NetQ and run the same set of validations.
+
+You can see that MLAG and VLAN validations failed:
+
+
+Let's check why?
+
+Press on the validation check details to see the fail reason:
+
+
+We 
+
+
+To fix the issue, login to `leaf03` and `leaf04` (from the `oob-mgmt-server` or console) and check the misconfiguration:
+```bash
+cumulus@leaf03:mgmt:~$ nv config show -o commands | grep vni
+nv set bridge domain br_default vlan 10 vni 10
+nv set bridge domain br_default vlan 20 vni 200
+nv set vrf RED evpn vni 4001
+```
+```bash
+cumulus@leaf04:mgmt:~$ nv config show -o commands | grep vni
+nv set bridge domain br_default vlan 10 vni 10
+nv set bridge domain br_default vlan 20 vni 200
+nv set vrf RED evpn vni 4001
+```
+
+Check `leaf01`/`leaf02` VLAN 20 to VNI mapping:
+```bash
+cumulus@leaf01:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
+nv set bridge domain br_default vlan 20 vni 200
+```
+```bash
+cumulus@leaf02:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
+nv set bridge domain br_default vlan 20 vni 200
+```
+
+Fix the VLAN-to-VNI mapping on `leaf03` and `leaf04`:
+```bash
+cumulus@leaf03:mgmt:~$ nv unset bridge domain br_default vlan 20 vni 200
+cumulus@leaf03:mgmt:~$ nv set bridge domain br_default vlan 20 vni 20
+cumulus@leaf03:mgmt:~$ nv config apply
+cumulus@leaf03:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
+nv set bridge domain br_default vlan 20 vni 20
+```
+```bash
+cumulus@leaf04:mgmt:~$ nv unset bridge domain br_default vlan 20 vni 200
+cumulus@leaf04:mgmt:~$ nv set bridge domain br_default vlan 20 vni 20
+cumulus@leaf04:mgmt:~$ nv config apply
+cumulus@leaf04:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
+nv set bridge domain br_default vlan 20 vni 20
+```
+Go back to NetQ. rerun the `MLAG` and `VLAN` validations and verify that all checks passed???????????????????????????????????????????? 
+
+You can run the quick-fix by executing the `fault02-fix` in the `faults.yml` playbook:
+```bash
+ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
+```
+
+
+
 
 ## Flow Analysis Job Creation
 
@@ -166,28 +285,28 @@ As this environment uses non-default credentials, you have to change them prior 
 
 To change the default access profile, go to the NetQ main menu and select `Manage Switches` 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/manage_switches.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/manage_switches.png)
 
 Then, press on `View profile` on the `Access profiles` card:
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/view_profile.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/view_profile.png)
 
 Now, select the `Netq-Default` profile and press on the `Pencil` to edit it.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/edit_profile.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/edit_profile.png)
 
 In the opened pop-up window, set the following credentials in the `Basic` authentication type and press `Update` to apply:
 
  - Username: ***cumulus***
  - Password: ***CumulusLinux!*** 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/apply_creds.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/apply_creds.png)
 
 Check out the [Credentials and Profiles](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Configuration/Lifecycle-Management/Credential-Management/) documentation for more information.
 
 Create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa.png)
 
 On the next page, you can find application and monitoring parameters to create an FA job that matches the simulated traffic in this demo (you don't have to use all of them).
 
@@ -197,25 +316,25 @@ Here is an example of job configuration:
 
 **Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/app_params.png)
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/monitor_set.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/monitor_set.png)
 
 Once the FA job is set, press `FINISH`. The FA job will start and its card will appear on the workbench 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card.png)
 
 While data is being analyzed, the card will update in real-time
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card_1.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card_1.png)
 
 Hover over the job card and click on `view details` button to go the FA dashboard 
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_card_2.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card_2.png)
 
 In the dashboard you will find all the details on the analyzed traffic flow
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/fa_dash.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_dash.png)
 
 Check out the [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
 
@@ -291,13 +410,13 @@ This playbook creates the NVUE `startup.yaml` file, which is the startup-configu
 ```bash
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/
 ```
-3. Make sure you are on the `flow_air` branch:
+3. Make sure you are on the `network_tshoot_netq` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git status | grep flow_air
-On branch flow_air
-Your branch is up to date with 'origin/flow_air'.
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git status | grep network_tshoot_netq
+On branch network_tshoot_netq
+Your branch is up to date with 'origin/network_tshoot_netq'.
 ```
-*In case you or on other branch, use the `git checkout` command to move the `flow_air` branch*
+*In case you or on other branch, use the `git checkout` command to move the `network_tshoot_netq` branch*
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git checkout evpn_demo_nvue
 ```
