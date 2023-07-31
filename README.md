@@ -164,34 +164,45 @@ Run the first fault - `fault01`:
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
 
-Go back to NetQ and run the same set of validations.
+Go back to NetQ and run the same set of validations as before (`BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`).
 
-You can see that MLAG and VLAN validations failed:
+You can see that MLAG `Failed`:
 
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail.png)
 
-Let's check why?
+Let's check why. Press on the failed validation check `View details` to view specific failed check results (you can use `Show all results` to see all MLAG validation checks).
 
-Press on the validation check details to see the fail reason:
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details.png)
 
+In the sliding window, we see that `leaf01` and `leaf02` have MLAG failures:
 
-We 
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_view.png)
 
+- `leaf01` - `bond1` interface has a conflict with the peer interface as it's down.
+- `leaf02` - `bond1` interface has a conflict with the peer bond interface due to a VLAN mismatch between the peers.
 
-To fix the issue, login to `leaf01` (from the `oob-mgmt-server` or console) and check the misconfiguration:
+We already understand that there is a VLAN configuration issue of `bond1` between peers. But let's check the second MLAG validation check to get more info.
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_2.png.png)
+
+We see that there is a VLAN membership and PVID mismatch between `bond1` on both MLAG peers. Hence, `bond1` on `leaf02` (MLAG Backup) is down. Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_view_2.png)
+
+Let's check the VLAN configuration on both MLAG peers. Login to `leaf01` (from the `oob-mgmt-server` or console) and check `bond1` configuration:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
 ...
 nv set interface bond1-2 bridge domain br_default access 20
 ...
 ```
-Check bond1 VLAN configuration of `bond1` on `leaf02`:
+Now, check `bond1` VLAN configuration on `leaf02`:
 ```bash
 cumulus@leaf02:mgmt:~$ nv config show -o commands | grep bond1
 ...
 nv set interface bond1 bridge domain br_default access 10
 ...
 ```
-Fix the access VLAN setting on bond1
+Fix the access VLAN setting on bond1:
 ```bash
 cumulus@leaf01:mgmt:~$ nv set interface bond1 bridge domain br_default access 10
 cumulus@leaf01:mgmt:~$ nv config apply
@@ -200,12 +211,36 @@ cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
 nv set interface bond1 bridge domain br_default access 10
 ...
 ```
-
-Go back to NetQ. rerun the `MLAG` and `VLAN` validations and verify that all checks passesd 
-
 You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
 ```bash
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
+```
+Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations and verify that all checks passed.
+
+Alternatively, you can use the NetQ CLI to run the validations:
+```bash
+cumulus@leaf01:mgmt:~$ netq check mlag
+mlag check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : passed
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : passed
+Dual Home Test           : passed
+Single Home Test         : passed
+Conflicted Bonds Test    : passed
+ProtoDown Bonds Test     : passed
+SVI Test                 : passed
 ```
 
 ### Fault No2
@@ -268,15 +303,37 @@ cumulus@leaf04:mgmt:~$ nv config apply
 cumulus@leaf04:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
 nv set bridge domain br_default vlan 20 vni 20
 ```
-Go back to NetQ. rerun the `MLAG` and `VLAN` validations and verify that all checks passed???????????????????????????????????????????? 
-
 You can run the quick-fix by executing the `fault02-fix` in the `faults.yml` playbook:
 ```bash
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
 ```
+Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations and verify that all checks passed.
+
+Alternatively, you can use the NetQ CLI to run the validations:
+```bash
+cumulus@leaf01:mgmt:~$ netq check mlag
+mlag check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
 
 
-
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : passed
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : passed
+Dual Home Test           : passed
+Single Home Test         : passed
+Conflicted Bonds Test    : passed
+ProtoDown Bonds Test     : passed
+SVI Test                 : passed
+```
 
 ## Flow Analysis Job Creation
 
