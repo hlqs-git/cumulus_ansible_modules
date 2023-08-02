@@ -67,7 +67,7 @@ Open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cu
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/topo.png)
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/topo_view.png)
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/topo_view1.png)
 
 You can also monitor network IP addressing and Routing information. Check out the [Network Monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) documentation for more information.
 
@@ -156,7 +156,7 @@ e.g.
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
 
-### Fault No1
+### Fault No1 - MLAG
 
 Run the first fault - `fault01`:
 
@@ -164,13 +164,11 @@ Run the first fault - `fault01`:
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
 
-Go back to NetQ and run the same set of validations as before (`BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`).
-
-You can see that MLAG `Failed`:
+Go back to NetQ and run the `MLAG` validation.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail.png)
 
-Let's check why. Press on the failed validation check `View details` to view specific failed check results (you can use `Show all results` to see all MLAG validation checks).
+Let's check why it failed. Press on the failed validation check `View details` to view specific failed check results (you can use `Show all results` to see all MLAG validation checks).
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details.png)
 
@@ -202,7 +200,7 @@ cumulus@leaf02:mgmt:~$ nv config show -o commands | grep bond1
 nv set interface bond1 bridge domain br_default access 10
 ...
 ```
-Fix the access VLAN setting on bond1:
+Fix the access VLAN settings of `bond1` on `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv set interface bond1 bridge domain br_default access 10
 cumulus@leaf01:mgmt:~$ nv config apply
