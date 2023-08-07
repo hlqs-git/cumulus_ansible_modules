@@ -29,14 +29,42 @@
 
 - name: VRF to VNI mapping misconfiguration on leaf02
   tags: fault03
-  ansible.builtin.shell: nv set vrf RED evpn vni 4002
+  ansible.builtin.shell: nv unset vrf RED evpn vni 4001 && nv set vrf RED evpn vni 4002
   when:
-    - inventory_hostname == 'leaf02'
+    - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
   notify: config apply
 
 - name: FIX VRF to VNI mapping misconfiguration on leaf02
   tags: fault03-fix
-  ansible.builtin.shell: nv set vrf RED evpn vni 4001
+  ansible.builtin.shell: nv unset vrf RED evpn vni 4002 && nv set vrf RED evpn vni 4001
   when:
-    - inventory_hostname == 'leaf02'
+    - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
+  notify: config apply
+
+- name: EVPN AF not enabled on spine01 
+  tags: fault04
+  ansible.builtin.shell: nv unset vrf default router bgp peer-group underlay address-family l2vpn-evpn enable
+  when:
+    - inventory_hostname == 'spine01'
+  notify: config apply
+
+- name: FIX EVPN AF not enabled on spine01
+  tags: fault04-fix
+  ansible.builtin.shell: nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
+  when:
+    - inventory_hostname == 'spine01'
+  notify: config apply
+
+- name: RoCE mode misconfigured on leaf04 
+  tags: fault05
+  ansible.builtin.shell: nv set qos roce mode lossy
+  when:
+    - inventory_hostname == 'leaf04'
+  notify: config apply
+
+- name: FIX RoCE mode misconfigured on leaf04 
+  tags: fault05-fix
+  ansible.builtin.shell: nv set qos roce mode lossless
+  when:
+    - inventory_hostname == 'leaf04'
   notify: config apply

@@ -4,7 +4,7 @@
 
 NVIDIA [NetQ](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/)™ is a highly scalable, modern network operations toolset that provides [monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/), troubleshooting, and [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) of your Cumulus and SONiC fabrics in real time. NetQ utilizes telemetry and delivers actionable insights about the health of your data center network, integrating the fabric into your DevOps ecosystem.
 
-This demo shows how you can easily validate and troubleshoot fabric configuration using NetQ and quickly fix issues to minimize network downtime.
+This demo shows how you can easily validate your fabric configuration, troubleshoot issues using NetQ validations and quickly fix issues to minimize network downtime.
 
 The environment is set with the best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model for a [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches.
 
@@ -73,40 +73,32 @@ You can also monitor network IP addressing and Routing information. Check out th
 
 #### Detailed VLANs. IP addressing and VRF information for each switch/server. 
 
-__Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
-| --------- | ------------- | ------- | -------- | ---------------|
-| server01  | uplink        | RED     | 10       | 10.1.10.101/24 |
-| server02  | uplink        | RED     | 20       | 10.1.20.102/24 |
-| server04  | uplink        | RED     | 10       | 10.1.10.104/24 |
-| server05  | uplink        | RED     | 20       | 10.1.20.105/24 |
-| leaf01    | vlan10        | RED     | 10       | 10.1.10.2/24   |
-|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
-|           | vlan20        | RED     | 20       | 10.1.20.2/24   |
-|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | lo            | default |          | 10.10.10.1/32  |
-|           | vxlan-anycast |         |          | 10.0.1.12/32   |
-| leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   |
-|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
-|           | vlan20        | RED     | 20       | 10.1.20.3/24   |
-|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | lo            | default |          | 10.10.10.2/32  |
-|           | vxlan-anycast |         |          | 10.0.1.12/32   |
-| leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   |
-|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
-|           | vlan20        | RED     | 20       | 10.1.20.4/24   |
-|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | lo            | default |          | 10.10.10.3/32  |
-|           | vxlan-anycast |         |          | 10.0.1.34/32   |
-| leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   |
-|           | vlan10-v0     | RED     | 10       | 10.1.10.1/24   |
-|           | vlan20        | RED     | 20       | 10.1.20.5/24   |
-|           | vlan20-v0     | RED     | 20       | 10.1.20.1/24   |
-|           | lo            | default |          | 10.10.10.4/32  |
-|           | vxlan-anycast |         |          | 10.0.1.34/32   |
-| spine01   | lo            |         |          | 10.10.10.101/32|
-| spine02   | lo            |         |          | 10.10.10.102/32|
-| spine03   | lo            |         |          | 10.10.10.103/32|
-| spine04   | lo            |         |          | 10.10.10.104/32|
+__Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ | __Virtual IP__ |
+| --------- | ------------- | ------- | -------- | ---------------| -------------- |
+| server01  | uplink        | RED     | 10       | 10.1.10.101/24 |                |
+| server02  | uplink        | RED     | 20       | 10.1.20.102/24 |                |
+| server04  | uplink        | RED     | 10       | 10.1.10.104/24 |                |
+| server05  | uplink        | RED     | 20       | 10.1.20.105/24 |                |
+| leaf01    | vlan10        | RED     | 10       | 10.1.10.2/24   | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.2/24   | 10.1.20.1/24   |
+|           | lo            | default |          | 10.10.10.1/32  |                |
+|           | vxlan-anycast |         |          | 10.0.1.12/32   |                |
+| leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.3/24   | 10.1.20.1/24   |
+|           | lo            | default |          | 10.10.10.2/32  |                |
+|           | vxlan-anycast |         |          | 10.0.1.12/32   |                |
+| leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.4/24   | 10.1.20.1/24   |
+|           | lo            | default |          | 10.10.10.3/32  |                |
+|           | vxlan-anycast |         |          | 10.0.1.34/32   |                |
+| leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   | 10.1.10.1/24   |
+|           | vlan20        | RED     | 20       | 10.1.20.5/24   | 10.1.20.1/24   |
+|           | lo            | default |          | 10.10.10.4/32  |                |
+|           | vxlan-anycast |         |          | 10.0.1.34/32   |                |
+| spine01   | lo            |         |          | 10.10.10.101/32|                |
+| spine02   | lo            |         |          | 10.10.10.102/32|                |
+| spine03   | lo            |         |          | 10.10.10.103/32|                |
+| spine04   | lo            |         |          | 10.10.10.104/32|                |
 
 <!-- AIR:page -->
 
@@ -147,28 +139,41 @@ Once you logged in, you should go to the `cumulus_ansible_modules` folder and ru
 e.g.
 ```bash
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/                           
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
 For your convenience, we added a quick-fix option for easier fault resolution. But we recommend fixing them yourself and having hands-on practice with [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/).
 
 e.g.
 ```bash
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
+**Note:** If you manually changed fabric configurations and want to revert all back to the initial demo state, use the `nvue.yml` playbook:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
+```
+<!-- AIR:page -->
 
-### Fault No1 - MLAG
+### Fault No1 - VLAN and MLAG
 
 Run the first fault - `fault01`:
 
 ```bash
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
 
-Go back to NetQ and run the `MLAG` validation.
+Login to `server01` and send ping to `server02`:
+```bash
+ubuntu@server01:~$ ping 10.1.20.102
+```
+`server01` can't communicate with `server02`. Let's troubleshoot it.
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail.png)
+Go to NetQ GUI and run the same validations as before.
 
-Let's check why it failed. Press on the failed validation check `View details` to view specific failed check results (you can use `Show all results` to see all MLAG validation checks).
+MLAG and VLAN validation failed.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_mlag.png)
+
+Let's check why? Press on the failed validation check `View details` to view specific failed check results (you can use `Show all results` to see all MLAG validation checks).
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details.png)
 
@@ -179,21 +184,86 @@ In the sliding window, we see that `leaf01` and `leaf02` have MLAG failures:
 - `leaf01` - `bond1` interface has a conflict with the peer interface as it's down.
 - `leaf02` - `bond1` interface has a conflict with the peer bond interface due to a VLAN mismatch between the peers.
 
-We already understand that there is a VLAN configuration issue of `bond1` between peers. But let's check the second MLAG validation check to get more info.
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_2.png.png)
+From those errors, we understand that the peer port is down due to a VLAN mismatch on `bond1` interface between MLAG peers. Hence, `bond1` on `leaf02` (MLAG Backup) is down. Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
 
-We see that there is a VLAN membership and PVID mismatch between `bond1` on both MLAG peers. Hence, `bond1` on `leaf02` (MLAG Backup) is down. Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
+Let's check the VLAN validation failure for more details:
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_fail.png)
 
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_view_2.png)
+Now the issue is clear. `bond1` on `lead01` is set to access in `VLAN 20` (PVID) and on `leaf02` the same `bond1` is set to `VLAN 10`.
 
-Let's check the VLAN configuration on both MLAG peers. Login to `leaf01` (from the `oob-mgmt-server` or console) and check `bond1` configuration:
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_fail.png)
+
+You can also use NetQ CLI to run these validations (from any device in the network):
+
+```bash
+cumulus@leaf01:mgmt:~$ netq check mlag
+mlag check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 2
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : passed
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : passed
+Dual Home Test           : passed
+Single Home Test         : passed
+Conflicted Bonds Test    : 0 warnings, 2 errors
+ProtoDown Bonds Test     : passed
+SVI Test                 : passed
+
+
+Conflicted Bonds Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf01            Bond bond1 in Conflicted state due to peerlin
+                  k down
+leaf02            Bond bond1 in Conflicted state due to vlan mi
+                  smatch on clag interface between clag peers
+
+cumulus@leaf01:mgmt:~$ netq check vlan
+vlan check result summary:
+
+Total nodes         : 13
+Checked nodes       : 13
+Failed nodes        : 1
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Link Count   : 2
+Total Link Count    : 168
+
+
+Link Neighbor VLAN Consistency Test   : passed
+Clag Bond VLAN Consistency Test       : 0 warnings, 2 errors
+
+
+Clag Bond VLAN Consistency Test details:
+Hostname          Interface                 VLANs                     Peer              Peer Interface            Peer VLANs                Reason
+----------------- ------------------------- ------------------------- ----------------- ------------------------- ------------------------- ---------------------------------------------
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 PVID (20) mismatch with peer leaf02:bon
+                                                                                                                                            d1 (10)
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 VLAN set (20) mismatch with peer leaf02
+                                                                                                                                            :bond1 (10)
+```
+
+Check `bond1` interface VLAN configuration on both MLAG peers. Login to `leaf01` (from the `oob-mgmt-server` or console):
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
 ...
 nv set interface bond1-2 bridge domain br_default access 20
 ...
 ```
-Now, check `bond1` VLAN configuration on `leaf02`:
+Check on `leaf02`:
 ```bash
 cumulus@leaf02:mgmt:~$ nv config show -o commands | grep bond1
 ...
@@ -211,12 +281,30 @@ nv set interface bond1 bridge domain br_default access 10
 ```
 You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
 ```bash
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
-Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations and verify that all checks passed.
-
-Alternatively, you can use the NetQ CLI to run the validations:
+Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
+**Note:** It could take some time for NetQ to sync the new changes, so if the validation still failed after the fix, rerun it after a couple of minutes.
 ```bash
+cumulus@leaf01:mgmt:~$ netq check vlan
+vlan check result summary:
+
+Total nodes         : 13
+Checked nodes       : 13
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Link Count   : 0
+Total Link Count    : 168
+
+
+Link Neighbor VLAN Consistency Test   : passed
+Clag Bond VLAN Consistency Test       : passed
+
+
 cumulus@leaf01:mgmt:~$ netq check mlag
 mlag check result summary:
 
@@ -240,16 +328,46 @@ Conflicted Bonds Test    : passed
 ProtoDown Bonds Test     : passed
 SVI Test                 : passed
 ```
+Send ping from `server01` to `server02` to verify reachability:
+```bash
+ubuntu@server01:~$ ping 10.1.20.102
+PING 10.1.20.102 (10.1.20.102) 56(84) bytes of data.
+64 bytes from 10.1.20.102: icmp_seq=1 ttl=63 time=1.73 ms
+64 bytes from 10.1.20.102: icmp_seq=2 ttl=63 time=0.665 ms
+64 bytes from 10.1.20.102: icmp_seq=3 ttl=63 time=0.573 ms
+64 bytes from 10.1.20.102: icmp_seq=4 ttl=63 time=0.609 ms
 
-### Fault No2
+--- 10.1.20.102 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3043ms
+rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
+```
+<!-- AIR:page -->
 
-Run the first fault - `fault02`:
+### Fault No2 - VLAN and VNI
+
+Run the second fault - `fault02`:
 
 ```bash
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
+Login to `server02` and send ping to `server05`:
+```bash
+ubuntu@server02:~$ ping 10.1.20.105
+PING 10.1.20.105 (10.1.20.105) 56(84) bytes of data.
+From 10.1.20.102 icmp_seq=1 Destination Host Unreachable
+From 10.1.20.102 icmp_seq=2 Destination Host Unreachable
+From 10.1.20.102 icmp_seq=3 Destination Host Unreachable
+From 10.1.20.102 icmp_seq=4 Destination Host Unreachable
 
-Go back to NetQ and run the same set of validations.
+--- 10.1.20.105 ping statistics ---
+5 packets transmitted, 0 received, +4 errors, 100% packet loss, time 4076ms
+pipe 4
+```
+`server02` can't communicate with `server05`. Let's troubleshoot it.
+
+Go to NetQ GUI and run the same validations as before. All validations passed. So what could be the issue?
+
+We know that `server02` and `server05` are in the same subnet and within the same VLAN (`VLAN 20`), but those validations passed. We also know that they are divided by a layer 3 BGP-EVPN fabric. So let's check 
 
 You can see that MLAG and VLAN validations failed:
 
@@ -303,14 +421,203 @@ nv set bridge domain br_default vlan 20 vni 20
 ```
 You can run the quick-fix by executing the `fault02-fix` in the `faults.yml` playbook:
 ```bash
-ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
 ```
 Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations and verify that all checks passed.
 
 Alternatively, you can use the NetQ CLI to run the validations:
 ```bash
-cumulus@leaf01:mgmt:~$ netq check mlag
-mlag check result summary:
+
+```
+Send ping from `server02` to `server05` to verify reachability:
+```bash
+ubuntu@server02:~$ ping 10.1.20.105
+PING 10.1.20.105 (10.1.20.102) 56(84) bytes of data.
+64 bytes from 10.1.20.102: icmp_seq=1 ttl=63 time=1.73 ms
+64 bytes from 10.1.20.102: icmp_seq=2 ttl=63 time=0.665 ms
+64 bytes from 10.1.20.102: icmp_seq=3 ttl=63 time=0.573 ms
+64 bytes from 10.1.20.102: icmp_seq=4 ttl=63 time=0.609 ms
+
+--- 10.1.20.102 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3043ms
+rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
+```
+
+
+
+
+<!-- AIR:page -->
+
+### Fault No3 - VRF and VNI
+<!-- AIR:page -->
+
+### Fault No4 - BGP EVPN
+
+Run the fourth fault - `fault04`:
+
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04
+```
+Login to `server01` and send ping to `server05`:
+```bash
+ubuntu@server01:~$ ping 10.1.20.102
+```
+`server01` can't communicate with `server02`. Let's troubleshoot it.
+
+Go to NetQ GUI and run the `BGP` and `EVPN` validations.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
+
+Check the failed BGP validation and press `View details` to view the failure reason. We see that `spine01` shows that EVPN address-family is not activated locally and all leaf switches show no EVPN peering with `spine01`.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_1.png)
+
+We understand that EVPN AF is not enabled on `spine01`. But, let's check the EVPN validation failure reason just to make sure no other EVPN-related issues are seen. Press on `View details` on the failed EVPN validation check.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_2.png)
+
+You can also use NetQ CLI to run these validations (from any device in the network):
+
+```bash
+Run BGP validation using NetQ CLI:
+```bash
+cumulus@leaf01:mgmt:~$ netq check bgp
+bgp check result summary:
+
+Total nodes         : 8
+Checked nodes       : 8
+Failed nodes        : 5
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Sessions     : 8
+Total Sessions      : 36
+
+
+Session Establishment Test   : passed
+Address Families Test        : 0 warnings, 8 errors
+Router ID Test               : passed
+Hold Time Test               : passed
+Keep Alive Interval Test     : passed
+Ipv4 Stale Path Time Test    : passed
+Ipv6 Stale Path Time Test    : passed
+Interface MTU Test           : passed
+
+
+Address Families Test details:
+Hostname          VRF             Peer Name         Peer Hostname     Reason                                        Last Changed
+----------------- --------------- ----------------- ----------------- --------------------------------------------- -------------------------
+leaf01            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:05 2023
+                                                                      evpn not activated on peer
+leaf02            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:33 2023
+                                                                      evpn not activated on peer
+leaf03            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:29 2023
+                                                                      evpn not activated on peer
+leaf04            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:05 2023
+                                                                      evpn not activated on peer
+spine01           default         swp1              leaf01            BGP session with peer leaf01 swp1: AFI/SAFI e Thu Aug  3 08:32:45 2023
+                                                                      vpn not activated locally
+spine01           default         swp2              leaf02            BGP session with peer leaf02 swp2: AFI/SAFI e Thu Aug  3 08:32:45 2023
+                                                                      vpn not activated locally
+spine01           default         swp3              leaf03            BGP session with peer leaf03 swp3: AFI/SAFI e Thu Aug  3 08:32:45 2023
+                                                                      vpn not activated locally
+spine01           default         swp4              leaf04            BGP session with peer leaf04 swp4: AFI/SAFI e Thu Aug  3 08:32:45 2023
+                                                                      vpn not activated locally
+cumulus@leaf01:mgmt:~$ netq check evpn
+evpn check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 4
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Total VNIs          : 3
+Failed EVPN Sessions: 4
+Total EVPN Sessions : 12
+
+
+EVPN BGP Session Test            : 0 warnings, 4 errors
+EVPN VNI Type Consistency Test   : passed
+EVPN Type 2 Test                 : skipped
+EVPN Type 3 Test                 : passed
+EVPN Session Test                : passed
+Vlan Consistency Test            : passed
+Vrf Consistency Test             : passed
+
+
+EVPN BGP Session Test details:
+Hostname          Peer Name         Peer Hostname     Reason                                        Last Changed
+----------------- ----------------- ----------------- --------------------------------------------- -------------------------
+leaf01            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:14:21 2023
+                                                      evpn not activated on peer
+leaf02            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:13:46 2023
+                                                      evpn not activated on peer
+leaf03            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:13:44 2023
+                                                      evpn not activated on peer
+leaf04            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:14:21 2023
+                                                      evpn not activated on peer
+```
+
+Check the BGP-EVPN configuration on `spine01`:
+```bash
+cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
+nv set evpn enable on
+nv set vrf default router bgp address-family l2vpn-evpn enable on
+```
+No EVPN AF was enabled on the peers. Let's check `spine02` for reference:
+```bash
+cumulus@spine02:mgmt:~$ nv config show -o commands | grep evpn
+nv set evpn enable on
+nv set vrf default router bgp address-family l2vpn-evpn enable on
+nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
+```
+EVPN AF is enabled on the `underlay` peer-group, Let's enable it on `spine01` as well:
+```bash
+cumulus@spine01:mgmt:~$ nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
+cumulus@spine01:mgmt:~$ nv config apply
+cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
+nv set evpn enable on
+nv set vrf default router bgp address-family l2vpn-evpn enable on
+nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
+```
+**Note:** You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04-fix
+```
+Go back to NetQ GUI, and rerun the `BGP` and `EVPN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
+**Note:** It could take some time for NetQ to sync the new changes, so if the validation still failed after the fix, rerun it after a couple of minutes.
+```bash
+cumulus@leaf01:mgmt:~$ netq check bgp
+bgp check result summary:
+
+Total nodes         : 8
+Checked nodes       : 8
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Sessions     : 0
+Total Sessions      : 36
+
+
+Session Establishment Test   : passed
+Address Families Test        : passed
+Router ID Test               : passed
+Hold Time Test               : passed
+Keep Alive Interval Test     : passed
+Ipv4 Stale Path Time Test    : passed
+Ipv6 Stale Path Time Test    : passed
+Interface MTU Test           : passed
+
+cumulus@spine01:mgmt:~$ netq check evpn
+evpn check result summary:
 
 Total nodes         : 4
 Checked nodes       : 4
@@ -319,267 +626,19 @@ Rotten nodes        : 0
 Warning nodes       : 0
 Skipped nodes       : 0
 
+Additional summary:
+Total VNIs          : 3
+Failed EVPN Sessions: 0
+Total EVPN Sessions : 12
 
-Peering Test             : passed
-Backup IP Test           : passed
-Clag SysMac Test         : passed
-VXLAN Anycast IP Test    : passed
-Bridge Membership Test   : passed
-Spanning Tree Test       : passed
-Dual Home Test           : passed
-Single Home Test         : passed
-Conflicted Bonds Test    : passed
-ProtoDown Bonds Test     : passed
-SVI Test                 : passed
+
+EVPN BGP Session Test            : passed
+EVPN VNI Type Consistency Test   : passed
+EVPN Type 2 Test                 : skipped
+EVPN Type 3 Test                 : passed
+EVPN Session Test                : passed
+Vlan Consistency Test            : passed
+Vrf Consistency Test             : passed
 ```
-
-## Flow Analysis Job Creation
-
- NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch and uses the default access profile to access it. The default credentials in the access profile are set to `cumulus/cumulus`. 
-As this environment uses non-default credentials, you have to change them prior to running the FA job.
-
-To change the default access profile, go to the NetQ main menu and select `Manage Switches` 
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/manage_switches.png)
-
-Then, press on `View profile` on the `Access profiles` card:
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/view_profile.png)
-
-Now, select the `Netq-Default` profile and press on the `Pencil` to edit it.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/edit_profile.png)
-
-In the opened pop-up window, set the following credentials in the `Basic` authentication type and press `Update` to apply:
-
- - Username: ***cumulus***
- - Password: ***CumulusLinux!*** 
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/apply_creds.png)
-
-Check out the [Credentials and Profiles](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Configuration/Lifecycle-Management/Credential-Management/) documentation for more information.
-
-Create a new FA job, Press the `Flow Analysis` button on the workbench and select `Create new flow analysis`:
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa.png)
-
-On the next page, you can find application and monitoring parameters to create an FA job that matches the simulated traffic in this demo (you don't have to use all of them).
-
-**Note:** NetQ supports only **one** FA job at a time. So before creating another job, let the running one complete or stop it manually. When a job is stopped, you get limited path information and details.
-
-Here is an example of job configuration:
-
-**Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/app_params.png)
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/monitor_set.png)
-
-Once the FA job is set, press `FINISH`. The FA job will start and its card will appear on the workbench 
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card.png)
-
-While data is being analyzed, the card will update in real-time
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card_1.png)
-
-Hover over the job card and click on `view details` button to go the FA dashboard 
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_card_2.png)
-
-In the dashboard you will find all the details on the analyzed traffic flow
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/fa_dash.png)
-
-Check out the [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/) documentation to detailed information about all FA job dashboard elements.
 
 <!-- AIR:page -->
-
-## FA Jobs Parameters
-
-Use the following FA jobs parameters to analyze the predefined traffic flow.
-
-**Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
-
-`server01` to `server05` TCP traffic:
-
-***Application Parameters:***
- - Source IP: *10.1.10.101*
- - Destination IP: *10.1.20.105* 
- - Source Port: *None*
- - Destination Port: 11155
- - Protocol: *TCP*
- - VRF: *default*
-
-***Monitor Settings:***
- - Name: *srv1_srv5_TCP*
- - Lifetime in minutes: *10*
- - When: *Run now*
- - Bi-directional sampling: *Yes*
- - Sampling rate: *Low*
-
-`server02` to `server04` UDP traffic:
-
-***Application Parameters:***
- - Source IP: *10.1.20.102*
- - Destination IP: *10.1.10.104* 
- - Source Port: *None*
- - Destination Port: 22244
- - Protocol: *UDP*
- - VRF: *default*
-
-***Monitor Settings:***
- - Name: *srv2_srv4_UDP*
- - Lifetime in minutes: *10*
- - When: *Run now*
- - Bi-directional sampling: *No*
- - Sampling rate: *Low*
-
-`server03` to `server06` traffic:
-
-***Application Parameters:***
- - Source IP: *10.1.30.103*
- - Destination IP: *10.1.30.106* 
- - Source Port: *None*
- - Destination Port: 33366
- - Protocol: *TCP*
- - VRF: *default*
-
-***Monitor Settings:***
- - Name: *srv3_srv6_TCP*
- - Lifetime in minutes: *10*
- - When: *Run now*
- - Bi-directional sampling: *Yes*
- - Sampling rate: *Low*
-
-<!-- AIR:page -->
-
-## Automation
-
-If you want to make configuration changes or reapply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook stored on the `oob-mgmt-server`. 
-
-This playbook creates the NVUE `startup.yaml` file, which is the startup-configuration file of the switch. The servers get configured by this playbook as well.
-
-1. Login to the `oob-mgmt-server`
-2. Enter to the `cumulus_ansible_modules` folder:
-```bash
-ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/
-```
-3. Make sure you are on the `network_tshoot_netq` branch:
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git status | grep network_tshoot_netq
-On branch network_tshoot_netq
-Your branch is up to date with 'origin/network_tshoot_netq'.
-```
-*In case you or on other branch, use the `git checkout` command to move the `network_tshoot_netq` branch*
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ git checkout evpn_demo_nvue
-```
-4. Vreify `oob-mgmt-server` still can connect to all topology devices using ansible `ping` module:
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible pod1 -i inventories/evpn_symmetric/hosts -m ping
-spine01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server05 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server06 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-```
-5. Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
-```
-<!-- AIR:tour -->
-?cache=13
