@@ -141,11 +141,11 @@ Press `RUN` to run the validations now and put the results on the `NetQ Workbenc
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/run_validations.png)
 
-All selected validations cards should appear on the main workbench. Check that all selected protocols and services validations have passed.
+All selected validation cards should appear on the main workbench. Check that all selected protocols and services validations have passed.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/initial_validation.png)
 
-Now, when we have the reference that our MLAG-BGP-EVPN fabric is operating well, let's insert a few faults to see how NetQ validations help us quickly find misconfigurations and operational faults in the network and minimize downtime.
+Now, when we have the reference that our MLAG-BGP-EVPN fabric is operating well, let's insert faults into it and see a few examples of how NetQ validations help us quickly find misconfigurations and operational faults in the network and minimize downtime.
 
 <!-- AIR:page -->
 
@@ -171,7 +171,7 @@ But we recommend practicing with Cumulus Linux [NVUE CLI](https://docs.nvidia.co
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 
-<!-- AIR:page --> What about trace?????+++++++++++++++++@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+<!-- AIR:page -->
 
 ### Fault No1
 
@@ -420,7 +420,6 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 
 <!-- AIR:page -->
 <!-- ### Fault No3 - VRF and VNI -->
- -->
 <!-- AIR:page -->
 ### Fault No2 - MLAG
 
