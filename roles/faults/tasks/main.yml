@@ -13,58 +13,100 @@
     - inventory_hostname == 'leaf01'
   notify: config apply
 
-- name: VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+# - name: VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+#   tags: fault02
+#   ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 20 && nv set bridge domain br_default vlan 20 vni 200
+#   when:
+#     - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
+#   notify: config apply
+
+# - name: FIX VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+#   tags: fault02-fix
+#   ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 200 && nv set bridge domain br_default vlan 20 vni 20
+#   when:
+#     - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
+#   notify: config apply
+
+# - name: VRF to VNI mapping misconfiguration on leaf02
+#   tags: fault03
+#   ansible.builtin.shell: nv unset vrf RED evpn vni 4001 && nv set vrf RED evpn vni 4002
+#   when:
+#     - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
+#   notify: config apply
+
+# - name: FIX VRF to VNI mapping misconfiguration on leaf02
+#   tags: fault03-fix
+#   ansible.builtin.shell: nv unset vrf RED evpn vni 4002 && nv set vrf RED evpn vni 4001
+#   when:
+#     - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
+#   notify: config apply
+
+- name: MLAG SYSMAC misconfigured between leafs 
   tags: fault02
-  ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 20 && nv set bridge domain br_default vlan 20 vni 200
+  ansible.builtin.shell: nv set mlag mac-address 44:38:39:BE:EF:AA
   when:
-    - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
+    - inventory_hostname == 'leaf03'
   notify: config apply
 
-- name: FIX VLAN to VNI mapping misconfiguration on leaf03 and leaf04
+- name: FIX MLAG SYSMAC misconfigured between leafs 
   tags: fault02-fix
-  ansible.builtin.shell: nv unset bridge domain br_default vlan 20 vni 200 && nv set bridge domain br_default vlan 20 vni 20
+  ansible.builtin.shell: nv set mlag mac-address 44:38:39:BE:EF:BB
   when:
-    - inventory_hostname == 'leaf03' or inventory_hostname == 'leaf04'
-  notify: config apply
-
-- name: VRF to VNI mapping misconfiguration on leaf02
-  tags: fault03
-  ansible.builtin.shell: nv unset vrf RED evpn vni 4001 && nv set vrf RED evpn vni 4002
-  when:
-    - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
-  notify: config apply
-
-- name: FIX VRF to VNI mapping misconfiguration on leaf02
-  tags: fault03-fix
-  ansible.builtin.shell: nv unset vrf RED evpn vni 4002 && nv set vrf RED evpn vni 4001
-  when:
-    - inventory_hostname == 'leaf01' or inventory_hostname == 'leaf02'
+    - inventory_hostname == 'leaf03'
   notify: config apply
 
 - name: EVPN AF not enabled on spine01 
-  tags: fault04
+  tags: fault03
   ansible.builtin.shell: nv unset vrf default router bgp peer-group underlay address-family l2vpn-evpn enable
   when:
     - inventory_hostname == 'spine01'
   notify: config apply
 
 - name: FIX EVPN AF not enabled on spine01
-  tags: fault04-fix
+  tags: fault03-fix
   ansible.builtin.shell: nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
   when:
     - inventory_hostname == 'spine01'
   notify: config apply
 
-- name: RoCE mode misconfigured on leaf04 
-  tags: fault05
-  ansible.builtin.shell: nv set qos roce mode lossy
-  when:
-    - inventory_hostname == 'leaf04'
-  notify: config apply
+# - name: RoCE mode misconfigured on leaf04 
+#   tags: fault05
+#   ansible.builtin.shell: nv set qos roce mode lossy
+#   when:
+#     - inventory_hostname == 'leaf04'
+#   notify: config apply
 
-- name: FIX RoCE mode misconfigured on leaf04 
-  tags: fault05-fix
-  ansible.builtin.shell: nv set qos roce mode lossless
-  when:
-    - inventory_hostname == 'leaf04'
-  notify: config apply
+# - name: FIX RoCE mode misconfigured on leaf04 
+#   tags: fault05-fix
+#   ansible.builtin.shell: nv set qos roce mode lossless
+#   when:
+#     - inventory_hostname == 'leaf04'
+#   notify: config apply
+
+# - name: Duplicate lo IP address on spine02 
+#   tags: fault06
+#   ansible.builtin.shell: nv unset interface lo ip address && nv set interface lo ip address 10.10.10.1/32
+#   when:
+#     - inventory_hostname == 'spine02'
+#   notify: config apply
+
+# - name: FIX Duplicate lo IP address on spine02 
+#   tags: fault06-fix
+#   ansible.builtin.shell: nv unset interface lo ip address && nv set interface lo ip address 10.10.10.102/32
+#   when:
+#     - inventory_hostname == 'spine02'
+#   notify: config apply
+
+# - name: Spines MTU misconfiguration 
+#   tags: fault07
+#   ansible.builtin.shell: nv set interface swp1-4 link mtu 1500
+#   when:
+#     - inventory_hostname == 'spine01' or inventory_hostname == 'spine02' or inventory_hostname == 'spine03' or inventory_hostname == 'spine04'
+#   notify: config apply
+
+# - name: FIX Spines MTU misconfiguration
+#   tags: fault07-fix
+#   ansible.builtin.shell: nv unset interface swp1-4 link mtu
+#   when:
+#     - inventory_hostname == 'spine01' or inventory_hostname == 'spine02' or inventory_hostname == 'spine03' or inventory_hostname == 'spine04'
+#   notify: config apply  

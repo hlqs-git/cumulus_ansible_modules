@@ -4,3 +4,4 @@ vxlan_anycast_id: 34
 eth0_id: 8
 sysmac: BB
 mlag_neighbor: leaf04
+roce: true

@@ -105,9 +105,11 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ | __Virtual IP
 ## Fabric Validation
 
 On the main NetQ workbench, you can notice the default `Validation summary` card. This card lets you view the overall health of your network at a glance, giving you a high-level understanding of how well your network is operating. 
+
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validation_summary.png)
 
 You can view more details, select/unselect default validations by expanding the card to a larger view Or expand to full-screen to view all default validations summary and history.  
+
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validation_summary_expand.png)
 
 Check for more details on [Validate Overall Network Health](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Overall-Network-Health/) documentation page.
@@ -117,7 +119,7 @@ Check for more details on [Validate Overall Network Health](https://docs.nvidia.
 NetQ has preconfigured scheduled validations of the most crucial protocols and services by default. They automatically run every 60 minutes to make sure you don't miss issues in your fabric. Check out the [Validate Network Protocol and Service Operations](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Network-Protocol-and-Service-Operations/) for more details and the [Validation Tests Reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validation-Checks/) to see all available validation checks.
 
 Before we insert faults into our fabric, let's validate that our crucial protocols and services are set and working correctly. For that, we will create a few on-demand validations.
-On the workbench header, press the {{<img src="/images/validation-icon.svg" height="18" width="18">}} `Validation` button and select `Create a validation`:
+On the workbench header, press the <img src="/images/validation-icon.svg" height="18" width="18"> `Validation` button and select `Create a validation`:
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validations.png)
 
@@ -169,7 +171,7 @@ But we recommend practicing with Cumulus Linux [NVUE CLI](https://docs.nvidia.co
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 
-<!-- AIR:page -->
+<!-- AIR:page --> What about trace?????+++++++++++++++++@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 ### Fault No1
 
@@ -312,7 +314,7 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 ```
 <!-- AIR:page -->
 
-### Fault No2 - VLAN and VNI
+<!-- ### Fault No2 - VLAN and VNI
 
 Run `fault02`.
 ```bash
@@ -417,23 +419,158 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 
 
 <!-- AIR:page -->
-
-### Fault No3 - VRF and VNI
+<!-- ### Fault No3 - VRF and VNI -->
+ -->
 <!-- AIR:page -->
+### Fault No2 - MLAG
 
-### Fault No4 - BGP EVPN
-
-Run `fault04`
+Run `fault02`
 ```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02
 ```
-Check the EVPN routes on `leaf01`
+You noticed that `server03` and `server04` don't reach their full bandwidth. Then you investigate a bit more and see that one of the bond interfaces (`eth2`) on both servers doesn't send or receive traffic. 
+
+Let's check the MLAG service on `leaf03` and `leaf04` switches.
+
+Go to NetQ GUI and check the `MLAG` validation.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac.png)
+
+You can scroll over the validation checks and view details for each failed check, or open the full details to check all of them by pressing `Show all results` on the card.
+
+In the opened MLAG validation dashboard, we can see that `MLAG SYSMAC`, `Protodown bonds`, and `Spanning tree` checks have failed and `Single home` is in a warning state. Let's check more datails on the his validation 
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_details.png)
+
+From those errors, we understand that something is wrong with our MLAG service on `leaf03` and `leaf04`. Let's first check the `Protodown bonds` check by pressing `view details`
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_protodown_bonds.png)
+
+We see that both `bond01` and `bond02` ports on `leaf04` are down due to MLAG system-MAC mismatch
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_protodown_bonds_details.png)
+
+Check the `MLAG SYSMAC` failed validation check for more details on this problem
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_mlag_sysmac.png)
+
+We see the system MACs configured on both MLAG peers and that they are inconsistant
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_mlag_sysmac_details.png)
+
+MLAG requires system-MAC to be the same on both MLAG peers and this is why our MLAG is single bonded (`leaf03`- MLAG backup shuts the MLAG ports). Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
+
+You can also use NetQ CLI to run these validations (from any device in the network):
+
+Run MLAG validation using NetQ CLI:
+
+```bash
+cumulus@leaf03:mgmt:~$ netq check mlag
+mlag check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 2
+Rotten nodes        : 0
+Warning nodes       : 1
+Skipped nodes       : 0
+
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : 0 warnings, 2 errors
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : 0 warnings, 2 errors
+Dual Home Test           : passed
+Single Home Test         : 2 warnings, 0 errors
+Conflicted Bonds Test    : passed
+ProtoDown Bonds Test     : 0 warnings, 2 errors
+SVI Test                 : passed
+
+Clag SysMac Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf03            Sysmac 44:38:39:be:ef:aa inconsistent with cl
+                  ag peer leaf04 44:38:39:be:ef:bb
+leaf04            Sysmac 44:38:39:be:ef:bb inconsistent with cl
+                  ag peer leaf03 44:38:39:be:ef:aa
+
+Spanning Tree Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf03            Bridge ID mismatch with peer leaf04
+leaf04            Bridge ID mismatch with peer leaf03
+
+Single Home Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf03            Bond bond1 is singly connected
+leaf03            Bond bond2 is singly connected
+
+ProtoDown Bonds Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf04            Bond bond1 in protodown state due to system-m
+                  ac-mismatch
+leaf04            Bond bond2 in protodown state due to system-m
+                  ac-mismatch
+```
+Check the MLAG system-MAC configuration on `leaf03`:
+```bash
+cumulus@leaf03:mgmt:~$ nv config show -o commands | grep "mlag mac-address"
+nv set mlag mac-address 44:38:39:BE:EF:AA
+```
+Let's set it to the correct MAC (of `leaf04` as `44:38:39:BE:EF:AA` is of `leaf01` and `leaf02` MLAG pair):
+```bash
+cumulus@leaf03:mgmt:~$ nv set mlag mac-address 44:38:39:BE:EF:BB
+cumulus@leaf03:mgmt:~$ nv config apply
+cumulus@leaf03:mgmt:~$ nv config show -o commands | grep "mlag mac-address"
+nv set mlag mac-address 44:38:39:BE:EF:BB
+```
+**Note:** You can run the quick-fix by executing the `fault02-fix` in the `faults.yml` playbook:
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
+```
+Go back to NetQ GUI, and rerun the `MLAG` validation to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
+**Note:** It could take some time for NetQ to sync the new changes, so if the validation still fails after the fix, rerun it after a couple of minutes.
+```bash
+cumulus@leaf03:mgmt:~$ netq check mlag
+mlag check result summary:
+
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : passed
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : passed
+Dual Home Test           : passed
+Single Home Test         : passed
+Conflicted Bonds Test    : passed
+ProtoDown Bonds Test     : passed
+SVI Test                 : passed
+```
+
+### Fault No3 - BGP EVPN
+
+Run `fault03`
+```bash
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault03
+```
+Check the EVPN routes on `leaf01`????????????????????
 ```bash
 ubuntu@server01:~$ ping 10.1.20.102
 ```
 `server01` can't communicate with `server02`. Let's troubleshoot it.
 
-Go to NetQ GUI and run the `BGP` and `EVPN` validations.
+Go to NetQ GUI and check `BGP` and `EVPN` validations.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
 
@@ -447,7 +584,6 @@ We understand that EVPN AF is not enabled on `spine01`. But, let's check the EVP
 
 You can also use NetQ CLI to run these validations (from any device in the network):
 
-```bash
 Run BGP validation using NetQ CLI:
 ```bash
 cumulus@leaf01:mgmt:~$ netq check bgp
@@ -559,7 +695,7 @@ nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enab
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04-fix
 ```
 Go back to NetQ GUI, and rerun the `BGP` and `EVPN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
-**Note:** It could take some time for NetQ to sync the new changes, so if the validation still failed after the fix, rerun it after a couple of minutes.
+**Note:** It could take some time for NetQ to sync the new changes, so if the validation still fails after the fix, rerun it after a couple of minutes.
 ```bash
 cumulus@leaf01:mgmt:~$ netq check bgp
 bgp check result summary:
@@ -609,197 +745,15 @@ EVPN Session Test                : passed
 Vlan Consistency Test            : passed
 Vrf Consistency Test             : passed
 ```
-### Fault No5 - RoCE Mode
+<!-- ### Fault No5 - RoCE Mode -->
 
-### Fault No6 - Duplicate IP 
-
-Run the fourth fault - `fault06`:
-
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault06
-```
-Login to `server01` and send ping to `server05`:
-```bash
-ubuntu@server01:~$ ping 10.1.20.102
-```
-`server01` can't communicate with `server02`. Let's troubleshoot it.
-
-Go to NetQ GUI and run the `BGP` and `EVPN` validations.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
-
-Check the failed BGP validation and press `View details` to view the failure reason. We see that `spine01` shows that EVPN address-family is not activated locally and all leaf switches show no EVPN peering with `spine01`.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_1.png)
-
-We understand that EVPN AF is not enabled on `spine01`. But, let's check the EVPN validation failure reason just to make sure no other EVPN-related issues are seen. Press on `View details` on the failed EVPN validation check.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_2.png)
-
-You can also use NetQ CLI to run these validations (from any device in the network):
-
-```bash
-Run BGP validation using NetQ CLI:
-```bash
-cumulus@leaf01:mgmt:~$ netq check bgp
-bgp check result summary:
-
-Total nodes         : 8
-Checked nodes       : 8
-Failed nodes        : 5
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Failed Sessions     : 8
-Total Sessions      : 36
+<!-- ### Fault No6 - Duplicate IP  -->
 
 
-Session Establishment Test   : passed
-Address Families Test        : 0 warnings, 8 errors
-Router ID Test               : passed
-Hold Time Test               : passed
-Keep Alive Interval Test     : passed
-Ipv4 Stale Path Time Test    : passed
-Ipv6 Stale Path Time Test    : passed
-Interface MTU Test           : passed
+
+<!-- ### Fault No7 - MTU -->
 
 
-Address Families Test details:
-Hostname          VRF             Peer Name         Peer Hostname     Reason                                        Last Changed
------------------ --------------- ----------------- ----------------- --------------------------------------------- -------------------------
-leaf01            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:05 2023
-                                                                      evpn not activated on peer
-leaf02            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:33 2023
-                                                                      evpn not activated on peer
-leaf03            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:29 2023
-                                                                      evpn not activated on peer
-leaf04            default         swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:33:05 2023
-                                                                      evpn not activated on peer
-spine01           default         swp1              leaf01            BGP session with peer leaf01 swp1: AFI/SAFI e Thu Aug  3 08:32:45 2023
-                                                                      vpn not activated locally
-spine01           default         swp2              leaf02            BGP session with peer leaf02 swp2: AFI/SAFI e Thu Aug  3 08:32:45 2023
-                                                                      vpn not activated locally
-spine01           default         swp3              leaf03            BGP session with peer leaf03 swp3: AFI/SAFI e Thu Aug  3 08:32:45 2023
-                                                                      vpn not activated locally
-spine01           default         swp4              leaf04            BGP session with peer leaf04 swp4: AFI/SAFI e Thu Aug  3 08:32:45 2023
-                                                                      vpn not activated locally
-cumulus@leaf01:mgmt:~$ netq check evpn
-evpn check result summary:
-
-Total nodes         : 4
-Checked nodes       : 4
-Failed nodes        : 4
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Total VNIs          : 3
-Failed EVPN Sessions: 4
-Total EVPN Sessions : 12
-
-
-EVPN BGP Session Test            : 0 warnings, 4 errors
-EVPN VNI Type Consistency Test   : passed
-EVPN Type 2 Test                 : skipped
-EVPN Type 3 Test                 : passed
-EVPN Session Test                : passed
-Vlan Consistency Test            : passed
-Vrf Consistency Test             : passed
-
-
-EVPN BGP Session Test details:
-Hostname          Peer Name         Peer Hostname     Reason                                        Last Changed
------------------ ----------------- ----------------- --------------------------------------------- -------------------------
-leaf01            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:14:21 2023
-                                                      evpn not activated on peer
-leaf02            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:13:46 2023
-                                                      evpn not activated on peer
-leaf03            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:13:44 2023
-                                                      evpn not activated on peer
-leaf04            swp51             spine01           BGP session with peer spine01 swp51: AFI/SAFI Thu Aug  3 08:14:21 2023
-                                                      evpn not activated on peer
-```
-
-Check the BGP-EVPN configuration on `spine01`:
-```bash
-cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
-nv set evpn enable on
-nv set vrf default router bgp address-family l2vpn-evpn enable on
-```
-No EVPN AF was enabled on the peers. Let's check `spine02` for reference:
-```bash
-cumulus@spine02:mgmt:~$ nv config show -o commands | grep evpn
-nv set evpn enable on
-nv set vrf default router bgp address-family l2vpn-evpn enable on
-nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
-```
-EVPN AF is enabled on the `underlay` peer-group, Let's enable it on `spine01` as well:
-```bash
-cumulus@spine01:mgmt:~$ nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
-cumulus@spine01:mgmt:~$ nv config apply
-cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
-nv set evpn enable on
-nv set vrf default router bgp address-family l2vpn-evpn enable on
-nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
-```
-**Note:** You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04-fix
-```
-Go back to NetQ GUI, and rerun the `BGP` and `EVPN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
-**Note:** It could take some time for NetQ to sync the new changes, so if the validation still failed after the fix, rerun it after a couple of minutes.
-```bash
-cumulus@leaf01:mgmt:~$ netq check bgp
-bgp check result summary:
-
-Total nodes         : 8
-Checked nodes       : 8
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Failed Sessions     : 0
-Total Sessions      : 36
-
-
-Session Establishment Test   : passed
-Address Families Test        : passed
-Router ID Test               : passed
-Hold Time Test               : passed
-Keep Alive Interval Test     : passed
-Ipv4 Stale Path Time Test    : passed
-Ipv6 Stale Path Time Test    : passed
-Interface MTU Test           : passed
-
-cumulus@spine01:mgmt:~$ netq check evpn
-evpn check result summary:
-
-Total nodes         : 4
-Checked nodes       : 4
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Total VNIs          : 3
-Failed EVPN Sessions: 0
-Total EVPN Sessions : 12
-
-
-EVPN BGP Session Test            : passed
-EVPN VNI Type Consistency Test   : passed
-EVPN Type 2 Test                 : skipped
-EVPN Type 3 Test                 : passed
-EVPN Session Test                : passed
-Vlan Consistency Test            : passed
-Vrf Consistency Test             : passed
-```
 
 <!-- AIR:page -->
 
