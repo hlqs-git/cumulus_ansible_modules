@@ -563,17 +563,13 @@ Run `fault03`
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault03
 ```
-Check the EVPN routes on `leaf01`????????????????????
-```bash
-ubuntu@server01:~$ ping 10.1.20.102
-```
-`server01` can't communicate with `server02`. Let's troubleshoot it.
+You noticed that your overlay traffic is sent over a single link between `leaf01` and `leaf02` each instead of two. It could be a routing problem. 
 
 Go to NetQ GUI and check `BGP` and `EVPN` validations.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
 
-Check the failed BGP validation and press `View details` to view the failure reason. We see that `spine01` shows that EVPN address-family is not activated locally and all leaf switches show no EVPN peering with `spine01`.
+Check the failed BGP validation and press `View details` to view the failure reason. We see that `spine01` shows that the EVPN address-family is not activated locally and all leaf switches show no EVPN peering with `spine01`.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_1.png)
 
