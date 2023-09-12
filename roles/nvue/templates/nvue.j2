@@ -13,13 +13,11 @@
 {% if vlans is defined %}
 {%   include './features/vlans.j2' %}
 {% endif %}
-{% if roce is defined %}
-{% include './features/roce.j2' %}
-{% endif %}
-
+{#
 {% if vnis is defined or vnis_vrr is defined %}
 {%   include './features/nve.j2' %}
 {% endif %}
+#}
 {% if bgp is defined %}
 {%   include './features/bgp.j2' %}
 {% endif %}

@@ -421,7 +421,7 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 <!-- AIR:page -->
 <!-- ### Fault No3 - VRF and VNI -->
 <!-- AIR:page -->
-### Fault No2 - MLAG
+### Fault No2
 
 Run `fault02`
 ```bash
@@ -557,7 +557,7 @@ ProtoDown Bonds Test     : passed
 SVI Test                 : passed
 ```
 
-### Fault No3 - BGP EVPN
+### Fault No3
 
 Run `fault03`
 ```bash

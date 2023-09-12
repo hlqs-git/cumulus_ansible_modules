@@ -12,8 +12,8 @@ eth0:
 netq_agent_fa:
   latency: "{{ netq_agent_conf.latency }}"
   buffer_occ: "{{ netq_agent_conf.buffer_occ }}"
-roce:
-  mode: lossless
+# roce:
+#   mode: lossless
 interfaces:
   - name: swp51
     options: "{{ leaf_spine_interface }}"

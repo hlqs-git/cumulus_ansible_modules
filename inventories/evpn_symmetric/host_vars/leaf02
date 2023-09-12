@@ -5,4 +5,4 @@ eth0_id: 7
 sysmac: AA
 mlag_priority: secondary
 mlag_neighbor: leaf01
-roce: true
+# roce: true
