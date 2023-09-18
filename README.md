@@ -4,15 +4,15 @@
 
 NVIDIA [NetQ](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/)™ is a highly scalable, modern network operations toolset that provides [monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/), troubleshooting, and [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) of your Cumulus and SONiC fabrics in real time. NetQ utilizes telemetry and delivers actionable insights about the health of your data center network, integrating the fabric into your DevOps ecosystem.
 
-This demo shows how you can easily validate your fabric configuration, troubleshoot issues using NetQ validations and quickly fix issues to minimize network downtime.
+This demo shows a glimpse of NetQ's powerful [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) feature which you can leverage to easily validate your fabric configuration, troubleshoot issues, and quickly fix issues to minimize network downtime.
 
-The environment is set with the best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model for a [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches.
+The environment is set with the best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model for a [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches. In this demo, using the validation checks, you will troubleshoot a few issues with these protocols.
 
-With NetQ, you can monitor the physical layer, device inventory, underlay and overlay networks, validate services and protocols, and much more. In addition, you can leverage NetQ to [verify network connectivity](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Verify-Network-Connectivity/) using the powerful NetQ Trace feature. 
+With NetQ, besides the validation checks, you can also monitor the physical layer, device inventory, underlay and overlay networks, and much more. In addition, you can leverage NetQ to [verify network connectivity](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Verify-Network-Connectivity/) using the advanced NetQ Trace feature. 
 
 NetQ is available in both [CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-Command-Line-Overview/#) and [GUI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-User-Interface-Overview/). So you can access the UI from the Air sidebar or use the NetQ CLI commands directly from the switches/servers. 
 
-Check out these NetQ Validations demo videos:
+Before you proceed with the demo, we encourage you to check out these NetQ Validations demo videos:
 - [Network Validation Using the GUI](https://nvdam.widen.net/s/pgt6pwjwmh/ethernet-switches-video-how-to-netq-validation-using-gui-2499417)
 - [Network Validation Using the CLI](https://nvdam.widen.net/s/km87wfkd7s/ethernet-switches-video-how-to-netq-network-validation-2499390)
 
@@ -79,19 +79,27 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ | __Virtual IP
 | server02  | uplink        | RED     | 20       | 10.1.20.102/24 |                |
 | server04  | uplink        | RED     | 10       | 10.1.10.104/24 |                |
 | server05  | uplink        | RED     | 20       | 10.1.20.105/24 |                |
-| leaf01    | vlan10        | RED     | 10       | 10.1.10.2/24   | 10.1.10.1/24   |
+| leaf01    | bond1 (swp1)  |         | 10       |                |                |
+|           | bond2 (swp2)  |         | 20       |                |                |
+|           | vlan10        | RED     | 10       | 10.1.10.2/24   | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.2/24   | 10.1.20.1/24   |
 |           | lo            | default |          | 10.10.10.1/32  |                |
 |           | vxlan-anycast |         |          | 10.0.1.12/32   |                |
-| leaf02    | vlan10        | RED     | 10       | 10.1.10.3/24   | 10.1.10.1/24   |
+| leaf02    | bond1 (swp1)  |         | 10       |                |                |
+|           | bond2 (swp2)  |         | 20       |                |                |
+|           | vlan10        | RED     | 10       | 10.1.10.3/24   | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.3/24   | 10.1.20.1/24   |
 |           | lo            | default |          | 10.10.10.2/32  |                |
 |           | vxlan-anycast |         |          | 10.0.1.12/32   |                |
-| leaf03    | vlan10        | RED     | 10       | 10.1.10.4/24   | 10.1.10.1/24   |
+| leaf03    | bond1 (swp1)  |         | 10       |                |                |
+|           | bond2 (swp2)  |         | 20       |                |                |
+|           | vlan10        | RED     | 10       | 10.1.10.4/24   | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.4/24   | 10.1.20.1/24   |
 |           | lo            | default |          | 10.10.10.3/32  |                |
 |           | vxlan-anycast |         |          | 10.0.1.34/32   |                |
-| leaf04    | vlan10        | RED     | 10       | 10.1.10.5/24   | 10.1.10.1/24   |
+| leaf04    | bond1 (swp1)  |         | 10       |                |                |
+|           | bond2 (swp2)  |         | 20       |                |                |
+|           | vlan10        | RED     | 10       | 10.1.10.5/24   | 10.1.10.1/24   |
 |           | vlan20        | RED     | 20       | 10.1.20.5/24   | 10.1.20.1/24   |
 |           | lo            | default |          | 10.10.10.4/32  |                |
 |           | vxlan-anycast |         |          | 10.0.1.34/32   |                |
@@ -108,63 +116,70 @@ On the main NetQ workbench, you can notice the default `Validation summary` card
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validation_summary.png)
 
-You can view more details, select/unselect default validations by expanding the card to a larger view Or expand to full-screen to view all default validations summary and history.  
+You can view more details, and select/unselect default validations by expanding the card to a larger view or expand to full-screen to view all default validations summary and history.  
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validation_summary_expand.png)
 
-Check for more details on [Validate Overall Network Health](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Overall-Network-Health/) documentation page.
+Check out the [Validate Overall Network Health](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Overall-Network-Health/) documentation page for more details.
 
-**Note:** You may notice some `NTP`, `Interfaces` and `MTU` failed validations. Ignore them as they are Air platform-related and won't affect the demo.
+**Note:** You may notice some failed validations such as `NTP`, `Interfaces` and `MTU`. Ignore them as they are Air platform-related and won't affect the demo.
 
-NetQ has preconfigured scheduled validations of the most crucial protocols and services by default. They automatically run every 60 minutes to make sure you don't miss issues in your fabric. Check out the [Validate Network Protocol and Service Operations](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Network-Protocol-and-Service-Operations/) for more details and the [Validation Tests Reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validation-Checks/) to see all available validation checks.
+NetQ has default, preconfigured scheduled validations of the most crucial protocols and services. They automatically run every 60 minutes to make sure you don't miss issues in your fabric. Check out the [Validate Network Protocol and Service Operations](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Network-Protocol-and-Service-Operations/) for more details and the [Validation Tests Reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validation-Checks/) to see all available validation checks.
 
-Before we insert faults into our fabric, let's validate that our crucial protocols and services are set and working correctly. For that, we will create a few on-demand validations.
-On the workbench header, press the <img src="/images/validation-icon.svg" height="18" width="18"> `Validation` button and select `Create a validation`:
+Before we simulate faults in the fabric, let's validate that all crucial protocols and services are configured and working correctly. For that, let's create a few on-demand validations.
+
+On the workbench header, press the <img src="/images/validation-icon.svg" height="18" width="18"> `Validation` button and select `Create a validation`
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validations.png)
 
-Set the new validation to run on all switches in the fabric.
+**Note:** You can check the `Existing validations` and default `Scheduled validations` from this dropdown menu.
+
+Validations can run on all switches in the fabric or group(s) of switches (e.g. leaf or spine switches only, etc.). Check out [Validate Device Groups](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/Validate-Network-Protocol-and-Service-Operations/#validate-device-groups) documentation for more details.
+
+We will create new validations and set them to run on all switches in the fabric.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/new_validation.png)
 
-As our demo fabric is set to EVPN Symmetric IRB model with Active-Active ToRs (MLAG), let's select the most important validations for us - `BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`. 
-Now, press `Next` at the bottom of the screen.
+As this demo is set to EVPN Symmetric IRB model with Active-Active ToRs (MLAG), let's select validations for `BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN` protocols. 
+Press `Next` to move to the next screen.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/select_validation.png)
 
-You can choose to run the validations in one of the 3 times:
-- `Past` - Run validations at some point in the past. Might be good for a health check reference between now and then. 
-- `Later` - Schedule validations to some time in the future (can be repeatable)
-- `Now` - Run on-demand validations (can be repeatable as well)
+You can choose to run on-demand validations in one of the 3 times:
+- `Past` - Run validations at some point in the past. This option is very useful for health check reference between now and then (to revert changes that cause issues). 
+- `Later` - Schedule validations for some time in the future (can be repeatable).
+- `Now` - Run on-demand validations (can be repeatable as well).
 
-Press `RUN` to run the validations now and put the results on the `NetQ Workbench`.
+Press `RUN` to run the validations now and put the results on the `NetQ Workbench` 
+
+**Note:** You can select different workbench to place validation cards if available. Check out [Focus Your Monitoring Using Workbenches](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-User-Interface-Overview/Focus-Your-Montoring-Using-Workbenches) for more details.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/run_validations.png)
 
-All selected validation cards should appear on the main workbench. Check that all selected protocols and services validations have passed.
+All selected validation cards should appear on the main workbench. Check that all selected protocols and services validation checks have passed.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/initial_validation.png)
 
-Now, when we have the reference that our MLAG-BGP-EVPN fabric is operating well, let's insert faults into it and see a few examples of how NetQ validations help us quickly find misconfigurations and operational faults in the network and minimize downtime.
+Now, after we have got a reference that our MLAG-BGP-EVPN fabric is operating well, let's insert some faults and see a few examples of how NetQ validation checks help us quickly identify misconfigurations and operational faults in the network.
 
 <!-- AIR:page -->
 
 ## Faults Generation
 
-To simulate faults in this fabric, use the preset `faults.yml` playbook from the `oob-mgmt-server`.
+To simulate faults in this fabric, use the preset `faults.yml` playbook located on the `oob-mgmt-server`.
 
-Once you logged in, go to the `cumulus_ansible_modules` folder and run the `faults.yml` playbook with a specific fault tag.
+Once you logged in to the mgmt. server, go to the `cumulus_ansible_modules` folder and run the `faults.yml` playbook with a specific fault tag.
 For example:
 ```bash
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/                           
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
-For your convenience, we added a quick-fix option for easier fault resolution.
+For your convenience, we added a quick-fix option for easier fault resolution. But we recommend practicing with Cumulus Linux [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) and fixing them manually.
+
 For example:
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
-But we recommend practicing with Cumulus Linux [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-55/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) and fixing them manually.
 
 **Note:** If you manually changed fabric configurations and want to revert all back to the initial demo state, use the `nvue.yml` playbook.
 ```bash
@@ -175,42 +190,45 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvu
 
 ### Fault No1
 
-Run `fault01`
+Run `fault01` tag
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
 ```
-Login to `server01` and try pinging `server02`
+Login to `server01` and try sending ping to `server02`
 ```bash
 ubuntu@server01:~$ ping 10.1.20.102
 ```
-`server01` can't communicate with `server02`, let's troubleshoot why.
+`server01` can't communicate with `server02`, let's troubleshoot. Go back to NetQ GUI and rerun the validations we initially used - `BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`.
 
-Go to NetQ GUI and rerun the same validations as before (`BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`).
-
-We can see that `MLAG` and `VLAN` validations have failed checks.
+We can see that some of the `MLAG` and `VLAN` validation checks have failed.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_mlag.png)
 
-Let's check the reason for that. Press on the `View details` of the failed validation check to view its failure reason (you can also use `Show all results` to see all MLAG validation checks results in a full-screen view).
+Let's have a closer look at the `MLAG` faults. Press on the `View details` of the `Conflicted bonds` failed validation check to view why it failed. You can also use the `Show all results` option on the bottom-right corner of the card to see all validation checks results in a full-screen view.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details.png)
 
-In the sliding window, we see that `leaf01` and `leaf02` have MLAG check failures.
+In the opened sliding window, we see that `leaf01` and `leaf02` have MLAG check errors.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_details_view.png)
+
+Let's analyze the failure reasons:
 
 - `leaf01` - `bond1` interface has a conflict with the peer interface as it's down.
 - `leaf02` - `bond1` interface has a conflict with the peer bond interface due to a VLAN mismatch between the peers.
 
-From those errors, we understand that the `bond1` on `leaf02` (peer port) is down due to a VLAN mismatch on the bonds between MLAG peers. Hence, MLAG backup, which in our case is `leaf02` shuts down the MLAG port. Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
+From those errors, we learn that `bond1` MLAG port on `leaf02` is down due to a bond VLAN mismatch between MLAG peers. When a VLAN mismatch happens between MLAG peers, the MLAG backup peer shuts down its bond interface (we also understand that `leaf02` is the MLAG slave). 
+Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more details and scenarios.
 
-Let's check the `VLAN` validation failure reason for more details.
+Now, we understand that the problem in our fabric is related to VLAN configuration. Let's check the failed `VLAN` validation checks. Press on the `View details` of the `Clag Bond VLAN Consistency` failed validation check.
+
+In the opened sliding window, we see the exact VLAN misconfiguration - `bond1` on `leaf01` is set to access `VLAN 20` (PVID) and on `leaf02` it's set to `VLAN 10`.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_fail.png)
 
-Now, we see the exact VLAN misconfiguration - `bond1` on `lead01` is set to access `VLAN 20` (PVID) and on `leaf02` it's set to `VLAN 10`.
+Let's examine how we could identify this issue using NetQ CLI. You can run NetQ validations from any device in the network.
 
-You can also use NetQ CLI to run these validations (from any device in the network)
+Run `MLAG` and `VLAN` validations using the `netq check mlag` and `netq check vlan` commands.
 ```bash
 cumulus@leaf01:mgmt:~$ netq check mlag
 mlag check result summary:
@@ -268,7 +286,29 @@ leaf01            bond1                     20                        leaf02    
                                                                                                                                             :bond1 (10)
 ```
 
-Let's quickly fix the misconfiguration by checking `bond1` VLAN configuration on both `leaf01` and `leaf02` MLAG peers. 
+We can see the same failure reasons:
+`MLAG`:
+```bash
+Conflicted Bonds Test details:
+Hostname          Reason
+----------------- ---------------------------------------------
+leaf01            Bond bond1 in Conflicted state due to peerlin
+                  k down
+leaf02            Bond bond1 in Conflicted state due to vlan mi
+                  smatch on clag interface between clag peers
+```
+`VLAN`:
+```bash
+Clag Bond VLAN Consistency Test details:
+Hostname          Interface                 VLANs                     Peer              Peer Interface            Peer VLANs                Reason
+----------------- ------------------------- ------------------------- ----------------- ------------------------- ------------------------- ---------------------------------------------
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 PVID (20) mismatch with peer leaf02:bon
+                                                                                                                                            d1 (10)
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 VLAN set (20) mismatch with peer leaf02
+                                                                                                                                            :bond1 (10)
+```
+
+Let's fix the VLAN misconfiguration using NVUE CLI. First, let's check the VLAN configuration of `bond1` on both `leaf01` and `leaf02` MLAG peers. 
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands | grep bond1
 ...
@@ -281,7 +321,15 @@ cumulus@leaf02:mgmt:~$ nv config show -o commands | grep bond1
 nv set interface bond1 bridge domain br_default access 10
 ...
 ```
-Fix the access VLAN settings of `bond1` on `leaf01`.
+
+From the fabric description and VLAN details we saw at the beginning, we know that all servers are set to `access VLAN X` on the leaf switches, and `bond1` should be set to access `VLAN 10` 
+
+__Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ | __Virtual IP__ |
+| --------- | ------------- | ------- | -------- | ---------------| -------------- |
+| leaf01    | bond1 (swp1)  |         | 10       |                |                |
+|           | bond2 (swp2)  |         | 20       |                |                |
+
+Configure the `bond1` interface on `leaf01` to access `VLAN 10`.
 ```bash
 cumulus@leaf01:mgmt:~$ nv set interface bond1 bridge domain br_default access 10
 cumulus@leaf01:mgmt:~$ nv config apply
@@ -295,9 +343,9 @@ You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` pla
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
 
-Go back to NetQ GUI, and rerun the `MLAG` and `VLAN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
+Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` and `VLAN` validations again and verify that all checks have passed. Alternatively, you can run the validations using the NetQ CLI from any device in the fabric.
 
-**Note:** It could take some time for NetQ to sync the new changes, so if the validation still failed after the fix, rerun it after a couple of minutes.
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
 
 Ping `server02` from `server01` to verify reachability.
 ```bash
@@ -423,46 +471,48 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 <!-- AIR:page -->
 ### Fault No2
 
-Run `fault02`
+Run `fault02` tag
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02
 ```
-You noticed that `server03` and `server04` don't reach their full bandwidth. Then you investigate a bit more and see that one of the bond interfaces (`eth2`) on both servers doesn't send or receive traffic. 
 
-Let's check the MLAG service on `leaf03` and `leaf04` switches.
+In this scenario, you noticed that `server03` and `server04` don't reach their full bandwidth. Then you started to investigate a bit further and saw that one of the bond's physical interfaces (`eth2`) on both servers doesn't send or receive traffic. 
 
-Go to NetQ GUI and check the `MLAG` validation.
+As we saw in fault no.1, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
+
+Go to NetQ GUI and run the `MLAG` validation.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac.png)
 
-You can scroll over the validation checks and view details for each failed check, or open the full details to check all of them by pressing `Show all results` on the card.
-
-In the opened MLAG validation dashboard, we can see that `MLAG SYSMAC`, `Protodown bonds`, and `Spanning tree` checks have failed and `Single home` is in a warning state. Let's check more datails on the his validation 
+There are a few failed checks and one in a warning state. You can scroll over the validation checks in the card and press on the `view details` for each check, or check all validation results by pressing `Show all results` on the card. Let's go with the all results view.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_details.png)
 
-From those errors, we understand that something is wrong with our MLAG service on `leaf03` and `leaf04`. Let's first check the `Protodown bonds` check by pressing `view details`
+In the opened validation dashboard, we can see that `MLAG SYSMAC`, `Protodown bonds`, and `Spanning tree` checks have failed and `Single home` is in a warning state. We also see that the `Failed nodes` are `leaf03` and `leaf04`.
+
+Let's start by checking the details of the `Protodown bonds` failed validation check. Press on `view details`.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_protodown_bonds.png)
 
-We see that both `bond01` and `bond02` ports on `leaf04` are down due to MLAG system-MAC mismatch
+In the opened sliding window, we see that both `bond01` and `bond02` ports on `leaf04` are down due to **MLAG system MAC** mismatch
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_protodown_bonds_details.png)
 
-Check the `MLAG SYSMAC` failed validation check for more details on this problem
+Now that we understand the issue is related to MLAG system-MAC configuration, let's examine the `MLAG SYSMAC` failed validation check for more details on the problem. Press on `view details`.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_mlag_sysmac.png)
 
-We see the system MACs configured on both MLAG peers and that they are inconsistant
+In the opened sliding window, we see the MLAG system MACs configured on both MLAG peers are inconsistent
+- `leaf03` - 44:38:39:be:ef:aa
+- `leaf04` - 44:38:39:be:ef:bb
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac_mlag_sysmac_details.png)
 
-MLAG requires system-MAC to be the same on both MLAG peers and this is why our MLAG is single bonded (`leaf03`- MLAG backup shuts the MLAG ports). Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more info.
+Since MLAG requires the same system MAC to be set on both MLAG peers (and should be different on each pair on the fabric), a mismatch will lead to MLAG backup (`leaf04`) shutting down its MLAG ports and causing MLAG to be single-homed (another validation check that failed). Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more details and scenarios.
 
-You can also use NetQ CLI to run these validations (from any device in the network):
+Let's examine how we could identify this issue using NetQ CLI. You can run NetQ validations from any device in the network.
 
-Run MLAG validation using NetQ CLI:
-
+Run the `MLAG` validation using the `netq check mlag` command.
 ```bash
 cumulus@leaf03:mgmt:~$ netq check mlag
 mlag check result summary:
@@ -514,12 +564,18 @@ leaf04            Bond bond1 in protodown state due to system-m
 leaf04            Bond bond2 in protodown state due to system-m
                   ac-mismatch
 ```
-Check the MLAG system-MAC configuration on `leaf03`:
+
+We know that each MLAG pair in the fabric must have different MLAG system MAC, let's check the MLAG system-MAC configuration on `leaf01` and `leaf01` (it is enough to check only one since no validation errors were seen on those switches):
+```bash
+cumulus@leaf01:mgmt:~$ nv config show -o commands | grep "mlag mac-address"
+nv set mlag mac-address 44:38:39:BE:EF:AA
+```
+Now, we know that the `leaf01-leaf02` MLAG pair has a system MAC of `44:38:39:BE:EF:AA`, we understand that `leaf03` has a misconfiguration.
 ```bash
 cumulus@leaf03:mgmt:~$ nv config show -o commands | grep "mlag mac-address"
 nv set mlag mac-address 44:38:39:BE:EF:AA
 ```
-Let's set it to the correct MAC (of `leaf04` as `44:38:39:BE:EF:AA` is of `leaf01` and `leaf02` MLAG pair):
+Let's set the correct MLAG system MAC on `leaf03`.
 ```bash
 cumulus@leaf03:mgmt:~$ nv set mlag mac-address 44:38:39:BE:EF:BB
 cumulus@leaf03:mgmt:~$ nv config apply
@@ -530,8 +586,10 @@ nv set mlag mac-address 44:38:39:BE:EF:BB
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
 ```
-Go back to NetQ GUI, and rerun the `MLAG` validation to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
-**Note:** It could take some time for NetQ to sync the new changes, so if the validation still fails after the fix, rerun it after a couple of minutes.
+Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` validation again and verify that all checks have passed. Alternatively, you can run the validation using the NetQ CLI from any device in the fabric.
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
+
 ```bash
 cumulus@leaf03:mgmt:~$ netq check mlag
 mlag check result summary:
@@ -559,27 +617,33 @@ SVI Test                 : passed
 
 ### Fault No3
 
-Run `fault03`
+Run `fault03` tag
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault03
 ```
-You noticed that your overlay traffic is sent over a single link between `leaf01` and `leaf02` each instead of two. It could be a routing problem. 
+In this scenario, you noticed that your overlay traffic from `leaf01` and `leaf02` to `leaf03` and `leaf04` is not sent over all underlay links. It could be a routing problem so let's check it. 
 
-Go to NetQ GUI and check `BGP` and `EVPN` validations.
+Go to NetQ GUI and run `BGP` and `EVPN` validations.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
 
-Check the failed BGP validation and press `View details` to view the failure reason. We see that `spine01` shows that the EVPN address-family is not activated locally and all leaf switches show no EVPN peering with `spine01`.
+We see that both `BGP` and `EVPN` validations have failed Checks. Let's start by examining the datails of the `BGP`-`Address families` failed validation check. Press on `View details`.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_1.png)
 
-We understand that EVPN AF is not enabled on `spine01`. But, let's check the EVPN validation failure reason just to make sure no other EVPN-related issues are seen. Press on `View details` on the failed EVPN validation check.
+In the opened sliding window, we see issues on all leaf switches and `spine01`. If we look closer, we can notice that all issues are related to `spine01`. 
+- leaf switches shows that EVPN AF is not activate on peer (`spine01`)
+- `spine01` shows that EVPN AF is not activated locally
+
+From this output we can conclude that the EVPN session between `spine01` and all leaf swiches is not established abd this explains our network behavior. But, let's check what the `EVPN BGP session` validation check tells us. Press on `View details` on the failed EVPN validation check.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn_2.png)
 
-You can also use NetQ CLI to run these validations (from any device in the network):
+In the opened sliding window, we see only the leaf switches errors which ppoints out on the issue - EVPN address-family is not enabled on peer `spine01`.
 
-Run BGP validation using NetQ CLI:
+Let's examine how we could identify this issue using NetQ CLI. You can run NetQ validations from any device in the network.
+
+Run `BGP` and `EVPN` validations using the `netq check bgp` and `netq check evpn` commands.
 ```bash
 cumulus@leaf01:mgmt:~$ netq check bgp
 bgp check result summary:
@@ -663,20 +727,22 @@ leaf04            swp51             spine01           BGP session with peer spin
                                                       evpn not activated on peer
 ```
 
-Check the BGP-EVPN configuration on `spine01`:
-```bash
-cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
-nv set evpn enable on
-nv set vrf default router bgp address-family l2vpn-evpn enable on
-```
-No EVPN AF was enabled on the peers. Let's check `spine02` for reference:
+Before fixing the issue, let's first check the BGP-EVPN configuration on a working spine switch e.g. `spine02`:
 ```bash
 cumulus@spine02:mgmt:~$ nv config show -o commands | grep evpn
 nv set evpn enable on
 nv set vrf default router bgp address-family l2vpn-evpn enable on
 nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
 ```
-EVPN AF is enabled on the `underlay` peer-group, Let's enable it on `spine01` as well:
+Now, let's compare to `spine01`:
+```bash
+cumulus@spine01:mgmt:~$ nv config show -o commands | grep evpn
+nv set evpn enable on
+nv set vrf default router bgp address-family l2vpn-evpn enable on
+```
+We see that no EVPN AF was enabled on any BGP neighbor.
+
+On `spine02`, EVPN AF is enabled on the `underlay` peer-group, Let's enable it on `spine01` as well:
 ```bash
 cumulus@spine01:mgmt:~$ nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
 cumulus@spine01:mgmt:~$ nv config apply
@@ -689,8 +755,10 @@ nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enab
 ```bash
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04-fix
 ```
-Go back to NetQ GUI, and rerun the `BGP` and `EVPN` validations to verify that all checks passed. Alternatively, you can use the NetQ CLI for that.
-**Note:** It could take some time for NetQ to sync the new changes, so if the validation still fails after the fix, rerun it after a couple of minutes.
+Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `BGP` and `EVPN` validations again and verify that all checks have passed. Alternatively, you can run the validation using the NetQ CLI from any device in the fabric.
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
+
 ```bash
 cumulus@leaf01:mgmt:~$ netq check bgp
 bgp check result summary:
@@ -752,12 +820,25 @@ Vrf Consistency Test             : passed
 
 <!-- AIR:page -->
 
-You can use NetQ GUI or CLI to monitor real-time and past events of the entire network. The default `Events` card on the main NetQ workbench provides a quick indication of the fabric operational changes, reconfigurations, failures, etc.
+These were a few examples of how you can troublshoot fabrcis using NetQ validations. But running validations is not the only place you can monitor issues in the fabric. NetQ [Events](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Events-and-Notifications/Monitor-System-Events/) are avaliable from the GUI or CLI provides visibility into real-time and past events of the entire network. The default `Events` card on the main NetQ workbench provides a quick indication of the fabric operational changes, reconfigurations, failures, etc.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/events_card.png)
 
-As with all NetQ cards, you can expand its view to get more information. Or go to its full-screen view - the `Events Dashboard`. In this dashboard, you can view events across the entire fabric, or a specific device(s), then filter them according to their type, severity, or time frame. There is a 
+As with all NetQ cards, you can expand its view to get more information or go to its full-screen view - the `Events Dashboard`. In this dashboard, you can view events across the entire fabric, or a specific device(s), filter them according to their type, severity, or time frame, and event suppress unwanted events. 
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/events_dashboard.png)
 
 Learn more on the [Monitor Events](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Events-and-Notifications/Monitor-System-Events/) documentation page.
+
+In addition, NetQ has a couple of very powerful hardware realted features - [What Just Happened](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Events-and-Notifications/Monitor-WJH-Events/) and [Flow Analysis](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Flow-Analysis/).
+These fatures are only avaliable on a physical switches as they take information form the ASIC.
+
+You can check out the [NetQ Flow Analysis](https://air.nvidia.com/marketplace?demo_id=649868d2-8c6c-4817-a4c3-fc904f4b0f8f) demo in Air maketplace to see a synthetic simulation of this feature.
+
+Also, check out these demo videos for more information:
+- [Troubleshooting Application Performance With Flow Analysis using the GUI](https://nvdam.widen.net/s/blrpbp2cqp/ethernet-switches-how-to-netq-netq-flow-analysis-gui-2499363)
+- [Diagnose Network Problems Faster with NVIDA WJH](https://nvdam.widen.net/s/rgpxzvzbpw/diagnose-network-problems-faster-with-nvidia-wjh-2656938)
+- [gNMI Streaming of NVIDIA WJH Events](https://nvdam.widen.net/s/dgk9lfxp75/gnmi-streaming-of-nivida-wjh-for-3rd-party-integration-2656911)
+
+
+
