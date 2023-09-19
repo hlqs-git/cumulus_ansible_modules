@@ -190,7 +190,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvu
 
 <!-- AIR:page -->
 
-### Fault No1
+## Fault #01
 
 Run `fault01` tag
 ```bash
@@ -408,7 +408,7 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 ```
 <!-- AIR:page -->
 
-### Fault No2
+## Fault #02
 
 Run `fault02` tag
 ```bash
@@ -417,7 +417,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 
 In this scenario, you noticed that `server03` and `server04` don't reach their full bandwidth. Then you started to investigate a bit further and saw that one of the bond's physical interfaces (`eth2`) on both servers doesn't send or receive traffic. 
 
-As we saw in fault no.1, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
+As we saw in fault #01, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
 
 Go to NetQ GUI and run the `MLAG` validation.
 
@@ -555,8 +555,9 @@ Conflicted Bonds Test    : passed
 ProtoDown Bonds Test     : passed
 SVI Test                 : passed
 ```
+<!-- AIR:page -->
 
-### Fault No3
+## Fault #03
 
 Run `fault03` tag
 ```bash
@@ -756,6 +757,8 @@ Vrf Consistency Test             : passed
 ```
 
 <!-- AIR:page -->
+
+## Before you go
 
 These were a few examples of how you can troublshoot fabrcis using NetQ validations. But running validations is not the only place you can monitor issues in the fabric. NetQ [Events](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Manage-Events-and-Notifications/Monitor-System-Events/) are avaliable from the GUI or CLI provides visibility into real-time and past events of the entire network. The default `Events` card on the main NetQ workbench provides a quick indication of the fabric operational changes, reconfigurations, failures, etc.
 
