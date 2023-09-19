@@ -128,7 +128,7 @@ NetQ has default, preconfigured scheduled validations of the most crucial protoc
 
 Before we simulate faults in the fabric, let's validate that all crucial protocols and services are configured and working correctly. For that, let's create a few on-demand validations.
 
-On the workbench header, press the <img src="/images/validation-icon.svg" height="18" width="18"> `Validation` button and select `Create a validation`
+On the workbench header, press the `Validation` button and select `Create a validation`
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/validations.png)
 
