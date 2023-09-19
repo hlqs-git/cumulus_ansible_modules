@@ -186,6 +186,8 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 
+**IMPORTANT:** Let NetQ a couple of minutes to sync the changes after you insert/fix faults.
+
 <!-- AIR:page -->
 
 ### Fault No1
@@ -199,6 +201,8 @@ Login to `server01` and try sending ping to `server02`
 ubuntu@server01:~$ ping 10.1.20.102
 ```
 `server01` can't communicate with `server02`, let's troubleshoot. Go back to NetQ GUI and rerun the validations we initially used - `BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`.
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still pass, rerun them after a couple of minutes.
 
 We can see that some of the `MLAG` and `VLAN` validation checks have failed.
 
@@ -259,7 +263,8 @@ leaf01            Bond bond1 in Conflicted state due to peerlin
                   k down
 leaf02            Bond bond1 in Conflicted state due to vlan mi
                   smatch on clag interface between clag peers
-
+```
+```bash
 cumulus@leaf01:mgmt:~$ netq check vlan
 vlan check result summary:
 
@@ -344,8 +349,49 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 ```
 
 Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` and `VLAN` validations again and verify that all checks have passed. Alternatively, you can run the validations using the NetQ CLI from any device in the fabric.
+```bash
+cumulus@leaf01:mgmt:~$ netq check mlag
+mlag check result summary:
 
-**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
+Total nodes         : 4
+Checked nodes       : 4
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Peering Test             : passed
+Backup IP Test           : passed
+Clag SysMac Test         : passed
+VXLAN Anycast IP Test    : passed
+Bridge Membership Test   : passed
+Spanning Tree Test       : passed
+Dual Home Test           : passed
+Single Home Test         : passed
+Conflicted Bonds Test    : passed
+ProtoDown Bonds Test     : passed
+SVI Test                 : passed
+```
+```bash
+cumulus@leaf01:mgmt:~$ netq check vlan
+vlan check result summary:
+
+Total nodes         : 13
+Checked nodes       : 13
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Link Count   : 0
+Total Link Count    : 165
+
+Link Neighbor VLAN Consistency Test   : passed
+Clag Bond VLAN Consistency Test       : passed
+```
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a couple of minutes.
 
 Ping `server02` from `server01` to verify reachability.
 ```bash
@@ -362,113 +408,6 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 ```
 <!-- AIR:page -->
 
-<!-- ### Fault No2 - VLAN and VNI
-
-Run `fault02`.
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01
-```
-Login to `server02` and try pinging `server05`
-```bash
-ubuntu@server02:~$ ping 10.1.20.105
-PING 10.1.20.105 (10.1.20.105) 56(84) bytes of data.
-From 10.1.20.102 icmp_seq=1 Destination Host Unreachable
-From 10.1.20.102 icmp_seq=2 Destination Host Unreachable
-From 10.1.20.102 icmp_seq=3 Destination Host Unreachable
-From 10.1.20.102 icmp_seq=4 Destination Host Unreachable
-
---- 10.1.20.105 ping statistics ---
-5 packets transmitted, 0 received, +4 errors, 100% packet loss, time 4076ms
-pipe 4
-```
-`server02` can't communicate with `server05`, let's troubleshoot why.
-
-Go to NetQ GUI and rerun the same validations as before (`BGP`, `EVPN`, `MLAG`, `VLAN` and `VXLAN`).
-*********
-All validations passed. So what could be the issue?
-
-We know that `server02` and `server05` are in the same subnet and within the same VLAN (`VLAN 20`), but those validations passed. We also know that they are divided by a layer 3 BGP-EVPN fabric. So let's check 
-
-You can see that MLAG and VLAN validations failed:
-
-
-Let's check why?
-
-Press on the validation check details to see the fail reason:
-
-
-We 
-
-
-To fix the issue, login to `leaf03` and `leaf04` (from the `oob-mgmt-server` or console) and check the misconfiguration:
-```bash
-cumulus@leaf03:mgmt:~$ nv config show -o commands | grep vni
-nv set bridge domain br_default vlan 10 vni 10
-nv set bridge domain br_default vlan 20 vni 200
-nv set vrf RED evpn vni 4001
-```
-```bash
-cumulus@leaf04:mgmt:~$ nv config show -o commands | grep vni
-nv set bridge domain br_default vlan 10 vni 10
-nv set bridge domain br_default vlan 20 vni 200
-nv set vrf RED evpn vni 4001
-```
-
-Check `leaf01`/`leaf02` VLAN 20 to VNI mapping:
-```bash
-cumulus@leaf01:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
-nv set bridge domain br_default vlan 20 vni 200
-```
-```bash
-cumulus@leaf02:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
-nv set bridge domain br_default vlan 20 vni 200
-```
-
-Fix the VLAN-to-VNI mapping on `leaf03` and `leaf04`:
-```bash
-cumulus@leaf03:mgmt:~$ nv unset bridge domain br_default vlan 20 vni 200
-cumulus@leaf03:mgmt:~$ nv set bridge domain br_default vlan 20 vni 20
-cumulus@leaf03:mgmt:~$ nv config apply
-cumulus@leaf03:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
-nv set bridge domain br_default vlan 20 vni 20
-```
-```bash
-cumulus@leaf04:mgmt:~$ nv unset bridge domain br_default vlan 20 vni 200
-cumulus@leaf04:mgmt:~$ nv set bridge domain br_default vlan 20 vni 20
-cumulus@leaf04:mgmt:~$ nv config apply
-cumulus@leaf04:mgmt:~$ nv config show -o commands | grep "vlan 20 vni"
-nv set bridge domain br_default vlan 20 vni 20
-```
-You can run the quick-fix by executing the `fault02-fix` in the `faults.yml` playbook:
-```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault02-fix
-```
-Go back to NetQ GUI, rerun the `MLAG` and `VLAN` validations and verify that all checks passed.
-
-Alternatively, you can use the NetQ CLI to run the validations:
-```bash
-
-```
-Send ping from `server02` to `server05` to verify reachability:
-```bash
-ubuntu@server02:~$ ping 10.1.20.105
-PING 10.1.20.105 (10.1.20.102) 56(84) bytes of data.
-64 bytes from 10.1.20.102: icmp_seq=1 ttl=63 time=1.73 ms
-64 bytes from 10.1.20.102: icmp_seq=2 ttl=63 time=0.665 ms
-64 bytes from 10.1.20.102: icmp_seq=3 ttl=63 time=0.573 ms
-64 bytes from 10.1.20.102: icmp_seq=4 ttl=63 time=0.609 ms
-
---- 10.1.20.102 ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3043ms
-rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
-```
-
-
-
-
-<!-- AIR:page -->
-<!-- ### Fault No3 - VRF and VNI -->
-<!-- AIR:page -->
 ### Fault No2
 
 Run `fault02` tag
@@ -481,6 +420,8 @@ In this scenario, you noticed that `server03` and `server04` don't reach their f
 As we saw in fault no.1, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
 
 Go to NetQ GUI and run the `MLAG` validation.
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still pass, rerun them after a couple of minutes.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/mlag_fail_sysmac.png)
 
@@ -588,7 +529,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 ```
 Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` validation again and verify that all checks have passed. Alternatively, you can run the validation using the NetQ CLI from any device in the fabric.
 
-**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a couple of minutes.
 
 ```bash
 cumulus@leaf03:mgmt:~$ netq check mlag
@@ -624,6 +565,8 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 In this scenario, you noticed that your overlay traffic from `leaf01` and `leaf02` to `leaf03` and `leaf04` is not sent over all underlay links. It could be a routing problem so let's check it. 
 
 Go to NetQ GUI and run `BGP` and `EVPN` validations.
+
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still pass, rerun them after a couple of minutes.
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/bgp_evpn.png)
 
@@ -689,6 +632,8 @@ spine01           default         swp3              leaf03            BGP sessio
                                                                       vpn not activated locally
 spine01           default         swp4              leaf04            BGP session with peer leaf04 swp4: AFI/SAFI e Thu Aug  3 08:32:45 2023
                                                                       vpn not activated locally
+```
+```bash
 cumulus@leaf01:mgmt:~$ netq check evpn
 evpn check result summary:
 
@@ -757,7 +702,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 ```
 Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `BGP` and `EVPN` validations again and verify that all checks have passed. Alternatively, you can run the validation using the NetQ CLI from any device in the fabric.
 
-**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a few of minutes.
+**Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a couple of minutes.
 
 ```bash
 cumulus@leaf01:mgmt:~$ netq check bgp
@@ -783,7 +728,8 @@ Keep Alive Interval Test     : passed
 Ipv4 Stale Path Time Test    : passed
 Ipv6 Stale Path Time Test    : passed
 Interface MTU Test           : passed
-
+```
+```bash
 cumulus@spine01:mgmt:~$ netq check evpn
 evpn check result summary:
 
@@ -808,15 +754,6 @@ EVPN Session Test                : passed
 Vlan Consistency Test            : passed
 Vrf Consistency Test             : passed
 ```
-<!-- ### Fault No5 - RoCE Mode -->
-
-<!-- ### Fault No6 - Duplicate IP  -->
-
-
-
-<!-- ### Fault No7 - MTU -->
-
-
 
 <!-- AIR:page -->
 
