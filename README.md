@@ -190,7 +190,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvu
 
 <!-- AIR:page -->
 
-## Fault #01
+## Fault 01
 
 Run `fault01` tag
 ```bash
@@ -408,7 +408,7 @@ rtt min/avg/max/mdev = 0.573/0.894/1.732/0.485 ms
 ```
 <!-- AIR:page -->
 
-## Fault #02
+## Fault 02
 
 Run `fault02` tag
 ```bash
@@ -557,7 +557,7 @@ SVI Test                 : passed
 ```
 <!-- AIR:page -->
 
-## Fault #03
+## Fault 03
 
 Run `fault03` tag
 ```bash
