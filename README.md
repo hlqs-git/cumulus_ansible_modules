@@ -186,7 +186,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
 ```
 
-**IMPORTANT:** Let NetQ a couple of minutes to sync the changes after you insert/fix faults.
+**IMPORTANT:** Give NetQ a couple of minutes to sync the changes after you insert/fix faults.
 
 <!-- AIR:page -->
 
