@@ -350,7 +350,7 @@ ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/fau
 
 In this scenario, you noticed that `server03` and `server04` don't reach their full bandwidth. Then you started to investigate a bit further and saw that one of the bond's physical interfaces (`eth2`) on both servers doesn't send or receive traffic. 
 
-As we saw in fault #01, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
+As we saw in fault01, this could point out to an MLAG issue. Let's check the MLAG service on `leaf03` and `leaf04` switches.
 
 Go to NetQ GUI and run the `MLAG` validation.
 
