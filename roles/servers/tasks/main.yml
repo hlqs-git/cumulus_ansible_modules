@@ -3,10 +3,8 @@
   apt:
     pkg:
       - lldpd
-      - ifupdown2
+      - net-tools
       - chrony
-      - iperf
-      - scapy
     state: present
 
 - name: Force all notified handlers to run at this point, not waiting for normal sync points
@@ -22,7 +20,7 @@
 - name: Push interfaces config to servers
   template:
     src: interfaces.j2
-    dest: /etc/network/interfaces
+    dest: /etc/netplan/bond.yaml
     mode: 0644
   notify: restart networking
   when: 
