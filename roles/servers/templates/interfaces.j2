@@ -12,7 +12,7 @@ network:
         mode: 802.3ad
         lacp-rate: fast
       addresses: 
-        - {{ devices[inventory_hostname].bond.ip | ipaddr('address')  }}/{{ devices[inventory_hostname].bond.ip | ipaddr('netmask')  }}
+        - {{ devices[inventory_hostname].bond.ip | ipaddr('address')  }}/{{ devices[inventory_hostname].bond.ip | ipaddr('prefix')  }}
       routes:
         - to: {{ devices[inventory_hostname].bond.route.dest }}
           via: {{ devices[inventory_hostname].bond.route.nexthop }}
