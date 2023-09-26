@@ -697,9 +697,9 @@ nv set evpn enable on
 nv set vrf default router bgp address-family l2vpn-evpn enable on
 nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
 ```
-**Note:** You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` playbook:
+**Note:** You can run the quick-fix by executing the `fault03-fix` in the `faults.yml` playbook:
 ```bash
-ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault04-fix
+ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault03-fix
 ```
 Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `BGP` and `EVPN` validations again and verify that all checks have passed. Alternatively, you can run the validation using the NetQ CLI from any device in the fabric.
 
