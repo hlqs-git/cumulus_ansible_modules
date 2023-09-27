@@ -200,9 +200,7 @@ Login to `server01` and try sending ping to `server02`
 ```bash
 ubuntu@server01:~$ ping 10.1.20.102
 ```
-`server01` can't communicate with `server02`, let's troubleshoot. 
-
-As all servers are connected using bond interfaces to the leaf switches (MLAG peers), let's start by running the `MLAG` validation.
+`server01` can't communicate with `server02`, let's troubleshoot. As all servers are connected using bond interfaces to the leaf switches (MLAG peers), let's start by running the `MLAG` validation.
 
 **Note:** It could take some time for NetQ to sync the new changes, so if validations still pass, rerun them after a couple of minutes.
 
@@ -225,6 +223,20 @@ Let's analyze the failure reasons:
 
 From those errors, we learn that `bond1` MLAG port on `leaf02` is down due to a bond VLAN mismatch between MLAG peers. When a VLAN mismatch happens between MLAG peers, the MLAG backup peer shuts down its bond interface (we also understand that `leaf02` is the MLAG slave). 
 Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#peer-link-consistency-check) validations for more details and scenarios.
+
+Now, we understand that the problem in our fabric is related to VLAN configuration. Let's run the `VLAN` validation for more information. 
+
+We see that the `Clag Bond VLAN Consistency` check has failed. 
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan.png)
+
+Press on the `View details` to get more details.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan2.png)
+
+In the opened sliding window, we see the exact VLAN misconfiguration - `bond1` on `leaf01` is set to access `VLAN 20` (PVID) and on `leaf02` it's set to `VLAN 10`.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan_fail.png)
 
 Let's examine how we could identify this issue using NetQ CLI. You can run NetQ validations from any device in the network.
 
@@ -260,8 +272,34 @@ leaf01            Bond bond1 in Conflicted state due to peerlin
 leaf02            Bond bond1 in Conflicted state due to vlan mi
                   smatch on clag interface between clag peers
 ```
+```bash
+cumulus@leaf01:mgmt:~$ netq check vlan
+vlan check result summary:
 
-Now, after we understand that the problem in our fabric is related to bonds VLAN misconfiguration. Let's check the configuration in switch CLI.
+Total nodes         : 9
+Checked nodes       : 9
+Failed nodes        : 1
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Link Count   : 2
+Total Link Count    : 148
+
+Link Neighbor VLAN Consistency Test   : passed
+Clag Bond VLAN Consistency Test       : 0 warnings, 2 errors
+
+Clag Bond VLAN Consistency Test details:
+Hostname          Interface                 VLANs                     Peer              Peer Interface            Peer VLANs                Reason
+----------------- ------------------------- ------------------------- ----------------- ------------------------- ------------------------- ---------------------------------------------
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 PVID (20) mismatch with peer leaf02:bon
+                                                                                                                                            d1 (10)
+leaf01            bond1                     20                        leaf02            bond1                     10                        bond1 VLAN set (20) mismatch with peer leaf02
+                                                                                                                                            :bond1 (10)
+```
+
+Now, after we know exact problem in our fabric. Let's check the bond VLAN configuration in switch CLI.
 
 First, let's check the VLAN configuration of `bond1` on both `leaf01` and `leaf02` MLAG peers. 
 ```bash
@@ -299,7 +337,7 @@ You can run the quick-fix by executing the `fault01-fix` in the `faults.yml` pla
 ubuntu@oob-mgmt-server:~/cumulus_ansible_modules$ ansible-playbook playbooks/faults.yml -i inventories/evpn_symmetric/hosts --tags fault01-fix
 ```
 
-Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` validation again and verify that all checks have passed. Alternatively, you can run the validations using the NetQ CLI from any device in the fabric.
+Now, go back to NetQ GUI to verify the issue was fixed and the fabric works properly. Run the `MLAG` and `VLAN` validations again and verify that all checks have passed. Alternatively, you can run the validations using the NetQ CLI from any device in the fabric.
 ```bash
 cumulus@leaf01:mgmt:~$ netq check mlag
 mlag check result summary:
@@ -322,6 +360,24 @@ Single Home Test         : passed
 Conflicted Bonds Test    : passed
 ProtoDown Bonds Test     : passed
 SVI Test                 : passed
+```
+```bash
+cumulus@leaf01:mgmt:~$ netq check vlan
+vlan check result summary:
+
+Total nodes         : 9
+Checked nodes       : 9
+Failed nodes        : 0
+Rotten nodes        : 0
+Warning nodes       : 0
+Skipped nodes       : 0
+
+Additional summary:
+Failed Link Count   : 0
+Total Link Count    : 148
+
+Link Neighbor VLAN Consistency Test   : passed
+Clag Bond VLAN Consistency Test       : passed
 ```
 
 **Note:** It could take some time for NetQ to sync the new changes, so if validations still fail after the fix, rerun them after a couple of minutes.
