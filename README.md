@@ -226,6 +226,8 @@ Check out MLAG [Peer Link Consistency Check](https://docs.nvidia.com/networking-
 
 Now, we understand that the problem in our fabric is related to VLAN configuration. Let's run the `VLAN` validation for more information. 
 
+**IMPORTANT:** This version of the demo may show no `VLAN` validation failures, although they exist. It doesn’t affect the demo. So, if you encounter such behavior, skip the `VLAN` validation at the `fault01` scenario.
+
 We see that the `Clag Bond VLAN Consistency` check has failed. 
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/network_tshoot_netq/images/vlan.png)
