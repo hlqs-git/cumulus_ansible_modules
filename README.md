@@ -200,8 +200,6 @@ On the next page, you can find application and monitoring parameters to create a
 
 Here is an example of job configuration:
 
-<!-- **Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.   -->
-
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/monitor_set.png)
@@ -229,8 +227,6 @@ Check out the [Flow Analysis](https://docs.nvidia.com/networking-ethernet-softwa
 ## FA Jobs Parameters
 
 Use the following FA jobs parameters to analyze the predefined traffic flow.
-
-<!-- **Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.   -->
 
 `server01` to `server05` TCP traffic:
 
