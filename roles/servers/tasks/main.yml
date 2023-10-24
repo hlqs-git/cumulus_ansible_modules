@@ -9,6 +9,11 @@
       - iperf
     state: present
 
+- name: set hostname
+  become: yes
+  hostname:
+    name: "{{ inventory_hostname }}"
+
 - name: Copy iperf script to server01
   copy: 
     src: server01/traffic.sh
@@ -70,7 +75,7 @@
   
 - name: Copy iperf-server service to server05
   copy: 
-    src: server04/iperf-server.service
+    src: server05/iperf-server.service
     dest: /etc/systemd/system/
     mode: 0644
   when: 
