@@ -7,7 +7,6 @@
       # - ifupdown2
       - chrony
       - iperf
-      - scapy
     state: present
 
 - name: Copy iperf script to server01

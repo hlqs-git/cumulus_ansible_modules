@@ -5,7 +5,7 @@ interfaces:
     - name: uplink
       mode: 802.3ad
       rate: fast
-      ip: 10.1.20.105
+      ip: 10.1.20.105/24
       route: 
         dest: 10.0.0.0/8
         nexthop: 10.1.20.1

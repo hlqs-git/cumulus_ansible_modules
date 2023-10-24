@@ -13,4 +13,7 @@ network:
         mode: {{ bond.mode}}
         lacp-rate: {{ bond.rate}}
       addresses: [{{ bond.ip}}]
+      routes:
+        - to: {{ bond.route.dest }}
+          via: {{ bond.route.nexthop }}
 {% endfor %}
