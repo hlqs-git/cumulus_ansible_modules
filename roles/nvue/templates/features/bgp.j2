@@ -37,6 +37,11 @@
                 peer-group: {{ neighbor.peergroup }}
                 type: unnumbered
 {% endfor %}{# bgp.neighbors #}
+{% if bgp.path_selection is defined %}
+            path-selection:
+              multipath:
+                {{bgp.path_selection.multipath}}: on
+{%  endif %}
             enable: on
 {% for peergroup in bgp.peergroups|default() %}
             peer-group:
@@ -99,6 +104,11 @@
             autonomous-system: {{ bgp.asn }}
             enable: on
             router-id: {{ vrf.router_id }}
+{% if bgp.path_selection is defined %}
+            path-selection:
+              multipath:
+                {{bgp.path_selection.multipath}}: on
+{%  endif %}
             address-family:
 {%   for address_family in vrf.address_family|default() %}
 {%     if address_family.name == "ipv4_unicast" %}

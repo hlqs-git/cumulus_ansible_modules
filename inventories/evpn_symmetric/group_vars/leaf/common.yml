@@ -112,6 +112,8 @@ bgp:
         - {interface: underlay, activate: true}
       advertise_all_vni: true
       advertise_svi_ip: true
+  path_selection: 
+    multipath: aspath-ignore
   vrfs:
     - name: RED
       vxlan_id_nvue: 4001

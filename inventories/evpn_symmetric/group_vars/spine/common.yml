@@ -18,6 +18,8 @@ vrfs:
 bgp:
   asn: "{{ bgp_asn_prefix }}00"
   router_id: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  path_selection: 
+    multipath: aspath-ignore
   peergroups:
     - {name: underlay, remote_as: external}
   neighbors:
