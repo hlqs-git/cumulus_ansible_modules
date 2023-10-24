@@ -24,19 +24,9 @@ The servers run Ubuntu 18.04 and are preconfigured with a bond interface, static
 
 <!-- AIR:page -->
 
-## Demo Environment Access
+## Demo Environment Access and FA Simulation
 
-The topology and NetQ are preconfigured with all the needed parameters to use this demo. You only need to access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq.png)
-
-Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
-
-![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq_user_pass.png)
-
-***Note:*** *Once you first login, you must change the default password.*
-
-Enable the simulated FA latency and buffer occupency data by running the `nvue,yml` ansible-playbook with the `netq-agent` tag.
+The topology and NetQ are preconfigured with all the needed parameters to use this demo. You only enable the simulated FA latency and buffer occupency data by running the `nvue.yml` ansible-playbook with the `netq-agent` tag.
 
 Login the `oob-mgmt-server` using the default access credentials:
  - Username: ***ubuntu***
@@ -49,7 +39,6 @@ Once you logged in, go to the `cumulus_ansible_modules` folder and run the `nvue
 ubuntu@oob-mgmt-server:~$ cd cumulus_ansible_modules/                           
 ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts --tags netq-agent
 ```
-
 To check out switch configuration, make changes or use NetQ CLI, you can access the switches via the `oob-mgmt-server` jump server,  the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
 For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
 
@@ -131,6 +120,16 @@ __Hostname__| __Interface__ | __VRF__ | __VLAN__ | __IP Address__ |
 <!-- AIR:page -->
 
 ## Physical Connectivity
+
+Access NetQ in AIR by pressing the `Launch NetQ` button in the AIR side menu.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq.png)
+
+Then, in the pop-up window, you will get your NetQ username and temporary password. Press on `LAUNCH` and enter your credentials to login into NetQ.
+
+![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/launch_netq_user_pass.png)
+
+***Note:*** *Once you first login, you must change the default password.*
 
 In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/Topology-View/) to check out the fabric topology.
 
