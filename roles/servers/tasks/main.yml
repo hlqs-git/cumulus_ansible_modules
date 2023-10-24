@@ -3,14 +3,12 @@
   apt:
     pkg:
       - lldpd
-      - ifupdown2
+      - net-tools
+      # - ifupdown2
       - chrony
       - iperf
       - scapy
     state: present
-
-- name: Force all notified handlers to run at this point, not waiting for normal sync points
-  meta: flush_handlers
 
 - name: Copy iperf script to server01
   copy: 
@@ -106,11 +104,12 @@
     mode: 0644
   notify: restart lldpd
 
-- name: Push interfaces config to servers
+- name: Push bonds config to server
   template:
     src: interfaces.j2
-    dest: /etc/network/interfaces
+    dest: /etc/netplan/bonds.yaml
     mode: 0644
-  notify: restart networking
-  when: 
-    - inventory_hostname in groups["server"]
+  notify: netplan apply
+
+- name: Force all notified handlers to run at this point, not waiting for normal sync points
+  meta: flush_handlers

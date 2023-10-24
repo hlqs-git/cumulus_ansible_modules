@@ -20,3 +20,11 @@
     name: iperf-server
     state: restarted
     enabled: true
+
+- name: netplan apply
+  become: true
+  command: netplan apply
+
+- name: restart sysctl
+  become: true
+  command: sysctl --system
