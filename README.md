@@ -133,6 +133,8 @@ Then, in the pop-up window, you will get your NetQ username and temporary passwo
 
 In the workbench header, open the [Topology View](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/Topology-View/) to check out the fabric topology.
 
+***Note:*** *It could take a few minutes to see the full topology.*
+
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo.png)
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/topo_view.png)
@@ -166,7 +168,7 @@ These bash scripts run iperf-client to start traffic streaming to the predefined
 
 ## Flow Analysis Job Creation
 
- NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch and uses the default access profile to access it. The default credentials in the access profile are set to `cumulus/cumulus`. 
+NetQ acquires all information from the NetQ Agent installed on the switch. But FA sets sampling rules on the switch and uses the default access profile to access it. The default credentials in the access profile are set to `cumulus/cumulus`. 
 As this environment uses non-default credentials, you have to change them prior to running the FA job.
 
 To change the default access profile, go to the NetQ main menu and select `Manage Switches` 
