@@ -201,7 +201,7 @@ On the next page, you can find application and monitoring parameters to create a
 
 Here is an example of job configuration:
 
-**Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
+<!-- **Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.   -->
 
 ![](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/flow_air/images/app_params.png)
 
@@ -231,7 +231,7 @@ Check out the [Flow Analysis](https://docs.nvidia.com/networking-ethernet-softwa
 
 Use the following FA jobs parameters to analyze the predefined traffic flow.
 
-**Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.  
+<!-- **Note:** For the sake of demonstrating FA in a virtual simulation environment, use VRF `default` for all jobs.   -->
 
 `server01` to `server05` TCP traffic:
 
@@ -241,7 +241,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow.
  - Source Port: *None*
  - Destination Port: 11155
  - Protocol: *TCP*
- - VRF: *default*
+ - VRF: *RED*
 
 ***Monitor Settings:***
  - Name: *srv1_srv5_TCP*
@@ -258,7 +258,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow.
  - Source Port: *None*
  - Destination Port: 22244
  - Protocol: *UDP*
- - VRF: *default*
+ - VRF: *RED*
 
 ***Monitor Settings:***
  - Name: *srv2_srv4_UDP*
@@ -275,7 +275,7 @@ Use the following FA jobs parameters to analyze the predefined traffic flow.
  - Source Port: *None*
  - Destination Port: 33366
  - Protocol: *TCP*
- - VRF: *default*
+ - VRF: *BLUE*
 
 ***Monitor Settings:***
  - Name: *srv3_srv6_TCP*

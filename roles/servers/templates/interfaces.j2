@@ -11,6 +11,7 @@ network:
       interfaces: [{{interfaces.nics[0]}}, {{interfaces.nics[1]}}]
       parameters:
         mode: {{ bond.mode}}
+        transmit-hash-policy: layer3+4
         lacp-rate: {{ bond.rate}}
       addresses: [{{ bond.ip}}]
       routes:
