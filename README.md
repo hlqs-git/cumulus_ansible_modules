@@ -42,6 +42,8 @@ ubuntu@oob-mgmt-server:~$ ansible-playbook playbooks/nvue.yml -i inventories/evp
 To check out switch configuration, make changes or use NetQ CLI, you can access the switches via the `oob-mgmt-server` jump server,  the web integrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
 For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
 
+**Note:** Make sure that the `Advanced view` toggle is enabled on the top-right corner of the screen.
+
 Once you login to the `oob-mgmt-server`, you can access any device in the topology using its hostname.
 
 Login to the servers using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
