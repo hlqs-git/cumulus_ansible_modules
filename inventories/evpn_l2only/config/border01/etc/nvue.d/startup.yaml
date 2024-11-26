@@ -1,8 +1,8 @@
 - header:
-    model: VX
+    model: vx
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.7.0
+    version: Cumulus Linux 5.11.0
 - set:
     bridge:
       domain:
@@ -123,36 +123,83 @@
               iburst: on
             3.cumulusnetworks.pool.ntp.org:
               iburst: on
+      syslog:
+        mgmt:
+          server:
+            192.168.200.1: {}
+    system:
+      aaa:
+        class:
+          nvapply:
+            action: allow
+            command-path:
+              /:
+                permission: all
+          nvshow:
+            action: allow
+            command-path:
+              /:
+                permission: ro
+          sudo:
+            action: allow
+            command-path:
+              /:
+                permission: all
+        role:
+          nvue-admin:
+            class:
+              nvapply: {}
+          nvue-monitor:
+            class:
+              nvshow: {}
+          system-admin:
+            class:
+              nvapply: {}
+              sudo: {}
+        user:
+          cumulus:
+            full-name: cumulus
+            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            role: system-admin
+      api:
+        state: enabled
+      config:
+        auto-save:
+          state: enabled
+      control-plane:
+        acl:
+          acl-default-dos:
+            inbound: {}
+          acl-default-whitelist:
+            inbound: {}
+      hostname: border01
+      message:
+        post-login: "#######################################################################################\
+          \ \n#                     You are successfully logged in to: border01  \
+          \                   # \n#######################################################################################"
+        pre-login: "#######################################################################################\
+          \ \n#  Welcome to NVIDIA Cumulus VX (TM) 5.11.0                        \
+          \                      # \n#  NVIDIA Cumulus VX (TM) is a community supported\
+          \ virtual appliance designed         # \n#  for experiencing, testing and\
+          \ prototyping NVIDIA Cumulus' latest technology.       # \n#  For any questions\
+          \ or technical support, visit our community site at:               # \n\
+          #  https://www.nvidia.com/en-us/support                                \
+          \               # \n#######################################################################################"
+      reboot:
+        mode: cold
       snmp-server:
-        enable: on
         listening-address:
           all:
             vrf: mgmt
           all-v6:
             vrf: mgmt
         readonly-community:
-          public:
+          $nvsec$9cb7a999fcb470bcd67cf6b040983cbc:
             access:
               any: {}
-      syslog:
-        mgmt:
-          server:
-            192.168.200.1: {}
-    system:
-      hostname: border01
-      message:
-        post-login: |-
-          ####################################################################################### 
-          #                     You are successfully logged in to: border01                     # 
-          #######################################################################################
-        pre-login: |-
-          ####################################################################################### 
-          #  Welcome to NVIDIA Cumulus VX (TM) 5.7                                              # 
-          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed         # 
-          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.       # 
-          #  For any questions or technical support, visit our community site at:               # 
-          #  https://www.nvidia.com/en-us/support                                               # 
-          #######################################################################################
+        state: enabled
+      ssh-server:
+        state: enabled
       timezone: Etc/UTC
     vrf:
       default:
