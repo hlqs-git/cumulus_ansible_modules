@@ -70,7 +70,7 @@ def main():
             ### First Pass ###
             replace(arg_file, arg_search, arg_replace)
             arg_search = re.sub('\.', '', arg_search)
-#            arg_search = arg_search[:-1]
+            arg_search = arg_search[:-1]
             arg_search = "cumulus-linux-" + arg_search + "/"
             arg_replace = re.sub('\.', '', arg_replace)
             arg_replace = arg_replace[:-1]
