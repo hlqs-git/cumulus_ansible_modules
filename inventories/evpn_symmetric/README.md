@@ -482,7 +482,7 @@ rtt min/avg/max/mdev = 1.339/1.828/2.546/0.518 ms
 
 Check `server02` and `server05` reachability to validate L3 inter-VLAN connectivity in VRF `RED`:
 ```bash
-ubuntu@server01:~$ for srv in {20.102,20.105} ; do ping 10.1.${srv} -c 3; done
+ubuntu@server01:~$ for srv in 20.102 20.105; do ping 10.1.$srv -c 3; done
 PING 10.1.20.102 (10.1.20.102) 56(84) bytes of data.
 64 bytes from 10.1.20.102: icmp_seq=1 ttl=63 time=1.49 ms
 64 bytes from 10.1.20.102: icmp_seq=2 ttl=63 time=0.703 ms
@@ -503,7 +503,7 @@ rtt min/avg/max/mdev = 1.047/1.673/2.419/0.568 ms
 
 Check `server03` and `server06` reachability to ensure that L3 inter-VLAN connectivity is not allowed between VRFs:
 ```bash
-ubuntu@server01:~$ for srv in {30.103,30.106} ; do ping 10.1.${srv} -c 3; done
+ubuntu@server01:~$ for srv in 30.103 30.106 ; do ping 10.1.$srv -c 3; done
 PING 10.1.30.103 (10.1.30.103) 56(84) bytes of data.
 From 10.1.10.2 icmp_seq=1 Destination Host Unreachable
 From 10.1.10.2 icmp_seq=2 Destination Host Unreachable
