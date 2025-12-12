@@ -528,45 +528,45 @@ cumulus@border01:mgmt:~$ nv config show
 ...
 ...
     evpn:
-      enable: on
       route-advertise:
-        default-gateway: on
-        svi-ip: on
+        default-gateway: enabled
+        svi-ip: enabled
+      state: enabled
 ...
 ...
       vlan10:
-        ip:
+        ipv4:
           address:
             10.1.10.3/24: {}
           vrr:
             address:
               10.1.10.1/24: {}
-            mac-address: 00:00:00:00:00:10
+            mac-address: 00:00:5e:00:01:10
         vlan: 10
       vlan10,20,30:
-        ip:
+        ipv4:
           vrr:
-            enable: on
-            state:
+            state: enabled
+            vrr-state:
               up: {}
         type: svi
       vlan20:
-        ip:
+        ipv4:
           address:
             10.1.20.3/24: {}
           vrr:
             address:
               10.1.20.1/24: {}
-            mac-address: 00:00:00:00:00:20
+            mac-address: 00:00:5e:00:01:20
         vlan: 20
       vlan30:
-        ip:
+        ipv4:
           address:
             10.1.30.3/24: {}
           vrr:
             address:
               10.1.30.1/24: {}
-            mac-address: 00:00:00:00:00:30
+            mac-address: 00:00:5e:00:01:30
         vlan: 30
 ```
 You can also check the exact CLI commands set into the system by using the `nv config show -o commands` command:
