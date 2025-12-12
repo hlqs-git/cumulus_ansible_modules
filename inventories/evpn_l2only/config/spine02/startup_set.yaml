@@ -1,21 +1,19 @@
-nv set evpn enable on
-nv set interface eth0 ip address 192.168.200.3/24
-nv set interface eth0 ip vrf mgmt
+nv set evpn state enabled
+nv set interface eth0 ipv4 dhcp-client set-hostname enabled
+nv set interface eth0 ipv4 dhcp-client state enabled
 nv set interface eth0 type eth
-nv set interface lo ip address 10.10.10.102/32
+nv set interface eth0 vrf mgmt
+nv set interface lo ipv4 address 10.10.10.102/32
 nv set interface lo type loopback
 nv set interface swp1-6 link state up
 nv set interface swp1-6 type swp
-nv set nve vxlan enable on
-nv set router bgp enable on
+nv set nve vxlan state enabled
+nv set router bfd profile bgp-underlay-bfd detect-multiplier 3
+nv set router bfd profile bgp-underlay-bfd min-rx-interval 300
+nv set router bfd profile bgp-underlay-bfd min-tx-interval 300
+nv set router bfd state enabled
 nv set router bgp graceful-restart mode helper-only
-nv set service dns mgmt server 1.1.1.1
-nv set service dns mgmt server 8.8.8.8
-nv set service ntp mgmt server 0.cumulusnetworks.pool.ntp.org iburst on
-nv set service ntp mgmt server 1.cumulusnetworks.pool.ntp.org iburst on
-nv set service ntp mgmt server 2.cumulusnetworks.pool.ntp.org iburst on
-nv set service ntp mgmt server 3.cumulusnetworks.pool.ntp.org iburst on
-nv set service syslog mgmt server 192.168.200.1
+nv set router bgp state enabled
 nv set system aaa class nvapply action allow
 nv set system aaa class nvapply command-path / permission all
 nv set system aaa class nvshow action allow
@@ -33,29 +31,42 @@ nv set system api state enabled
 nv set system config auto-save state enabled
 nv set system control-plane acl acl-default-dos inbound
 nv set system control-plane acl acl-default-whitelist inbound
+nv set system date-time timezone Etc/UTC
+nv set system dns server 1.1.1.1 vrf mgmt
+nv set system dns server 8.8.8.8 vrf mgmt
+nv set system docker state enabled
+nv set system docker vrf mgmt
 nv set system hostname spine02
 nv set system message post-login '###################################################################################### 
 #                     You are successfully logged in to: spine02                     # 
 ######################################################################################'
 nv set system message pre-login '###################################################################################### 
-#  Welcome to NVIDIA Cumulus VX (TM) 5.11.0                                             # 
+#  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                             # 
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.      # 
 #  For any questions or technical support, visit our community site at:              # 
 #  https://www.nvidia.com/en-us/support                                              # 
 ######################################################################################'
-nv set system reboot mode cold
+nv set system ntp server 0.cumulusnetworks.pool.ntp.org iburst enabled
+nv set system ntp server 1.cumulusnetworks.pool.ntp.org iburst enabled
+nv set system ntp server 2.cumulusnetworks.pool.ntp.org iburst enabled
+nv set system ntp server 3.cumulusnetworks.pool.ntp.org iburst enabled
+nv set system ntp vrf mgmt
 nv set system snmp-server listening-address all vrf mgmt
 nv set system snmp-server listening-address all-v6 vrf mgmt
 nv set system snmp-server readonly-community '$nvsec$9cb7a999fcb470bcd67cf6b040983cbc' access any
 nv set system snmp-server state enabled
+nv set system snmp-server system-location evpn_l2only
 nv set system ssh-server state enabled
-nv set system timezone Etc/UTC
-nv set vrf default router bgp address-family ipv4-unicast enable on
-nv set vrf default router bgp address-family ipv4-unicast redistribute connected enable on
-nv set vrf default router bgp address-family l2vpn-evpn enable on
+nv set system syslog server 192.168.200.1 vrf mgmt
+nv set system wjh channel forwarding trigger l2
+nv set system wjh channel forwarding trigger l3
+nv set system wjh channel forwarding trigger tunnel
+nv set system wjh state enabled
+nv set vrf default router bgp address-family ipv4-unicast redistribute connected state enabled
+nv set vrf default router bgp address-family ipv4-unicast state enabled
+nv set vrf default router bgp address-family l2vpn-evpn state enabled
 nv set vrf default router bgp autonomous-system 65100
-nv set vrf default router bgp enable on
 nv set vrf default router bgp neighbor swp1 peer-group underlay
 nv set vrf default router bgp neighbor swp1 type unnumbered
 nv set vrf default router bgp neighbor swp2 peer-group underlay
@@ -68,12 +79,10 @@ nv set vrf default router bgp neighbor swp5 peer-group underlay
 nv set vrf default router bgp neighbor swp5 type unnumbered
 nv set vrf default router bgp neighbor swp6 peer-group underlay
 nv set vrf default router bgp neighbor swp6 type unnumbered
-nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
-nv set vrf default router bgp peer-group underlay bfd detect-multiplier 3
-nv set vrf default router bgp peer-group underlay bfd enable on
-nv set vrf default router bgp peer-group underlay bfd min-rx-interval 300
-nv set vrf default router bgp peer-group underlay bfd min-tx-interval 300
+nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn state enabled
+nv set vrf default router bgp peer-group underlay bfd profile bgp-underlay-bfd
 nv set vrf default router bgp peer-group underlay remote-as external
 nv set vrf default router bgp router-id 10.10.10.102
+nv set vrf default router bgp state enabled
 nv set vrf mgmt router static 0.0.0.0/0 address-family ipv4-unicast
 nv set vrf mgmt router static 0.0.0.0/0 via 192.168.200.1 type ipv4-address
