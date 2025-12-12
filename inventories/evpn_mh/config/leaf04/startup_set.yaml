@@ -109,6 +109,7 @@ nv set system snmp-server listening-address all vrf mgmt
 nv set system snmp-server listening-address all-v6 vrf mgmt
 nv set system snmp-server readonly-community '$nvsec$9cb7a999fcb470bcd67cf6b040983cbc' access any
 nv set system snmp-server state enabled
+nv set system snmp-server system-location evpn_mh
 nv set system ssh-server state enabled
 nv set system syslog server 192.168.200.1 vrf mgmt
 nv set system wjh channel forwarding trigger l2

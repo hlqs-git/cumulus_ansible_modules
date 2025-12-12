@@ -330,6 +330,7 @@
             access:
               any: {}
         state: enabled
+        system-location: evpn_mh
       ssh-server:
         state: enabled
       syslog:
