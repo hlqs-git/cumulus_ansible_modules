@@ -5,7 +5,7 @@
         source:
           address: {{ loopback.vxlan_local_tunnel_ip }}
 {% else %}
-        enable: off
+        state: disabled
 {% endif %}
 {% if loopback.clag_vxlan_anycast_ip is defined %}
         mlag:
