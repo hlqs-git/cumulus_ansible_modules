@@ -62,18 +62,11 @@ cumulus@leaf01:mgmt:~$ nv show system
           operational          applied
 --------  -------------------  -------
 hostname  leaf01               cumulus
-build     Cumulus Linux 5.5.0
+build     Cumulus Linux 5.15.0
 uptime    0:13:41
 timezone  Etc/UTC
   ```
-  or
-  ```bash
-cumulus@leaf01:mgmt:~$ net show version
-NCLU_VERSION=1.0-cl5.5.0u2
-DISTRIB_ID="Cumulus Linux"
-DISTRIB_RELEASE=5.5.0
-DISTRIB_DESCRIPTION="Cumulus Linux 5.5.0"
-  ```
+
 
 * Ansible Version
   ```bash
