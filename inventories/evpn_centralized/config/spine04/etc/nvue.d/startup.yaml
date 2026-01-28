@@ -2,7 +2,7 @@
     model: VX
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.7.0
+    version: Cumulus Linux 5.9.1
 - set:
     evpn:
       enable: on
@@ -89,6 +89,50 @@
           server:
             192.168.200.1: {}
     system:
+      aaa:
+        class:
+          nvapply:
+            action: allow
+            command-path:
+              /:
+                permission: all
+          nvshow:
+            action: allow
+            command-path:
+              /:
+                permission: ro
+          sudo:
+            action: allow
+            command-path:
+              /:
+                permission: all
+        role:
+          nvue-admin:
+            class:
+              nvapply: {}
+          nvue-monitor:
+            class:
+              nvshow: {}
+          system-admin:
+            class:
+              nvapply: {}
+              sudo: {}
+        user:
+          cumulus:
+            full-name: cumulus,,,
+            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            role: system-admin
+      api:
+        state: enabled
+      config:
+        auto-save:
+          enable: on
+      control-plane:
+        acl:
+          acl-default-dos:
+            inbound: {}
+          acl-default-whitelist:
+            inbound: {}
       hostname: spine04
       message:
         post-login: |-
@@ -97,12 +141,16 @@
           ######################################################################################
         pre-login: |-
           ###################################################################################### 
-          #  Welcome to NVIDIA Cumulus VX (TM) 5.7                                             # 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                             # 
           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
           #  For any questions or technical support, visit our community site at:              # 
           #  https://www.nvidia.com/en-us/support                                              # 
           ######################################################################################
+      reboot:
+        mode: cold
+      ssh-server:
+        state: enabled
       timezone: Etc/UTC
     vrf:
       default:
