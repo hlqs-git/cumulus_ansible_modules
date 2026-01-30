@@ -15,7 +15,6 @@ nv set service ntp mgmt server 0.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 1.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 2.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 3.cumulusnetworks.pool.ntp.org iburst on
-nv set service syslog mgmt server 192.168.200.1
 nv set system aaa class nvapply action allow
 nv set system aaa class nvapply command-path / permission all
 nv set system aaa class nvshow action allow
@@ -38,7 +37,7 @@ nv set system message post-login '##############################################
 #                     You are successfully logged in to: spine04                     # 
 ######################################################################################'
 nv set system message pre-login '###################################################################################### 
-#  Welcome to NVIDIA Cumulus VX (TM) 5.11.0                                             # 
+#  Welcome to NVIDIA Cumulus VX (TM) 5.13.0                                             # 
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.      # 
 #  For any questions or technical support, visit our community site at:              # 
@@ -50,24 +49,15 @@ nv set system snmp-server listening-address all-v6 vrf mgmt
 nv set system snmp-server readonly-community '$nvsec$9cb7a999fcb470bcd67cf6b040983cbc' access any
 nv set system snmp-server state enabled
 nv set system ssh-server state enabled
+nv set system syslog server 192.168.200.1 vrf mgmt
 nv set system timezone Etc/UTC
 nv set vrf default router bgp address-family ipv4-unicast enable on
 nv set vrf default router bgp address-family ipv4-unicast redistribute connected enable on
 nv set vrf default router bgp address-family l2vpn-evpn enable on
 nv set vrf default router bgp autonomous-system 65100
 nv set vrf default router bgp enable on
-nv set vrf default router bgp neighbor swp1 peer-group underlay
-nv set vrf default router bgp neighbor swp1 type unnumbered
-nv set vrf default router bgp neighbor swp2 peer-group underlay
-nv set vrf default router bgp neighbor swp2 type unnumbered
-nv set vrf default router bgp neighbor swp3 peer-group underlay
-nv set vrf default router bgp neighbor swp3 type unnumbered
-nv set vrf default router bgp neighbor swp4 peer-group underlay
-nv set vrf default router bgp neighbor swp4 type unnumbered
-nv set vrf default router bgp neighbor swp5 peer-group underlay
-nv set vrf default router bgp neighbor swp5 type unnumbered
-nv set vrf default router bgp neighbor swp6 peer-group underlay
-nv set vrf default router bgp neighbor swp6 type unnumbered
+nv set vrf default router bgp neighbor swp1-6 peer-group underlay
+nv set vrf default router bgp neighbor swp1-6 type unnumbered
 nv set vrf default router bgp peer-group underlay address-family l2vpn-evpn enable on
 nv set vrf default router bgp peer-group underlay bfd detect-multiplier 3
 nv set vrf default router bgp peer-group underlay bfd enable on
