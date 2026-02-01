@@ -26,8 +26,7 @@ nv set interface eth0 ip vrf mgmt
 nv set interface eth0 type eth
 nv set interface lo ip address 10.10.10.3/32
 nv set interface lo type loopback
-nv set interface peerlink bond member swp49
-nv set interface peerlink bond member swp50
+nv set interface peerlink bond member swp49-50
 nv set interface peerlink bridge domain br_default
 nv set interface peerlink type peerlink
 nv set interface peerlink.4094 base-interface peerlink
@@ -71,7 +70,6 @@ nv set service ntp mgmt server 0.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 1.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 2.cumulusnetworks.pool.ntp.org iburst on
 nv set service ntp mgmt server 3.cumulusnetworks.pool.ntp.org iburst on
-nv set service syslog mgmt server 192.168.200.1
 nv set system aaa class nvapply action allow
 nv set system aaa class nvapply command-path / permission all
 nv set system aaa class nvshow action allow
@@ -95,7 +93,7 @@ nv set system message post-login '##############################################
 #                     You are successfully logged in to: leaf03                     # 
 #####################################################################################'
 nv set system message pre-login '##################################################################################### 
-#  Welcome to NVIDIA Cumulus VX (TM) 5.11.0                                            # 
+#  Welcome to NVIDIA Cumulus VX (TM) 5.14.0                                            # 
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.     # 
 #  For any questions or technical support, visit our community site at:             # 
@@ -107,6 +105,7 @@ nv set system snmp-server listening-address all-v6 vrf mgmt
 nv set system snmp-server readonly-community '$nvsec$9cb7a999fcb470bcd67cf6b040983cbc' access any
 nv set system snmp-server state enabled
 nv set system ssh-server state enabled
+nv set system syslog server 192.168.200.1 vrf mgmt
 nv set system timezone Etc/UTC
 nv set vrf BLUE evpn enable on
 nv set vrf BLUE evpn vni 4002
