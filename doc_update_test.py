@@ -8,9 +8,8 @@ import re
 import argparse
 import sys
 import os
-import git
-from git import Repo
 import os,subprocess
+import json
 
 
 #defining the replace method
@@ -41,11 +40,13 @@ def modify_topology_file_os(topology_file_path, cl_os):
         data = json.load(f)
 # Modify only the specific key
     search_os = "cumulus-vx-"
+    cl_os = search_os + cl_os
     a = data.get("content")
     b = a.get("nodes")
     for line in b:
          if search_os in b[line]["os"]:
             data["content"]["nodes"][line]["os"] = cl_os
+            print(data["content"]["nodes"][line]["os"])
 # Write back to file
     with open(topology_file_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
@@ -80,18 +81,24 @@ def main():
 
 ### README Files ###
 #  cumulus-linux-5101/
-        if (("README.md" in args.file) or ("README_AIR.md" in args.file) or ("README-test.md" in args.file)):
-            ### First Pass ###
+        filename = os.path.basename(arg_file)
+        if filename in ("README.md", "README_AIR.md", "README-test.md"):
+            #### First Pass ###
+            #replace(arg_file, arg_search, arg_replace)
+            #arg_search = re.sub('\.', '', arg_search)
+            #arg_search = arg_search[:-1]
+            #arg_search = "cumulus-linux-" + arg_search + "/"
+            #arg_replace = re.sub('\.', '', arg_replace)
+            #arg_replace = arg_replace[:-1]
+            #arg_replace = "cumulus-linux-" + arg_replace + "/"
+            #### Second Pass ###
+            #replace(arg_file, arg_search, arg_replace)
+
             replace(arg_file, arg_search, arg_replace)
-            arg_search = re.sub('\.', '', arg_search)
-            arg_search = arg_search[:-1]
-            arg_search = "cumulus-linux-" + arg_search + "/"
-            arg_replace = re.sub('\.', '', arg_replace)
-            arg_replace = arg_replace[:-1]
-            arg_replace = "cumulus-linux-" + arg_replace + "/"
-            ### Second Pass ###
-            replace(arg_file, arg_search, arg_replace)
-        if ".json" in args.file:
+            search2 = "cumulus-linux-" + re.sub(r"\.", "", arg_search)[:-1] + "/"
+            replace2 = "cumulus-linux-" + re.sub(r"\.", "", arg_replace)[:-1] + "/"
+            replace(arg_file, search2, replace2)
+        elif filename.lower().endswith(".json"):
             modify_topology_file_os(arg_file, arg_replace)
         else:
             replace(arg_file, arg_search, arg_replace)
