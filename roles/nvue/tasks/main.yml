@@ -6,14 +6,6 @@
     group: nvue
     mode: 0644
 
-- name: Drop the nvue yaml to home folder[debug]
-  template:
-    src: "nvue.j2"
-    dest: /home/cumulus/startup.yaml
-    owner: cumulus
-    group: cumulus
-    mode: 0644
-  
 - name: nvue config replace
   ansible.builtin.shell: nv config replace /etc/nvue.d/startup.yaml
   register: command_results
@@ -29,8 +21,15 @@
 - name: nvue config save
   ansible.builtin.shell: nv config save
 
+- name: nvue config save in yaml format
+  ansible.builtin.shell: nv config show -o yaml > /home/cumulus/startup.yaml
+  become: true
+  become_user: cumulus
+
 - name: nvue config save in set format
   ansible.builtin.shell: nv config show -o commands > /home/cumulus/startup_set.yaml
+  become: true
+  become_user: cumulus
 
 - name: Update console banner 
   lineinfile:
