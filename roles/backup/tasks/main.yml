@@ -97,21 +97,6 @@
     - (gitlab_token | default('') | trim) == ''
   run_once: true
 
-- name: Pull latest backup repo changes from GitLab on localhost
-  ansible.builtin.shell: |
-    git \
-      -c http.extraHeader="AUTHORIZATION: Basic {{ ('oauth2:' ~ gitlab_token) | b64encode }}" \
-      pull --rebase origin "{{ backup_repo_branch }}"
-  args:
-    chdir: "{{ backup_repo_path }}"
-  delegate_to: localhost
-  run_once: true
-  become: false
-  no_log: true
-  when:
-    - backup_git_sync_enabled | default(false)
-    - backup_git_status.stdout != ""
-
 - name: Stage backup repo changes on localhost
   ansible.builtin.command: git add -A
   args:
