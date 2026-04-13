@@ -14,6 +14,7 @@
     backup_git_commit_message: "Automated backup update for {{ lookup('ansible.builtin.env', 'repo_branch') }}"
     gitlab_username: "{{ lookup('ansible.builtin.env', 'username') }}"
     gitlab_token: "{{ lookup('ansible.builtin.env', 'user_token') }}"
+    gitlab_email: "{{ lookup('ansible.builtin.env', 'user_email') }}"
 
 - hosts: server fw
   become: true
