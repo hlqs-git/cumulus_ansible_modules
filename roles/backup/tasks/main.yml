@@ -51,6 +51,29 @@
   become: true
   when: inventory_hostname in groups["server"] or inventory_hostname in groups["fw"]
 
+- name: Check git working tree status on localhost
+  ansible.builtin.command: git status --porcelain
+  args:
+    chdir: "{{ backup_repo_path }}"
+  register: backup_git_status
+  changed_when: false
+  delegate_to: localhost
+  run_once: true
+  become: false
+  when: backup_git_sync_enabled | default(false)
+
+- name: Stage backup repo changes on localhost
+  ansible.builtin.command: git add -A
+  args:
+    chdir: "{{ backup_repo_path }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+  when:
+    - backup_git_sync_enabled | default(false)
+    - backup_git_status.stdout != ""
+
+
 - name: Configure git user name in backup repo on localhost
   ansible.builtin.command: >
     git config user.name "{{ gitlab_username | default('Automation') }}"
@@ -66,28 +89,6 @@
 - name: Configure git user email in backup repo on localhost
   ansible.builtin.command: >
     git config user.email "{{ gitlab_email }}"
-  args:
-    chdir: "{{ backup_repo_path }}"
-  delegate_to: localhost
-  run_once: true
-  become: false
-  when:
-    - backup_git_sync_enabled | default(false)
-    - backup_git_status.stdout != ""
-
-- name: Check git working tree status on localhost
-  ansible.builtin.command: git status --porcelain
-  args:
-    chdir: "{{ backup_repo_path }}"
-  register: backup_git_status
-  changed_when: false
-  delegate_to: localhost
-  run_once: true
-  become: false
-  when: backup_git_sync_enabled | default(false)
-
-- name: Stage backup repo changes on localhost
-  ansible.builtin.command: git add -A
   args:
     chdir: "{{ backup_repo_path }}"
   delegate_to: localhost
