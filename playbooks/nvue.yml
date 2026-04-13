@@ -8,6 +8,12 @@
     - {role: backup, tags: ["backup"]}
   vars:
     ansible_python_interpreter: /usr/bin/python3
+    backup_git_sync_enabled: true
+    backup_repo_path: "{{ lookup('ansible.builtin.env', 'repo_path') }}" # /path/to/your/local/gitlab/repo
+    backup_repo_branch: "{{ lookup('ansible.builtin.env', 'repo_branch') | default('evpn_nvue_5.x', true) }}"
+    backup_git_commit_message: "Automated backup update for {{ lookup('ansible.builtin.env', 'repo_branch') }}"
+    gitlab_username: "{{ lookup('ansible.builtin.env', 'username') }}"
+    gitlab_token: "{{ lookup('ansible.builtin.env', 'user_token') }}"
 
 - hosts: server fw
   become: true
@@ -17,6 +23,8 @@
     - {role: backup, tags: ["backup"]}
     - {role: motd, tags: ["motd"]}
     - {role: ssh, tags: ["ssh"]}
+  vars:
+    backup_git_sync_enabled: false
     
 
 - hosts: localhost

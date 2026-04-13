@@ -29,7 +29,6 @@
   become: true
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
 
-
 - name: Fetch config (/root/startup_set.yaml) from remote switch and save to the config directory
   fetch:
     src: "/root/startup_set.yaml"
@@ -39,7 +38,7 @@
   loop: '{{ backup_switch.files|default( [ "/root/startup_set.yaml" ] ) }}'
   become: true
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
-  
+
 - name: Fetch config from remote host and save to the config directory
   fetch:
     src: "{{ item }}"
@@ -67,3 +66,66 @@
 #    mode: "0775"
 #  delegate_to: localhost
 #  become: false
+
+
+- name: Check git working tree status on localhost
+  ansible.builtin.command: git status --porcelain
+  args:
+    chdir: "{{ backup_repo_path }}"
+  register: backup_git_status
+  changed_when: false
+  delegate_to: localhost
+  run_once: true
+  become: false
+  when: backup_git_sync_enabled | default(false)
+
+- name: Stage backup repo changes on localhost
+  ansible.builtin.command: git add -A
+  args:
+    chdir: "{{ backup_repo_path }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+  when:
+    - backup_git_sync_enabled | default(false)
+    - backup_git_status.stdout != ""
+
+- name: Commit backup repo changes on localhost
+  ansible.builtin.command: >
+    git commit -m "{{ backup_git_commit_message }}"
+  args:
+    chdir: "{{ backup_repo_path }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+  when:
+    - backup_git_sync_enabled | default(false)
+    - backup_git_status.stdout != ""
+
+- name: Pull latest backup repo changes from GitLab on localhost
+  ansible.builtin.command: >
+    git -c http.extraHeader=AUTHORIZATION: Basic {{ ('oauth2:' ~ gitlab_token) | b64encode }}
+    pull --rebase origin {{ backup_repo_branch }}
+  args:
+    chdir: "{{ backup_repo_path }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+  no_log: true
+  when:
+    - backup_git_sync_enabled | default(false)
+    - backup_git_status.stdout != ""
+
+- name: Push backup repo changes to GitLab from localhost
+  ansible.builtin.command: >
+    git -c http.extraHeader=AUTHORIZATION: Basic {{ ('oauth2:' ~ gitlab_token) | b64encode }}
+    push origin {{ backup_repo_branch }}
+  args:
+    chdir: "{{ backup_repo_path }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+  no_log: true
+  when:
+    - backup_git_sync_enabled | default(false)
+    - backup_git_status.stdout != ""
