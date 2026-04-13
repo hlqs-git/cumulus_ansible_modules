@@ -1,7 +1,7 @@
 ---
 - name: Ensures local backup dir exists
-  file:
-    path: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}'
+  ansible.builtin.file:
+    path: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}'
     recurse: true
     state: directory
     mode: "0775"
@@ -10,63 +10,46 @@
   tags:
     - local
 
-- name: remove previous startup.yaml
-  become: true
+- name: Remove previous startup.yaml
   ansible.builtin.shell: rm -rf /etc/nvue.d/startup.yaml
+  become: true
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
 
-- name: nvue config apply
+- name: NVUE config apply
   ansible.builtin.shell: nv config apply -y
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
 
 - name: Fetch config (/etc/nvue.d/startup.yaml) from remote switch and save to the config directory
-  fetch:
+  ansible.builtin.fetch:
     src: "/etc/nvue.d/startup.yaml"
-    dest: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}/startup.yaml'
+    dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}/startup.yaml'
     fail_on_missing: false
     flat: true
-  loop: '{{ backup_switch.files|default( [ "/etc/nvue.d/startup.yaml" ] ) }}'
+  loop: '{{ backup_switch.files|default(["/etc/nvue.d/startup.yaml"]) }}'
   become: true
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
+  register: backup_fetch_startup_yaml
 
 - name: Fetch config (/root/startup_set.yaml) from remote switch and save to the config directory
-  fetch:
+  ansible.builtin.fetch:
     src: "/root/startup_set.yaml"
-    dest: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}/startup_set.yaml'
+    dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}/startup_set.yaml'
     fail_on_missing: false
     flat: true
-  loop: '{{ backup_switch.files|default( [ "/root/startup_set.yaml" ] ) }}'
+  loop: '{{ backup_switch.files|default(["/root/startup_set.yaml"]) }}'
   become: true
   when: inventory_hostname in groups["leaf"] or inventory_hostname in groups["spine"] or inventory_hostname in groups["border"]
+  register: backup_fetch_startup_set_yaml
 
 - name: Fetch config from remote host and save to the config directory
-  fetch:
+  ansible.builtin.fetch:
     src: "{{ item }}"
-    dest: '{{ backup.path|default( "../inventories/" + fabric_name + "/config/" + inventory_hostname ) }}{{ item }}'
+    dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}{{ item }}'
     fail_on_missing: false
     flat: true
-  loop: '{{ backup_host.files|default( [ "/etc/network/interfaces" ] ) }}'
+  loop: '{{ backup_host.files|default(["/etc/network/interfaces"]) }}'
   become: true
   when: inventory_hostname in groups["server"] or inventory_hostname in groups["fw"]
-
-#- name: create dictionary with all variables
-#  set_fact:
-#    user_vars: "{{ user_vars|default({})|combine( { item.key: item.value }, recursive=True ) }}"
-#  loop: "{{ query('dict', hostvars[inventory_hostname]) }}"
-#  loop_control:
-#    label: "{{ item.key }}"
-#  delegate_to: localhost
-#  become: false
-#  when: item.key[:8]|default('') != 'ansible_'
-#
-#- name: print user variables to the config directory
-#  copy:
-#    content: "{{ user_vars| to_nice_yaml( width=50, explicit_start=True, explicit_end=True) }}"
-#    dest: "{{ backup.path|default( '../inventories/' + fabric_name + '/config/' + inventory_hostname ) + '/ansible_vars' }}"
-#    mode: "0775"
-#  delegate_to: localhost
-#  become: false
-
 
 - name: Check git working tree status on localhost
   ansible.builtin.command: git status --porcelain
@@ -103,8 +86,8 @@
     - backup_git_status.stdout != ""
 
 - name: Pull latest backup repo changes from GitLab on localhost
-  ansible.builtin.command: >
-    git -c http.extraHeader=AUTHORIZATION: Basic {{ ('oauth2:' ~ gitlab_token) | b64encode }}
+  ansible.builtin.shell: >
+    git -c 'http.extraHeader=AUTHORIZATION: Basic {{ ("oauth2:" ~ gitlab_token) | b64encode }}'
     pull --rebase origin {{ backup_repo_branch }}
   args:
     chdir: "{{ backup_repo_path }}"
@@ -117,8 +100,8 @@
     - backup_git_status.stdout != ""
 
 - name: Push backup repo changes to GitLab from localhost
-  ansible.builtin.command: >
-    git -c http.extraHeader=AUTHORIZATION: Basic {{ ('oauth2:' ~ gitlab_token) | b64encode }}
+  ansible.builtin.shell: >
+    git -c 'http.extraHeader=AUTHORIZATION: Basic {{ ("oauth2:" ~ gitlab_token) | b64encode }}'
     push origin {{ backup_repo_branch }}
   args:
     chdir: "{{ backup_repo_path }}"
