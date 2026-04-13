@@ -41,7 +41,7 @@ nv set system message post-login '##############################################
 #                     You are successfully logged in to: spine03                     # 
 ######################################################################################'
 nv set system message pre-login '###################################################################################### 
-#  Welcome to NVIDIA Cumulus VX (TM) 5.14.0                                             # 
+#  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                             # 
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.      # 
 #  For any questions or technical support, visit our community site at:              # 

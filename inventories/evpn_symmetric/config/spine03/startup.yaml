@@ -19,32 +19,7 @@
           address:
             10.10.10.103/32: {}
         type: loopback
-      swp1:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp2:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp3:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp4:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp5:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp6:
+      swp1-6:
         link:
           state:
             up: {}
@@ -96,7 +71,7 @@
         user:
           cumulus:
             full-name: cumulus
-            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            hashed-password: '*'
             role: system-admin
       api:
         state: enabled
@@ -122,17 +97,18 @@
         vrf: mgmt
       hostname: spine03
       message:
-        post-login: "######################################################################################\
-          \ \n#                     You are successfully logged in to: spine03   \
-          \                  # \n######################################################################################"
-        pre-login: "######################################################################################\
-          \ \n#  Welcome to NVIDIA Cumulus VX (TM) 5.14.0                        \
-          \                     # \n#  NVIDIA Cumulus VX (TM) is a community supported\
-          \ virtual appliance designed        # \n#  for experiencing, testing and\
-          \ prototyping NVIDIA Cumulus' latest technology.      # \n#  For any questions\
-          \ or technical support, visit our community site at:              # \n#\
-          \  https://www.nvidia.com/en-us/support                                \
-          \              # \n######################################################################################"
+        post-login: |-
+          ###################################################################################### 
+          #                     You are successfully logged in to: spine03                     # 
+          ######################################################################################
+        pre-login: |-
+          ###################################################################################### 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                             # 
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
+          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
+          #  For any questions or technical support, visit our community site at:              # 
+          #  https://www.nvidia.com/en-us/support                                              # 
+          ######################################################################################
       ntp:
         server:
           0.cumulusnetworks.pool.ntp.org:

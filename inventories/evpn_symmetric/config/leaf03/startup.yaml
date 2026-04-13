@@ -25,17 +25,23 @@
     interface:
       bond1:
         bond:
-          lacp-bypass: enabled
           member:
             swp1: {}
           mlag:
             id: 1
+        bridge:
+          domain:
+            br_default:
+              access: 10
+      bond1-3:
+        bond:
+          lacp-bypass: enabled
+          mlag:
             state: enabled
           mode: lacp
         bridge:
           domain:
             br_default:
-              access: 10
               stp:
                 admin-edge: enabled
                 auto-edge: enabled
@@ -45,44 +51,24 @@
         type: bond
       bond2:
         bond:
-          lacp-bypass: enabled
           member:
             swp2: {}
           mlag:
             id: 2
-            state: enabled
-          mode: lacp
         bridge:
           domain:
             br_default:
               access: 20
-              stp:
-                admin-edge: enabled
-                auto-edge: enabled
-                bpdu-guard: enabled
-        link:
-          mtu: 9216
-        type: bond
       bond3:
         bond:
-          lacp-bypass: enabled
           member:
             swp3: {}
           mlag:
             id: 3
-            state: enabled
-          mode: lacp
         bridge:
           domain:
             br_default:
               access: 30
-              stp:
-                admin-edge: enabled
-                auto-edge: enabled
-                bpdu-guard: enabled
-        link:
-          mtu: 9216
-        type: bond
       eth0:
         ipv4:
           dhcp-client:
@@ -107,22 +93,7 @@
         base-interface: peerlink
         type: sub
         vlan: 4094
-      swp51:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp52:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp53:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp54:
+      swp51-54:
         link:
           state:
             up: {}
@@ -135,12 +106,16 @@
             address:
               10.1.10.1/24: {}
             mac-address: 00:00:5e:00:01:10
+        vlan: 10
+      vlan10,20:
+        vrf: RED
+      vlan10,20,30:
+        ipv4:
+          vrr:
             state: enabled
             vrr-state:
               up: {}
         type: svi
-        vlan: 10
-        vrf: RED
       vlan20:
         ipv4:
           address:
@@ -149,12 +124,7 @@
             address:
               10.1.20.1/24: {}
             mac-address: 00:00:5e:00:01:20
-            state: enabled
-            vrr-state:
-              up: {}
-        type: svi
         vlan: 20
-        vrf: RED
       vlan30:
         ipv4:
           address:
@@ -163,10 +133,6 @@
             address:
               10.1.30.1/24: {}
             mac-address: 00:00:5e:00:01:30
-            state: enabled
-            vrr-state:
-              up: {}
-        type: svi
         vlan: 30
         vrf: BLUE
     mlag:
@@ -231,7 +197,7 @@
         user:
           cumulus:
             full-name: cumulus
-            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            hashed-password: '*'
             role: system-admin
       api:
         state: enabled
@@ -259,17 +225,18 @@
         anycast-mac: 44:38:39:BE:EF:34
       hostname: leaf03
       message:
-        post-login: "#####################################################################################\
-          \ \n#                     You are successfully logged in to: leaf03    \
-          \                 # \n#####################################################################################"
-        pre-login: "#####################################################################################\
-          \ \n#  Welcome to NVIDIA Cumulus VX (TM) 5.14.0                        \
-          \                    # \n#  NVIDIA Cumulus VX (TM) is a community supported\
-          \ virtual appliance designed       # \n#  for experiencing, testing and\
-          \ prototyping NVIDIA Cumulus' latest technology.     # \n#  For any questions\
-          \ or technical support, visit our community site at:             # \n# \
-          \ https://www.nvidia.com/en-us/support                                 \
-          \            # \n#####################################################################################"
+        post-login: |-
+          ##################################################################################### 
+          #                     You are successfully logged in to: leaf03                     # 
+          #####################################################################################
+        pre-login: |-
+          ##################################################################################### 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                            # 
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+          #  For any questions or technical support, visit our community site at:             # 
+          #  https://www.nvidia.com/en-us/support                                             # 
+          #####################################################################################
       ntp:
         server:
           0.cumulusnetworks.pool.ntp.org:
