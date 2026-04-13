@@ -21,7 +21,6 @@
   gather_facts: false
   roles:
     - {role: servers, tags: ["servers"]}
-    - {role: backup, tags: ["backup"]}
     - {role: motd, tags: ["motd"]}
     - {role: ssh, tags: ["ssh"]}
   vars:
