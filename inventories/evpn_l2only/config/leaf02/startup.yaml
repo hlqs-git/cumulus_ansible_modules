@@ -1,8 +1,3 @@
-- header:
-    model: vx
-    nvue-api-version: nvue_v1
-    rev-id: 1.0
-    version: Cumulus Linux 5.15.0
 - set:
     system:
       hostname: leaf02
