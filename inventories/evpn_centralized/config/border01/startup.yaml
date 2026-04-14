@@ -8,6 +8,16 @@
       domain:
         br_default:
           type: vlan-aware
+          vlan:
+            '10':
+              vni:
+                '10': {}
+            '20':
+              vni:
+                '20': {}
+            '30':
+              vni:
+                '30': {}
     evpn:
       route-advertise:
         default-gateway: enabled
