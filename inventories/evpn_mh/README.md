@@ -1,6 +1,6 @@
 # Topology
 
-![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.x/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
+![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
 # Distributed EVPN Symmetric Routing With Multi-Homing
 
@@ -215,10 +215,10 @@ Then follow the below steps from a shell session on the ansible server (`oob-mgm
 ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
 ```
 
-2) Navigate to the `evpn_demo_nvue_5.x` branch:
+2) Navigate to the `evpn_demo_nvue_5.15` branch:
 ```bash
 ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
 ```
 
 3) Test ansible server and topology devices connectivity using the ansible `ping` module:
@@ -569,7 +569,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_mh/config/leaf01/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_mh/config/leaf01/startup.yaml)
 
 Border leaf extra PIM RP configuration (and an additioanl loopback IP address for PIM):
 ```bash
@@ -594,7 +594,7 @@ You can also check the exact CLI commands set into the system by using the `nv c
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
-[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_mh/config/leaf01/startup_set.yaml)
+[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_mh/config/leaf01/startup_set.yaml)
 
 
 ```bash
