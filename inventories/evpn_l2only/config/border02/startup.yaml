@@ -1,12 +1,84 @@
+- header:
+    model: vx
+    nvue-api-version: nvue_v1
+    rev-id: 1.0
+    version: Cumulus Linux 5.15.0
 - set:
+    bridge:
+      domain:
+        br_default:
+          type: vlan-aware
+          vlan:
+            '10':
+              vni:
+                '10': {}
+            '20':
+              vni:
+                '20': {}
+            '30':
+              vni:
+                '30': {}
+    evpn:
+      state: enabled
+    interface:
+      eth0:
+        ipv4:
+          dhcp-client:
+            set-hostname: enabled
+            state: enabled
+        type: eth
+        vrf: mgmt
+      lo:
+        ipv4:
+          address:
+            10.10.10.64/32: {}
+        type: loopback
+      peerlink:
+        bond:
+          member:
+            swp49-50: {}
+        bridge:
+          domain:
+            br_default: {}
+        type: peerlink
+      peerlink.4094:
+        base-interface: peerlink
+        type: sub
+        vlan: 4094
+      swp1-4,51-54:
+        link:
+          state:
+            up: {}
+        type: swp
+    mlag:
+      backup:
+        10.10.10.63: {}
+      init-delay: 10
+      mac-address: 44:38:39:BE:EF:FF
+      peer-ip: linklocal
+      priority: 32768
+      state: enabled
+    nve:
+      vxlan:
+        arp-nd-suppress: enabled
+        mlag:
+          shared-address: 10.0.1.255
+        source:
+          address: 10.10.10.64
+        state: enabled
+    router:
+      bfd:
+        profile:
+          bgp-underlay-bfd:
+            detect-multiplier: 3
+            min-rx-interval: 300
+            min-tx-interval: 300
+        state: enabled
+      bgp:
+        graceful-restart:
+          mode: helper-only
+        state: enabled
     system:
-      hostname: border02
-      dns:
-        server:
-          1.1.1.1:
-            vrf: mgmt
-          8.8.8.8:
-            vrf: mgmt
       aaa:
         class:
           nvapply:
@@ -38,7 +110,7 @@
         user:
           cumulus:
             full-name: cumulus
-            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            hashed-password: '*'
             role: system-admin
       api:
         state: enabled
@@ -51,8 +123,60 @@
             inbound: {}
           acl-default-whitelist:
             inbound: {}
+      date-time:
+        timezone: Etc/UTC
+      dns:
+        server:
+          1.1.1.1:
+            vrf: mgmt
+          8.8.8.8:
+            vrf: mgmt
+      docker:
+        state: enabled
+        vrf: mgmt
+      hostname: border02
+      message:
+        post-login: |-
+          ####################################################################################### 
+          #                     You are successfully logged in to: border02                     # 
+          #######################################################################################
+        pre-login: |-
+          ####################################################################################### 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                              # 
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed         # 
+          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.       # 
+          #  For any questions or technical support, visit our community site at:               # 
+          #  https://www.nvidia.com/en-us/support                                               # 
+          #######################################################################################
+      ntp:
+        server:
+          0.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          1.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          2.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          3.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+        vrf: mgmt
+      snmp-server:
+        listening-address:
+          all:
+            vrf: mgmt
+          all-v6:
+            vrf: mgmt
+        readonly-community:
+          $nvsec$9cb7a999fcb470bcd67cf6b040983cbc:
+            access:
+              any: {}
+        state: enabled
+        system-location: evpn_l2only
       ssh-server:
         state: enabled
+      syslog:
+        server:
+          192.168.200.1:
+            vrf: mgmt
       wjh:
         channel:
           forwarding:
@@ -61,97 +185,18 @@
               l3: {}
               tunnel: {}
         state: enabled
-      docker:
-        state: enabled
-        vrf: mgmt
-      ntp:
-        server:
-          0.cumulusnetworks.pool.ntp.org:
-            iburst: enabled
-            
-          1.cumulusnetworks.pool.ntp.org:
-            iburst: enabled
-            
-          2.cumulusnetworks.pool.ntp.org:
-            iburst: enabled
-            
-          3.cumulusnetworks.pool.ntp.org:
-            iburst: enabled
-            
-        vrf: mgmt
-      syslog:
-        server:
-          192.168.200.1:          
-            vrf: mgmt
-
-      snmp-server:
-        listening-address:
-          all:
-            vrf: mgmt
-          all-v6:
-            vrf: mgmt
-        readonly-community:
-          public:
-            access:
-              any: {}
-        state: enabled
-        system-location: evpn_l2only
-
-      date-time:
-        timezone: Etc/UTC
-      message:
-        pre-login: "#######################################################################################
-                \n#  Welcome to NVIDIA Cumulus VX (TM) 5.15.0                                              #
-                \n#  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed         #
-                \n#  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.       #
-                \n#  For any questions or technical support, visit our community site at:               #
-                \n#  https://www.nvidia.com/en-us/support                                               #
-                \n#######################################################################################"
-        post-login: "#######################################################################################
-                \n#                     You are successfully logged in to: border02                     #
-                \n#######################################################################################"
-       
-    bridge: 
-      domain: 
-        br_default:
-          type: vlan-aware
-          vlan:
-            '10':
-              vni:
-                '10': {}
-            '20':
-              vni:
-                '20': {}
-            '30':
-              vni:
-                '30': {}
-    nve:
-      vxlan:
-        state: enabled
-        source:
-          address: 10.10.10.64
-        mlag:
-          shared-address: 10.0.1.255
-        arp-nd-suppress: enabled
-    evpn:
-      state: enabled
-    router:
-      bgp:
-        state: enabled
-        graceful-restart:
-          mode: helper-only
-      bfd:
-        state: enabled
-        profile:
-          bgp-underlay-bfd:
-            detect-multiplier: 3
-            min-tx-interval: 300
-            min-rx-interval: 300
     vrf:
       default:
         router:
           bgp:
-            router-id: 10.10.10.64
+            address-family:
+              ipv4-unicast:
+                redistribute:
+                  connected:
+                    state: enabled
+                state: enabled
+              l2vpn-evpn:
+                state: enabled
             autonomous-system: 65164
             neighbor:
               peerlink.4094:
@@ -169,103 +214,21 @@
               swp54:
                 peer-group: underlay
                 type: unnumbered
-            state: enabled
             peer-group:
               underlay:
-                bfd:
-                  profile: bgp-underlay-bfd
-                remote-as: external
                 address-family:
                   l2vpn-evpn:
                     state: enabled
-            address-family:
-              ipv4-unicast:
-                redistribute:
-                  connected:
-                    state: enabled
-                state: enabled
-              l2vpn-evpn:
-                state: enabled
+                bfd:
+                  profile: bgp-underlay-bfd
+                remote-as: external
+            router-id: 10.10.10.64
+            state: enabled
       mgmt:
         router:
           static:
             0.0.0.0/0:
+              address-family: ipv4-unicast
               via:
                 192.168.200.1:
                   type: ipv4-address
-              address-family: ipv4-unicast
-    interface:
-      eth0:
-        ipv4:
-          dhcp-client:
-            set-hostname: enabled
-            state: enabled
-        type: eth
-        vrf: mgmt
-
-      lo:
-        ipv4:
-          address:
-            10.10.10.64/32: {}
-   
-        type: loopback
-      swp1:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp2:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp3:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp4:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp51:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp52:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp53:
-        link:
-          state:
-            up: {}
-        type: swp
-      swp54:
-        link:
-          state:
-            up: {}
-        type: swp
-      peerlink:
-        bond:
-          member:
-            swp49: {}
-            swp50: {}
-        type: peerlink
-        bridge:
-          domain:
-            br_default: {}
-      peerlink.4094:
-        type: sub
-        base-interface: peerlink
-        vlan: 4094
-    mlag:
-      peer-ip: linklocal
-      priority: 32768
-      mac-address: 44:38:39:BE:EF:FF
-      backup:
-        10.10.10.63: {}
-      init-delay: 10
