@@ -28,6 +28,10 @@ interfaces:
 #      vids: [101, 102]
 #    options:
 #      mtu: 9216
+vnis:
+  - "{{ vni10 }}"
+  - "{{ vni20 }}"
+  - "{{ vni30 }}"
 vnis_vrr:
   - "{{ vni10 }}"
   - "{{ vni20 }}"
