@@ -25,6 +25,10 @@
     - {role: ssh, tags: ["ssh"]}
   vars:
     backup_git_sync_enabled: false
+  tasks:
+    - name: Reboot servers after playbook
+      ansible.builtin.reboot:
+        reboot_timeout: 600
 
 - hosts: localhost
   become: true
