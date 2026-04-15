@@ -1,7 +1,7 @@
 
 # Backup Role
 
-Backups switches startup-configuration - `startup.yaml` and servers networking configuration - `/etc/network/intefaces` files to the `config` folder under the demo inventory on the ansible server (`oob-mgmt-server` in in AIR):
+Backups switches startup-configuration - `startup.yaml` and servers networking configuration - `/etc/netplan/01-ansible.yaml` files to the `config` folder under the demo inventory on the ansible server (`oob-mgmt-server` in in AIR):
   - [EVPN Symetric](/inventories/evpn_symmetric/config)
   - [EVPN Centralized](/inventories/evpn_symmetric/config) 
   - [EVPN L2 Only](/inventories/evpn_symmetric/config) 
@@ -12,7 +12,7 @@ Variable | Choices/Defaults | Type
 --- | --- | ---
 backup.path|__Default:__<br>"../inventories/{{ fabric_name }}/config/{{ inventory_hostname }}"|String
 backup_switch.files|__Default:__<br>backup_switch.files:<br>  - "/etc/nvue.d/startup.yaml" |List of Strings
-backup_host.files|__Default:__<br>backup_host.files:<br>  - "/etc/network/interfaces"  |List of Strings
+backup_host.files|__Default:__<br>backup_host.files:<br>  - "//etc/netplan/01-ansible.yaml"  |List of Strings
 
 ## Example 
 
@@ -24,7 +24,7 @@ backup_switch:
     - "/etc/nvue.d/startup.yaml" #single startup-config file
 backup_host:
   files:
-    - "/etc/network/interfaces"
+    - "/etc/netplan/01-ansible.yaml"
 ```
 This role also backups the ansible vars of all devices and stores them into a yaml file in `/ansible_vars` folder of each device.
 

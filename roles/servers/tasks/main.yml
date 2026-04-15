@@ -27,11 +27,6 @@
     - inventory_hostname != "server07"
     - inventory_hostname != "server08"
   block:
-    - name: Remove legacy ifupdown config
-      ansible.builtin.file:
-        path: /etc/network/interfaces
-        state: absent
-
     - name: Push netplan config
       ansible.builtin.template:
         src: netplan_bonded.yaml.j2
@@ -50,14 +45,14 @@
       when: netplan_result.changed
       become: true
 
-- name: Configure unused server or firewall netplan
-  when: (inventory_hostname in groups["fw"]) or (inventory_hostname == "server07") or (inventory_hostname == "server08")
-  block:
     - name: Remove legacy ifupdown config
       ansible.builtin.file:
         path: /etc/network/interfaces
         state: absent
 
+- name: Configure unused server or firewall netplan
+  when: (inventory_hostname in groups["fw"]) or (inventory_hostname == "server07") or (inventory_hostname == "server08")
+  block:
     - name: Push netplan config
       ansible.builtin.template:
         src: netplan_unused_srv.yaml.j2
@@ -75,3 +70,8 @@
       ansible.builtin.command: netplan apply
       when: netplan_result.changed
       become: true
+
+    - name: Remove legacy ifupdown config
+      ansible.builtin.file:
+        path: /etc/network/interfaces
+        state: absent
