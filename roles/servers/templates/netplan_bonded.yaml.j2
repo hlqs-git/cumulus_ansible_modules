@@ -1,0 +1,29 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: true
+      dhcp4-overrides:
+        route-metric: 500
+    eth1:
+      mtu: 9216
+    eth2:
+      mtu: 9216
+  bonds:
+    uplink:
+      interfaces:
+        - eth1
+        - eth2
+      mtu: 9216
+      addresses:
+        - {{ devices[inventory_hostname].bond.ip }}
+      routes:
+        - to: {{ devices[inventory_hostname].bond.route.dest }}
+          via: {{ devices[inventory_hostname].bond.route.nexthop }}
+      parameters:
+        mode: 802.3ad
+        mii-monitor-interval: 100
+        lacp-rate: fast
+        min-links: 1
+        transmit-hash-policy: layer3+4

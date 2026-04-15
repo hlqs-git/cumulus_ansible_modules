@@ -1,7 +1,7 @@
 ---
-#- name: restart networking
-#  become: true
-#  command: ifreload -a
+- name: apply netplan
+  become: true
+  ansible.builtin.command: netplan apply
 
 - name: restart lldpd
   service:
@@ -12,11 +12,5 @@
 - name: restart chrony
   service:
     name: chrony
-    state: restarted
-    enabled: true
-
-- name: restart networking
-  service: 
-    name: networking
     state: restarted
     enabled: true

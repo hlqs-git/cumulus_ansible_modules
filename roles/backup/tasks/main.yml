@@ -47,7 +47,7 @@
     dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}{{ item }}'
     fail_on_missing: false
     flat: true
-  loop: '{{ backup_host.files|default(["/etc/network/interfaces"]) }}'
+  loop: '{{ backup_host.files|default(["/etc/netplan/01-ansible.yaml"]) }}'
   become: true
   when: inventory_hostname in groups["server"] or inventory_hostname in groups["fw"]
 
