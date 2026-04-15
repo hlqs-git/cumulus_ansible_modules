@@ -3,7 +3,7 @@ backup:
     path: ../inventories/evpn_centralized/config/server08
 backup_host:
     files:
-    - /etc/network/interfaces
+    - "/etc/netplan/01-ansible.yaml"
 backup_switch:
     files:
     - /etc/nvue.d/startup.yaml
