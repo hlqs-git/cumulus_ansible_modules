@@ -1,8 +1,4 @@
 ---
-- name: apply netplan
-  become: true
-  ansible.builtin.command: netplan apply
-
 - name: restart lldpd
   service:
     name: lldpd

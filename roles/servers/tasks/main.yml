@@ -21,30 +21,57 @@
     mode: "0644"
   notify: restart lldpd
 
-- name: Remove legacy ifupdown config on bonded servers
-  ansible.builtin.file:
-    path: /etc/network/interfaces
-    state: absent
-
-- name: Validate netplan config
-  command: netplan generate
-  changed_when: false
-
-- name: Push netplan config to bonded servers
-  ansible.builtin.template:
-    src: netplan_bonded.yaml.j2
-    dest: /etc/netplan/01-ansible.yaml
-    mode: "0600"
-  notify: apply netplan
+- name: Configure bonded server netplan
   when:
     - inventory_hostname in groups["server"]
     - inventory_hostname != "server07"
     - inventory_hostname != "server08"
+  block:
+    - name: Remove legacy ifupdown config
+      ansible.builtin.file:
+        path: /etc/network/interfaces
+        state: absent
 
-- name: Push netplan config to unused servers and firewalls
-  ansible.builtin.template:
-    src: netplan_unused_srv.yaml.j2
-    dest: /etc/netplan/01-ansible.yaml
-    mode: "0600"
-  notify: apply netplan
+    - name: Push netplan config
+      ansible.builtin.template:
+        src: netplan_bonded.yaml.j2
+        dest: /etc/netplan/01-ansible.yaml
+        mode: "0600"
+      register: netplan_result
+
+    - name: Validate netplan config
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: netplan_result.changed
+      become: true
+
+    - name: Apply netplan
+      ansible.builtin.command: netplan apply
+      when: netplan_result.changed
+      become: true
+
+- name: Configure unused server or firewall netplan
   when: (inventory_hostname in groups["fw"]) or (inventory_hostname == "server07") or (inventory_hostname == "server08")
+  block:
+    - name: Remove legacy ifupdown config
+      ansible.builtin.file:
+        path: /etc/network/interfaces
+        state: absent
+
+    - name: Push netplan config
+      ansible.builtin.template:
+        src: netplan_unused_srv.yaml.j2
+        dest: /etc/netplan/01-ansible.yaml
+        mode: "0600"
+      register: netplan_result
+
+    - name: Validate netplan config
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: netplan_result.changed
+      become: true
+
+    - name: Apply netplan
+      ansible.builtin.command: netplan apply
+      when: netplan_result.changed
+      become: true
