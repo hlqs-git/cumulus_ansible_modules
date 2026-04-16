@@ -1,5 +1,5 @@
 ---
-- hosts: spine leaf border
+- hosts: spine,leaf,border
   become: true
   gather_facts: false
   roles:
@@ -16,7 +16,7 @@
     gitlab_token: "{{ lookup('ansible.builtin.env', 'user_token') }}"
     gitlab_email: "{{ lookup('ansible.builtin.env', 'user_email') }}"
 
-- hosts: server fw
+- hosts: server,fw
   become: true
   gather_facts: false
   roles:
