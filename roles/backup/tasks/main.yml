@@ -34,7 +34,7 @@
   ansible.builtin.fetch:
     src: "/home/cumulus/startup_set.yaml"
     dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}/startup_set.yaml'
-    fail_on_missing: false
+    fail_on_missing: true
     flat: true
   loop: '{{ backup_switch.files|default(["/home/cumulus/startup_set.yaml"]) }}'
   become: true
