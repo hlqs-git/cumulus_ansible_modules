@@ -1,12 +1,14 @@
+<!-- AIR:tour -->
+
 # Topology
 
 ![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
-# Distributed EVPN Symmetric Routing Inventory
+# Distributed EVPN Symmetric Routing
 
-This repository holds the best-practice configuration for deployment of the distributed inter-subnet routing using [EVPN Symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) control plane with SVI as gateways on the leaf (ToR) switches. In this demo, we demonstrate the [VXLAN Active-active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration using the [NVUE Object Model](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Object-Model/) and [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/).
+This environment demonstrates a best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model. In this demo, we use the [NVUE Object Model](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Object-Model/) and [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) to set the [VXLAN Active-Active Mode](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/VXLAN-Active-Active-Mode/) configuration to present EVPN fabric with MLAG L2 redundancy on the ToR switches.
 
-When using the symmetric model, each VTEP bridges and routes the traffic (ingress and egress). The layer-2 traffic is being bridged (VLAN-L2VNI) on the leaf ingress host port, then routed to special transit VNI which is used for all routed VXLAN traffic, called the L3VNI. All VXLAN traffic must be routed onto this L3VNI, tunneled across the layer 3 infrastructure, and routed off the L3VNI to the appropriate VLAN at the destination VTEP and ultimately bridged to the destination host.
+When using the symmetric model, each VTEP bridges and routes the traffic (ingress and egress). The layer 2 traffic is being bridged (VLAN-L2VNI) on the leaf ingress host port, then routed to special transit VNI which is used for all routed VXLAN traffic, called the L3VNI. All VXLAN traffic must be routed onto this L3VNI, tunneled across the layer 3 infrastructure, and routed off the L3VNI to the appropriate VLAN at the destination VTEP and ultimately bridged to the destination host.
 
 In this model, the leaf switches only need to host the VLANs (mapped to VNIs) located on its rack and the L3VNI and its associated VLAN. This is because the ingress leaf switch doesn’t need to know the destination VNI. 
 
@@ -18,7 +20,8 @@ Check out this [blog](https://developer.nvidia.com/blog/looking-behind-the-curta
 
 ## Features and Services
 
-This repo includes the configuration of the following features and services:
+This demo includes the following features and services:
+
  * [MLAG](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/) L2 server redundancy 
  * [SVI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Ethernet-Bridging-VLANs/VLAN-aware-Bridge-Mode/#vlan-layer-3-addressing) gateway and [VRR](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Virtual-Router-Redundancy-VRR-and-VRRP/) for L3 server redundancy
  * [BGP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-3/Border-Gateway-Protocol-BGP/) underlay fabric using [BGP unnumbered](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-3/Border-Gateway-Protocol-BGP/#bgp-unnumbered) interfaces
@@ -33,11 +36,13 @@ This repo includes the configuration of the following features and services:
  * [DNS](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-3/VRFs/Management-VRF/#management-vrf-and-dns) service
  * [Syslog](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) service
 
+<!-- AIR:page -->
+
 ## Demo Topology Information 
 
 ### Devices
 
-The sample topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consist of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
 | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
 | -------- | ---------- | --------- | ---------- | ------------ |
@@ -51,6 +56,8 @@ The sample topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubun
 |          |            |           | server08   |              |
 
 **Note:** `border01` and `border02` have no downlinks configuration. They are preconfigured only with VXLAN L2/L3 VNIs, BPG IPv4 and EVPN AF on the uplinks configuration to connect the rest of the topology. `server07`, `server08`, `fw1`, and `fw2` are connected to the border leaves and have no configuration either. They exist in the topology for your convenience if you want to try other technologies and configurations related to this EVPN environment. E.g. [Prefix-based Routing (EVPN Type-5)](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#prefix-based-routing), custom fw apps to route between VRFs, services running on the servers, etc. 
+
+<!-- AIR:page -->
 
 ### IPAM
 
@@ -144,6 +151,8 @@ The sample topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubun
 
 Servers are configured to access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
+<!-- AIR:page -->
+
 ### Physical Connectivity
 
 __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
@@ -205,240 +214,54 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp53          | swp6            | spine03           |
 |           | swp54          | swp6            | spine04           |
 
-## Automation
+<!-- AIR:page -->
 
-### Ansible
+## Demo Environment Access
 
-To configure the topology to EVPN Symmetric inter-subnet routing make sure to start the Cumulus Linux Reference Topology.<br>
-Then follow the below steps from a shell session on the ansible server (`oob-mgmt-server` if in NVIDIA Air)
+All environment devices access are done via the jump server - `oob-mgmt-server`.
 
-1) Clone the `cumulus_ansible_modules` repo into `Cumulus-Linux-demo` folder:
-```
-ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
-```
+Use the default access credentials to login the `oob-mgmt-server`:
+ - Username: ***ubuntu***
+ - Password: ***nvidia***
 
-2) Navigate to the `evpn_demo_nvue_5.15` branch:
+***Note:*** *Once you first login, you must change the default password.*
+
+You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
+
+Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+
+Login to the servers and firewalls using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
+
+Default server credentials are:  
+ - Username: ***ubuntu***
+ - Password: ***nvidia*** 
+
 ```bash
-ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+ubuntu@oob-mgmt-server:~$ ssh server01
 ```
+Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication from `oob-mgmt-server`. 
 
-3) Test ansible server and topology devices connectivity using the ansible `ping` module:
 ```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_symmetric/hosts -m ping
-fw1 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-fw2 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server05 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server06 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server08 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server07 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
+ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 ```
+When logging in from other environment devices, use `ssh cumulus@<ip-address>`.
 
-3) Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts --diff
-```
+Default switch credentials are:  
+ - Username: ***cumulus***
+ - Password: ***Cumu1usLinux!*** 
 
-### Playbook Structure
-
-The playbooks have the following important structure:
-* Variables and inventories are stored in the same directory `inventories/`
-* Backup configurations are stored in the `config``/` folder of the inventory 
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ cd inventories/evpn_symmetric/config
-```
-
-## Network Configuration and Connectivity Validation
-
-### Device Access
-
-To enable device login using its hostname, you need to set its IP address in the ansible server `etc/hosts` file. 
-
-e.g.
-```bash
-192.168.200.2 spine01
-192.168.200.3 spine02
-192.168.200.4 spine03
-192.168.200.5 spine04
-192.168.200.6 leaf01
-192.168.200.7 leaf02
-192.168.200.8 leaf03
-192.168.200.9 leaf04
-192.168.200.10 server01
-192.168.200.11 server02
-192.168.200.12 server03
-192.168.200.13 server04
-192.168.200.14 server05
-192.168.200.15 server06
-192.168.200.16 border01
-192.168.200.17 border02
-192.168.200.18 server07
-192.168.200.19 server08
-192.168.200.20 fw1
-192.168.200.21 fw2
-192.168.200.250 netq-ts
-```
-
-Login to the servers and firewalls using `ubuntu` username - `ssh ubuntu@<hostname>` or `ssh ubuntu@<ip-address>`.
-
-Default server credentials are:<br> 
-Username: ***ubuntu***<br>
-Password: ***nvidia*** 
-```bash
-ubuntu@server:~$ ssh ubuntu@server01
-```
-Login to the switches using `cumulus` username - `ssh cumulus@<hostname>` or `ssh cumulus@<ip-address>`.
-
-Default switches credentials are:<br> 
-Username: ***cumulus***<br>
-Password: ***Cumu1usLinux!*** 
-```bash
-ubuntu@server:~$ ssh cumulus@leaf01
-```
+<!-- AIR:page -->
 
 ## Connectivity and Configuration Validation 
 
 ### Server to Server Connectivity
 
-As `server01`, `server02`, `server04`, and `server05` are in VRF `RED` and `server03`, and `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology is used (you can use the fw for that). Thus, server connectivity works only within the same VRF.
+As `server01`, `server02`, `server04`, and `server05` are in VRF `RED` and `server03`, and `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used (you can use the fw for that). Thus, servers connectivity works only within the same VRF.
 
 Log into `server01`:
 ```bash
-ubuntu@server:~$ ssh server01
+ubuntu@oob-mgmt-server:~$ ssh server01
 ubuntu@server01's password:
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
 
@@ -523,7 +346,7 @@ From 10.1.10.2 icmp_seq=3 Destination Host Unreachable
 
 Login to `server03` and ping `server06` to validate L2 intra-VLAN connectivity in VRF `BLUE`:
 ```bash
-ubuntu@server:~$ ssh server03
+ubuntu@oob-mgmt-server:~$ ssh server03
 ubuntu@server03's password:
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
 
@@ -562,6 +385,7 @@ PING 10.1.30.106 (10.1.30.106) 56(84) bytes of data.
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 1.429/1.748/2.329/0.413 ms
 ```
+<!-- AIR:page -->
 
 ### Switches Configuration 
 
@@ -581,10 +405,12 @@ cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
 [Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_centralized/config/leaf01/startup_set.yaml)
 
-
 To view the startup-configuration, you can print the `startup.yaml` file by `sudo cat /etc/nvue.d/startup.yaml`.
 
+
 **Note:** NVUE is a declarative CLI that allows you to handle switch configuration as a regular Git repository. It uses a Git-based configuration engine to enable commit, revert, branch, stash and diff behaviors. Check out the [Configuration Management Commands](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/#configuration-management-commands) for more information.
+
+<!-- AIR:page -->
 
 ### Protocols State
 
@@ -619,23 +445,24 @@ Verify MLAG operational state:
 cumulus@leaf01:mgmt:~$ nv show mlag
                 operational                applied
 --------------  -------------------------  -----------------
-enable          on                         on
-debug           off                        off
-init-delay      10                         10
+state           enabled                    enabled
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
-peer-ip         fe80::4ab0:2dff:fe89:f45f  linklocal
+peer-ip         fe80::4ab0:2dff:fe89:119e  linklocal
 priority        1000                       1000
+init-delay      10                         10
+debug           disabled                   disabled
 [backup]        10.10.10.2                 10.10.10.2
-anycast-ip      10.0.1.12
-backup-active   True
-backup-reason
-local-id        48:b0:2d:ef:30:14
-local-role      primary
-peer-alive      True
-peer-id         48:b0:2d:89:f4:5f
-peer-interface  peerlink.4094
 peer-priority   32768
+backup-active   True
+local-id        48:b0:2d:a0:7e:37
+peer-id         48:b0:2d:89:11:9e
+local-role      primary
 peer-role       secondary
+peer-interface  peerlink.4094
+peer-alive      True
+backup-reason
+anycast-ip      10.0.1.12
+
 ```
 
 Verify MLAG interfaces state:
@@ -684,15 +511,17 @@ vxlan48    vxlan-intf        vxlan48                 vxlan48                 -
 Verify that no configuration conflicts exist between the two MLAG peers:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show mlag consistency-checker global
+
 Parameter               LocalValue                 PeerValue                  Conflict  Summary
 ----------------------  -------------------------  -------------------------  --------  -------
 anycast-ip              10.0.1.12                  10.0.1.12                  -
 bridge-priority         32768                      32768                      -
-bridge-stp              on                         on                         -
+bridge-stp-mode         rstp                       rstp                       -
+bridge-stp-state        on                         on                         -
 bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.15.0u15           1.6.0-cl5.15.0u15           -
-clag-protocol-version   1.6.1                      1.6.1                      -
-peer-ip                 fe80::4ab0:2dff:fe89:f45f  fe80::4ab0:2dff:fe89:f45f  -
+clag-pkg-version        1.6.0-cl5.15.0u7           1.6.0-cl5.15.0u7           -
+clag-protocol-version   1.8.0                      1.8.0                      -
+peer-ip                 fe80::4ab0:2dff:fe89:119e  fe80::4ab0:2dff:fe89:119e  -
 peerlink-bridge-member  Yes                        Yes                        -
 peerlink-mtu            9216                       9216                       -
 peerlink-native-vlan    1                          1                          -
@@ -702,36 +531,45 @@ system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show interface --view=mlag-cc
+
 Interface  Parameter         LocalValue              PeerValue               Conflict
 ---------  ----------------  ----------------------  ----------------------  --------
-bond1      bridge-learning   yes                     yes                     -
-           clag-id           1                       1                       -
+bond1      clag-id           1                       1                       -
+           lacp-partner-mac  c6:38:c1:8f:b2:ec       c6:38:c1:8f:b2:ec       -
            lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:34:86:1b       48:b0:2d:34:86:1b       -
-           master            br_default              NOT-SYNCED              -
-           mtu               9216                    9216                    -
-           native-vlan       10                      10                      -
            vlan-id           10                      10                      -
-bond2      bridge-learning   yes                     yes                     -
-           clag-id           2                       2                       -
-           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:bc:b5:b1       48:b0:2d:bc:b5:b1       -
+           native-vlan       10                      10                      -
            master            br_default              NOT-SYNCED              -
            mtu               9216                    9216                    -
-           native-vlan       20                      20                      -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+bond2      clag-id           2                       2                       -
+           lacp-partner-mac  ea:e5:ef:26:6f:24       ea:e5:ef:26:6f:24       -
+           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
            vlan-id           20                      20                      -
-bond3      bridge-learning   yes                     yes                     -
-           clag-id           3                       3                       -
-           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:25:1b:db       48:b0:2d:25:1b:db       -
+           native-vlan       20                      20                      -
            master            br_default              NOT-SYNCED              -
            mtu               9216                    9216                    -
-           native-vlan       30                      30                      -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+bond3      clag-id           3                       3                       -
+           lacp-partner-mac  1e:71:e5:c5:bd:59       1e:71:e5:c5:bd:59       -
+           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
            vlan-id           30                      30                      -
-vxlan48    master            br_default              NOT-SYNCED              -
-           vlan              10, 20, 30, 4024, 4036  10, 20, 30, 4024, 4036  -
+           native-vlan       30                      30                      -
+           master            br_default              NOT-SYNCED              -
+           mtu               9216                    9216                    -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+vxlan48    vxlan-intf        vxlan48                 vxlan48                 -
            vni               10, 20, 30, 4001->4002  10, 20, 30, 4001->4002  -
-           vxlan-intf        vxlan48                 vxlan48                 -
+           vlan              10, 20, 30, 4006, 4063  10, 20, 30, 4006, 4063  -
+           master            br_default              NOT-SYNCED              -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
 ```
 On any MLAG configuration change, Cumulus Linux automatically validates the corresponding parameters on both MLAG peers and takes action based on the type of conflict it sees. For every conflict, the `/var/log/clagd.log` file records a log message. For more information about MLAG consistency-checker and other MLAG validations, check out the [MLAG Troubleshooting](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#troubleshooting) section in Cumulus Linux documentation.
 
@@ -740,24 +578,25 @@ Verify NVE interface (VTEP) state and configuration:
 cumulus@leaf01:mgmt:~$ nv show nve vxlan
                           operational  applied
 ------------------------  -----------  ----------
-enable                    on           on
-arp-nd-suppress           on           on
-mac-learning              off          off
-mtu                       9216         9216
+state                     enabled      enabled
+mac-learning              disabled     disabled
 port                      4789         4789
-decapsulation
-  dscp
-    action                derive       derive
+arp-nd-suppress           enabled      enabled
+mtu                       9216         9216
+flooding
+  state                   enabled      enabled
+  [head-end-replication]  evpn         evpn
+source
+  address                 10.10.10.1   10.10.10.1
+mlag
+  shared-address          10.0.1.12    10.0.1.12
 encapsulation
   dscp
     action                derive       derive
-flooding
-  enable                  on           on
-  [head-end-replication]  evpn         evpn
-mlag
-  shared-address          10.0.1.12    10.0.1.12
-source
-  address                 10.10.10.1   10.10.10.1
+decapsulation
+  dscp
+    action                derive       derive
+
 ```
 
 Verify BGP peerings (IPv4 and EVPN AF):
@@ -822,41 +661,44 @@ cumulus@leaf01:mgmt:~$ nv show evpn vni 10
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:10
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         RED
 vlan               10
+bridge-domain      br_default
+tenant-vrf         RED
 vxlan-interface    vxlan48
-
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 20
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:20
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         RED
 vlan               20
+bridge-domain      br_default
+tenant-vrf         RED
 vxlan-interface    vxlan48
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
 
 ```
 ```bash
@@ -864,20 +706,22 @@ cumulus@leaf01:mgmt:~$ nv show evpn vni 30
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:30
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         BLUE
 vlan               30
+bridge-domain      br_default
+tenant-vrf         BLUE
 vxlan-interface    vxlan48
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
 
 ```
 Or using the NCLU commands:
@@ -896,16 +740,16 @@ Flags: * - Kernel
 * 30         L2   10.10.10.1:5          65101:30                  65101:30                                            BLUE                                
 * 10         L2   10.10.10.1:6          65101:10                  65101:10                                            RED                                 
 * 4002       L3   10.10.10.1:2          65101:4002                65101:4002                                          BLUE                                
-* 4001       L3   10.10.10.1:3          65101:4001                65101:4001                                          RED          
+* 4001       L3   10.10.10.1:3          65101:4001                65101:4001                                          RED             
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni -o raw
-VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF
-10         L2   vxlan48               12       10       4               RED
-30         L2   vxlan48               12       10       4               BLUE
-20         L2   vxlan48               12       10       4               RED
-4001       L3   vxlan48               3        3        n/a             RED
-4002       L3   vxlan48               3        3        n/a             BLUE
+cumulus@leaf01:mgmt:~$  nv show evpn vni -o native
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF      VLAN       BRIDGE                     
+10         L2   vxlan48               10       12       4               RED             10         br_default                 
+30         L2   vxlan48               10       12       4               BLUE            30         br_default                 
+20         L2   vxlan48               10       12       4               RED             20         br_default                 
+4001       L3   vxlan48               4        4        n/a             RED             4063       br_default                 
+4002       L3   vxlan48               4        4        n/a             BLUE            4006       br_default   
 
 cumulus@leaf01:mgmt:~$ nv show evpn vni
 
@@ -1111,20 +955,22 @@ cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 4
 
 ```
 
+<!-- AIR:page -->
+
 ### SNMP 
 
-Run `snmpget` from the management `server` for the switch `hostname` and `version` MIBs:
+Run `snmpget` from the `oob-mgmt-server` for the switch `hostname` and `version` MIBs:
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
+ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
 iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
 ```
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
+ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
 iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
-ubuntu@server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
+ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
 iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
 iso.3.6.1.2.1.1.3.0 = Timeticks: (1777064) 4:56:10.64
@@ -1142,14 +988,194 @@ You can use MIB names instead of OIDs, which greatly improves the readability of
 
 ### Syslog
 
-Check that the switches send Syslog messages to the Syslog server (ansible-server):
+Check that the switches send syslog messages to the syslog server (`oob-mgmt-server`):
 ```bash
-ubuntu@server:~$ sudo cat /var/log/syslog | grep 192.168.200.6
+ubuntu@oob-mgmt-server:~$ sudo cat /var/log/syslog | grep 192.168.200.6
 Sep 21 11:03:35 oob-mgmt-server dhcpd[2581]: DHCPOFFER on 192.168.200.6 to 44:38:39:22:01:01 via eth1
 Sep 21 11:03:35 oob-mgmt-server dhcpd[2581]: DHCPREQUEST for 192.168.200.6 (192.168.200.1) from 44:38:39:22:01:01 via eth1
 Sep 21 11:03:35 oob-mgmt-server dhcpd[2581]: DHCPACK on 192.168.200.6 to 44:38:39:22:01:01 via eth1
 ...
 ```
-Cumulus Linux sends logs through `rsyslog`, which writes them to files in the local `/var/log` directory. There are default rules in the `/etc/rsyslog.d/` directory such as `10-rules.conf`, `20-clagd.conf`, `22-linkstate.conf` and more. Check out [Syslog ](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server)documentation for more information.
+Cumulus Linux sends logs through `rsyslog`, which writes them to files in the local `/var/log` directory. There are default rules in the `/etc/rsyslog.d/` directory such as `10-rules.conf`, `20-clagd.conf`, `22-linkstate.conf` and more. Check out [Syslog documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) for more information.
 For Syslog server configuration, you can check out the [RSyslog official documentation](https://www.rsyslog.com/doc/master/).
 
+<!-- AIR:page -->
+
+## Automation
+
+In case you want to make configueration changes or re-apply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook (fully/specific roles) stored on the `oob-mgmt-server`. 
+
+1. Login to the `oob-mgmt-server`
+2. Enter to the `Cumulus-Linux-demo` folder:
+```bash
+ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
+```
+3. Make sure you are on the `evpn_demo_nvue_5.15` branch:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.15
+On branch evpn_demo_nvue_5.15
+Your branch is up to date with 'origin/evpn_demo_nvue_5.15'.
+```
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.15` branch*
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+```
+4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_symmetric/hosts -m ping
+fw1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+fw2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server05 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server06 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server08 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server07 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
+5. Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_symmetric/hosts
+```
+
+### Playbook Structure
+
+The playbooks have the following important structure:
+* Variables and inventories are stored in the same directory `inventories/`
+* Backup configurations are stored in the `config/` folder of the inventory 
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ cd inventories/evpn_symmetric/config
+```
+
+<!-- AIR:tour -->

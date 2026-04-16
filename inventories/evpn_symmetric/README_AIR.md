@@ -445,23 +445,24 @@ Verify MLAG operational state:
 cumulus@leaf01:mgmt:~$ nv show mlag
                 operational                applied
 --------------  -------------------------  -----------------
-enable          on                         on
-debug           off                        off
-init-delay      10                         10
+state           enabled                    enabled
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
-peer-ip         fe80::4ab0:2dff:fe89:f45f  linklocal
+peer-ip         fe80::4ab0:2dff:fe89:119e  linklocal
 priority        1000                       1000
+init-delay      10                         10
+debug           disabled                   disabled
 [backup]        10.10.10.2                 10.10.10.2
-anycast-ip      10.0.1.12
-backup-active   True
-backup-reason
-local-id        48:b0:2d:ef:30:14
-local-role      primary
-peer-alive      True
-peer-id         48:b0:2d:89:f4:5f
-peer-interface  peerlink.4094
 peer-priority   32768
+backup-active   True
+local-id        48:b0:2d:a0:7e:37
+peer-id         48:b0:2d:89:11:9e
+local-role      primary
 peer-role       secondary
+peer-interface  peerlink.4094
+peer-alive      True
+backup-reason
+anycast-ip      10.0.1.12
+
 ```
 
 Verify MLAG interfaces state:
@@ -510,15 +511,17 @@ vxlan48    vxlan-intf        vxlan48                 vxlan48                 -
 Verify that no configuration conflicts exist between the two MLAG peers:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show mlag consistency-checker global
+
 Parameter               LocalValue                 PeerValue                  Conflict  Summary
 ----------------------  -------------------------  -------------------------  --------  -------
 anycast-ip              10.0.1.12                  10.0.1.12                  -
 bridge-priority         32768                      32768                      -
-bridge-stp              on                         on                         -
+bridge-stp-mode         rstp                       rstp                       -
+bridge-stp-state        on                         on                         -
 bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.15.0u15           1.6.0-cl5.15.0u15           -
-clag-protocol-version   1.6.1                      1.6.1                      -
-peer-ip                 fe80::4ab0:2dff:fe89:f45f  fe80::4ab0:2dff:fe89:f45f  -
+clag-pkg-version        1.6.0-cl5.15.0u7           1.6.0-cl5.15.0u7           -
+clag-protocol-version   1.8.0                      1.8.0                      -
+peer-ip                 fe80::4ab0:2dff:fe89:119e  fe80::4ab0:2dff:fe89:119e  -
 peerlink-bridge-member  Yes                        Yes                        -
 peerlink-mtu            9216                       9216                       -
 peerlink-native-vlan    1                          1                          -
@@ -528,36 +531,45 @@ system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show interface --view=mlag-cc
+
 Interface  Parameter         LocalValue              PeerValue               Conflict
 ---------  ----------------  ----------------------  ----------------------  --------
-bond1      bridge-learning   yes                     yes                     -
-           clag-id           1                       1                       -
+bond1      clag-id           1                       1                       -
+           lacp-partner-mac  c6:38:c1:8f:b2:ec       c6:38:c1:8f:b2:ec       -
            lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:34:86:1b       48:b0:2d:34:86:1b       -
-           master            br_default              NOT-SYNCED              -
-           mtu               9216                    9216                    -
-           native-vlan       10                      10                      -
            vlan-id           10                      10                      -
-bond2      bridge-learning   yes                     yes                     -
-           clag-id           2                       2                       -
-           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:bc:b5:b1       48:b0:2d:bc:b5:b1       -
+           native-vlan       10                      10                      -
            master            br_default              NOT-SYNCED              -
            mtu               9216                    9216                    -
-           native-vlan       20                      20                      -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+bond2      clag-id           2                       2                       -
+           lacp-partner-mac  ea:e5:ef:26:6f:24       ea:e5:ef:26:6f:24       -
+           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
            vlan-id           20                      20                      -
-bond3      bridge-learning   yes                     yes                     -
-           clag-id           3                       3                       -
-           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
-           lacp-partner-mac  48:b0:2d:25:1b:db       48:b0:2d:25:1b:db       -
+           native-vlan       20                      20                      -
            master            br_default              NOT-SYNCED              -
            mtu               9216                    9216                    -
-           native-vlan       30                      30                      -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+bond3      clag-id           3                       3                       -
+           lacp-partner-mac  1e:71:e5:c5:bd:59       1e:71:e5:c5:bd:59       -
+           lacp-actor-mac    44:38:39:be:ef:aa       44:38:39:be:ef:aa       -
            vlan-id           30                      30                      -
-vxlan48    master            br_default              NOT-SYNCED              -
-           vlan              10, 20, 30, 4024, 4036  10, 20, 30, 4024, 4036  -
+           native-vlan       30                      30                      -
+           master            br_default              NOT-SYNCED              -
+           mtu               9216                    9216                    -
+           bridge-learning   yes                     yes                     -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
+vxlan48    vxlan-intf        vxlan48                 vxlan48                 -
            vni               10, 20, 30, 4001->4002  10, 20, 30, 4001->4002  -
-           vxlan-intf        vxlan48                 vxlan48                 -
+           vlan              10, 20, 30, 4006, 4063  10, 20, 30, 4006, 4063  -
+           master            br_default              NOT-SYNCED              -
+           bpdu-guard        on                      on                      -
+           restricted-role   no                      no                      -
 ```
 On any MLAG configuration change, Cumulus Linux automatically validates the corresponding parameters on both MLAG peers and takes action based on the type of conflict it sees. For every conflict, the `/var/log/clagd.log` file records a log message. For more information about MLAG consistency-checker and other MLAG validations, check out the [MLAG Troubleshooting](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#troubleshooting) section in Cumulus Linux documentation.
 
@@ -566,24 +578,25 @@ Verify NVE interface (VTEP) state and configuration:
 cumulus@leaf01:mgmt:~$ nv show nve vxlan
                           operational  applied
 ------------------------  -----------  ----------
-enable                    on           on
-arp-nd-suppress           on           on
-mac-learning              off          off
-mtu                       9216         9216
+state                     enabled      enabled
+mac-learning              disabled     disabled
 port                      4789         4789
-decapsulation
-  dscp
-    action                derive       derive
+arp-nd-suppress           enabled      enabled
+mtu                       9216         9216
+flooding
+  state                   enabled      enabled
+  [head-end-replication]  evpn         evpn
+source
+  address                 10.10.10.1   10.10.10.1
+mlag
+  shared-address          10.0.1.12    10.0.1.12
 encapsulation
   dscp
     action                derive       derive
-flooding
-  enable                  on           on
-  [head-end-replication]  evpn         evpn
-mlag
-  shared-address          10.0.1.12    10.0.1.12
-source
-  address                 10.10.10.1   10.10.10.1
+decapsulation
+  dscp
+    action                derive       derive
+
 ```
 
 Verify BGP peerings (IPv4 and EVPN AF):
@@ -648,60 +661,68 @@ cumulus@leaf01:mgmt:~$ nv show evpn vni 10
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:10
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         RED
 vlan               10
+bridge-domain      br_default
+tenant-vrf         RED
 vxlan-interface    vxlan48
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 20
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:20
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         RED
 vlan               20
+bridge-domain      br_default
+tenant-vrf         RED
 vxlan-interface    vxlan48
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
+
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 30
                    operational  applied
 -----------------  -----------  -------
 route-advertise
-  default-gateway  off
-  svi-ip           off
+  svi-ip           disabled
+  default-gateway  disabled
+route-target
+  [both]           65101:30
 [remote-vtep]      10.0.1.34
 [remote-vtep]      10.10.10.2
 [remote-vtep]      10.10.10.3
 [remote-vtep]      10.10.10.4
-bridge-domain      br_default
-host-count         13
-local-vtep         10.0.1.12
-mac-count          10
-remote-vtep-count  4
-tenant-vrf         BLUE
 vlan               30
+bridge-domain      br_default
+tenant-vrf         BLUE
 vxlan-interface    vxlan48
+mac-count          10
+host-count         12
+remote-vtep-count  4
+local-vtep         10.0.1.12
+
 ```
 Or using the NCLU commands:
 ```bash
@@ -722,13 +743,13 @@ Flags: * - Kernel
 * 4001       L3   10.10.10.1:3          65101:4001                65101:4001                                          RED             
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni -o raw
-VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF
-10         L2   vxlan48               12       10       4               RED
-30         L2   vxlan48               12       10       4               BLUE
-20         L2   vxlan48               12       10       4               RED
-4001       L3   vxlan48               3        3        n/a             RED
-4002       L3   vxlan48               3        3        n/a             BLUE
+cumulus@leaf01:mgmt:~$  nv show evpn vni -o native
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF      VLAN       BRIDGE                     
+10         L2   vxlan48               10       12       4               RED             10         br_default                 
+30         L2   vxlan48               10       12       4               BLUE            30         br_default                 
+20         L2   vxlan48               10       12       4               RED             20         br_default                 
+4001       L3   vxlan48               4        4        n/a             RED             4063       br_default                 
+4002       L3   vxlan48               4        4        n/a             BLUE            4006       br_default   
 
 cumulus@leaf01:mgmt:~$ nv show evpn vni
 

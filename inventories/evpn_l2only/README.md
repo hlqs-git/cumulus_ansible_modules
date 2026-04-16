@@ -511,9 +511,9 @@ To view the startup-configuration, you can print the `startup.yaml` file by `sud
 
 Verify bridge `br_default` is configured correctly:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default
+cumulus@leaf01:~$ nv show bridge domain br_default
 Bridge info:
-    mac-address         : 44:38:39:22:01:0b
+    mac-address         : 44:38:39:22:01:7e
     type                : vlan-aware
     encap               : 802.1Q
     ageing              : 1800
@@ -537,35 +537,34 @@ vxlan48        forwarding
 
 Verify MLAG operational state:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show mlag
+cumulus@leaf01:~$ nv show mlag
                 operational                applied
 --------------  -------------------------  -----------------
 state           enabled                    enabled
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
-peer-ip         fe80::4ab0:2dff:fe40:e1b9  linklocal
+peer-ip         fe80::4ab0:2dff:fe89:119e  linklocal
 priority        1000                       1000
 init-delay      10                         10
 debug           disabled                   disabled
 [backup]        10.10.10.2                 10.10.10.2
 peer-priority   32768
 backup-active   True
-local-id        48:b0:2d:8f:75:ab
-peer-id         48:b0:2d:40:e1:b9
+local-id        48:b0:2d:a0:7e:37
+peer-id         48:b0:2d:89:11:9e
 local-role      primary
 peer-role       secondary
 peer-interface  peerlink.4094
 peer-alive      True
 backup-reason
 anycast-ip      10.0.1.12
-
 ```
 Verify MLAG interfaces state:
 ```bash
-cumulus@leaf01:mgmt:~$ clagctl
+cumulus@leaf01:~$  clagctl
 The peer is alive
-     Our Priority, ID, and Role: 1000 48:b0:2d:8f:75:ab primary
-    Peer Priority, ID, and Role: 32768 48:b0:2d:40:e1:b9 secondary
-          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:fe40:e1b9 (linklocal)
+     Our Priority, ID, and Role: 1000 48:b0:2d:a0:7e:37 primary
+    Peer Priority, ID, and Role: 32768 48:b0:2d:89:11:9e secondary
+          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:fe89:119e (linklocal)
                VxLAN Anycast IP: 10.0.1.12
                       Backup IP: 10.10.10.2 (active)
                      System MAC: 44:38:39:be:ef:aa
@@ -573,38 +572,39 @@ The peer is alive
 CLAG Interfaces
 Our Interface      Peer Interface     CLAG Id   Conflicts              Proto-Down Reason
 ----------------   ----------------   -------   --------------------   -----------------
-           bond1   bond1              1         -                      -            
-           bond2   bond2              2         -                      -            
-           bond3   bond3              3         -                      -            
-         vxlan48   vxlan48            -         -                      -            
+           bond1   bond1              1         -                      -
+           bond2   bond2              2         -                      -
+           bond3   bond3              3         -                      -
+         vxlan48   vxlan48            -         -                      -
+         
 ```
 
 Verify that no configuration conflicts exist between the two MLAG peers:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show mlag consistency-checker global
+cumulus@leaf01:~$ nv show mlag consistency-checker global
 Parameter               LocalValue                 PeerValue                  Conflict  Summary
 ----------------------  -------------------------  -------------------------  --------  -------
-anycast-ip              10.0.1.12                  10.0.1.12                  -     
-bridge-priority         32768                      32768                      -     
-bridge-stp-mode         rstp                       rstp                       -     
-bridge-stp-state        on                         on                         -     
-bridge-type             vlan-aware                 vlan-aware                 -     
-clag-pkg-version        1.6.0-cl5.15.0u7           1.6.0-cl5.15.0u7           -     
-clag-protocol-version   1.8.0                      1.8.0                      -     
-peer-ip                 fe80::4ab0:2dff:fe40:e1b9  fe80::4ab0:2dff:fe40:e1b9  -     
-peerlink-bridge-member  Yes                        Yes                        -     
-peerlink-mtu            9216                       9216                       -     
-peerlink-native-vlan    1                          1                          -     
-peerlink-vlans          1, 10, 20, 30              1, 10, 20, 30              -     
-redirect2-enable        yes                        yes                        -     
-system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -     
+anycast-ip              10.0.1.12                  10.0.1.12                  -
+bridge-priority         32768                      32768                      -
+bridge-stp-mode         rstp                       rstp                       -
+bridge-stp-state        on                         on                         -
+bridge-type             vlan-aware                 vlan-aware                 -
+clag-pkg-version        1.6.0-cl5.15.0u7           1.6.0-cl5.15.0u7           -
+clag-protocol-version   1.8.0                      1.8.0                      -
+peer-ip                 fe80::4ab0:2dff:fe89:119e  fe80::4ab0:2dff:fe89:119e  -
+peerlink-bridge-member  Yes                        Yes                        -
+peerlink-mtu            9216                       9216                       -
+peerlink-native-vlan    1                          1                          -
+peerlink-vlans          1, 10, 20, 30              1, 10, 20, 30              -
+redirect2-enable        yes                        yes                        -
+system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show interface --view=mlag-cc
+cumulus@leaf01:~$ nv show interface --view=mlag-cc
 Interface  Parameter         LocalValue         PeerValue          Conflict
 ---------  ----------------  -----------------  -----------------  --------
 bond1      clag-id           1                  1                  -
-           lacp-partner-mac  6a:a4:5b:4f:80:c8  6a:a4:5b:4f:80:c8  -
+           lacp-partner-mac  e2:4e:49:46:e2:6c  e2:4e:49:46:e2:6c  -
            lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
            vlan-id           10                 10                 -
            native-vlan       10                 10                 -
@@ -614,7 +614,7 @@ bond1      clag-id           1                  1                  -
            bpdu-guard        on                 on                 -
            restricted-role   no                 no                 -
 bond2      clag-id           2                  2                  -
-           lacp-partner-mac  9e:6a:20:e1:2e:9a  9e:6a:20:e1:2e:9a  -
+           lacp-partner-mac  52:4e:bf:92:d1:08  52:4e:bf:92:d1:08  -
            lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
            vlan-id           20                 20                 -
            native-vlan       20                 20                 -
@@ -624,7 +624,7 @@ bond2      clag-id           2                  2                  -
            bpdu-guard        on                 on                 -
            restricted-role   no                 no                 -
 bond3      clag-id           3                  3                  -
-           lacp-partner-mac  ae:ec:8b:d0:69:f6  ae:ec:8b:d0:69:f6  -
+           lacp-partner-mac  d2:17:ca:dc:76:73  d2:17:ca:dc:76:73  -
            lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
            vlan-id           30                 30                 -
            native-vlan       30                 30                 -
@@ -639,13 +639,14 @@ vxlan48    vxlan-intf        vxlan48            vxlan48            -
            master            br_default         NOT-SYNCED         -
            bpdu-guard        on                 on                 -
            restricted-role   no                 no                 -
+              -
 ```
 
 On any MLAG configuration change, Cumulus Linux automatically validates the corresponding parameters on both MLAG peers and takes action based on the type of conflict it sees. For every conflict, the `/var/log/clagd.log` file records a log message. For more information about MLAG consistency-checker and other MLAG validations, check out the [MLAG Troubleshooting](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#troubleshooting) section in Cumulus Linux documentation.
 
 Verify NVE interface (VTEP) state and configuration:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show nve vxlan
+cumulus@leaf01:~$ nv show nve vxlan
                           operational  applied
 ------------------------  -----------  ----------
 state                     enabled      enabled
@@ -670,21 +671,21 @@ decapsulation
 
 Verify BGP peerings (IPv4):
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show ip bgp summary'
+cumulus@leaf01:~$ sudo vtysh -c 'show ip bgp summary'
 
 IPv4 Unicast Summary:
 BGP router identifier 10.10.10.1, local AS number 65101 VRF default vrf-id 0
-BGP table version 71
+BGP table version 20
 RIB entries 25, using 3200 bytes of memory
 Peers 5, using 100 KiB of memory
 Peer groups 1, using 64 bytes of memory
 
 Neighbor              V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
-leaf02(peerlink.4094) 4      65102       644       667       71    0    0 00:27:53           12       13 FRRouting/10.0.3
-spine01(swp51)        4      65100       666       647       71    0    0 00:25:27            9       13 FRRouting/10.0.3
-spine02(swp52)        4      65100       653       654       71    0    0 00:25:24            8       13 FRRouting/10.0.3
-spine03(swp53)        4      65100       666       648       71    0    0 00:25:27            9       13 FRRouting/10.0.3
-spine04(swp54)        4      65100       662       648       71    0    0 00:25:27            9       13 FRRouting/10.0.3
+leaf02(peerlink.4094) 4      65102      2612      2607       20    0    0 02:06:31           12       13 FRRouting/10.0.3
+spine01(swp51)        4      65100      2611      2609       20    0    0 02:06:34            8       13 FRRouting/10.0.3
+spine02(swp52)        4      65100      2610      2608       20    0    0 02:06:33            8       13 FRRouting/10.0.3
+spine03(swp53)        4      65100      2611      2609       20    0    0 02:06:34            8       13 FRRouting/10.0.3
+spine04(swp54)        4      65100      2611      2608       20    0    0 02:06:35            8       13 FRRouting/10.0.3
 
 Total number of neighbors 5
 ```
@@ -784,55 +785,54 @@ Flags: * - Kernel
 
 Verify MAC entries are being learned on bridge `br_default`:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table
+cumulus@leaf01:~$ nv show bridge domain br_default mac-table
 entry-id  MAC address        vlan  interface   remote-dst  src-vni  entry-type    last-update  age
 --------  -----------------  ----  ----------  ----------  -------  ------------  -----------  -------
-1         6a:a4:5b:4f:80:c8  10    bond1                                          0:29:52      0:13:01
-2         48:b0:2d:0c:5c:34  10    bond1                                          0:29:51      0:01:28
-3         48:b0:2d:1e:85:69  10    bond1                                          0:29:54      0:00:09
-4         48:b0:2d:97:dd:64        bond1                            permanent     0:30:58      0:30:58
-5         9e:6a:20:e1:2e:9a  20    bond2                                          0:29:52      0:29:52
-6         48:b0:2d:36:83:2a  20    bond2                                          0:29:49      0:01:28
-7         48:b0:2d:0f:1e:06  20    bond2                                          0:29:54      0:00:09
-8         48:b0:2d:2a:70:48        bond2                            permanent     0:30:58      0:30:58
-9         ae:ec:8b:d0:69:f6  30    bond3                                          0:29:52      0:14:23
-10        48:b0:2d:ae:d2:62  30    bond3                                          0:29:49      0:01:28
-11        48:b0:2d:42:bc:8c  30    bond3                                          0:29:54      0:00:09
-12        48:b0:2d:a5:e7:a9        bond3                            permanent     0:30:58      0:30:58
-13        48:b0:2d:8f:75:ab        peerlink                         permanent     0:30:58      0:30:58
-14        f2:36:32:25:fa:aa  10    vxlan48                          extern_learn  0:26:39      0:28:25
-15        48:b0:2d:b8:fd:a0  10    vxlan48                          extern_learn  0:28:25      0:28:25
-16        48:b0:2d:a9:f8:be  10    vxlan48                          extern_learn  0:28:25      0:28:25
-17        48:b0:2d:f7:e9:f3  30    vxlan48                          extern_learn  0:28:25      0:28:25
-18        48:b0:2d:c7:7f:cc  30    vxlan48                          extern_learn  0:28:25      0:28:25
-19        3e:cb:92:22:6c:69  30    vxlan48                          extern_learn  0:28:25      0:28:25
-20        48:b0:2d:7d:ac:68  20    vxlan48                          extern_learn  0:28:25      0:28:25
-21        48:b0:2d:68:c1:2c  20    vxlan48                          extern_learn  0:28:25      0:28:25
-22        42:52:cd:e1:69:c2  20    vxlan48                          extern_learn  0:28:25      0:28:25
-23        c6:7a:c3:8a:42:25        vxlan48                          permanent     0:30:58      0:30:58
-24        48:b0:2d:f7:e9:f3        vxlan48     10.0.1.34   30       extern_learn  0:28:25      0:28:25
-25        00:00:00:00:00:00        vxlan48     10.0.1.255  10       permanent     0:13:01      0:28:27
-26        00:00:00:00:00:00        vxlan48     10.0.1.34   10       permanent     0:13:01      0:28:27
-27        48:b0:2d:c7:7f:cc        vxlan48     10.0.1.34   30       extern_learn  0:28:25      0:28:25
-28        3e:cb:92:22:6c:69        vxlan48     10.0.1.34   30       extern_learn  0:28:25      0:28:25
-29        48:b0:2d:7d:ac:68        vxlan48     10.0.1.34   20       extern_learn  0:28:25      0:28:25
-30        48:b0:2d:a9:f8:be        vxlan48     10.0.1.34   10       extern_learn  0:28:25      0:28:25
-31        42:52:cd:e1:69:c2        vxlan48     10.0.1.34   20       extern_learn  0:28:25      0:28:25
-32        48:b0:2d:b8:fd:a0        vxlan48     10.0.1.34   10       extern_learn  0:28:25      0:28:25
-33        48:b0:2d:68:c1:2c        vxlan48     10.0.1.34   20       extern_learn  0:28:25      0:28:25
-34        00:00:00:00:00:00        vxlan48     10.0.1.255  30       permanent     0:14:23      0:28:27
-35        00:00:00:00:00:00        vxlan48     10.0.1.34   30       permanent     0:14:23      0:28:27
-36        f2:36:32:25:fa:aa        vxlan48     10.0.1.34   10       extern_learn  0:26:39      0:28:25
-37        00:00:00:00:00:00        vxlan48     10.0.1.255  20       permanent     0:28:25      0:28:27
-38        00:00:00:00:00:00        vxlan48     10.0.1.34   20       permanent     0:28:25      0:28:27
-39        44:38:39:22:01:0b  1     br_default                       permanent     0:30:58      0:30:58
-40        44:38:39:22:01:0b        br_default                       permanent     0:30:58      0:30:58
+1         48:b0:2d:a0:7e:37  1     peerlink                         permanent     2:09:47      2:09:47
+2         48:b0:2d:a0:7e:37        peerlink                         permanent     2:09:47      2:09:47
+3         52:4e:bf:92:d1:08  20    bond2                                          2:09:09      0:12:30
+4         4a:b0:2d:d0:d2:9a  20    bond2                                          2:09:26      0:00:31
+5         4a:b0:2d:82:e9:54  20    bond2                                          2:09:28      0:00:26
+6         48:b0:2d:df:29:b6        bond2                            permanent     2:09:47      2:09:47
+7         ea:d8:be:6b:50:4e  30    vxlan48                          extern_learn  0:03:58      0:03:58
+8         ce:f6:4e:d4:13:eb  10    vxlan48                          extern_learn  0:12:04      0:22:19
+9         4a:b0:2d:02:84:c8  20    vxlan48                          extern_learn  2:09:26      2:09:26
+10        4a:b0:2d:6e:6d:20  10    vxlan48                          extern_learn  2:09:26      2:09:26
+11        4a:b0:2d:ca:6a:e7  30    vxlan48                          extern_learn  2:09:26      2:09:26
+12        4a:b0:2d:86:31:3d  30    vxlan48                          extern_learn  2:09:27      2:09:27
+13        4a:b0:2d:63:b0:e1  10    vxlan48                          extern_learn  2:09:27      2:09:27
+14        4a:b0:2d:6b:40:85  20    vxlan48                          extern_learn  2:09:27      2:09:27
+15        9e:5d:04:54:b0:95        vxlan48                          permanent     2:09:47      2:09:47
+16        4a:b0:2d:86:31:3d        vxlan48     10.0.1.34   30       extern_learn  2:09:27      2:09:27
+17        ce:f6:4e:d4:13:eb        vxlan48     10.0.1.34   10       extern_learn  0:12:04      0:22:19
+18        4a:b0:2d:6b:40:85        vxlan48     10.0.1.34   20       extern_learn  2:09:27      2:09:27
+19        00:00:00:00:00:00        vxlan48     10.0.1.255  10       permanent     0:11:18      2:09:31
+20        00:00:00:00:00:00        vxlan48     10.0.1.34   10       permanent     0:11:18      2:09:31
+21        00:00:00:00:00:00        vxlan48     10.0.1.255  30       permanent     2:09:31      2:09:31
+22        00:00:00:00:00:00        vxlan48     10.0.1.34   30       permanent     2:09:31      2:09:31
+23        4a:b0:2d:63:b0:e1        vxlan48     10.0.1.34   10       extern_learn  2:09:27      2:09:27
+24        4a:b0:2d:ca:6a:e7        vxlan48     10.0.1.34   30       extern_learn  2:09:26      2:09:26
+25        00:00:00:00:00:00        vxlan48     10.0.1.255  20       permanent     0:12:30      2:09:31
+26        00:00:00:00:00:00        vxlan48     10.0.1.34   20       permanent     0:12:30      2:09:31
+27        ea:d8:be:6b:50:4e        vxlan48     10.0.1.34   30       extern_learn  0:03:58      0:03:58
+28        4a:b0:2d:6e:6d:20        vxlan48     10.0.1.34   10       extern_learn  2:09:26      2:09:26
+29        4a:b0:2d:02:84:c8        vxlan48     10.0.1.34   20       extern_learn  2:09:26      2:09:26
+30        e2:4e:49:46:e2:6c  10    bond1                                          0:12:04      0:11:18
+31        4a:b0:2d:fb:be:cc  10    bond1                                          2:09:26      0:00:31
+32        4a:b0:2d:fb:0c:5b  10    bond1                                          2:09:28      0:00:26
+33        48:b0:2d:f5:c4:15        bond1                            permanent     2:09:47      2:09:47
+34        d2:17:ca:dc:76:73  30    bond3                                          0:01:57      0:01:57
+35        4a:b0:2d:3a:01:d5  30    bond3                                          2:09:26      0:00:31
+36        4a:b0:2d:ab:52:15  30    bond3                                          2:09:28      0:00:26
+37        48:b0:2d:e6:69:b6        bond3                            permanent     2:09:47      2:09:47
+38        44:38:39:22:01:7e  1     br_default                       permanent     2:09:47      2:09:47
+39        44:38:39:22:01:7e        br_default                       permanent     2:09:47      2:09:47
 ```
 
 Verify all underlay routes and VTEP IPs are learned over the default VRF:
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show ip bgp vrf default ipv4'
-BGP table version is 71, local router ID is 10.10.10.1, vrf id 0
+cumulus@leaf01:~$ sudo vtysh -c 'show ip bgp vrf default ipv4'
+BGP table version is 20, local router ID is 10.10.10.1, vrf id 0
 Default local pref 100, local AS 65101
 Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath, + multipath nhg,
                i internal, r RIB-failure, S Stale, R Removed
@@ -843,19 +843,16 @@ RPKI validation codes: V valid, I invalid, N Not found
     Network          Next Hop            Metric LocPrf Weight Path
  *> 10.0.1.12/32     0.0.0.0(leaf01)          0         32768 ?
  *                   peerlink.4094            0             0 65102 ?
- *                   swp51                                  0 65100 65102 ?
- *                   swp53                                  0 65100 65102 ?
- *                   swp54                                  0 65100 65102 ?
  *> 10.0.1.34/32     swp51                                  0 65100 65103 ?
  *=                  swp52                                  0 65100 65103 ?
  *=                  swp53                                  0 65100 65103 ?
  *=                  swp54                                  0 65100 65103 ?
  *                   peerlink.4094                          0 65102 65100 65103 ?
- *> 10.0.1.255/32    swp53                                  0 65100 65164 ?
- *=                  swp51                                  0 65100 65164 ?
+ *> 10.0.1.255/32    swp51                                  0 65100 65163 ?
  *=                  swp52                                  0 65100 65163 ?
- *=                  swp54                                  0 65100 65164 ?
- *                   peerlink.4094                          0 65102 65100 65164 ?
+ *=                  swp53                                  0 65100 65163 ?
+ *=                  swp54                                  0 65100 65163 ?
+ *                   peerlink.4094                          0 65102 65100 65163 ?
  *> 10.10.10.1/32    0.0.0.0(leaf01)          0         32768 ?
  *> 10.10.10.2/32    peerlink.4094            0             0 65102 ?
  *                   swp51                                  0 65100 65102 ?
@@ -877,9 +874,9 @@ RPKI validation codes: V valid, I invalid, N Not found
  *=                  swp53                                  0 65100 65163 ?
  *=                  swp54                                  0 65100 65163 ?
  *                   peerlink.4094                          0 65102 65100 65163 ?
- *> 10.10.10.64/32   swp53                                  0 65100 65164 ?
- *=                  swp51                                  0 65100 65164 ?
+ *> 10.10.10.64/32   swp51                                  0 65100 65164 ?
  *=                  swp52                                  0 65100 65164 ?
+ *=                  swp53                                  0 65100 65164 ?
  *=                  swp54                                  0 65100 65164 ?
  *                   peerlink.4094                          0 65102 65100 65164 ?
  *> 10.10.10.101/32  swp51                    0             0 65100 ?
@@ -891,8 +888,7 @@ RPKI validation codes: V valid, I invalid, N Not found
  *> 10.10.10.104/32  swp54                    0             0 65100 ?
  *                   peerlink.4094                          0 65102 65100 ?
 
-Displayed 13 routes and 49 total paths
-...
+Displayed 13 routes and 46 total paths
 ```
 
 Verify that the MAC address of the remote server is being populated into EVPN (only VNI 10 is shown for reference):
@@ -900,59 +896,63 @@ Verify that the MAC address of the remote server is being populated into EVPN (o
 **Note:** The MAC addresses could be different in your simulation. Choose one of the remote MACs for the EVPN routes in the next command. In our example we used `48:b0:2d:a9:f8:be`.
 
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni 10 mac
+cumulus@leaf01:~$ nv show evpn vni 10 mac
 
 LocMobSeq - local mobility sequence, RemMobSeq - remote mobility sequence,
 RemoteVtep - Remote Vtep address, Esi - Remote Esi
 
 MAC address        Type    LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
 -----------------  ------  ---------  ---------  ---------  ----------  ---
-6a:a4:5b:4f:80:c8  local   0          0          bond1
-48:b0:2d:0c:5c:34  local   0          0          bond1
-48:b0:2d:1e:85:69  local   0          0          bond1
-48:b0:2d:a9:f8:be  remote  0          0                     10.0.1.34
-48:b0:2d:b8:fd:a0  remote  0          0                     10.0.1.34
-f2:36:32:25:fa:aa  remote  0          0                     10.0.1.34
+4a:b0:2d:6e:6d:20  remote  0          0                     10.0.1.34
+4a:b0:2d:63:b0:e1  remote  0          0                     10.0.1.34
+4a:b0:2d:fb:0c:5b  local   0          0          bond1
+4a:b0:2d:fb:be:cc  local   0          0          bond1
+ce:f6:4e:d4:13:eb  remote  0          0                     10.0.1.34
+e2:4e:49:46:e2:6c  local   0          0          bond1
+
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 48:b0:2d:a9:f8:be
- *> [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.3:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.3:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.3:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.3:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.3:4
- *> [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.4:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.4:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.4:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.4:4
- *  [2]:[0]:[48]:[48:b0:2d:a9:f8:be] RD 10.10.10.4:4
+cumulus@leaf01:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep ce:f6:4e:d4:13:eb
+ *> [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.3:4
+ *> [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[ce:f6:4e:d4:13:eb] RD 10.10.10.4:4
+
 ```
 
 ### SNMP 
 
 Run `snmpget` from the management `server` for the switch `hostname` and `version` MIBs:
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
+ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
 iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
+
 ```
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
+ubuntu@oob-mgmt-server:~$  snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-linux 5.15.0 (Linux Kernel 6.1.123-1+cl5.15.0u5)"
+
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
-ubuntu@server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
+ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-linux 5.15.0 (Linux Kernel 6.1.123-1+cl5.15.0u5)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
-iso.3.6.1.2.1.1.3.0 = Timeticks: (1777064) 4:56:10.64
+iso.3.6.1.2.1.1.3.0 = Timeticks: (804376) 2:14:03.76
 iso.3.6.1.2.1.1.4.0 = STRING: "root"
 iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
-iso.3.6.1.2.1.1.6.0 = STRING: "Unknown"
+iso.3.6.1.2.1.1.6.0 = STRING: "evpn_l2only"
 iso.3.6.1.2.1.1.7.0 = INTEGER: 72
-iso.3.6.1.2.1.1.8.0 = Timeticks: (4) 0:00:00.04
+iso.3.6.1.2.1.1.8.0 = Timeticks: (1502) 0:00:15.02
 iso.3.6.1.2.1.1.9.1.2.1 = OID: iso.3.6.1.6.3.10.3.1.1
 iso.3.6.1.2.1.1.9.1.2.2 = OID: iso.3.6.1.6.3.11.3.1.1
-...
+
 ```
 Check out all Cumulus-supported [MIBs](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/Simple-Network-Management-Protocol-SNMP/Supported-MIBs/).  
 
@@ -969,3 +969,186 @@ Sep 21 09:05:04 oob-mgmt-server dhcpd[2590]: DHCPACK on 192.168.200.6 to 44:38:3
 ```
 Cumulus Linux sends logs through `rsyslog`, which writes them to files in the local `/var/log` directory. There are default rules in the `/etc/rsyslog.d/` directory such as `10-rules.conf`, `20-clagd.conf`, `22-linkstate.conf` and more. Check out [Syslog documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) for more information.
 For Syslog server configuration, you can check out the [RSyslog official documentation](https://www.rsyslog.com/doc/master/).
+
+
+<!-- AIR:page -->
+
+## Automation
+
+In case you want to make configueration changes or re-apply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook (fully/specific roles) stored on the `oob-mgmt-server`. 
+
+1. Login to the `oob-mgmt-server`
+2. Enter to the `Cumulus-Linux-demo` folder:
+```bash
+ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
+```
+3. Make sure you are on the `evpn_demo_nvue_5.15` branch:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.15
+On branch evpn_demo_nvue_5.15
+Your branch is up to date with 'origin/evpn_demo_nvue_5.15'.
+```
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.15` branch*
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+```
+4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_centralized/hosts -m ping
+fw1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+fw2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server05 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server06 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server08 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server07 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
+5. Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_centralized/hosts
+```
+
+### Playbook Structure
+
+The playbooks have the following important structure:
+* Variables and inventories are stored in the same directory `inventories/`
+* Backup configurations are stored in the `config/` folder of the inventory 
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ cd inventories/evpn_centralized/config
+```
+
+<!-- AIR:tour -->
+

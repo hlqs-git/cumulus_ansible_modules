@@ -1,10 +1,12 @@
+<!-- AIR:tour -->
+
 # Topology
 
 ![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
 # Distributed EVPN Symmetric Routing With Multi-Homing
 
-This repository holds the best-practice configuration for deployment of the distributed inter-subnet routing using [EVPN Symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) control plane with SVI as gateways on the leaf (ToR) switches. In this demo, we demonstrate the all-active server redundant environment with [EVPN Multihoming](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Multihoming/) configuration to present EVPN fabric with **standardized L2 redundancy** on the ToR switches. We use the [NVUE Object Model](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Object-Model/) and [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) to accomplish that.
+This environment demonstrates a best-practice configuration for deploying distributed inter-VLAN routing using [EVPN symmetric](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#symmetric-routing) model. In this demo, we use the [NVUE Object Model](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-Object-Model/) and [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/) to set all-active server redundant environment with [EVPN Multihoming](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Multihoming/) configuration to present EVPN fabric with **standardized L2 redundancy** on the ToR switches.
 
 When using the symmetric model, each VTEP bridges and routes the traffic (ingress and egress). The layer 2 traffic is being bridged (VLAN-L2VNI) on the leaf ingress host port, then routed to special transit VNI which is used for all routed VXLAN traffic, called the L3VNI. All VXLAN traffic must be routed onto this L3VNI, tunneled across the layer 3 infrastructure, and routed off the L3VNI to the appropriate VLAN at the destination VTEP and ultimately bridged to the destination host.
 
@@ -20,7 +22,7 @@ EVPN Multihoming [EVPN-MH](https://docs.nvidia.com/networking-ethernet-software/
 
 When using EVPN-MH you get these benefits:
  * No peerlink (ISL) is needed between the ToR switches
- * More than two ToRs can be used
+ * More than two ToR can be used
  * Single BGP-EVPN control plane
  * Multi-vendor interoperability
 
@@ -49,11 +51,13 @@ This demo includes the following features and services:
  * [DNS](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Layer-3/VRFs/Management-VRF/#management-vrf-and-dns) service
  * [Syslog](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) service
 
+<!-- AIR:page -->
+
 ## Demo Topology Information 
 
 ### Devices
 
-The topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consist of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
 | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
 | -------- | ---------- | --------- | ---------- | ------------ |
@@ -67,6 +71,8 @@ The topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu serv
 |          |            |           | server08   |              |
 
 **Note:** `border01` and `border02` have no downlinks configuration. They are preconfigured only with VXLAN L2/L3 VNIs, BPG IPv4 and EVPN AF on the uplinks, and PIM-SM configuration to connect the rest of the topology. `server07`, `server08`, `fw1`, and `fw2` are connected to the border leaves and have no configuration either. They exist in the topology for your convenience if you want to try other technologies and configurations related to this EVPN environment. E.g. [Prefix-based Routing (EVPN Type-5)](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/Inter-subnet-Routing/#prefix-based-routing), custom fw apps to route between VRFs, services running on the servers, etc. 
+
+<!-- AIR:page -->
 
 ### IPAM
 
@@ -154,6 +160,8 @@ The topology consists of 10 switches running Cumulus Linux 5.15.0, 8 Ubuntu serv
 
 Servers are configured to access VLAN on the leaf switches. They also use a default route for `10.0.0.0/8` via the VRR interfaces - `10.1.<VLAN_ID>.1`.
 
+<!-- AIR:page -->
+
 ### Physical Connectivity
 
 __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
@@ -203,238 +211,54 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp53          | swp6            | spine03           |
 |           | swp54          | swp6            | spine04           |
 
-## Automation
+<!-- AIR:page -->
 
-### Ansible
+## Demo Environment Access
 
-To configure the topology to EVPN Symmetric inter-subnet routing make sure to start the Cumulus Linux Reference Topology.<br>
-Then follow the below steps from a shell session on the ansible server (`oob-mgmt-server` if in NVIDIA Air)
+All environment devices access are done via the jump server - `oob-mgmt-server`.
 
-1) Clone the `cumulus_ansible_modules` repo into `Cumulus-Linux-demo` folder:
-```
-ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
-```
+Use the default access credentials to login the `oob-mgmt-server`:
+ - Username: ***ubuntu***
+ - Password: ***nvidia***
 
-2) Navigate to the `evpn_demo_nvue_5.15` branch:
+***Note:*** *Once you first login, you must change the default password.*
+
+You can use the web intergrated console or create an SSH service to access the `oob-mgmt-server` using any SSH client.  
+For more information and step-by-step instructions, check out NVIDIA Air [Quick Start](https://docs.nvidia.com/networking-ethernet-software/guides/nvidia-air/Quick-Start/) guide.
+
+Once you login the `oob-mgmt-server`, you can access any device in the topology using its hostname.
+
+Login to the servers and firewalls using just the hostname - `ssh <hostname>` (all have the same username - `ubuntu`, which is identical to the `oob-mgmt-server` username).
+
+Default server credentials are:  
+ - Username: ***ubuntu***
+ - Password: ***nvidia*** 
+
 ```bash
-ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+ubuntu@oob-mgmt-server:~$ ssh server01
 ```
+Login to the switches using `cumulus` username - `ssh cumulus@<hostname>`. To ease the access, `cumulus` username was set to passwordless authentication from `oob-mgmt-server`. 
 
-3) Test ansible server and topology devices connectivity using the ansible `ping` module:
 ```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_mh/hosts -m ping
-fw1 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-fw2 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server05 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server06 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server08 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server07 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
+ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 ```
+When logging in from other environment devices, use `ssh cumulus@<ip-address>`.
 
-3) Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_mh/hosts --diff
-```
+Default switch credentials are:  
+ - Username: ***cumulus***
+ - Password: ***Cumu1usLinux!*** 
 
-### Playbook Structure
-
-The playbooks have the following important structure:
-* Variables and inventories are stored in the same directory `inventories/`
-* Backup configurations are stored in the `config/` folder of the inventory 
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ cd inventories/evpn_mh/config
-```
-
-## Network Configuration and Connectivity Validation
-
-### Device Access
-
-To enable device login using its hostname, you need to set its IP address in the ansible server `etc/hosts` file. 
-
-e.g.
-```bash
-192.168.200.2 spine01
-192.168.200.3 spine02
-192.168.200.4 spine03
-192.168.200.5 spine04
-192.168.200.6 leaf01
-192.168.200.7 leaf02
-192.168.200.8 leaf03
-192.168.200.9 leaf04
-192.168.200.10 server01
-192.168.200.11 server02
-192.168.200.12 server03
-192.168.200.13 server04
-192.168.200.14 server05
-192.168.200.15 server06
-192.168.200.16 border01
-192.168.200.17 border02
-192.168.200.18 server07
-192.168.200.19 server08
-192.168.200.20 fw1
-192.168.200.21 fw2
-192.168.200.250 netq-ts
-```
-
-Login to the servers and firewalls using `ubuntu` username - `ssh ubuntu@<hostname>` or `ssh ubuntu@<ip-address>`.
-
-Default server credentials are:<br> 
-Username: ***ubuntu***<br>
-Password: ***nvidia*** 
-```bash
-ubuntu@server:~$ ssh ubuntu@server01
-```
-Login to the switches using `cumulus` username - `ssh cumulus@<hostname>` or `ssh cumulus@<ip-address>`.
-
-Default switches credentials are:<br> 
-Username: ***cumulus***<br>
-Password: ***Cumu1usLinux!*** 
-```bash
-ubuntu@server:~$ ssh cumulus@leaf01
-```
+<!-- AIR:page -->
 
 ## Connectivity and Configuration Validation 
 
 ### Server to Server Connectivity
 
+As `server01`, `server02`, `server04`, and `server05` are in VRF `RED` and `server03`, and `server06` are in VRF `BLUE`, they cannot communicate unless some kind of VRF leaking technology used (you can use the fw for that). Thus, servers connectivity works only within the same VRF.
+
 Log into `server01`:
 ```bash
-ubuntu@server:~$ ssh server01
+ubuntu@oob-mgmt-server:~$ ssh server01
 ubuntu@server01's password:
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
 
@@ -501,9 +325,9 @@ Check `server03` and `server06` reachability to ensure that L3 inter-VLAN connec
 ```bash
 ubuntu@server01:~$ for srv in {30.103,30.106} ; do ping 10.1.${srv} -c 3; done
 PING 10.1.30.103 (10.1.30.103) 56(84) bytes of data.
-From 10.1.10.2 icmp_seq=1 Destination Host Unreachable
-From 10.1.10.2 icmp_seq=2 Destination Host Unreachable
-From 10.1.10.2 icmp_seq=3 Destination Host Unreachable
+From 10.1.10.3 icmp_seq=1 Destination Host Unreachable
+From 10.1.10.3 icmp_seq=2 Destination Host Unreachable
+From 10.1.10.3 icmp_seq=3 Destination Host Unreachable
 
 --- 10.1.30.103 ping statistics ---
 3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2047ms
@@ -519,7 +343,7 @@ From 10.1.10.2 icmp_seq=3 Destination Host Unreachable
 
 Login to `server03` and ping `server06` to validate L2 intra-VLAN connectivity in VRF `BLUE`:
 ```bash
-ubuntu@server:~$ ssh server03
+ubuntu@oob-mgmt-server:~$ ssh server03
 ubuntu@server03's password:
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
 
@@ -558,6 +382,7 @@ PING 10.1.30.106 (10.1.30.106) 56(84) bytes of data.
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 1.918/2.350/3.133/0.557 ms
 ```
+<!-- AIR:page -->
 
 ### Switches Configuration 
 
@@ -610,6 +435,8 @@ To view the startup-configuration, you can print the `startup.yaml` file by `sud
 
 **Note:** NVUE is a declarative CLI that allows you to handle switch configuration as a regular Git repository. It uses a Git-based configuration engine to enable commit, revert, branch, stash and diff behaviors. Check out the [Configuration Management Commands](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-515/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/#configuration-management-commands) for more information.
 
+<!-- AIR:page -->
+
 ### Protocols State
 
 Verify bridge `br_default` is configured correctly:
@@ -644,7 +471,7 @@ Verify bonds operational state:
 cumulus@leaf01:mgmt:~$ nv show interface | grep bond
 bond1       up     1G     9216   bond
 bond2       up     1G     9216   bond
-bond3       up     1G     9216   bond
+bond3       up     1G     9216   bond 
 ```
 Verfify EVPN-MH is operational, and MH uplinks are set and active:
 ```bash
@@ -698,7 +525,6 @@ segment
   identifier     3
   mac-address    44:38:39:be:ef:aa  44:38:39:BE:EF:AA
   df-preference                     50000
-
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn multihoming esi
@@ -1110,6 +936,7 @@ Route Distinguisher: 10.10.10.4:9
 
 Displayed 24 prefixes (78 paths) (of requested type)
 cumulus@leaf01:mgmt:~$
+
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type es'
@@ -1509,7 +1336,7 @@ mac-count          10
 host-count         12
 multicast-group    224.1.1.10
 remote-vtep-count  3
-local-vtep         10.10.10.1
+local-vtep         10.10.10.1 
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 20
@@ -1553,7 +1380,7 @@ mac-count          10
 host-count         12
 multicast-group    224.1.1.30
 remote-vtep-count  3
-local-vtep         10.10.10.1 
+local-vtep         10.10.10.1  
 ```
 Or using the NCLU commands:
 ```bash
@@ -1655,7 +1482,7 @@ entry-id  age   bridge-domain  entry-type    interface   last-update  MAC addres
 60        2482  br_default     permanent     br_default  2482         00:00:5E:00:01:30                            30
 61        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            30
 62        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            1
-63        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                           
+63        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            
 ```
 Verify that `zero MAC` address is present for each L2-VNI and pointing to its BUM flooding multicast group:
 ```bash
@@ -1664,7 +1491,6 @@ cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table | grep 00:00:0
 36        00:00:00:00:00:00        vxlan48     224.1.1.30       30       permanent     0:00:13      13:04:58
 46        00:00:00:00:00:00        vxlan48     224.1.1.20       20       permanent     0:00:11      13:04:58
 ```
-
 Verify neighbor (ARP) entries are being learned on the border leaves:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show int neighbor
@@ -1732,6 +1558,7 @@ vxlan99     10.10.10.2                44:38:39:22:01:0c noarp          ext_learn
             10.10.10.3                44:38:39:22:01:0d noarp          ext_learn 13:03:21
             10.10.10.4                44:38:39:22:01:0e noarp          ext_learn 13:05:50
 ```
+
 Verify routes are learned over L3VNI for inter-VLAN routed peers on VRFs RED and BLUE:
 ```bash
 cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show ip route vrf RED'
@@ -1807,7 +1634,7 @@ MAC address        Type    LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
 48:b0:2d:46:84:4c  local   0          0          bond1
 48:b0:2d:b9:2b:5a  remote  0          0                                 03:44:38:39:be:ef:bb:00:00:01
 48:b0:2d:ea:00:6f  local   0          0          bond1
-56:02:f1:87:7c:05  remote  1          0                                 03:44:38:39:be:ef:bb:00:00:01    
+56:02:f1:87:7c:05  remote  1          0                                 03:44:38:39:be:ef:bb:00:00:01       
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2'| grep 48:b0:2d:07:c1:3c
@@ -1821,20 +1648,22 @@ cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2'| grep 48
  *  [2]:[0]:[48]:[48:b0:2d:07:c1:3c] RD 10.10.10.4:4
 ```
 
+<!-- AIR:page -->
+
 ### SNMP 
 
-Run `snmpget` from the management `server` for the switch `hostname` and `version` MIBs:
+Run `snmpget` from the `oob-mgmt-server` for the switch `hostname` and `version` MIBs:
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
+ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.5.0
 iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
 ```
 ```bash
-ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
+ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
 iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
-ubuntu@server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
+ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
 iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.15.0 (Linux Kernel 5.15.079-1+cl5.15.0u25)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
 iso.3.6.1.2.1.1.3.0 = Timeticks: (1029673) 2:51:36.73
@@ -1852,9 +1681,9 @@ You can use MIB names instead of OIDs, which greatly improves the readability of
 
 ### Syslog
 
-Check that the switches send Syslog messages to the Syslog server (`server`):
+Check that the switches send Syslog messages to the Syslog server (`oob-mgmt-server`):
 ```bash
-ubuntu@server:~$ sudo cat /var/log/syslog | grep 192.168.200.6
+ubuntu@oob-mgmt-server:~$ sudo cat /var/log/syslog | grep 192.168.200.6
 Sep 21 09:54:45 oob-mgmt-server dhcpd[2583]: DHCPOFFER on 192.168.200.6 to 44:38:39:22:01:01 via eth1
 Sep 21 09:54:45 oob-mgmt-server dhcpd[2583]: DHCPREQUEST for 192.168.200.6 (192.168.200.1) from 44:38:39:22:01:01 via eth1
 Sep 21 09:54:45 oob-mgmt-server dhcpd[2583]: DHCPACK on 192.168.200.6 to 44:38:39:22:01:01 via eth1
@@ -1863,3 +1692,182 @@ Cumulus Linux sends logs through `rsyslog`, which writes them to files in the lo
 For Syslog server configuration, you can check out the [RSyslog official documentation](https://www.rsyslog.com/doc/master/).
 
 <!-- AIR:page -->
+
+## Automation
+
+In case you want to make configuration changes or re-apply all/partial original demo configuration without rebuilding the simulation, you can use the `nvue.yaml` playbook (fully/specific roles) stored on the `oob-mgmt-server`. 
+
+1. Login to the `oob-mgmt-server`
+2. Enter to the `Cumulus-Linux-demo` folder:
+```bash
+ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
+```
+3. Make sure you are on the `evpn_demo_nvue_5.15` branch:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.15
+On branch evpn_demo_nvue_5.15
+Your branch is up to date with 'origin/evpn_demo_nvue_5.15'.
+```
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.15` branch*
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+```
+4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_mh/hosts -m ping
+fw1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+fw2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+border02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+spine02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+leaf02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server02 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server01 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server03 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server04 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server05 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server06 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server08 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+server07 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
+5. Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_mh/hosts
+```
+
+### Playbook Structure
+
+The playbooks have the following important structure:
+* Variables and inventories are stored in the same directory `inventories/`
+* Backup configurations are stored in the `config/` folder of the inventory 
+```bash
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ cd inventories/evpn_mh/config
+```
+
+<!-- AIR:tour -->
