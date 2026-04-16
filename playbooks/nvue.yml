@@ -19,10 +19,16 @@
 - hosts: server,fw
   become: true
   gather_facts: false
+  pre_tasks:
+    - name: Wait up to 3 minutes for hosts to become reachable
+      ansible.builtin.wait_for_connection:
+        timeout: 180
+        sleep: 5
+        connect_timeout: 10
   roles:
-    - {role: servers, tags: ["servers"]}
-    - {role: motd, tags: ["motd"]}
-    - {role: ssh, tags: ["ssh"]}
+    - { role: servers, tags: ["servers"] }
+    - { role: motd, tags: ["motd"] }
+    - { role: ssh, tags: ["ssh"] }
     - { role: backup, tags: ["backup"] }
   vars:
     ansible_python_interpreter: /usr/bin/python3
