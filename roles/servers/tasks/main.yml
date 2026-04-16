@@ -1,19 +1,4 @@
 ---
-- name: Update apt-get repo and cache
-  ansible.builtin.apt:
-    update_cache: true
-    force_apt_get: true
-    cache_valid_time: 3600
-
-- name: Package installs
-  ansible.builtin.apt:
-    pkg:
-      - lldpd
-      - netplan.io
-      - chrony
-      - iperf
-    state: present
-
 - name: Copy lldp configuration
   ansible.builtin.copy:
     src: port_info.conf
