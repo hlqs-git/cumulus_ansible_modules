@@ -5,8 +5,8 @@
     state: restarted
     enabled: true
 
-- name: restart chrony
-  service:
-    name: chrony
-    state: restarted
-    enabled: true
+#- name: restart chrony
+#  service:
+#    name: chrony
+#    state: restarted
+#    enabled: true
