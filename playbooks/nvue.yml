@@ -33,10 +33,10 @@
     gitlab_username: "{{ lookup('ansible.builtin.env', 'username') }}"
     gitlab_token: "{{ lookup('ansible.builtin.env', 'user_token') }}"
     gitlab_email: "{{ lookup('ansible.builtin.env', 'user_email') }}"
-  tasks:
-    - name: Reboot servers after playbook
-      ansible.builtin.reboot:
-        reboot_timeout: 600
+#  tasks:
+#    - name: Reboot servers after playbook
+#      ansible.builtin.reboot:
+#        reboot_timeout: 600
 
 - hosts: localhost
   become: true
