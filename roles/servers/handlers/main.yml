@@ -4,4 +4,3 @@
     name: lldpd
     state: restarted
     enabled: true
-
