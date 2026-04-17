@@ -7,7 +7,7 @@
             "border01": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2750,
                     "y": 275
@@ -30,7 +30,7 @@
             "border02": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 3025,
                     "y": 275
@@ -53,7 +53,7 @@
             "fw1": {
                 "cpu": 1,
                 "memory": 2048,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 3025,
                     "y": 550
@@ -76,7 +76,7 @@
             "fw2": {
                 "cpu": 1,
                 "memory": 2048,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 3300,
                     "y": 550
@@ -99,7 +99,7 @@
             "leaf01": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1375,
                     "y": 275
@@ -122,7 +122,7 @@
             "leaf02": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1650,
                     "y": 275
@@ -145,7 +145,7 @@
             "leaf03": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1925,
                     "y": 275
@@ -168,7 +168,7 @@
             "leaf04": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2200,
                     "y": 275
@@ -191,7 +191,7 @@
             "server01": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 825,
                     "y": 550
@@ -214,7 +214,7 @@
             "server02": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1100,
                     "y": 550
@@ -237,7 +237,7 @@
             "server03": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1375,
                     "y": 550
@@ -260,7 +260,7 @@
             "server04": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1650,
                     "y": 550
@@ -283,7 +283,7 @@
             "server05": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1925,
                     "y": 550
@@ -306,7 +306,7 @@
             "server06": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2200,
                     "y": 550
@@ -329,7 +329,7 @@
             "server07": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2475,
                     "y": 550
@@ -352,7 +352,7 @@
             "server08": {
                 "cpu": 1,
                 "memory": 1024,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2750,
                     "y": 550
@@ -375,7 +375,7 @@
             "spine01": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1375,
                     "y": 0
@@ -398,7 +398,7 @@
             "spine02": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1650,
                     "y": 0
@@ -421,7 +421,7 @@
             "spine03": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 1925,
                     "y": 0
@@ -444,7 +444,7 @@
             "spine04": {
                 "cpu": 2,
                 "memory": 4096,
-                "storage": 10,
+                "storage": 20,
                 "positioning": {
                     "x": 2200,
                     "y": 0
@@ -1277,7 +1277,7 @@
                 "oob-mgmt-server": {
                     "cpu": 2,
                     "memory": 2048,
-                    "storage": 10,
+                    "storage": 20,
                     "positioning": {
                         "x": 1650,
                         "y": -275
@@ -1286,7 +1286,7 @@
                 "oob-mgmt-switch": {
                     "cpu": 5,
                     "memory": 5120,
-                    "storage": 10,
+                    "storage": 20,
                     "positioning": {
                         "x": 1925,
                         "y": -275
