@@ -1,42 +1,77 @@
 ---
-- name: Update apt-get repo and cache
-  apt: update_cache=yes force_apt_get=yes cache_valid_time=3600
-
-- name: Package installs
-  apt:
-    pkg:
-      - lldpd
-      - ifupdown-ng
-      - chrony
-      - iperf
-    state: present
-
-- name: Force all notified handlers to run at this point, not waiting for normal sync points
-  meta: flush_handlers
+#- name: Update apt-get repo and cache
+#  ansible.builtin.apt:
+#    update_cache: true
+#    force_apt_get: true
+#    cache_valid_time: 3600
+#
+#- name: Package installs
+#  ansible.builtin.apt:
+#    pkg:
+#      - lldpd
+#      - netplan.io
+#      - chrony
+#      - iperf
+#    state: present
 
 - name: Copy lldp configuration
-  copy:
+  ansible.builtin.copy:
     src: port_info.conf
     dest: /etc/lldpd.d/port_info.conf
-    mode: 0644
+    mode: "0644"
   notify: restart lldpd
 
-- name: Push interfaces config to servers
-  template:
-    src: interfaces.j2
-    dest: /etc/network/interfaces
-    mode: 0644
-  notify: restart networking
-  when: 
+- name: Configure bonded server netplan
+  when:
     - inventory_hostname in groups["server"]
-    - inventory_hostname != 'server07'
-    - inventory_hostname != 'server08'
-    
-- name: Push interfaces config to unused servers
-  template:
-    src: interfaces_unused_srv.j2
-    dest: /etc/network/interfaces
-    mode: 0644
-  notify: restart networking
-  when: (inventory_hostname in groups["fw"]) or (inventory_hostname == 'server07') or (inventory_hostname == 'server08')
+    - inventory_hostname != "server07"
+    - inventory_hostname != "server08"
+  block:
+    - name: Push netplan config
+      ansible.builtin.template:
+        src: netplan_bonded.yaml.j2
+        dest: /etc/netplan/01-ansible.yaml
+        mode: "0600"
+      register: netplan_result
 
+    - name: Validate netplan config
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: netplan_result.changed
+      become: true
+
+    - name: Apply netplan
+      ansible.builtin.command: netplan apply
+      when: netplan_result.changed
+      become: true
+
+    - name: Remove legacy ifupdown config
+      ansible.builtin.file:
+        path: /etc/network/interfaces
+        state: absent
+
+- name: Configure unused server or firewall netplan
+  when: (inventory_hostname in groups["fw"]) or (inventory_hostname == "server07") or (inventory_hostname == "server08")
+  block:
+    - name: Push netplan config
+      ansible.builtin.template:
+        src: netplan_unused_srv.yaml.j2
+        dest: /etc/netplan/01-ansible.yaml
+        mode: "0600"
+      register: netplan_result
+
+    - name: Validate netplan config
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: netplan_result.changed
+      become: true
+
+    - name: Apply netplan
+      ansible.builtin.command: netplan apply
+      when: netplan_result.changed
+      become: true
+
+    - name: Remove legacy ifupdown config
+      ansible.builtin.file:
+        path: /etc/network/interfaces
+        state: absent
