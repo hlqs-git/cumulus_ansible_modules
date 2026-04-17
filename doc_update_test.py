@@ -99,7 +99,7 @@ def main():
             replace2 = "cumulus-linux-" + re.sub(r"\.", "", arg_replace)[:-1] + "/"
             replace(arg_file, search2, replace2)
         elif filename.lower().endswith(".json"):
-            modify_topology_file_os(arg_file, arg_replace)
+            #modify_topology_file_os(arg_file, arg_replace)
         else:
             replace(arg_file, arg_search, arg_replace)
 
