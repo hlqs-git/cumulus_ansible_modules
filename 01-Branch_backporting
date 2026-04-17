@@ -1,0 +1,47 @@
+git checkout evpn_demo_nvue_5.13
+git pull
+git checkout -b backport-5.14-to-5.13
+
+git diff --name-status evpn_demo_nvue_5.13...evpn_demo_nvue_5.14
+
+git restore --source evpn_demo_nvue_5.14 -- .
+git restore --source evpn_demo_nvue_5.13 -- 'topology*'
+git restore --source evpn_demo_nvue_5.13 -- '**/startup*'
+git restore --source evpn_demo_nvue_5.13 -- '**/README*'
+git restore --source evpn_demo_nvue_5.13 -- 'roles/nvue/templates/'
+git restore --source evpn_demo_nvue_5.13 -- 'inventories/'
+git restore --source evpn_demo_nvue_5.14 -- 'inventories/**/group_vars/all/services.yml'
+
+
+git rm -r '**/startup.yaml' '**/startup_set.yaml'
+git commit -m "Remove all startup.yaml and startup_set.yaml files"
+git push
+
+git diff evpn_demo_nvue_5.13..evpn_demo_nvue_5.14 -- roles/backup/tasks/main.yml
+#commit
+git add .
+git commit -m "backporting changes from 5.14 to 5.13"
+#swap branches-1
+git checkout evpn_demo_nvue_5.14
+git branch -m evpn_demo_nvue_5.13 backup_5.13
+git branch -m backport-5.14-to-5.13 evpn_demo_nvue_5.13
+git branch -d evpn_demo_nvue_5.13
+#swap branches-2 copy
+git checkout evpn_demo_nvue_5.14
+git branch -m evpn_demo_nvue_5.13 backup_5.13
+git branch -m backport-5.14-to-5.13 evpn_demo_nvue_5.13
+
+
+git push origin backup_5.13
+
+git push --force-with-lease origin evpn_demo_nvue_5.13
+git branch --set-upstream-to=origin/evpn_demo_nvue_5.13 evpn_demo_nvue_5.13
+
+
+
+cd /home/ubuntu/Cumulus-Linux-demo/
+export repo_path=$PWD
+export username=berkinkartal
+export user_token=glpat-YDR6-BfjanKfgyOMB9lyHW86MQp1OjhsZXc2Cw.01.120snad2d
+export gitlab_email=berkinkartal@gmail.com
+/usr/bin/ansible-playbook playbooks/nvue.yml -i inventories/$EVPN_DEMO_ENV/hosts
