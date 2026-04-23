@@ -6,7 +6,7 @@ backup_switch:
     - "/etc/nvue.d/startup.yaml" #single startup-config file
 backup_host:
   files:
-    - "/etc/network/interfaces"
+    - "/etc/netplan/01-ansible.yaml"
 dns:
   domain: cumulusnetworks.com
   search_domain:

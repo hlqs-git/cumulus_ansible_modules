@@ -9,7 +9,7 @@ backup_switch:
 #    - "/etc/frr/daemons"
 backup_host:
   files:
-    - "/etc/network/interfaces"
+    - "/etc/netplan/01-ansible.yaml"
 dns:
   domain: cumulusnetworks.com
   search_domain:

@@ -8,15 +8,28 @@
 
 - name: nvue config replace
   ansible.builtin.shell: nv config replace /etc/nvue.d/startup.yaml
+  register: command_results
+- debug:
+    var: command_results.stdout 
 
 - name: nvue config apply
   ansible.builtin.shell: nv config apply -y
+  register: command_results
+- debug:
+    var: command_results.stdout 
 
 - name: nvue config save
   ansible.builtin.shell: nv config save
 
+- name: nvue config save in yaml format
+  ansible.builtin.shell: nv config show -o yaml > /home/cumulus/startup.yaml
+  become: true
+  become_user: cumulus
+
 - name: nvue config save in set format
-  ansible.builtin.shell: nv config show -o commands > /root/startup_set.yaml
+  ansible.builtin.shell: nv config show -o commands > /home/cumulus/startup_set.yaml
+  become: true
+  become_user: cumulus
 
 - name: Update console banner 
   lineinfile:
