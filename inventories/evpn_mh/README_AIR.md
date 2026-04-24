@@ -1751,15 +1751,15 @@ In case you want to make configuration changes or re-apply all/partial original 
 ```bash
 ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
 ```
-3. Make sure you are on the `evpn_demo_nvue_5.x` branch:
+3. Make sure you are on the `evpn_demo_nvue_5.11` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.x
-On branch evpn_demo_nvue_5.x
-Your branch is up to date with 'origin/evpn_demo_nvue_5.x'.
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.11
+On branch evpn_demo_nvue_5.11
+Your branch is up to date with 'origin/evpn_demo_nvue_5.11'.
 ```
-*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.x` branch*
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.11` branch*
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.11
 ```
 4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
 ```bash
