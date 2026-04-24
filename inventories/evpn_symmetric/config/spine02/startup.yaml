@@ -2,7 +2,7 @@
     model: vx
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.12.1
+    version: Cumulus Linux 5.11.5
 - set:
     evpn:
       enable: on
@@ -105,7 +105,7 @@
           ######################################################################################
         pre-login: |-
           ###################################################################################### 
-          #  Welcome to NVIDIA Cumulus VX (TM) 5.11.0                                             # 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.11                                             # 
           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
           #  For any questions or technical support, visit our community site at:              # 
