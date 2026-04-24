@@ -400,7 +400,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](inventories/evpn_mh/config/leaf01/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.11/inventories/evpn_mh/config/leaf01/startup.yaml?ref_type=heads)
 
 Border leaf extra PIM RP configuration (and an additioanl loopback IP address for PIM):
 ```bash
@@ -425,7 +425,7 @@ You can also check the exact CLI commands set into the system by using the `nv c
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
-[Configuration backup of nv set config](inventories/evpn_mh/config/leaf01/startup_set.yaml)
+[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.11/inventories/evpn_mh/config/leaf01/startup_set.yaml?ref_type=heads)
 
 
 ```bash
