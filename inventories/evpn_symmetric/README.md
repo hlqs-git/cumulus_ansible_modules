@@ -587,7 +587,7 @@ ubuntu@server:~$ ssh cumulus@leaf01
 #  For any questions or technical support, visit our community site at:             #
 #  https://www.nvidia.com/en-us/support                                             #
 #####################################################################################
-Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.11.062-1+cl5.11.0u31 (2023-05-02) x86_64
+Linux leaf01 5.11.0-cl-1-amd64 #1 SMP Debian 5.11.062-1+cl5.11.0u31 (2023-05-02) x86_64
 #####################################################################################
 #                     You are successfully logged in to: leaf01                     #
 #####################################################################################

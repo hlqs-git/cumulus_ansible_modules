@@ -468,7 +468,7 @@ vrfs:
     vxlan_id: 4001
 -   name: BLUE
     vxlan_id: 4002
-vx_version: 5.4
+vx_version: 5.11
 vxlan_anycast_id: 34
 vxlan_anycast_loopback: 10.0.1.34/32
 vxlan_local_loopback: 10.10.10.4/32

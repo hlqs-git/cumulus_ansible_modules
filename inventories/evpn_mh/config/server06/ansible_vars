@@ -293,6 +293,6 @@ vrf_mgmt:
     routes_nvue:
     -   prefix: 0.0.0.0/0
         via: 192.168.200.1
-vx_version: 5.11.0
+vx_version: 5.11
 vxlan_local_loopback: 10.10.10.9999/32
 ...
