@@ -521,7 +521,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](inventories/evpn_mh/config/leaf01startup.yaml)
+[Configuration backup](inventories/evpn_mh/leaf01/startup.yaml)
 
 Border leaf extra configuration (VLAN gateway and routing):
 ```bash
