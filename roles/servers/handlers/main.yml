@@ -1,22 +1,12 @@
 ---
-#- name: restart networking
-#  become: true
-#  command: ifreload -a
-
 - name: restart lldpd
   service:
     name: lldpd
     state: restarted
     enabled: true
 
-- name: restart chrony
-  service:
-    name: chrony
-    state: restarted
-    enabled: true
-
-- name: restart networking
-  service: 
-    name: networking
-    state: restarted
-    enabled: true
+#- name: restart chrony
+#  service:
+#    name: chrony
+#    state: restarted
+#    enabled: true
