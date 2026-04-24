@@ -201,10 +201,10 @@ Then follow the below steps from a shell session on the ansible server (`oob-mgm
 ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
 ```
 
-2) Navigate to the `evpn_demo_nvue_5.x` branch:
+2) Navigate to the `evpn_demo_nvue_5.11` branch:
 ```bash
 ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.11
 ```
 
 3) Test ansible server and topology devices connectivity using the ansible `ping` module:
