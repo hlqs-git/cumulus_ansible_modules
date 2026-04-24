@@ -510,7 +510,7 @@ rtt min/avg/max/mdev = 2.052/2.375/2.845/0.340 ms
 ### Switches Configuration
 
 
-Although Cumulus Linux 5.11.0 uses NVUE `configuration` commands.
+Although Cumulus Linux 5.11.0 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
 
 
 In the verification steps below, we use the combination of NVUE, Linux and NCLU commands. We present all outputs on `leaf01`. As the border leaves are the default gateway VTEPs, they will host the SVI (and VRR) as subnets gateway which is advertised using the `nv set evpn route-advertise default-gateway on` command. 

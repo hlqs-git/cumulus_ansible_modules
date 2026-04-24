@@ -567,7 +567,7 @@ rtt min/avg/max/mdev = 1.918/2.350/3.133/0.557 ms
 
 ### Switches Configuration 
 
-Although Cumulus Linux 5.11.0 uses NVUE `configuration` commands.
+Although Cumulus Linux 5.11.0 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
 
 In the verification steps below, we use the combination of NVUE commands. We present all outputs on `leaf01` as a reference. The border leaves serve as the Multicast Rendezvous Points (RP), they have additional PIM configuration and will be presented on the `border01`.
 
