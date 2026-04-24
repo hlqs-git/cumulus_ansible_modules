@@ -343,7 +343,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml)
+[Configuration backup](inventories/evpn_centralized/config/leaf01startup.yaml)
 Border leaf extra configuration (VLAN gateway and routing):
 ```bash
 cumulus@border01:mgmt:~$ nv config show
