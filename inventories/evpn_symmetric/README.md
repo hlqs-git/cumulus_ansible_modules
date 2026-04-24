@@ -581,7 +581,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](inventories/evpn_l2only/leaf01/startup.yaml)
+[Configuration backup](inventories/evpn_symmetric/config/leaf01/startup.yaml)
 
 You can also check the exact CLI commands set into the system by using the `nv config show -o commands` command:
 ```bash
