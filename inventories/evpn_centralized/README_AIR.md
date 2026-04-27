@@ -245,38 +245,29 @@ Default switch credentials are:
 Log into `server01`:
 ```bash
 ubuntu@oob-mgmt-server:~$ ssh server01
-ubuntu@server01's password:
-Welcome to Ubuntu 18.04.6 LTS (GNU/Linux 4.15.0-200-generic x86_64)
+
+ubuntu@server01's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-164-generic x86_64)
 
  * Documentation:  https://help.ubuntu.com
  * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/advantage
-
-  System information as of Tue Mar 14 11:23:47 UTC 2023
-
-  System load:  0.0               Processes:             94
-  Usage of /:   24.9% of 9.29GB   Users logged in:       0
-  Memory usage: 43%               IP address for eth0:   192.168.200.10
-  Swap usage:   0%                IP address for uplink: 10.1.10.101
-
- * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
-   just raised the bar for easy, resilient and secure K8s cluster deployment.
-
-   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
-
-13 updates can be applied immediately.
-To see these additional updates run: apt list --upgradable
-
-New release '20.04.5 LTS' available.
-Run 'do-release-upgrade' to upgrade to it.
+ * Support:        https://ubuntu.com/pro
 
 
-*** System restart required ***
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
 #########################################################
 #      You are successfully logged in to: server01      #
 #########################################################
-Last login: Tue Mar 14 10:17:23 2023 from 192.168.200.1
-ubuntu@server01:~$
 ```
 
 Check `server04` reachability to validate L2 intra-VLAN connectivity:
@@ -465,34 +456,34 @@ cumulus@leaf01:mgmt:~$
 Verify MLAG operational state:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show mlag
-                operational                applied
+                operational                applied          
 --------------  -------------------------  -----------------
-enable          on                         on
-debug           off                        off
-init-delay      10                         10
+enable          on                         on               
 mac-address     44:38:39:be:ef:aa          44:38:39:BE:EF:AA
-peer-ip         fe80::4ab0:2dff:fe8e:4901  linklocal
-priority        1000                       1000
-[backup]        10.10.10.2                 10.10.10.2
-anycast-ip      10.0.1.12
-backup-active   True
-backup-reason
-local-id        48:b0:2d:85:8a:81
-local-role      primary
-peer-alive      True
-peer-id         48:b0:2d:8e:49:01
-peer-interface  peerlink.4094
-peer-priority   1000
-peer-role       secondary
+peer-ip         fe80::4ab0:2dff:fe89:119e  linklocal        
+priority        1000                       1000             
+init-delay      10                         10               
+debug           off                        off              
+[backup]        10.10.10.2                 10.10.10.2       
+peer-priority   1000                                        
+backup-active   True                                        
+local-id        48:b0:2d:a0:7e:37                           
+peer-id         48:b0:2d:89:11:9e                           
+local-role      secondary                                   
+peer-role       primary                                     
+peer-interface  peerlink.4094                               
+peer-alive      True                                        
+backup-reason                                               
+anycast-ip      10.0.1.12     
 ```
 
 Verify MLAG interfaces state:
 ```bash
 cumulus@leaf01:mgmt:~$ clagctl
 The peer is alive
-     Our Priority, ID, and Role: 1000 48:b0:2d:be:e9:85 primary
-    Peer Priority, ID, and Role: 1000 48:b0:2d:c2:8c:ca secondary
-          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:fec2:8cca (linklocal)
+     Our Priority, ID, and Role: 1000 48:b0:2d:a0:7e:37 secondary
+    Peer Priority, ID, and Role: 1000 48:b0:2d:89:11:9e primary
+          Peer Interface and IP: peerlink.4094 fe80::4ab0:2dff:fe89:119e (linklocal)
                VxLAN Anycast IP: 10.0.1.12
                       Backup IP: 10.10.10.2 (active)
                      System MAC: 44:38:39:be:ef:aa
@@ -500,10 +491,10 @@ The peer is alive
 CLAG Interfaces
 Our Interface      Peer Interface     CLAG Id   Conflicts              Proto-Down Reason
 ----------------   ----------------   -------   --------------------   -----------------
-           bond1   bond1              1         -                      -
-           bond2   bond2              2         -                      -
-           bond3   bond3              3         -                      -
-         vxlan48   vxlan48            -         -                      -
+           bond1   bond1              1         -                      -              
+           bond2   bond2              2         -                      -              
+           bond3   bond3              3         -                      -              
+         vxlan48   vxlan48            -         -                      -     
 
 ```
 
@@ -530,57 +521,65 @@ Verify that no configuration conflicts exist between the two MLAG peers:
 cumulus@leaf01:mgmt:~$ nv show mlag consistency-checker global
 Parameter               LocalValue                 PeerValue                  Conflict  Summary
 ----------------------  -------------------------  -------------------------  --------  -------
-anycast-ip              10.0.1.12                  10.0.1.12                  -
-bridge-priority         32768                      32768                      -
-bridge-stp              on                         on                         -
-bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.12.1u15           1.6.0-cl5.12.1u15         -
-clag-protocol-version   1.6.1                      1.6.1                      -
-peer-ip                 fe80::4ab0:2dff:fe8e:4901  fe80::4ab0:2dff:fe8e:4901  -
-peerlink-bridge-member  Yes                        Yes                        -
-peerlink-mtu            9216                       9216                       -
-peerlink-native-vlan    1                          1                          -
-peerlink-vlans          1, 10, 20, 30              1, 10, 20, 30              -
-redirect2-enable        yes                        yes                        -
-system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
+anycast-ip              10.0.1.12                  10.0.1.12                  -                
+bridge-priority         32768                      32768                      -                
+bridge-stp-mode         rstp                       rstp                       -                
+bridge-stp-state        on                         on                         -                
+bridge-type             vlan-aware                 vlan-aware                 -                
+clag-pkg-version        1.6.0-cl5.12.0u3           1.6.0-cl5.12.0u3           -                
+clag-protocol-version   1.7.0                      1.7.0                      -                
+peer-ip                 fe80::4ab0:2dff:fe89:119e  fe80::4ab0:2dff:fe89:119e  -                
+peerlink-bridge-member  Yes                        Yes                        -                
+peerlink-mtu            9216                       9216                       -                
+peerlink-native-vlan    1                          1                          -                
+peerlink-vlans          1, 10, 20, 30              1, 10, 20, 30              -                
+redirect2-enable        yes                        yes                        -                
+system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -   
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show interface --view=mlag-cc
-
 Interface  Parameter         LocalValue         PeerValue          Conflict
 ---------  ----------------  -----------------  -----------------  --------
-bond1      bridge-learning   yes                yes                -
-           clag-id           1                  1                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:08:a1:65  48:b0:2d:08:a1:65  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       10                 10                 -
-           vlan-id           10                 10                 -
-bond2      bridge-learning   yes                yes                -
-           clag-id           2                  2                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:b4:29:0f  48:b0:2d:b4:29:0f  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       20                 20                 -
-           vlan-id           20                 20                 -
-bond3      bridge-learning   yes                yes                -
-           clag-id           3                  3                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:86:54:56  48:b0:2d:86:54:56  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       30                 30                 -
-           vlan-id           30                 30                 -
-vxlan48    master            br_default         NOT-SYNCED         -
-           vlan              10, 20, 30         10, 20, 30         -
-           vni               10, 20, 30         10, 20, 30         -
-           vxlan-intf        vxlan48            vxlan48            -
+bond1      clag-id           1                  1                  -       
+           lacp-partner-mac  a6:5a:03:8e:82:5e  a6:5a:03:8e:82:5e  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           10                 10                 -       
+           native-vlan       10                 10                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+bond2      clag-id           2                  2                  -       
+           lacp-partner-mac  a6:a8:1e:93:01:e9  a6:a8:1e:93:01:e9  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           20                 20                 -       
+           native-vlan       20                 20                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+bond3      clag-id           3                  3                  -       
+           lacp-partner-mac  92:a1:4e:ea:f9:67  92:a1:4e:ea:f9:67  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           30                 30                 -       
+           native-vlan       30                 30                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+vxlan48    vxlan-intf        vxlan48            vxlan48            -       
+           vni               10, 20, 30         10, 20, 30         -       
+           vlan              10, 20, 30         10, 20, 30         -       
+           master            br_default         NOT-SYNCED         -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -    
 ```
 
 ```bash
-cumulus@border01:mgmt:~$   nv show interface --view=mlag-cc
+cumulus@border01:mgmt:~$ nv show interface --view=mlag-cc
 Interface  Parameter   LocalValue  PeerValue   Conflict
 ---------  ----------  ----------  ----------  --------
 vxlan48    master      br_default  NOT-SYNCED  -
@@ -593,83 +592,82 @@ On any MLAG configuration change, Cumulus Linux automatically validates the corr
 Verify NVE interface (VTEP) state and configuration:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show nve vxlan
-                          operational  applied
+                          operational  applied   
 ------------------------  -----------  ----------
-enable                    on           on
-arp-nd-suppress           on           on
-mac-learning              off          off
-mtu                       9216         9216
-port                      4789         4789
-decapsulation
-  dscp
-    action                derive       derive
-encapsulation
-  dscp
-    action                derive       derive
-flooding
-  enable                  on           on
-  [head-end-replication]  evpn         evpn
-mlag
-  shared-address          10.0.1.12    10.0.1.12
-source
+enable                    on           on        
+mac-learning              off          off       
+port                      4789         4789      
+arp-nd-suppress           on           on        
+mtu                       9216         9216      
+flooding                                         
+  enable                  on           on        
+  [head-end-replication]  evpn         evpn      
+source                                           
   address                 10.10.10.1   10.10.10.1
+mlag                                             
+  shared-address          10.0.1.12    10.0.1.12 
+encapsulation                                    
+  dscp                                           
+    action                derive       derive    
+decapsulation                                    
+  dscp                                           
+    action                derive       derive    
 ```
 
 Verify BGP peerings (IPv4 and EVPN AF):
 ```bash
-cumulus@leaf01:mgmt:~$  nv show vrf default router bgp neighbor
+cumulus@leaf01:mgmt:~$ nv show vrf default router bgp neighbor
 
-AS - Remote Autonomous System, Afi-Safi - Address family, PfxSent - Transmitted
-prefix counter, PfxRcvd - Recieved prefix counter
+AS - Remote Autonomous System, PeerEstablishedTime - Peer established time in
+UTC format, UpTime - Last connection reset time in days,hours:min:sec, Afi-Safi
+- Address family, PfxSent - Transmitted prefix counter, PfxRcvd - Recieved
+prefix counter
 
-Neighbor       AS     State        Uptime    ResetTime  MsgRcvd  MsgSent  Afi-Safi      PfxSent  PfxRcvd
--------------  -----  -----------  --------  ---------  -------  -------  ------------  -------  -------
-peerlink.4094  65102  established  00:40:14  2423000    962      962      ipv4-unicast  16       15
-                                                                          l2vpn-evpn    72       60
-swp51          65100  established  00:40:13  2423000    920      931      ipv4-unicast  16       11
-                                                                          l2vpn-evpn    72       60
-swp52          65100  established  00:40:19  2423000    949      967      ipv4-unicast  16       11
-                                                                          l2vpn-evpn    72       60
-swp53          65100  established  00:40:19  2423000    949      967      ipv4-unicast  16       11
-                                                                          l2vpn-evpn    72       60
-swp54          65100  established  00:40:13  2423000    928      931      ipv4-unicast  16       11
-                                                                          l2vpn-evpn    72       60
+Neighbor       AS     State        PeerEstablishedTime   UpTime   MsgRcvd  MsgSent  Afi-Safi      PfxSent  PfxRcvd
+-------------  -----  -----------  --------------------  -------  -------  -------  ------------  -------  -------
+peerlink.4094  65102  established  2026-04-27T06:26:38Z  0:11:14  298      300      ipv4-unicast  16       15     
+                                                                                    l2vpn-evpn    72       60     
+swp51          65100  established  2026-04-27T06:26:32Z  0:11:14  311      304      ipv4-unicast  16       12     
+                                                                                    l2vpn-evpn    72       60     
+swp52          65100  established  2026-04-27T06:26:32Z  0:11:14  311      304      ipv4-unicast  16       12     
+                                                                                    l2vpn-evpn    72       60     
+swp53          65100  established  2026-04-27T06:26:33Z  0:11:14  309      304      ipv4-unicast  16       12     
+                                                                                    l2vpn-evpn    72       60     
+swp54          65100  established  2026-04-27T06:26:33Z  0:11:14  309      304      ipv4-unicast  16       12     
+                                                                                    l2vpn-evpn    72       60 
 cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp sum'
 
 IPv4 Unicast Summary (VRF default):
 BGP router identifier 10.10.10.1, local AS number 65101 vrf-id 0
-BGP table version 43
-RIB entries 31, using 5952 bytes of memory
+BGP table version 18
+RIB entries 31, using 6944 bytes of memory
 Peers 5, using 99 KiB of memory
 Peer groups 1, using 64 bytes of memory
 
 Neighbor              V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
-leaf02(peerlink.4094) 4      65102       320       335        0    0    0 00:07:07           15       16 N/A
-spine01(swp51)        4      65100       297       337        0    0    0 00:07:10           11       16 N/A
-spine02(swp52)        4      65100       298       337        0    0    0 00:07:10           11       16 N/A
-spine03(swp53)        4      65100       321       338        0    0    0 00:04:59           12       16 N/A
-spine04(swp54)        4      65100       298       336        0    0    0 00:07:10           11       16 N/A
+leaf02(peerlink.4094) 4      65102       317       319        0    0    0 00:12:05           15       16 N/A
+spine01(swp51)        4      65100       330       323        0    0    0 00:12:11           12       16 N/A
+spine02(swp52)        4      65100       330       323        0    0    0 00:12:11           12       16 N/A
+spine03(swp53)        4      65100       329       324        0    0    0 00:12:10           12       16 N/A
+spine04(swp54)        4      65100       329       324        0    0    0 00:12:10           12       16 N/A
 
 Total number of neighbors 5
 
 L2VPN EVPN Summary (VRF default):
 BGP router identifier 10.10.10.1, local AS number 65101 vrf-id 0
 BGP table version 0
-RIB entries 35, using 6720 bytes of memory
+RIB entries 35, using 7840 bytes of memory
 Peers 5, using 99 KiB of memory
 Peer groups 1, using 64 bytes of memory
 
 Neighbor              V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
-leaf02(peerlink.4094) 4      65102       320       335        0    0    0 00:07:07           66       80 N/A
-spine01(swp51)        4      65100       297       337        0    0    0 00:07:10           66       80 N/A
-spine02(swp52)        4      65100       298       337        0    0    0 00:07:10           66       80 N/A
-spine03(swp53)        4      65100       321       338        0    0    0 00:04:59           66       80 N/A
-spine04(swp54)        4      65100       298       336        0    0    0 00:07:10           66       80 N/A
+leaf02(peerlink.4094) 4      65102       317       319        0    0    0 00:12:05           60       72 N/A
+spine01(swp51)        4      65100       330       323        0    0    0 00:12:11           60       72 N/A
+spine02(swp52)        4      65100       330       323        0    0    0 00:12:11           60       72 N/A
+spine03(swp53)        4      65100       329       324        0    0    0 00:12:10           60       72 N/A
+spine04(swp54)        4      65100       329       324        0    0    0 00:12:10           60       72 N/A
 
 Total number of neighbors 5
-
-
-
 ```
 
 Verify EVPN VNI entries (use per VNI command):
@@ -677,59 +675,59 @@ Verify EVPN VNI entries (use per VNI command):
 cumulus@leaf01:mgmt:~$ nv show evpn vni 10
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         6
-local-vtep         10.0.1.12
-mac-count          9
-remote-vtep-count  2
-tenant-vrf         default
-vlan               10
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               10                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          9                   
+host-count         6                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12    
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 20
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         6
-local-vtep         10.0.1.12
-mac-count          9
-remote-vtep-count  2
-tenant-vrf         default
-vlan               20
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               20                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          9                   
+host-count         6                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12 
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ nv show evpn vni 30
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         6
-local-vtep         10.0.1.12
-mac-count          9
-remote-vtep-count  2
-tenant-vrf         default
-vlan               30
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               30                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          9                   
+host-count         6                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12   
 ```
 Or using the NVUE global command:
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp evpn vni'
+cumulus@leaf01:mgmt:~$  sudo vtysh -c 'show bgp evpn vni'
 Advertise Gateway Macip: Disabled
 Advertise SVI Macip: Disabled
 Advertise All VNI flag: Enabled
@@ -738,157 +736,157 @@ VXLAN flooding: Enabled
 Number of L2 VNIs: 3
 Number of L3 VNIs: 0
 Flags: * - Kernel
-  VNI        Type RD                    Import RT                 Export RT                 MAC-VRF Site-of-Origin    Tenant VRF
-* 20         L2   10.10.10.1:2          65101:20                  65101:20                                            default
-* 30         L2   10.10.10.1:3          65101:30                  65101:30                                            default
-* 10         L2   10.10.10.1:4          65101:10                  65101:10                                            default
+  VNI        Type RD                    Import RT                 Export RT                 MAC-VRF Site-of-Origin    Tenant VRF                           
+* 20         L2   10.10.10.1:2          65101:20                  65101:20                                            default                              
+* 30         L2   10.10.10.1:3          65101:30                  65101:30                                            default                              
+* 10         L2   10.10.10.1:4          65101:10                  65101:10                                            default                              
 
 ```
-```bash
 
-cumulus@leaf01:mgmt:~$ nv show evpn vni
+```bash
+cumulus@leaf01:mgmt:~$  nv show evpn vni
 
 NumMacs - Number of MACs (local and remote) known for this VNI, NumArps - Number
-of ARPs (IPv4 and IPv6, local and remote) known for this VNI
-, NumRemVteps - Number of Remote Vteps
+of ARPs (IPv4 and IPv6, local and remote) known for this VNI , NumRemVteps -
+Number of Remote Vteps, Bridge - Bridge to which the vni belongs, Vlan - VLAN
+assoicated to MAC
 
-VNI  NumMacs  NumArps  NumRemVteps  TenantVrf
----  -------  -------  -----------  ---------
-10   9        6        2            default
-20   9        6        2            default
-30   9        6        2            default
+VNI  NumMacs  NumArps  NumRemVteps  TenantVrf  Bridge      Vlan
+---  -------  -------  -----------  ---------  ----------  ----
+10   9        6        2            default    br_default  10  
+20   9        6        2            default    br_default  20  
+30   9        6        2            default    br_default  30  
 ```
 
 
 Verify MAC entries are being learned on bridge `br_default`:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table
-entry-id  age   bridge-domain  entry-type    interface   last-update  MAC address        remote-dst  src-vni  vlan
---------  ----  -------------  ------------  ----------  -----------  -----------------  ----------  -------  ----
-1         2689  br_default     permanent     peerlink    2689         48:b0:2d:85:8a:81
-2         100   br_default                   bond1       2560         4a:b0:2d:08:a1:65                       10
-3         7     br_default                   bond1       2560         4a:b0:2d:ec:a0:02                       10
-4         73    br_default                   bond1       126          48:b0:2d:08:a1:65                       10
-5         2689  br_default     permanent     bond1       2689         48:b0:2d:86:f6:7b
-6         2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:98:8c:05                       10
-7         2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:4a:d8:37                       10
-8         2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:ac:44:79                       20
-9         2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:cd:c9:02                       20
-10        2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:3a:c8:20                       30
-11        2560  br_default     extern_learn  vxlan48     2560         4a:b0:2d:af:68:ee                       30
-12        2563  br_default     extern_learn  vxlan48     2563         48:b0:2d:4a:d8:37                       10
-13        2563  br_default     extern_learn  vxlan48     2563         48:b0:2d:cd:c9:02                       20
-14        2563  br_default     extern_learn  vxlan48     2563         48:b0:2d:af:68:ee                       30
-15        2675  br_default     static        vxlan48     156          44:38:39:33:01:0d                       10
-16        2675  br_default     static        vxlan48     73           44:38:39:33:01:0c                       10
-17        2678  br_default     static        vxlan48     855          00:00:00:00:00:10                       10
-18        2675  br_default     static        vxlan48     74           44:38:39:33:01:0d                       30
-19        2675  br_default     static        vxlan48     139          44:38:39:33:01:0c                       30
-20        2678  br_default     static        vxlan48     863          00:00:00:00:00:30                       30
-21        2675  br_default     static        vxlan48     2675         44:38:39:33:01:0d                       20
-22        2675  br_default     static        vxlan48     57           44:38:39:33:01:0c                       20
-23        2678  br_default     static        vxlan48     2678         00:00:00:00:00:20                       20
-24        2689  br_default     permanent     vxlan48     2689         82:39:ed:5d:c6:ce
-25        2675                 static        vxlan48     74           44:38:39:33:01:0d  10.0.1.255  30
-26        2560                 extern_learn  vxlan48     2560         4a:b0:2d:af:68:ee  10.0.1.34   30
-27        2563                 extern_learn  vxlan48     2563         48:b0:2d:af:68:ee  10.0.1.34   30
-28        2675                 static        vxlan48     73           44:38:39:33:01:0c  10.0.1.255  10
-29        2560                 extern_learn  vxlan48     2560         4a:b0:2d:3a:c8:20  10.0.1.34   30
-30        2678                 static        vxlan48     855          00:00:00:00:00:10  10.0.1.255  10
-31        2560                 extern_learn  vxlan48     2560         4a:b0:2d:4a:d8:37  10.0.1.34   10
-32        2563                 extern_learn  vxlan48     2563         48:b0:2d:4a:d8:37  10.0.1.34   10
-33        2678                 static        vxlan48     863          00:00:00:00:00:30  10.0.1.255  30
-34        2678                 static        vxlan48     2678         00:00:00:00:00:20  10.0.1.255  20
-35        2678                 permanent     vxlan48     723          00:00:00:00:00:00  10.0.1.34   10
-36        2678                 permanent     vxlan48     723          00:00:00:00:00:00  10.0.1.255  10
-37        2675                 static        vxlan48     156          44:38:39:33:01:0d  10.0.1.255  10
-38        2560                 extern_learn  vxlan48     2560         4a:b0:2d:ac:44:79  10.0.1.34   20
-39        2560                 extern_learn  vxlan48     2560         4a:b0:2d:98:8c:05  10.0.1.34   10
-40        2675                 static        vxlan48     139          44:38:39:33:01:0c  10.0.1.255  30
-41        2675                 static        vxlan48     57           44:38:39:33:01:0c  10.0.1.255  20
-42        2675                 static        vxlan48     2678         44:38:39:33:01:0d  10.0.1.255  20
-43        2678                 permanent     vxlan48     2678         00:00:00:00:00:00  10.0.1.34   20
-44        2678                 permanent     vxlan48     2678         00:00:00:00:00:00  10.0.1.255  20
-45        2560                 extern_learn  vxlan48     2560         4a:b0:2d:cd:c9:02  10.0.1.34   20
-46        2563                 extern_learn  vxlan48     2563         48:b0:2d:cd:c9:02  10.0.1.34   20
-47        2678                 permanent     vxlan48     854          00:00:00:00:00:00  10.0.1.34   30
-48        2678                 permanent     vxlan48     854          00:00:00:00:00:00  10.0.1.255  30
-49        100   br_default                   bond2       2560         4a:b0:2d:b4:29:0f                       20
-50        7     br_default                   bond2       2560         4a:b0:2d:71:77:d0                       20
-51        57    br_default                   bond2       158          48:b0:2d:b4:29:0f                       20
-52        2689  br_default     permanent     bond2       2689         48:b0:2d:23:b3:0b
-53        74    br_default                   bond3       142          48:b0:2d:86:54:56                       30
-54        100   br_default                   bond3       2552         4a:b0:2d:86:54:56                       30
-55        7     br_default                   bond3       2559         4a:b0:2d:a5:f4:be                       30
-56        2689  br_default     permanent     bond3       2689         48:b0:2d:99:39:f0
-57        2689  br_default     permanent     br_default  2689         44:38:39:22:01:0b                       1
-58        2689  br_default     permanent     br_default  2689         44:38:39:22:01:0b
-
+cumulus@leaf01:mgmt:~$  nv show bridge domain br_default mac-table
+entry-id  MAC address        vlan  interface   remote-dst  src-vni  entry-type    last-update  age    
+--------  -----------------  ----  ----------  ----------  -------  ------------  -----------  -------
+1         48:b0:2d:a0:7e:37  1     peerlink                         permanent     0:14:28      0:14:28
+2         48:b0:2d:a0:7e:37        peerlink                         permanent     0:14:28      0:14:28
+3         a6:a8:1e:93:01:e9  20    bond2                                          0:00:48      0:13:40
+4         4a:b0:2d:82:e9:54  20    bond2                                          0:00:26      0:13:57
+5         4a:b0:2d:d0:d2:9a  20    bond2                                          0:00:48      0:14:06
+6         48:b0:2d:df:29:b6        bond2                            permanent     0:14:28      0:14:28
+7         92:a1:4e:ea:f9:67  30    bond3                                          0:00:48      0:13:44
+8         4a:b0:2d:ab:52:15  30    bond3                                          0:00:26      0:13:57
+9         4a:b0:2d:3a:01:d5  30    bond3                                          0:00:48      0:14:06
+10        48:b0:2d:e6:69:b6        bond3                            permanent     0:14:28      0:14:28
+11        0a:b2:da:85:c2:c9  20    vxlan48                          extern_learn  0:13:46      0:13:46
+12        82:d1:8b:2f:08:fe  10    vxlan48                          extern_learn  0:13:50      0:13:50
+13        c2:14:48:92:1e:67  30    vxlan48                          extern_learn  0:13:51      0:13:51
+14        4a:b0:2d:02:84:c8  20    vxlan48                          extern_learn  0:14:09      0:14:09
+15        4a:b0:2d:ca:6a:e7  30    vxlan48                          extern_learn  0:14:09      0:14:09
+16        4a:b0:2d:6e:6d:20  10    vxlan48                          extern_learn  0:14:09      0:14:09
+17        4a:b0:2d:63:b0:e1  10    vxlan48                          extern_learn  0:14:09      0:14:09
+18        4a:b0:2d:86:31:3d  30    vxlan48                          extern_learn  0:14:09      0:14:09
+19        4a:b0:2d:6b:40:85  20    vxlan48                          extern_learn  0:14:09      0:14:09
+20        44:38:39:33:01:0d  10    vxlan48                          static        0:14:10      0:01:38
+21        44:38:39:33:01:0c  10    vxlan48                          extern_learn  0:14:10      0:02:53
+22        00:00:00:00:00:10  10    vxlan48                          static        0:14:10      0:13:06
+23        44:38:39:33:01:0d  30    vxlan48                          static        0:14:10      0:02:01
+24        44:38:39:33:01:0c  30    vxlan48                          extern_learn  0:14:10      0:01:17
+25        00:00:00:00:00:30  30    vxlan48                          static        0:14:10      0:14:10
+26        44:38:39:33:01:0d  20    vxlan48                          static        0:14:10      0:14:10
+27        44:38:39:33:01:0c  20    vxlan48                          extern_learn  0:14:10      0:01:29
+28        00:00:00:00:00:20  20    vxlan48                          static        0:14:10      0:13:12
+29        a2:fc:bb:f2:e5:ef        vxlan48                          permanent     0:14:28      0:14:28
+30        0a:b2:da:85:c2:c9        vxlan48     10.0.1.34   20       extern_learn  0:13:46      0:13:46
+31        00:00:00:00:00:30        vxlan48     10.0.1.255  30       static        0:14:10      0:14:10
+32        44:38:39:33:01:0c        vxlan48     10.0.1.255  20       extern_learn  0:14:10      0:01:29
+33        4a:b0:2d:ca:6a:e7        vxlan48     10.0.1.34   30       extern_learn  0:14:09      0:14:09
+34        44:38:39:33:01:0c        vxlan48     10.0.1.255  30       extern_learn  0:14:10      0:01:17
+35        4a:b0:2d:86:31:3d        vxlan48     10.0.1.34   30       extern_learn  0:14:09      0:14:09
+36        00:00:00:00:00:00        vxlan48     10.0.1.34   30       permanent     0:14:10      0:05:20
+37        00:00:00:00:00:00        vxlan48     10.0.1.255  30       permanent     0:14:10      0:05:20
+38        4a:b0:2d:63:b0:e1        vxlan48     10.0.1.34   10       extern_learn  0:14:09      0:14:09
+39        82:d1:8b:2f:08:fe        vxlan48     10.0.1.34   10       extern_learn  0:13:50      0:13:50
+40        44:38:39:33:01:0d        vxlan48     10.0.1.255  20       static        0:14:10      0:14:10
+41        4a:b0:2d:6b:40:85        vxlan48     10.0.1.34   20       extern_learn  0:14:09      0:14:09
+42        00:00:00:00:00:10        vxlan48     10.0.1.255  10       static        0:14:10      0:13:06
+43        00:00:00:00:00:20        vxlan48     10.0.1.255  20       static        0:14:10      0:13:12
+44        4a:b0:2d:02:84:c8        vxlan48     10.0.1.34   20       extern_learn  0:14:09      0:14:09
+45        44:38:39:33:01:0d        vxlan48     10.0.1.255  10       static        0:14:10      0:01:38
+46        00:00:00:00:00:00        vxlan48     10.0.1.34   20       permanent     0:14:10      0:14:10
+47        00:00:00:00:00:00        vxlan48     10.0.1.255  20       permanent     0:14:10      0:14:10
+48        c2:14:48:92:1e:67        vxlan48     10.0.1.34   30       extern_learn  0:13:51      0:13:51
+49        4a:b0:2d:6e:6d:20        vxlan48     10.0.1.34   10       extern_learn  0:14:09      0:14:09
+50        44:38:39:33:01:0d        vxlan48     10.0.1.255  30       static        0:14:10      0:02:01
+51        44:38:39:33:01:0c        vxlan48     10.0.1.255  10       extern_learn  0:14:10      0:02:53
+52        00:00:00:00:00:00        vxlan48     10.0.1.34   10       permanent     0:14:10      0:07:15
+53        00:00:00:00:00:00        vxlan48     10.0.1.255  10       permanent     0:14:10      0:07:15
+54        a6:5a:03:8e:82:5e  10    bond1                                          0:00:48      0:13:54
+55        4a:b0:2d:fb:0c:5b  10    bond1                                          0:00:26      0:13:57
+56        4a:b0:2d:fb:be:cc  10    bond1                                          0:00:48      0:14:06
+57        48:b0:2d:f5:c4:15        bond1                            permanent     0:14:28      0:14:28
+58        44:38:39:22:01:0b  1     br_default                       permanent     0:14:28      0:14:28
+59        44:38:39:22:01:0b        br_default                       permanent     0:14:28      0:14:28
 ```
 ```bash
-cumulus@border01:mgmt:~$ nv show bridge domain br_default mac-table
-entry-id  age   bridge-domain  entry-type    interface   last-update  MAC address        remote-dst  src-vni  vlan
---------  ----  -------------  ------------  ----------  -----------  -----------------  ----------  -------  ----
-1         2717  br_default     static        peerlink    2717         44:38:39:33:01:0d                       30
-2         2717  br_default     static        peerlink    2717         44:38:39:33:01:0d                       20
-3         2717  br_default     static        peerlink    2717         44:38:39:33:01:0d                       10
-4         2724  br_default     permanent     peerlink    2724         48:b0:2d:97:2d:15                       1
-5         2724  br_default     permanent     peerlink    2724         48:b0:2d:97:2d:15
-6         2571  br_default     extern_learn  vxlan48     2571         48:b0:2d:86:54:56                       30
-7         2588  br_default     extern_learn  vxlan48     2588         4a:b0:2d:86:54:56                       30
-8         2595  br_default     extern_learn  vxlan48     2595         4a:b0:2d:a5:f4:be                       30
-9         2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:b4:29:0f                       20
-10        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:71:77:d0                       20
-11        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:98:8c:05                       10
-12        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:4a:d8:37                       10
-13        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:ec:a0:02                       10
-14        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:08:a1:65                       10
-15        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:ac:44:79                       20
-16        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:cd:c9:02                       20
-17        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:3a:c8:20                       30
-18        2596  br_default     extern_learn  vxlan48     2596         4a:b0:2d:af:68:ee                       30
-19        2599  br_default     extern_learn  vxlan48     2599         48:b0:2d:b4:29:0f                       20
-20        2599  br_default     extern_learn  vxlan48     2599         48:b0:2d:4a:d8:37                       10
-21        2599  br_default     extern_learn  vxlan48     2599         48:b0:2d:08:a1:65                       10
-22        2599  br_default     extern_learn  vxlan48     2599         48:b0:2d:cd:c9:02                       20
-23        2599  br_default     extern_learn  vxlan48     2599         48:b0:2d:af:68:ee                       30
-24        2724  br_default     permanent     vxlan48     2724         7e:ed:60:56:a2:23
-25        2596                 extern_learn  vxlan48     2596         4a:b0:2d:98:8c:05  10.0.1.34   10
-26        2596                 extern_learn  vxlan48     2596         4a:b0:2d:3a:c8:20  10.0.1.34   30
-27        2595                 extern_learn  vxlan48     2595         4a:b0:2d:a5:f4:be  10.0.1.12   30
-28        2596                 extern_learn  vxlan48     2596         4a:b0:2d:ac:44:79  10.0.1.34   20
-29        2596                 extern_learn  vxlan48     2596         4a:b0:2d:71:77:d0  10.0.1.12   20
-30        2712                 permanent     vxlan48     60           00:00:00:00:00:00  10.0.1.12   20
-31        2712                 permanent     vxlan48     60           00:00:00:00:00:00  10.0.1.34   20
-32        2571                 extern_learn  vxlan48     178          48:b0:2d:86:54:56  10.0.1.12   30
-33        2588                 extern_learn  vxlan48     2588         4a:b0:2d:86:54:56  10.0.1.12   30
-34        2596                 extern_learn  vxlan48     2596         4a:b0:2d:ec:a0:02  10.0.1.12   10
-35        2596                 extern_learn  vxlan48     2596         4a:b0:2d:4a:d8:37  10.0.1.34   10
-36        2596                 extern_learn  vxlan48     2596         4a:b0:2d:cd:c9:02  10.0.1.34   20
-37        2599                 extern_learn  vxlan48     145          48:b0:2d:4a:d8:37  10.0.1.34   10
-38        2599                 extern_learn  vxlan48     211          48:b0:2d:cd:c9:02  10.0.1.34   20
-39        2596                 extern_learn  vxlan48     2596         4a:b0:2d:08:a1:65  10.0.1.12   10
-40        2599                 extern_learn  vxlan48     162          48:b0:2d:08:a1:65  10.0.1.12   10
-41        2596                 extern_learn  vxlan48     2596         4a:b0:2d:af:68:ee  10.0.1.34   30
-42        2599                 extern_learn  vxlan48     129          48:b0:2d:af:68:ee  10.0.1.34   30
-43        2712                 permanent     vxlan48     44           00:00:00:00:00:00  10.0.1.12   30
-44        2712                 permanent     vxlan48     44           00:00:00:00:00:00  10.0.1.34   30
-45        2712                 permanent     vxlan48     110          00:00:00:00:00:00  10.0.1.12   10
-46        2712                 permanent     vxlan48     110          00:00:00:00:00:00  10.0.1.34   10
-47        2596                 extern_learn  vxlan48     2596         4a:b0:2d:b4:29:0f  10.0.1.12   20
-48        2599                 extern_learn  vxlan48     195          48:b0:2d:b4:29:0f  10.0.1.12   20
-49                             permanent     br_default               00:00:00:00:00:10
-50                             permanent     br_default               00:00:00:00:00:20
-51                             permanent     br_default               00:00:00:00:00:30
-52        2722  br_default     permanent     br_default  2722         00:00:00:00:00:30                       30
-53        2723  br_default     permanent     br_default  2723         44:38:39:33:01:0c                       30
-54        2723  br_default     permanent     br_default  2723         00:00:00:00:00:20                       20
-55        2723  br_default     permanent     br_default  2723         44:38:39:33:01:0c                       20
-56        2723  br_default     permanent     br_default  2723         00:00:00:00:00:10                       10
-57        2724  br_default     permanent     br_default  2724         44:38:39:33:01:0c                       10
-58        2724  br_default     permanent     br_default  2724         44:38:39:33:01:0c                       1
-59        2724  br_default     permanent     br_default  2724         44:38:39:33:01:0c
-
+cumulus@leaf01:mgmt:~$  nv show bridge domain br_default mac-table
+entry-id  MAC address        vlan  interface   remote-dst  src-vni  entry-type    last-update  age    
+--------  -----------------  ----  ----------  ----------  -------  ------------  -----------  -------
+1         48:b0:2d:a0:7e:37  1     peerlink                         permanent     0:15:02      0:15:02
+2         48:b0:2d:a0:7e:37        peerlink                         permanent     0:15:02      0:15:02
+3         a6:a8:1e:93:01:e9  20    bond2                                          0:01:23      0:14:14
+4         4a:b0:2d:82:e9:54  20    bond2                                          0:00:00      0:14:31
+5         4a:b0:2d:d0:d2:9a  20    bond2                                          0:01:23      0:14:41
+6         48:b0:2d:df:29:b6        bond2                            permanent     0:15:02      0:15:02
+7         92:a1:4e:ea:f9:67  30    bond3                                          0:01:23      0:14:19
+8         4a:b0:2d:ab:52:15  30    bond3                                          0:00:00      0:14:31
+9         4a:b0:2d:3a:01:d5  30    bond3                                          0:01:23      0:14:41
+10        48:b0:2d:e6:69:b6        bond3                            permanent     0:15:02      0:15:02
+11        0a:b2:da:85:c2:c9  20    vxlan48                          extern_learn  0:14:20      0:14:20
+12        82:d1:8b:2f:08:fe  10    vxlan48                          extern_learn  0:14:24      0:14:24
+13        c2:14:48:92:1e:67  30    vxlan48                          extern_learn  0:14:25      0:14:25
+14        4a:b0:2d:02:84:c8  20    vxlan48                          extern_learn  0:14:43      0:14:43
+15        4a:b0:2d:ca:6a:e7  30    vxlan48                          extern_learn  0:14:43      0:14:43
+16        4a:b0:2d:6e:6d:20  10    vxlan48                          extern_learn  0:14:43      0:14:43
+17        4a:b0:2d:63:b0:e1  10    vxlan48                          extern_learn  0:14:43      0:14:43
+18        4a:b0:2d:86:31:3d  30    vxlan48                          extern_learn  0:14:43      0:14:43
+19        4a:b0:2d:6b:40:85  20    vxlan48                          extern_learn  0:14:43      0:14:43
+20        44:38:39:33:01:0d  10    vxlan48                          static        0:14:45      0:02:12
+21        44:38:39:33:01:0c  10    vxlan48                          extern_learn  0:14:45      0:03:28
+22        00:00:00:00:00:10  10    vxlan48                          static        0:14:45      0:13:41
+23        44:38:39:33:01:0d  30    vxlan48                          static        0:14:45      0:02:36
+24        44:38:39:33:01:0c  30    vxlan48                          extern_learn  0:14:45      0:01:52
+25        00:00:00:00:00:30  30    vxlan48                          static        0:14:45      0:14:45
+26        44:38:39:33:01:0d  20    vxlan48                          static        0:14:45      0:14:45
+27        44:38:39:33:01:0c  20    vxlan48                          extern_learn  0:14:45      0:02:04
+28        00:00:00:00:00:20  20    vxlan48                          static        0:14:45      0:13:47
+29        a2:fc:bb:f2:e5:ef        vxlan48                          permanent     0:15:02      0:15:02
+30        0a:b2:da:85:c2:c9        vxlan48     10.0.1.34   20       extern_learn  0:14:20      0:14:20
+31        00:00:00:00:00:30        vxlan48     10.0.1.255  30       static        0:14:45      0:14:45
+32        44:38:39:33:01:0c        vxlan48     10.0.1.255  20       extern_learn  0:14:45      0:02:04
+33        4a:b0:2d:ca:6a:e7        vxlan48     10.0.1.34   30       extern_learn  0:14:43      0:14:43
+34        44:38:39:33:01:0c        vxlan48     10.0.1.255  30       extern_learn  0:14:45      0:01:52
+35        4a:b0:2d:86:31:3d        vxlan48     10.0.1.34   30       extern_learn  0:14:43      0:14:43
+36        00:00:00:00:00:00        vxlan48     10.0.1.34   30       permanent     0:14:45      0:05:55
+37        00:00:00:00:00:00        vxlan48     10.0.1.255  30       permanent     0:14:45      0:05:55
+38        4a:b0:2d:63:b0:e1        vxlan48     10.0.1.34   10       extern_learn  0:14:43      0:14:43
+39        82:d1:8b:2f:08:fe        vxlan48     10.0.1.34   10       extern_learn  0:14:24      0:14:24
+40        44:38:39:33:01:0d        vxlan48     10.0.1.255  20       static        0:14:45      0:14:45
+41        4a:b0:2d:6b:40:85        vxlan48     10.0.1.34   20       extern_learn  0:14:43      0:14:43
+42        00:00:00:00:00:10        vxlan48     10.0.1.255  10       static        0:14:45      0:13:41
+43        00:00:00:00:00:20        vxlan48     10.0.1.255  20       static        0:14:45      0:13:47
+44        4a:b0:2d:02:84:c8        vxlan48     10.0.1.34   20       extern_learn  0:14:43      0:14:43
+45        44:38:39:33:01:0d        vxlan48     10.0.1.255  10       static        0:14:45      0:02:12
+46        00:00:00:00:00:00        vxlan48     10.0.1.34   20       permanent     0:14:45      0:14:45
+47        00:00:00:00:00:00        vxlan48     10.0.1.255  20       permanent     0:14:45      0:14:45
+48        c2:14:48:92:1e:67        vxlan48     10.0.1.34   30       extern_learn  0:14:25      0:14:25
+49        4a:b0:2d:6e:6d:20        vxlan48     10.0.1.34   10       extern_learn  0:14:43      0:14:43
+50        44:38:39:33:01:0d        vxlan48     10.0.1.255  30       static        0:14:45      0:02:36
+51        44:38:39:33:01:0c        vxlan48     10.0.1.255  10       extern_learn  0:14:45      0:03:28
+52        00:00:00:00:00:00        vxlan48     10.0.1.34   10       permanent     0:14:45      0:00:28
+53        00:00:00:00:00:00        vxlan48     10.0.1.255  10       permanent     0:14:45      0:00:28
+54        a6:5a:03:8e:82:5e  10    bond1                                          0:00:28      0:14:29
+55        4a:b0:2d:fb:0c:5b  10    bond1                                          0:00:00      0:14:31
+56        4a:b0:2d:fb:be:cc  10    bond1                                          0:01:23      0:14:41
+57        48:b0:2d:f5:c4:15        bond1                            permanent     0:15:02      0:15:02
+58        44:38:39:22:01:0b  1     br_default                       permanent     0:15:02      0:15:02
+59        44:38:39:22:01:0b        br_default                       permanent     0:15:02      0:15:02
 ```
 
 Verify neighbor (ARP) entries are being learned on the border leaves:
@@ -916,7 +914,6 @@ Address                  HWtype  HWaddress           Flags Mask            Iface
 10.1.20.105              ether   48:b0:2d:cd:c9:02   C                     vlan20
 10.1.30.103              ether   48:b0:2d:86:54:56   C                     vlan30
 169.254.0.1              ether   48:b0:2d:0a:3e:13   CM                    swp51
-
 ```
 
 Verify routes are learned over the default VRF for inter-VLAN routed peers:
@@ -929,52 +926,49 @@ Codes: K - kernel route, C - connected, S - static, R - RIP,
        > - selected route, * - FIB route, q - queued, r - rejected, b - backup
        t - trapped, o - offload failure
 
-C>* 10.0.1.12/32 is directly connected, lo, 00:15:27
-B>* 10.0.1.34/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:18
-B>* 10.0.1.255/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:19
-  *                      via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:19
-  *                      via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:19
-  *                      via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:19
-B>* 10.1.10.0/24 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:18
-B>* 10.1.20.0/24 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:18
-B>* 10.1.30.0/24 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:18
-  *                     via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:18
-C>* 10.10.10.1/32 is directly connected, lo, 00:15:36
-B>* 10.10.10.2/32 [20/0] via fe80::4ab0:2dff:fec2:8cca, peerlink.4094, weight 1, 00:13:22
-B>* 10.10.10.3/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:21
-B>* 10.10.10.4/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:21
-  *                      via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:21
-B>* 10.10.10.63/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:21
-B>* 10.10.10.64/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:21
-  *                       via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:21
-B>* 10.10.10.101/32 [20/0] via fe80::4ab0:2dff:fe16:3918, swp51, weight 1, 00:13:22
-B>* 10.10.10.102/32 [20/0] via fe80::4ab0:2dff:fe3b:899f, swp52, weight 1, 00:13:22
-B>* 10.10.10.103/32 [20/0] via fe80::4ab0:2dff:febe:9a3a, swp53, weight 1, 00:13:21
-B>* 10.10.10.104/32 [20/0] via fe80::4ab0:2dff:fe1f:5d28, swp54, weight 1, 00:13:22
-cumulus@leaf01:mgmt:~$
-
-...
+C>* 10.0.1.12/32 is directly connected, lo, 00:15:32
+B>* 10.0.1.34/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:52
+  *                     via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:52
+  *                     via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:52
+  *                     via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:52
+B>* 10.0.1.255/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:52
+  *                      via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:52
+  *                      via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:52
+  *                      via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:52
+B>* 10.1.10.0/24 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
+B>* 10.1.20.0/24 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
+B>* 10.1.30.0/24 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+  *                     via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
+C>* 10.10.10.1/32 is directly connected, lo, 00:15:58
+B>* 10.10.10.2/32 [20/0] via fe80::4ab0:2dff:fe89:119e, peerlink.4094, weight 1, 00:15:50
+B>* 10.10.10.3/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:54
+  *                      via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:54
+  *                      via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:54
+  *                      via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:54
+B>* 10.10.10.4/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:55
+  *                      via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:55
+  *                      via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+  *                      via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
+B>* 10.10.10.63/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:55
+  *                       via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:55
+  *                       via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+  *                       via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
+B>* 10.10.10.64/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:54
+  *                       via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:54
+  *                       via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:54
+  *                       via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:54
+B>* 10.10.10.101/32 [20/0] via fe80::4ab0:2dff:fe05:c996, swp51, weight 1, 00:15:56
+B>* 10.10.10.102/32 [20/0] via fe80::4ab0:2dff:fe08:3ae9, swp52, weight 1, 00:15:56
+B>* 10.10.10.103/32 [20/0] via fe80::4ab0:2dff:fef5:7ca4, swp53, weight 1, 00:15:55
+B>* 10.10.10.104/32 [20/0] via fe80::4ab0:2dff:fef6:a8a, swp54, weight 1, 00:15:55
 ```
 ```bash
 cumulus@border01:mgmt:~$ sudo vtysh -c 'show ip route vrf default'
@@ -1037,33 +1031,30 @@ cumulus@leaf01:mgmt:~$ nv show evpn vni 10 mac
 LocMobSeq - local mobility sequence, RemMobSeq - remote mobility sequence,
 RemoteVtep - Remote Vtep address, Esi - Remote Esi
 
-MAC address        Type    State  LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
------------------  ------  -----  ---------  ---------  ---------  ----------  ---
-00:00:00:00:00:10  remote         0          0                     10.0.1.255
-4a:b0:2d:02:13:d4  local          0          0          bond1
-4a:b0:2d:ac:48:eb  local          0          0          bond1
-4a:b0:2d:c2:2a:3e  remote         0          0                     10.0.1.34
-4a:b0:2d:c5:86:4b  remote         0          0                     10.0.1.34
-44:38:39:33:01:0c  remote         0          0                     10.0.1.255
-44:38:39:33:01:0d  remote         0          0                     10.0.1.255
-48:b0:2d:02:13:d4  local          0          0          bond1
-48:b0:2d:ac:48:eb  local          0          0          bond1
-48:b0:2d:c2:2a:3e  remote         0          0                     10.0.1.34
-48:b0:2d:c5:86:4b  remote         0          0                     10.0.1.34
-
+MAC address        Type    LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
+-----------------  ------  ---------  ---------  ---------  ----------  ---
+00:00:00:00:00:10  remote  0          0                     10.0.1.255     
+4a:b0:2d:6e:6d:20  remote  0          0                     10.0.1.34      
+4a:b0:2d:63:b0:e1  remote  0          0                     10.0.1.34      
+4a:b0:2d:fb:0c:5b  local   0          0          bond1                     
+4a:b0:2d:fb:be:cc  local   0          0          bond1                     
+44:38:39:33:01:0c  remote  0          0                     10.0.1.255     
+44:38:39:33:01:0d  remote  0          0                     10.0.1.255     
+82:d1:8b:2f:08:fe  remote  0          0                     10.0.1.34      
+a6:5a:03:8e:82:5e  local   0          0          bond1                     
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 4a:b0:2d:c2:2a:3e
-*> [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.3:4
-*> [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:c2:2a:3e] RD 10.10.10.4:4
+cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 4a:b0:2d:63:b0:e1
+*> [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+*> [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+*  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
 ```
 ```bash
 cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 00:00:00:00:00:10
@@ -1132,490 +1123,6 @@ Sep 20 12:47:25 oob-mgmt-server dhcpd[2352]: DHCPACK on 192.168.200.6 to 44:38:3
 ```
 Cumulus Linux sends logs through `rsyslog`, which writes them to files in the local `/var/log` directory. There are default rules in the `/etc/rsyslog.d/` directory such as `10-rules.conf`, `20-clagd.conf`, `22-linkstate.conf` and more. Check out [Syslog documentation](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-512/Monitoring-and-Troubleshooting/#send-log-files-to-a-syslog-server) for more information.
 For Syslog server configuration, you can check out the [RSyslog official documentation](https://www.rsyslog.com/doc/master/).
-
-<!-- AIR:page -->
-
-## NetQ
-
-[NetQ](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/) allows you to perform [monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) and [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) operations on your environment. You can monitor the physical layer, device inventory, underlay and overlay networks, validate services and protocols, and much more. 
-
-In addition, you can leverage NetQ to [verify network connectivity](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Verify-Network-Connectivity/) using the powerful NetQ Trace feature. 
-
-Both [NetQ CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-Command-Line-Overview/#) and [NetQ UI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-User-Interface-Overview/) are available in this Air demo environment. So you can access the UI from the Air sidebar or use the NetQ CLI commands directly from the switches/servers. 
-
-Below are a few NetQ CLI examples:
-* Network services and protocols validation (e.g. EVPN, BGP, MLAG, NTP, etc.) 
-* Network connectivity check using NetQ trace 
-* Overlay network monitoring   
-
-For more information, features and usage, check out the [NetQ CLI Reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/More-Documents/NetQ-CLI-Reference-Manual/).
-
-Protocols and services validations:
-
-**Note:** Depending on AIR platform usage, in some cases, you will see that NetQ agents are in a "rotten" state or have no information on the outputs below. If so, wait a few minutes (or much longer) to let NetQ get operational and collect all information and try again. 
-
-**Note:** Netq commands can be run from the switches (leaf, spine, border) and servers, with the exception of oob-mgmt-server
-
-```bash
-cumulus@leaf01:mgmt:~$ netq check bgp
-bgp check result summary:
-
-Total nodes         : 10
-Checked nodes       : 10
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Failed Sessions     : 0
-Total Sessions      : 54
-
-
-Session Establishment Test   : passed
-Address Families Test        : passed
-Router ID Test               : passed
-Hold Time Test               : passed
-Keep Alive Interval Test     : passed
-Ipv4 Stale Path Time Test    : passed
-Ipv6 Stale Path Time Test    : passed
-Interface MTU Test           : passed
-```
-```bash
-cumulus@leaf01:mgmt:~$ netq check mlag
-mlag check result summary:
-
-Total nodes         : 6
-Checked nodes       : 6
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-
-Peering Test             : passed
-Backup IP Test           : passed
-Clag SysMac Test         : passed
-VXLAN Anycast IP Test    : passed
-Bridge Membership Test   : passed
-Spanning Tree Test       : passed
-Dual Home Test           : passed
-Single Home Test         : passed
-Conflicted Bonds Test    : passed
-ProtoDown Bonds Test     : passed
-SVI Test                 : passed
-```
-Check all available NetQ validations using the `netq check <tab>` command:
-```bash
-cumulus@leaf01:mgmt:~$ netq check 
-    addresses   :  IPv4/v6 addresses
-    agents      :  Netq agent
-    bgp         :  BGP info
-    cl-version  :  Cumulus Linux version
-    clag        :  Cumulus Multi-chassis LAG
-    evpn        :  EVPN
-    interfaces  :  network interface port
-    mlag        :  Multi-chassis LAG (alias of clag)
-    mtu         :  Link MTU
-    ntp         :  NTP
-    ospf        :  OSPF info
-    roce        :  RoCE
-    sensors     :  Temperature/Fan/PSU sensors
-    vlan        :  VLAN
-    vxlan       :  VxLAN
-```
-Network connectivity check (could take a few minutes):
-```bash
-cumulus@leaf01:mgmt:~$ netq trace 10.1.20.105 from 10.1.10.101 detail
-Number of Paths: 32
-Number of Paths with Errors: 0
-Number of Paths with Warnings: 32
-  Path: 1 Underlay mtu 9216 at leaf02:swp54 not enough encap headroom
-  Path: 1 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 2 Underlay mtu 9216 at leaf02:swp54 not enough encap headroom
-  Path: 2 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 3 Underlay mtu 9216 at leaf02:swp54 not enough encap headroom
-  Path: 3 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 4 Underlay mtu 9216 at leaf02:swp54 not enough encap headroom
-  Path: 4 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 5 Underlay mtu 9216 at leaf02:swp53 not enough encap headroom
-  Path: 5 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 6 Underlay mtu 9216 at leaf02:swp53 not enough encap headroom
-  Path: 6 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 7 Underlay mtu 9216 at leaf02:swp53 not enough encap headroom
-  Path: 7 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 8 Underlay mtu 9216 at leaf02:swp53 not enough encap headroom
-  Path: 8 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 9 Underlay mtu 9216 at leaf02:swp52 not enough encap headroom
-  Path: 9 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 10 Underlay mtu 9216 at leaf02:swp52 not enough encap headroom
-  Path: 10 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 11 Underlay mtu 9216 at leaf02:swp52 not enough encap headroom
-  Path: 11 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 12 Underlay mtu 9216 at leaf02:swp52 not enough encap headroom
-  Path: 12 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 13 Underlay mtu 9216 at leaf02:swp51 not enough encap headroom
-  Path: 13 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 14 Underlay mtu 9216 at leaf02:swp51 not enough encap headroom
-  Path: 14 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 15 Underlay mtu 9216 at leaf02:swp51 not enough encap headroom
-  Path: 15 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 16 Underlay mtu 9216 at leaf02:swp51 not enough encap headroom
-  Path: 16 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 17 Underlay mtu 9216 at leaf01:swp54 not enough encap headroom
-  Path: 17 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 18 Underlay mtu 9216 at leaf01:swp54 not enough encap headroom
-  Path: 18 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 19 Underlay mtu 9216 at leaf01:swp54 not enough encap headroom
-  Path: 19 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 20 Underlay mtu 9216 at leaf01:swp54 not enough encap headroom
-  Path: 20 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 21 Underlay mtu 9216 at leaf01:swp53 not enough encap headroom
-  Path: 21 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 22 Underlay mtu 9216 at leaf01:swp53 not enough encap headroom
-  Path: 22 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 23 Underlay mtu 9216 at leaf01:swp53 not enough encap headroom
-  Path: 23 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 24 Underlay mtu 9216 at leaf01:swp53 not enough encap headroom
-  Path: 24 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 25 Underlay mtu 9216 at leaf01:swp52 not enough encap headroom
-  Path: 25 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 26 Underlay mtu 9216 at leaf01:swp52 not enough encap headroom
-  Path: 26 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 27 Underlay mtu 9216 at leaf01:swp52 not enough encap headroom
-  Path: 27 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 28 Underlay mtu 9216 at leaf01:swp52 not enough encap headroom
-  Path: 28 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-  Path: 29 Underlay mtu 9216 at leaf01:swp51 not enough encap headroom
-  Path: 29 Underlay mtu 9216 at border01:swp54 not enough encap headroom
-  Path: 30 Underlay mtu 9216 at leaf01:swp51 not enough encap headroom
-  Path: 30 Underlay mtu 9216 at border01:swp53 not enough encap headroom
-  Path: 31 Underlay mtu 9216 at leaf01:swp51 not enough encap headroom
-  Path: 31 Underlay mtu 9216 at border01:swp52 not enough encap headroom
-  Path: 32 Underlay mtu 9216 at leaf01:swp51 not enough encap headroom
-  Path: 32 Underlay mtu 9216 at border01:swp51 not enough encap headroom
-Path MTU: 9216
-
-Id  Hop Hostname        InPort          InVlan InTunnel              InRtrIf         InVRF           OutRtrIf        OutVRF          OutTunnel             OutPort         OutVlan
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-1   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-2   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-3   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-4   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-5   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-6   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-7   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-8   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-9   1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-10  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-11  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-12  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-13  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-14  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-15  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-16  1   server01                                                                                     uplink          default                               eth2              
-    2   leaf02          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp2                                         swp2            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-17  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-18  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-19  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-20  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp54             
-    3   spine04         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp54                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-21  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-22  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-23  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-24  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp53             
-    3   spine03         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp53                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-25  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-26  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-27  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-28  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp52             
-    3   spine02         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp52                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-29  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp54             
-    5   spine04         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp54                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-30  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp53             
-    5   spine03         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp53                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-31  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp52             
-    5   spine02         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp52                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-32  1   server01                                                                                     uplink          default                               eth1              
-    2   leaf01          swp1            10                                                                                           vni: 10               swp51             
-    3   spine01         swp1                                         swp1            default         swp5            default                               swp5              
-    4   border01        swp51                  vni: 10               vlan10          default         vlan20          default         vni: 20               swp51             
-    5   spine01         swp5                                         swp5            default         swp4            default                               swp4              
-    6   leaf04          swp51                  vni: 20                                                                                                     swp2            20
-    7   server05        uplink                                                                                                                                               
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-```
-**Note:** The MTU warning `Underlay mtu 9216 at leaf02:swp54 not enough encap headroom` for all paths is to note that overlay jumbo packets won't pass in the network. 
-
-Overlay network monitoring:
-```bash
-cumulus@leaf01:mgmt:~$ netq check vxlan
-vxlan check result summary:
-
-Total nodes         : 6
-Checked nodes       : 6
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-
-Vlan Consistency Test   : passed
-BUM replication Test    : passed
-```
-```bash
-cumulus@leaf01:mgmt:~$ netq show vxlan
-
-Matching vxlan records:
-Hostname          VNI        Protocol     VTEP IP          VLAN   Replication List                    Last Changed
------------------ ---------- ------------ ---------------- ------ ----------------------------------- -------------------------
-border01          10         EVPN         10.0.1.255       10     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:54 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-border01          20         EVPN         10.0.1.255       20     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:54 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-border01          30         EVPN         10.0.1.255       30     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:54 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-border02          10         EVPN         10.0.1.255       10     10.0.1.12(leaf02, leaf01),          Wed Sep 20 20:55:30 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border02          20         EVPN         10.0.1.255       20     10.0.1.12(leaf02, leaf01),          Wed Sep 20 20:55:30 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border02          30         EVPN         10.0.1.255       30     10.0.1.12(leaf02, leaf01),          Wed Sep 20 20:55:30 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-leaf01            10         EVPN         10.0.1.12        10     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:29 2023
-                                                                  10.0.1.255(border01, border02)
-leaf01            20         EVPN         10.0.1.12        20     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:29 2023
-                                                                  10.0.1.255(border01, border02)
-leaf01            30         EVPN         10.0.1.12        30     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:29 2023
-                                                                  10.0.1.255(border01, border02)
-leaf02            10         EVPN         10.0.1.12        10     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:27 2023
-                                                                  10.0.1.255(border01, border02)
-leaf02            20         EVPN         10.0.1.12        20     10.0.1.255(border01, border02),     Wed Sep 20 18:01:27 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-leaf02            30         EVPN         10.0.1.12        30     10.0.1.34(leaf04, leaf03),          Wed Sep 20 18:01:27 2023
-                                                                  10.0.1.255(border01, border02)
-leaf03            10         EVPN         10.0.1.34        10     10.0.1.255(border01, border02),     Wed Sep 20 18:01:24 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-leaf03            20         EVPN         10.0.1.34        20     10.0.1.255(border01, border02),     Wed Sep 20 18:01:24 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-leaf03            30         EVPN         10.0.1.34        30     10.0.1.255(border01, border02),     Wed Sep 20 18:01:24 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-leaf04            10         EVPN         10.0.1.34        10     10.0.1.255(border01, border02),     Wed Sep 20 18:01:56 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-leaf04            20         EVPN         10.0.1.34        20     10.0.1.255(border01, border02),     Wed Sep 20 18:01:56 2023
-                                                                  10.0.1.12(leaf02, leaf01)
-leaf04            30         EVPN         10.0.1.34        30     10.0.1.12(leaf02, leaf01),          Wed Sep 20 18:01:56 2023
-                                                                  10.0.1.255(border01, border02)
-```
 
 <!-- AIR:page -->
 
