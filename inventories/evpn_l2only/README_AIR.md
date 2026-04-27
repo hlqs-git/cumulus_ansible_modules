@@ -230,43 +230,35 @@ Default switch credentials are:
 
 Log into `server01`:
 ```bash
-ubuntu@oob-mgmt-server:~$ ssh server01
+ubuntu@oob-mgmt-server~$ ssh server01
 ubuntu@server01's password:
-Welcome to Ubuntu 18.04.6 LTS (GNU/Linux 4.15.0-200-generic x86_64)
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-164-generic x86_64)
 
  * Documentation:  https://help.ubuntu.com
  * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/advantage
-
-  System information as of Mon Mar 13 11:03:25 UTC 2023
-
-  System load:  0.08              Processes:             93
-  Usage of /:   24.9% of 9.29GB   Users logged in:       0
-  Memory usage: 44%               IP address for eth0:   192.168.200.10
-  Swap usage:   0%                IP address for uplink: 10.1.10.101
-
- * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
-   just raised the bar for easy, resilient and secure K8s cluster deployment.
-
-   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
-
-13 updates can be applied immediately.
-To see these additional updates run: apt list --upgradable
-
-New release '20.04.5 LTS' available.
-Run 'do-release-upgrade' to upgrade to it.
+ * Support:        https://ubuntu.com/pro
 
 
-*** System restart required ***
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
 #########################################################
 #      You are successfully logged in to: server01      #
 #########################################################
-Last login: Mon Mar 13 07:38:44 2023 from 192.168.200.1
+Last login: Sun Apr 19 17:15:26 2026 from 192.168.200.1
 ```
 
 Check `server04` reachability to validate L2 intra-VLAN connectivity:
 ```bash
-ubuntu@server01:~$ ping 10.1.10.104 -c 3
+ubuntu@server01~$ ping 10.1.10.104 -c 3
 PING 10.1.10.104 (10.1.10.104) 56(84) bytes of data.
 64 bytes from 10.1.10.104: icmp_seq=1 ttl=64 time=2.79 ms
 64 bytes from 10.1.10.104: icmp_seq=2 ttl=64 time=1.76 ms
@@ -279,7 +271,7 @@ rtt min/avg/max/mdev = 1.722/2.093/2.796/0.499 ms
 
 Check `server02`, `server03`, `server05` and `server06` reachability to validate that L3 inter-VLAN connectivity is not avaliable:
 ```bash
-ubuntu@server01:~$ for srv in {20.102,30.103,20.105,30.106} ; do ping 10.1.${srv} -c 3; done
+ubuntu@server01~$ for srv in 20.102 30.103 20.105 30.106 ; do ping 10.1.$srv -c 3; done
 PING 10.1.20.102 (10.1.20.102) 56(84) bytes of data.
 From 10.1.10.101 icmp_seq=1 Destination Host Unreachable
 From 10.1.10.101 icmp_seq=2 Destination Host Unreachable
@@ -320,13 +312,13 @@ In the verification steps below, we use the combination of NVUE, Linux and NCLU 
 
 Configuration of `leaf01`: 
 ```bash
-cumulus@leaf01:mgmt:~$ nv config show
+cumulus@leaf01~$ nv config show
 ```
 [Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.14/inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml)
 
 You can also check the exact CLI commands set into the system by using the `nv config show -o commands` command:
 ```bash
-cumulus@leaf01:mgmt:~$ nv config show -o commands
+cumulus@leaf01~$ nv config show -o commands
 ```
 [Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.14/inventories/evpn_centralized/config/leaf01/startup_set.yaml)
 
@@ -342,7 +334,7 @@ To view the startup-configuration, you can print the `startup.yaml` file by `sud
 
 Verify bridge `br_default` is configured correctly:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default
+cumulus@leaf01~$ nv show bridge domain br_default
 Bridge info:
     mac-address         : 44:38:39:22:01:0b
     type                : vlan-aware
@@ -368,7 +360,7 @@ vxlan48        forwarding
 
 Verify MLAG operational state:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show mlag
+cumulus@leaf01~$ nv show mlag
                 operational                applied
 --------------  -------------------------  -----------------
 enable          on                         on
@@ -391,7 +383,7 @@ peer-role       secondary
 ```
 Verify MLAG interfaces state:
 ```bash
-cumulus@leaf01:mgmt:~$ clagctl
+cumulus@leaf01~$ clagctl
 The peer is alive
      Our Priority, ID, and Role: 1000 48:b0:2d:3e:91:89 primary
     Peer Priority, ID, and Role: 32768 48:b0:2d:05:cf:92 secondary
@@ -411,14 +403,14 @@ Our Interface      Peer Interface     CLAG Id   Conflicts              Proto-Dow
 
 Verify that no configuration conflicts exist between the two MLAG peers:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show mlag consistency-checker global
+cumulus@leaf01~$ nv show mlag consistency-checker global
 Parameter               LocalValue                 PeerValue                  Conflict  Summary
 ----------------------  -------------------------  -------------------------  --------  -------
 anycast-ip              10.0.1.12                  10.0.1.12                  -
 bridge-priority         32768                      32768                      -
 bridge-stp              on                         on                         -
 bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.14.0u15           1.6.0-cl5.14.0u15           -
+clag-pkg-version        1.6.0-cl5.14.0u15          1.6.0-cl5.14.0u15          -
 clag-protocol-version   1.6.1                      1.6.1                      -
 peer-ip                 fe80::4ab0:2dff:fe91:2bc5  fe80::4ab0:2dff:fe91:2bc5  -
 peerlink-bridge-member  Yes                        Yes                        -
@@ -429,69 +421,77 @@ redirect2-enable        yes                        yes                        -
 system-mac              44:38:39:be:ef:aa          44:38:39:be:ef:aa          -
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show interface --view=mlag-cc
+cumulus@leaf01~$ nv show interface --view=mlag-cc
 Interface  Parameter         LocalValue         PeerValue          Conflict
 ---------  ----------------  -----------------  -----------------  --------
-bond1      bridge-learning   yes                yes                -
-           clag-id           1                  1                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:4f:f8:39  48:b0:2d:4f:f8:39  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       10                 10                 -
-           vlan-id           10                 10                 -
-bond2      bridge-learning   yes                yes                -
-           clag-id           2                  2                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:4f:dc:20  48:b0:2d:4f:dc:20  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       20                 20                 -
-           vlan-id           20                 20                 -
-bond3      bridge-learning   yes                yes                -
-           clag-id           3                  3                  -
-           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -
-           lacp-partner-mac  48:b0:2d:80:66:a3  48:b0:2d:80:66:a3  -
-           master            br_default         NOT-SYNCED         -
-           mtu               9216               9216               -
-           native-vlan       30                 30                 -
-           vlan-id           30                 30                 -
-vxlan48    master            br_default         NOT-SYNCED         -
-           vlan              10, 20, 30         10, 20, 30         -
-           vni               10, 20, 30         10, 20, 30         -
-           vxlan-intf        vxlan48            vxlan48            -
+bond1      clag-id           1                  1                  -       
+           lacp-partner-mac  96:c2:24:f9:e7:96  96:c2:24:f9:e7:96  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           10                 10                 -       
+           native-vlan       10                 10                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+bond2      clag-id           2                  2                  -       
+           lacp-partner-mac  ee:30:18:1d:c8:a3  ee:30:18:1d:c8:a3  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           20                 20                 -       
+           native-vlan       20                 20                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+bond3      clag-id           3                  3                  -       
+           lacp-partner-mac  d2:42:79:27:45:a0  d2:42:79:27:45:a0  -       
+           lacp-actor-mac    44:38:39:be:ef:aa  44:38:39:be:ef:aa  -       
+           vlan-id           30                 30                 -       
+           native-vlan       30                 30                 -       
+           master            br_default         NOT-SYNCED         -       
+           mtu               9216               9216               -       
+           bridge-learning   yes                yes                -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -       
+vxlan48    vxlan-intf        vxlan48            vxlan48            -       
+           vni               10, 20, 30         10, 20, 30         -       
+           vlan              10, 20, 30         10, 20, 30         -       
+           master            br_default         NOT-SYNCED         -       
+           bpdu-guard        on                 on                 -       
+           restricted-role   no                 no                 -   
 ```
 
 On any MLAG configuration change, Cumulus Linux automatically validates the corresponding parameters on both MLAG peers and takes action based on the type of conflict it sees. For every conflict, the `/var/log/clagd.log` file records a log message. For more information about MLAG consistency-checker and other MLAG validations, check out the [MLAG Troubleshooting](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-514/Layer-2/Multi-Chassis-Link-Aggregation-MLAG/#troubleshooting) section in Cumulus Linux documentation.
 
 Verify NVE interface (VTEP) state and configuration:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show nve vxlan
-                          operational  applied
+cumulus@leaf01~$ nv show nve vxlan
+                          operational  applied   
 ------------------------  -----------  ----------
-enable                    on           on
-arp-nd-suppress           on           on
-mac-learning              off          off
-mtu                       9216         9216
-port                      4789         4789
-decapsulation
-  dscp
-    action                derive       derive
-encapsulation
-  dscp
-    action                derive       derive
-flooding
-  enable                  on           on
-  [head-end-replication]  evpn         evpn
-mlag
-  shared-address          10.0.1.12    10.0.1.12
-source
+enable                    on           on        
+mac-learning              off          off       
+port                      4789         4789      
+arp-nd-suppress           on           on        
+mtu                       9216         9216      
+flooding                                         
+  enable                  on           on        
+  [head-end-replication]  evpn         evpn      
+source                                           
   address                 10.10.10.1   10.10.10.1
+mlag                                             
+  shared-address          10.0.1.12    10.0.1.12 
+encapsulation                                    
+  dscp                                           
+    action                derive       derive    
+decapsulation                                    
+  dscp                                           
+    action                derive       derive    
 ```
 
 Verify BGP peerings (IPv4):
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show ip bgp summary'
+cumulus@leaf01~$ sudo vtysh -c 'show ip bgp summary'
 
 IPv4 Unicast Summary (VRF default):
 BGP router identifier 10.10.10.1, local AS number 65101 vrf-id 0
@@ -512,75 +512,76 @@ Total number of neighbors 5
 
 Verify EVPN VNI entries (use per VNI command):
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni 10
+cumulus@leaf01~$ nv show evpn vni 10
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         0
-local-vtep         10.0.1.12
-mac-count          6
-remote-vtep-count  2
-tenant-vrf         default
-vlan               10
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               10                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          6                   
+host-count         0                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12    
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni 20
+cumulus@leaf01~$ nv show evpn vni 20
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         0
-local-vtep         10.0.1.12
-mac-count          6
-remote-vtep-count  2
-tenant-vrf         default
-vlan               20
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               20                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          6                   
+host-count         0                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12      
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni 30
+cumulus@leaf01~$ nv show evpn vni 30
                    operational  applied
 -----------------  -----------  -------
-route-advertise
-  default-gateway  off
-  svi-ip           off
-[remote-vtep]      10.0.1.34
-[remote-vtep]      10.0.1.255
-bridge-domain      br_default
-host-count         0
-local-vtep         10.0.1.12
-mac-count          6
-remote-vtep-count  2
-tenant-vrf         default
-vlan               30
-vxlan-interface    vxlan48
+route-advertise                        
+  svi-ip           off                 
+  default-gateway  off                 
+[remote-vtep]      10.0.1.34           
+[remote-vtep]      10.0.1.255          
+vlan               30                  
+bridge-domain      br_default          
+tenant-vrf         default             
+vxlan-interface    vxlan48             
+mac-count          6                   
+host-count         0                   
+remote-vtep-count  2                   
+local-vtep         10.0.1.12 
 ```
 
 Or using the NCLU commands:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni
+cumulus@leaf01~$  nv show evpn vni
 
 NumMacs - Number of MACs (local and remote) known for this VNI, NumArps - Number
-of ARPs (IPv4 and IPv6, local and remote) known for this VNI
-, NumRemVteps - Number of Remote Vteps
+of ARPs (IPv4 and IPv6, local and remote) known for this VNI , NumRemVteps -
+Number of Remote Vteps, Bridge - Bridge to which the vni belongs, Vlan - VLAN
+assoicated to MAC
 
-VNI  NumMacs  NumArps  NumRemVteps  TenantVrf
----  -------  -------  -----------  ---------
-10   5        0        2            default
-20   4        0        2            default
-30   6        0        2            default                                         
+VNI  NumMacs  NumArps  NumRemVteps  TenantVrf  Bridge      Vlan
+---  -------  -------  -----------  ---------  ----------  ----
+10   6        0        2            default    br_default  10  
+20   6        0        2            default    br_default  20  
+30   6        0        2            default    br_default  30  
 
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn vni'
+cumulus@leaf01~$  sudo vtysh -c 'show bgp l2vpn evpn vni'
 Advertise Gateway Macip: Disabled
 Advertise SVI Macip: Disabled
 Advertise All VNI flag: Enabled
@@ -589,16 +590,16 @@ VXLAN flooding: Enabled
 Number of L2 VNIs: 3
 Number of L3 VNIs: 0
 Flags: * - Kernel
-  VNI        Type RD                    Import RT                 Export RT                 MAC-VRF Site-of-Origin Tenant VRF
-* 20         L2   10.10.10.1:2          65101:20                  65101:20 default
-* 30         L2   10.10.10.1:3          65101:30                  65101:30 default
-* 10         L2   10.10.10.1:4          65101:10                  65101:10 default
+  VNI        Type RD                    Import RT                 Export RT                 MAC-VRF Site-of-Origin    Tenant VRF                           
+* 20         L2   10.10.10.1:2          65101:20                  65101:20                                            default                              
+* 30         L2   10.10.10.1:3          65101:30                  65101:30                                            default                              
+* 10         L2   10.10.10.1:4          65101:10                  65101:10                                            default 
 ```
 
 
 Verify MAC entries are being learned on bridge `br_default`:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table
+cumulus@leaf01~$ nv show bridge domain br_default mac-table
 entry-id  age  bridge-domain  entry-type    interface   last-update  MAC address        remote-dst  src-vni  vlan
 --------  ---  -------------  ------------  ----------  -----------  -----------------  ----------  -------  ----
 1         972  br_default     permanent     peerlink    972          48:b0:2d:0c:bc:9b                       1
@@ -646,7 +647,7 @@ entry-id  age  bridge-domain  entry-type    interface   last-update  MAC address
 
 Verify all underlay routes and VTEP IPs are learned over the default VRF:
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show ip bgp vrf default ipv4'
+cumulus@leaf01~$ sudo vtysh -c 'show ip bgp vrf default ipv4'
 BGP table version is 59, local router ID is 10.10.10.1, vrf id 0
 Default local pref 100, local AS 65101
 Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath,
@@ -715,33 +716,32 @@ Verify that the MAC address of the remote server is being populated into EVPN (o
 **Note:** The MAC addresses could be different in your simulation. Choose one of the remote MACs for the EVPN routes in the next command. In our example we used `4a:b0:2d:9c:a0:18`.
 
 ```bash
-cumulus@leaf01:mgmt:~$ nv show evpn vni 10 mac
+cumulus@leaf01~$ nv show evpn vni 10 mac
 
 LocMobSeq - local mobility sequence, RemMobSeq - remote mobility sequence,
 RemoteVtep - Remote Vtep address, Esi - Remote Esi
 
-MAC address        Type    State  LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
------------------  ------  -----  ---------  ---------  ---------  ----------  ---
-4a:b0:2d:9c:a0:18  remote         0          0                     10.0.1.34
-4a:b0:2d:78:9b:20  local          0          0          bond1
-4a:b0:2d:aa:86:27  local          0          0          bond1
-4a:b0:2d:b7:d0:20  remote         0          0                     10.0.1.34
-48:b0:2d:9c:a0:18  remote         0          0                     10.0.1.34
-48:b0:2d:78:9b:20  local          0          0          bond1
-cumulus@leaf01:mgmt:~$
+MAC address        Type    LocMobSeq  RemMobSeq  Interface  RemoteVtep  Esi
+-----------------  ------  ---------  ---------  ---------  ----------  ---
+4a:b0:2d:6e:6d:20  remote  0          0                     10.0.1.34      
+4a:b0:2d:63:b0:e1  remote  0          0                     10.0.1.34      
+4a:b0:2d:fb:0c:5b  local   0          0          bond1                     
+4a:b0:2d:fb:be:cc  local   0          0          bond1                     
+7e:db:f3:8b:e0:ae  remote  0          0                     10.0.1.34      
+96:c2:24:f9:e7:96  local   0          0          bond1         
 ```
 ```bash
-cumulus@leaf01:mgmt:~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 4a:b0:2d:9c:a0:18
-*> [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.3:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.3:4
-*> [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.4:4
-*  [2]:[0]:[48]:[4a:b0:2d:9c:a0:18] RD 10.10.10.4:4
+cumulus@leaf01~$ sudo vtysh -c 'show bgp l2vpn evpn route type 2' | grep 4a:b0:2d:63:b0:e1
+ *> [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.3:4
+ *> [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
+ *  [2]:[0]:[48]:[4a:b0:2d:63:b0:e1] RD 10.10.10.4:4
 ```
 
 <!-- AIR:page -->
@@ -789,227 +789,6 @@ Cumulus Linux sends logs through `rsyslog`, which writes them to files in the lo
 For Syslog server configuration, you can check out the [RSyslog official documentation](https://www.rsyslog.com/doc/master/).
 
 <!-- AIR:page -->
-
-## NetQ
-
-[NetQ](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/) allows you to perform [monitoring](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Monitor-Operations/) and [validation](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Validate-Operations/) operations on your environment. You can monitor the physical layer, device inventory, underlay and overlay networks, validate services and protocols, and much more. 
-
-In addition, you can leverage NetQ to [verify network connectivity](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/Verify-Network-Connectivity/) using the powerful NetQ Trace feature. 
-
-Both [NetQ CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-Command-Line-Overview/#) and [NetQ UI](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/NetQ-Overview/NetQ-User-Interface-Overview/) are available in this Air demo environment. So you can access the UI from the Air sidebar or use the NetQ CLI commands directly from the switches/servers. 
-
-Below are a few NetQ CLI examples:
-* Network services and protocols validation (e.g. EVPN, BGP, MLAG, NTP, etc.) 
-* Network connectivity check using NetQ trace 
-* Overlay network monitoring   
-
-For more information, features and usage, check out the [NetQ CLI Reference](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/More-Documents/NetQ-CLI-Reference-Manual/).
-
-Protocols and services validations:
-
-**Note:** Depending on AIR platform usage, in some cases, you will see that NetQ agents are in a "rotten" state or have no information on the outputs below. If so, wait a few minutes to let NetQ get operational and collect all information and try again. 
-
-**Note:** Netq commands can be run from the switches (leaf, spine, border) and servers, with the exception of oob-mgmt-server
-
-```bash
-cumulus@leaf01:mgmt:~$ netq check bgp
-bgp check result summary:
-
-Total nodes         : 10
-Checked nodes       : 10
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-Additional summary:
-Failed Sessions     : 0
-Total Sessions      : 54
-
-
-Session Establishment Test   : passed
-Address Families Test        : passed
-Router ID Test               : passed
-Hold Time Test               : passed
-Keep Alive Interval Test     : passed
-Ipv4 Stale Path Time Test    : passed
-Ipv6 Stale Path Time Test    : passed
-Interface MTU Test           : passed
-```
-```bash
-cumulus@leaf01:mgmt:~$  netq check mlag
-mlag check result summary:
-
-Total nodes         : 6
-Checked nodes       : 6
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-
-Peering Test             : passed
-Backup IP Test           : passed
-Clag SysMac Test         : passed
-VXLAN Anycast IP Test    : passed
-Bridge Membership Test   : passed
-Spanning Tree Test       : passed
-Dual Home Test           : passed
-Single Home Test         : passed
-Conflicted Bonds Test    : passed
-ProtoDown Bonds Test     : passed
-SVI Test                 : passed
-```
-Check all available NetQ validations using the `netq check <tab>` command:
-```bash
-cumulus@leaf01:mgmt:~$  netq check 
-    addresses   :  IPv4/v6 addresses
-    agents      :  Netq agent
-    bgp         :  BGP info
-    cl-version  :  Cumulus Linux version
-    clag        :  Cumulus Multi-chassis LAG
-    evpn        :  EVPN
-    interfaces  :  network interface port
-    mlag        :  Multi-chassis LAG (alias of clag)
-    mtu         :  Link MTU
-    ntp         :  NTP
-    ospf        :  OSPF info
-    roce        :  RoCE
-    sensors     :  Temperature/Fan/PSU sensors
-    vlan        :  VLAN
-    vxlan       :  VxLAN
-```
-Network connectivity check (could take a few minutes):
-```bash
-cumulus@leaf01:mgmt:~$  netq trace 10.1.10.101 from 10.1.10.104 detail
-Number of Paths: 8
-Number of Paths with Errors: 0
-Number of Paths with Warnings: 8
-  Path: 1 Underlay mtu 9216 at leaf04:swp54 not enough encap headroom
-  Path: 2 Underlay mtu 9216 at leaf04:swp53 not enough encap headroom
-  Path: 3 Underlay mtu 9216 at leaf04:swp52 not enough encap headroom
-  Path: 4 Underlay mtu 9216 at leaf04:swp51 not enough encap headroom
-  Path: 5 Underlay mtu 9216 at leaf03:swp54 not enough encap headroom
-  Path: 6 Underlay mtu 9216 at leaf03:swp53 not enough encap headroom
-  Path: 7 Underlay mtu 9216 at leaf03:swp52 not enough encap headroom
-  Path: 8 Underlay mtu 9216 at leaf03:swp51 not enough encap headroom
-Path MTU: 9216
-
-Id  Hop Hostname        InPort          InVlan InTunnel              InRtrIf         InVRF           OutRtrIf        OutVRF          OutTunnel             OutPort         OutVlan
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-1   1   server04                                                                                     uplink          default                               eth2
-    2   leaf04          swp1            10                                                                                           vni: 10               swp54
-    3   spine04         swp4                                         swp4            default         swp2            default                               swp2
-    4   leaf02          swp54                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-2   1   server04                                                                                     uplink          default                               eth2
-    2   leaf04          swp1            10                                                                                           vni: 10               swp53
-    3   spine03         swp4                                         swp4            default         swp2            default                               swp2
-    4   leaf02          swp53                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-3   1   server04                                                                                     uplink          default                               eth2
-    2   leaf04          swp1            10                                                                                           vni: 10               swp52
-    3   spine02         swp4                                         swp4            default         swp2            default                               swp2
-    4   leaf02          swp52                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-4   1   server04                                                                                     uplink          default                               eth2
-    2   leaf04          swp1            10                                                                                           vni: 10               swp51
-    3   spine01         swp4                                         swp4            default         swp2            default                               swp2
-    4   leaf02          swp51                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-5   1   server04                                                                                     uplink          default                               eth1
-    2   leaf03          swp1            10                                                                                           vni: 10               swp54
-    3   spine04         swp3                                         swp3            default         swp2            default                               swp2
-    4   leaf02          swp54                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-6   1   server04                                                                                     uplink          default                               eth1
-    2   leaf03          swp1            10                                                                                           vni: 10               swp53
-    3   spine03         swp3                                         swp3            default         swp2            default                               swp2
-    4   leaf02          swp53                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-7   1   server04                                                                                     uplink          default                               eth1
-    2   leaf03          swp1            10                                                                                           vni: 10               swp52
-    3   spine02         swp3                                         swp3            default         swp2            default                               swp2
-    4   leaf02          swp52                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-8   1   server04                                                                                     uplink          default                               eth1
-    2   leaf03          swp1            10                                                                                           vni: 10               swp51
-    3   spine01         swp3                                         swp3            default         swp2            default                               swp2
-    4   leaf02          swp51                  vni: 10                                                                                                     swp1            10
-    5   server01        uplink
---- --- --------------- --------------- ------ --------------------- --------------- --------------- --------------- --------------- --------------------- --------------- -------
-```
-**Note:** The MTU warning `Underlay mtu 9216 at leaf02:swp54 not enough encap headroom` for all paths is to note that overlay jumbo packets won't pass in the network. 
-
-Overlay network monitoring:
-```bash
-cumulus@leaf01:mgmt:~$ netq check vxlan
-vxlan check result summary:
-
-Total nodes         : 6
-Checked nodes       : 6
-Failed nodes        : 0
-Rotten nodes        : 0
-Warning nodes       : 0
-Skipped nodes       : 0
-
-
-Vlan Consistency Test   : passed
-BUM replication Test    : passed
-```
-```bash
-cumulus@leaf01:mgmt:~$ netq show vxlan
-
-Matching vxlan records:
-Hostname          VNI        Protocol     VTEP IP          VLAN   Replication List                    Last Changed
------------------ ---------- ------------ ---------------- ------ ----------------------------------- -------------------------
-border01          10         EVPN         10.0.1.255       10     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:38 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border01          20         EVPN         10.0.1.255       20     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:38 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border01          30         EVPN                          30     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:38 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border02          10         EVPN         10.0.1.255       10     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:26 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border02          20         EVPN         10.0.1.255       20     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:26 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-border02          30         EVPN                          30     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:22:26 2023
-                                                                  10.0.1.34(leaf04, leaf03)
-leaf01            10         EVPN         10.0.1.12        10     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf01            20         EVPN         10.0.1.12        20     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf01            30         EVPN         10.0.1.12        30     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf02            10         EVPN         10.0.1.12        10     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf02            20         EVPN         10.0.1.12        20     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf02            30         EVPN         10.0.1.12        30     10.0.1.34(leaf04, leaf03),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf03            10         EVPN         10.0.1.34        10     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:40 2023
-                                                                  10.0.1.255(border01, border02)
-leaf03            20         EVPN         10.0.1.34        20     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf03            30         EVPN         10.0.1.34        30     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf04            10         EVPN         10.0.1.34        10     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf04            20         EVPN         10.0.1.34        20     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-leaf04            30         EVPN         10.0.1.34        30     10.0.1.12(leaf02, leaf01),          Wed Mar 22 10:21:39 2023
-                                                                  10.0.1.255(border01, border02)
-```
-
-<!-- AIR:page -->
-
 
 ## Automation
 
@@ -1189,4 +968,3 @@ ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ cd inventories/evpn_l2only/config
 ```
 
 <!-- AIR:tour -->
-?cache=8
