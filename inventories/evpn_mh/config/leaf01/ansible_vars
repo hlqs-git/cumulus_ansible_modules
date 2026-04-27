@@ -331,21 +331,18 @@ vlans:
 vni10:
     bridge:
         access: 10
-    extras: 224.1.1.10
     name: vni10
     type: l2
     vxlan_id: 10
 vni20:
     bridge:
         access: 20
-    extras: 224.1.1.20
     name: vni20
     type: l2
     vxlan_id: 20
 vni30:
     bridge:
         access: 30
-    extras: 224.1.1.30
     name: vni30
     type: l2
     vxlan_id: 30
@@ -364,19 +361,16 @@ vniRED:
 vnis_vrr:
 -   bridge:
         access: 10
-    extras: 224.1.1.10
     name: vni10
     type: l2
     vxlan_id: 10
 -   bridge:
         access: 20
-    extras: 224.1.1.20
     name: vni20
     type: l2
     vxlan_id: 20
 -   bridge:
         access: 30
-    extras: 224.1.1.30
     name: vni30
     type: l2
     vxlan_id: 30
