@@ -3,7 +3,7 @@
         br_default:
           type: vlan-aware
 {% if inventory_hostname not in groups['border'] %}
-{% if evpn_mh is not defined %}
+#{% if evpn_mh is not defined %}
           vlan:
 {% for vlan in vlans -%}
 {%- if not "hwaddress" in vlan %}
@@ -12,7 +12,7 @@
                 '{{ vlan.id }}': {}
 {% endif %}
 {% endfor %}
-{% endif %}
+#{% endif %}
 #{% if vnis_vrr is defined and evpn_mh is defined %} {# only for evpn_mh #}
 #         vlan:
 #{% for vlan in vlans %}
