@@ -11,16 +11,7 @@ vx_version: 5.16.1
 cumulus_user: cumulus
 cumulus_hashed_passord: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
 
-pim:
-  address_family:
-    - name: ipv4
-  source: "{{ bgp.router_id|default() }}"
-  ecmp: true
-  keepalive: 3600
-  rp_mcast_range: 224.1.1.0/24
-  rpaddr: 10.10.100.100/32
-
-  timezone: Etc/UTC
+timezone: Etc/UTC
 snmp_server:
   listening_address:
     - "all"

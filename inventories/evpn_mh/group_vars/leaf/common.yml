@@ -3,8 +3,6 @@ loopback:
   ips:
     - "{{ vxlan_local_loopback }}"
   vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
-  pim:
-    source: "{{ pim.source }}"
   igmp: true
 eth0:
   ips:
@@ -133,14 +131,6 @@ bgp:
         - name: l2vpn_evpn
           extras:
             - "advertise ipv4 unicast"
-pim:
-  address_family:
-    - name: ipv4
-  source: "{{ bgp.router_id|default() }}"
-  ecmp: true
-  keepalive: 3600
-  rp_mcast_range: 224.1.1.0/24
-  rpaddr: 10.10.100.100/32
 bfd:
   detect_multiplier: "{{ bfd.detect_multiplier }}"
   min_rx_interval: "{{ bfd.min_rx_interval }}"
