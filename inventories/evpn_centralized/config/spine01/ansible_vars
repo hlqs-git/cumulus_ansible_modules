@@ -7,6 +7,10 @@ backup_host:
 backup_switch:
     files:
     - /etc/nvue.d/startup.yaml
+bfd:
+    detect_multiplier: 3
+    min_rx_interval: 300
+    min_tx_interval: 300
 bgp:
     address_family:
     -   name: ipv4_unicast
@@ -17,6 +21,8 @@ bgp:
         -   activate: true
             interface: underlay
     asn: '65100'
+    graceful_restart:
+        mode: helper-only
     neighbors:
     -   interface: swp1
         peergroup: underlay
@@ -41,6 +47,8 @@ bgp:
         remote_as: external
     router_id: 10.10.10.101
 bgp_asn_prefix: 651
+cumulus_hashed_passord: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+cumulus_user: cumulus
 dns:
     domain: cumulusnetworks.com
     search_domain:
@@ -58,6 +66,8 @@ eth0_ip: 192.168.200.2/24
 eth0_ip_snmp: 192.168.200.2
 eth0_subnet: 192.168.200.0/24
 fabric_name: evpn_centralized
+graceful_restart:
+    mode: helper-only
 group_names:
 - pod1
 - spine
@@ -159,8 +169,8 @@ interfaces:
     options:
         extras:
         - alias to leaf
-inventory_dir: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_centralized
-inventory_file: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_centralized/hosts
+inventory_dir: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_centralized
+inventory_file: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_centralized/hosts
 inventory_hostname: spine01
 inventory_hostname_short: spine01
 leaf_spine_interface:
@@ -210,7 +220,7 @@ ntp:
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
     timezone: Etc/UTC
-playbook_dir: /home/ubuntu/cumulus_ansible_modules/playbooks
+playbook_dir: /home/ubuntu/Cumulus-Linux-demo/playbooks
 snmp_server:
     listening_address:
     - all
@@ -222,13 +232,17 @@ spine_leaf_interface:
     extras:
     - alias to leaf
 ssh:
-    motd: |-
-        #########################################################
+    motd: '#########################################################
+
         #      You are successfully logged in to: spine01      #
+
         #########################################################
+
+        '
 syslog:
     servers:
     - 192.168.200.1
+timezone: Etc/UTC
 vlan10:
     id: 10
     name: vlan10
@@ -296,7 +310,7 @@ vrfs:
     routes_nvue:
     -   prefix: 0.0.0.0/0
         via: 192.168.200.1
-vx_version: 5.4
+vx_version: 5.10
 vxlan_anycast_loopback: 10.0.1.101/32
 vxlan_local_loopback: 10.10.10.101/32
 ...

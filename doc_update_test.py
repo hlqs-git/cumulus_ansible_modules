@@ -2,7 +2,7 @@
 """ Python script updating documents with latest version and playbook file for CL banner conf """
 """ HOW to Use """
 """ python doc_update_test.py --file inventories/$EVPN_DEMO_ENV/README.md --search $VERSION_old --replace $VERSION """
-""" python doc_update_test.py --file README-test.md --search 5.10.1 --replace 5.11.0 """
+""" python doc_update_test.py --file README-test.md --search 5.10.1 --replace 5.10.1 """
 
 import re
 import argparse

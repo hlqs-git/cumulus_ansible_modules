@@ -354,7 +354,7 @@ vrfs:
     routes_nvue:
     -   prefix: 0.0.0.0/0
         via: 192.168.200.1
-vx_version: 5.4
+vx_version: 5.10
 vxlan_anycast_id: 255
 vxlan_anycast_loopback: 10.0.1.255/32
 vxlan_local_loopback: 10.10.10.64/32

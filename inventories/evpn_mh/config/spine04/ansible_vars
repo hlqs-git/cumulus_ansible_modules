@@ -7,6 +7,10 @@ backup_host:
 backup_switch:
     files:
     - /etc/nvue.d/startup.yaml
+bfd:
+    detect_multiplier: 3
+    min_rx_interval: 300
+    min_tx_interval: 300
 bgp:
     address_family:
     -   name: ipv4_unicast
@@ -17,6 +21,8 @@ bgp:
         -   activate: true
             interface: underlay
     asn: '65100'
+    graceful_restart:
+        mode: helper-only
     neighbors:
     -   interface: swp1
         peergroup: underlay
@@ -41,6 +47,8 @@ bgp:
         remote_as: external
     router_id: 10.10.10.104
 bgp_asn_prefix: 651
+cumulus_hashed_passord: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+cumulus_user: cumulus
 dns:
     domain: cumulusnetworks.com
     search_domain:
@@ -60,6 +68,8 @@ eth0_subnet: 192.168.200.0/24
 evpn_mh: true
 evpn_mh_sysmac_prefix: 44:38:39:BE:EF
 fabric_name: evpn_mh
+graceful_restart:
+    mode: helper-only
 group_names:
 - pod1
 - spine
@@ -167,8 +177,8 @@ interfaces:
         extras:
         - alias to leaf
         pim: true
-inventory_dir: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_mh
-inventory_file: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_mh/hosts
+inventory_dir: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_mh
+inventory_file: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_mh/hosts
 inventory_hostname: spine04
 inventory_hostname_short: spine04
 leaf_spine_interface:
@@ -203,7 +213,6 @@ ntp:
     - 1.cumulusnetworks.pool.ntp.org
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
-    timezone: Etc/UTC
 pim:
     address_family:
     -   name: ipv4
@@ -212,7 +221,8 @@ pim:
     rp_mcast_range: 224.1.1.0/24
     rpaddr: 10.10.100.100/32
     source: 10.10.10.104
-playbook_dir: /home/ubuntu/cumulus_ansible_modules/playbooks
+    timezone: Etc/UTC
+playbook_dir: /home/ubuntu/Cumulus-Linux-demo/playbooks
 snmp_server:
     listening_address:
     - all
@@ -225,10 +235,13 @@ spine_leaf_interface:
     - alias to leaf
     pim: true
 ssh:
-    motd: |-
-        #########################################################
+    motd: '#########################################################
+
         #      You are successfully logged in to: spine04      #
+
         #########################################################
+
+        '
 syslog:
     servers:
     - 192.168.200.1
@@ -333,6 +346,6 @@ vrfs:
     routes_nvue:
     -   prefix: 0.0.0.0/0
         via: 192.168.200.1
-vx_version: 5.4
+vx_version: 5.10
 vxlan_local_loopback: 10.10.10.104/32
 ...

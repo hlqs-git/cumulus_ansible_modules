@@ -8,6 +8,8 @@ backup_switch:
     files:
     - /etc/nvue.d/startup.yaml
 bgp_asn_prefix: 651
+cumulus_hashed_passord: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+cumulus_user: cumulus
 devices:
     server01:
         bond:
@@ -51,7 +53,7 @@ devices:
                 dest: 10.0.0.0/8
                 nexthop: 10.1.30.1
             vlan: 30
-discovered_interpreter_python: /usr/bin/python
+discovered_interpreter_python: /usr/bin/python3.10
 dns:
     domain: cumulusnetworks.com
     search_domain:
@@ -141,8 +143,8 @@ groups:
     - spine04
     ungrouped: []
 id: 9999
-inventory_dir: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_centralized
-inventory_file: /home/ubuntu/cumulus_ansible_modules/inventories/evpn_centralized/hosts
+inventory_dir: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_centralized
+inventory_file: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_centralized/hosts
 inventory_hostname: server06
 inventory_hostname_short: server06
 leaf_spine_interface:
@@ -183,7 +185,7 @@ ntp:
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
     timezone: Etc/UTC
-playbook_dir: /home/ubuntu/cumulus_ansible_modules/playbooks
+playbook_dir: /home/ubuntu/Cumulus-Linux-demo/playbooks
 snmp_server:
     listening_address:
     - all
@@ -195,13 +197,17 @@ spine_leaf_interface:
     extras:
     - alias to leaf
 ssh:
-    motd: |-
-        #########################################################
+    motd: '#########################################################
+
         #      You are successfully logged in to: server06      #
+
         #########################################################
+
+        '
 syslog:
     servers:
     - 192.168.200.1
+timezone: Etc/UTC
 vlan10:
     id: 10
     name: vlan10
@@ -261,7 +267,7 @@ vrf_mgmt:
     routes_nvue:
     -   prefix: 0.0.0.0/0
         via: 192.168.200.1
-vx_version: 5.4
+vx_version: 5.10
 vxlan_anycast_loopback: 10.0.1.9999/32
 vxlan_local_loopback: 10.10.10.9999/32
 ...

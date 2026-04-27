@@ -21,7 +21,7 @@ graph "Cumulus Linux demo reference topology" {
   "server08" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.19" cpu="1"]
   "fw1" [function="leaf" os="generic/ubuntu2204" mgmt_ip="192.168.200.20"]
   "fw2" [function="leaf" os="generic/ubuntu2204" mgmt_ip="192.168.200.21"]
-  "netq-ts" [os="netq-ts-cloud-4.5.0" mgmt_ip="192.168.200.250"]
+  "netq-ts" [os="netq-ts-cloud-4.12.0" mgmt_ip="192.168.200.250"]
     "leaf01":"swp49" -- "leaf02":"swp49"
     "leaf01":"swp50" -- "leaf02":"swp50"
     "leaf03":"swp49" -- "leaf04":"swp49"

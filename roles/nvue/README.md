@@ -1,6 +1,6 @@
 # NVUE Role
 
-Configures the switches by [rendering](/roles/nvue/templates/features/nvue.j2) a single `startup.yaml` used by [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-51/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/), pushing it to the switch `/etc/nvue.d/` folder and applying it. The `startup.yaml` file is the switch startup-configuration. </br>
+Configures the switches by [rendering](/roles/nvue/templates/features/nvue.j2) a single `startup.yaml` used by [NVUE CLI](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-510/System-Configuration/NVIDIA-User-Experience-NVUE/NVUE-CLI/), pushing it to the switch `/etc/nvue.d/` folder and applying it. The `startup.yaml` file is the switch startup-configuration. </br>
 
 The following features and services are configured using the NVUE role:
   - [Management network (eth0) IP address and default route](/roles/nvue/templates/features/eth0.j2) 

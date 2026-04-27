@@ -9,7 +9,7 @@ backup_switch:
 #    - "/etc/frr/daemons"
 backup_host:
   files:
-    - "/etc/network/interfaces"
+    - "/etc/netplan/01-ansible.yaml"
 dns:
   domain: cumulusnetworks.com
   search_domain:
@@ -19,18 +19,11 @@ dns:
       - "1.1.1.1"
       - "8.8.8.8"
     vrf: mgmt
-snmp_server:
-  listening_address:
-    - "all"
-    - "all-v6"
-  rocommunity: public
-  rocommunity_access: any
-  vrf: mgmt
+
 syslog:
   servers:
     - 192.168.200.1
 ntp:
-  timezone: Etc/UTC
   server_ips:
     - 0.cumulusnetworks.pool.ntp.org
     - 1.cumulusnetworks.pool.ntp.org
