@@ -2,7 +2,7 @@
 
 # Topology
 
-![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.x/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
+![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.13/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
 # Distributed EVPN Symmetric Routing With Multi-Homing
 
@@ -57,7 +57,7 @@ This demo includes the following features and services:
 
 ### Devices
 
-The topology consist of 10 switches running Cumulus Linux 5.13.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consist of 10 switches running Cumulus Linux 5.13.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
 | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
 | -------- | ---------- | --------- | ---------- | ------------ |
@@ -396,7 +396,7 @@ rtt min/avg/max/mdev = 1.918/2.350/3.133/0.557 ms
 
 ### Switches Configuration 
 
-Although Cumulus Linux 5.13.0 uses NVUE configuration commands.
+Although Cumulus Linux 5.13.1 uses NVUE configuration commands.
 
 In the verification steps below, we use the combination of NVUE commands. We present all outputs on `leaf01` as a reference. The border leaves serve as the Multicast Rendezvous Points (RP), they have additional PIM configuration and will be presented on the `border01`.
 
@@ -404,7 +404,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.13/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml)
 
 Border leaf extra PIM RP configuration (and an additioanl loopback IP address for PIM):
 ```bash
@@ -429,7 +429,7 @@ You can also check the exact CLI commands set into the system by using the `nv c
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
-[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_mh/config/leaf01/startup_set.yaml)
+[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.13/inventories/evpn_mh/config/leaf01/startup_set.yaml)
 
 
 ```bash
@@ -1617,12 +1617,12 @@ iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
 ```
 ```bash
 ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.13.0 (Linux Kernel 5.13.079-1+cl5.13.0u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.13.1 (Linux Kernel 5.13.179-1+cl5.13.1u25)"
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
 ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.13.0 (Linux Kernel 5.13.079-1+cl5.13.0u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.13.1 (Linux Kernel 5.13.179-1+cl5.13.1u25)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
 iso.3.6.1.2.1.1.3.0 = Timeticks: (1029673) 2:51:36.73
 iso.3.6.1.2.1.1.4.0 = STRING: "root"
@@ -1755,15 +1755,15 @@ In case you want to make configuration changes or re-apply all/partial original 
 ```bash
 ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
 ```
-3. Make sure you are on the `evpn_demo_nvue_5.x` branch:
+3. Make sure you are on the `evpn_demo_nvue_5.13` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.x
-On branch evpn_demo_nvue_5.x
-Your branch is up to date with 'origin/evpn_demo_nvue_5.x'.
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.13
+On branch evpn_demo_nvue_5.13
+Your branch is up to date with 'origin/evpn_demo_nvue_5.13'.
 ```
-*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.x` branch*
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.13` branch*
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.13
 ```
 4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
 ```bash
