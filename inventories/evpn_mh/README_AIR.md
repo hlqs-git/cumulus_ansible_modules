@@ -2,7 +2,7 @@
 
 # Topology
 
-![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
+![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.16/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
 # Distributed EVPN Symmetric Routing With Multi-Homing
 
@@ -394,7 +394,7 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_mh/config/leaf01/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.16/inventories/evpn_mh/config/leaf01/startup.yaml)
 
 Border leaf extra PIM RP configuration (and an additioanl loopback IP address for PIM):
 ```bash
@@ -419,7 +419,7 @@ You can also check the exact CLI commands set into the system by using the `nv c
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
-[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_mh/config/leaf01/startup_set.yaml)
+[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.16/inventories/evpn_mh/config/leaf01/startup_set.yaml)
 
 
 ```bash
@@ -468,10 +468,10 @@ vxlan48        forwarding
 
 Verify bonds operational state:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show interface | grep bond
-bond1       up     1G     9216   bond
-bond2       up     1G     9216   bond
-bond3       up     1G     9216   bond 
+cumulus@leaf01:mgmt:~$  nv show interface | grep bond
+bond1        up            up           1G     9216   bond                                                                                           
+bond2        up            up           1G     9216   bond                                                                                           
+bond3        up            up           1G     9216   bond  
 ```
 Verfify EVPN-MH is operational, and MH uplinks are set and active:
 ```bash
@@ -1418,71 +1418,71 @@ VNI  NumMacs  NumArps  NumRemVteps  TenantVrf  Bridge      Vlan
 Verify MAC entries are being learned on bridge `br_default`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv show bridge domain br_default mac-table
-entry-id  age   bridge-domain  entry-type    interface   last-update  MAC address        remote-dst       src-vni  vlan
---------  ----  -------------  ------------  ----------  -----------  -----------------  ---------------  -------  ----
-1         2352  br_default     static        bond1       2352         4a:b0:2d:c1:44:f1                            10
-2         148   br_default     static        bond1       1576         48:b0:2d:c1:44:f1                            10
-3         8     br_default     static        bond1       2358         4a:b0:2d:d2:3c:d9                            10
-4         2483  br_default     permanent     bond1       2483         48:b0:2d:6d:1f:50
-5         2350  br_default     extern_learn  vxlan48     2350         4a:b0:2d:dd:41:43                            20
-6         2350  br_default     extern_learn  vxlan48     2350         4a:b0:2d:6e:44:7f                            30
-7         2350  br_default     extern_learn  vxlan48     2350         4a:b0:2d:82:8e:93                            10
-8         2352  br_default     extern_learn  vxlan48     2352         4a:b0:2d:ec:33:58                            30
-9         2352  br_default     extern_learn  vxlan48     2352         4a:b0:2d:46:22:11                            10
-10        2352  br_default     extern_learn  vxlan48     2352         4a:b0:2d:55:fc:e8                            20
-11        2355  br_default     extern_learn  vxlan48     2355         48:b0:2d:46:22:11                            10
-12        2355  br_default     extern_learn  vxlan48     2355         48:b0:2d:55:fc:e8                            20
-13        2358  br_default     extern_learn  vxlan48     2358         48:b0:2d:ec:33:58                            30
-14        2477  br_default     extern_learn  vxlan48     2349         44:38:39:22:01:0d                            10
-15        2477  br_default     extern_learn  vxlan48     2477         44:38:39:22:01:0d                            30
-16        2477  br_default     extern_learn  vxlan48     2350         44:38:39:22:01:0d                            20
-17        2480  br_default     extern_learn  vxlan48     2480         44:38:39:22:01:0e                            20
-18        2480  br_default     extern_learn  vxlan48     2349         44:38:39:22:01:0e                            30
-19        2480  br_default     extern_learn  vxlan48     2480         44:38:39:22:01:0e                            10
-20        2480  br_default     extern_learn  vxlan48     1            44:38:39:22:01:0c                            20
-21        2480  br_default     extern_learn  vxlan48     2480         44:38:39:22:01:0c                            30
-22        2480  br_default     extern_learn  vxlan48     148          44:38:39:22:01:0c                            10
-23        2483  br_default     permanent     vxlan48     2483         fe:d8:0f:48:7f:4f
-24        2352                 extern_learn  vxlan48     2352         4a:b0:2d:55:fc:e8  nhid: 536870917  20
-25        2355                 extern_learn  vxlan48     1491         48:b0:2d:55:fc:e8  nhid: 536870917  20
-26        2484                 permanent     vxlan48     2            00:00:00:00:00:00  224.1.1.20       20
-27        2477                 extern_learn  vxlan48     2355         44:38:39:22:01:0d  10.10.10.3       20
-28        2352                 extern_learn  vxlan48     2352         4a:b0:2d:46:22:11  nhid: 536870920  10
-29        2355                 extern_learn  vxlan48     2355         48:b0:2d:46:22:11  nhid: 536870920  10
-30        2480                 extern_learn  vxlan48     148          44:38:39:22:01:0c  10.10.10.2       10
-31        2350                 extern_learn  vxlan48     2350         4a:b0:2d:6e:44:7f  nhid: 536870921  30
-32        2480                 extern_learn  vxlan48     2354         44:38:39:22:01:0e  10.10.10.4       30
-33        2480                 extern_learn  vxlan48     2480         44:38:39:22:01:0e  10.10.10.4       10
-34        2480                 extern_learn  vxlan48     6            44:38:39:22:01:0c  10.10.10.2       20
-35        2350                 extern_learn  vxlan48     2350         4a:b0:2d:dd:41:43  nhid: 536870917  20
-36        2352                 extern_learn  vxlan48     2352         4a:b0:2d:ec:33:58  nhid: 536870921  30
-37        2358                 extern_learn  vxlan48     2358         48:b0:2d:ec:33:58  nhid: 536870921  30
-38        2477                 extern_learn  vxlan48     2354         44:38:39:22:01:0d  10.10.10.3       10
-39        2484                 permanent     vxlan48     24           00:00:00:00:00:00  224.1.1.30       30
-40        2477                 extern_learn  vxlan48     2477         44:38:39:22:01:0d  10.10.10.3       30
-41        2480                 extern_learn  vxlan48     2480         44:38:39:22:01:0e  10.10.10.4       20
-42        2350                 extern_learn  vxlan48     2350         4a:b0:2d:82:8e:93  nhid: 536870920  10
-43        2480                 extern_learn  vxlan48     2480         44:38:39:22:01:0c  10.10.10.2       30
-44        2484                 permanent     vxlan48     24           00:00:00:00:00:00  224.1.1.10       10
-45        7     br_default     static        bond2       2350         4a:b0:2d:96:45:80                            20
-46        2352  br_default     static        bond2       2352         4a:b0:2d:bf:e0:93                            20
-47        1     br_default     static        bond2       2355         48:b0:2d:bf:e0:93                            20
-48        2483  br_default     permanent     bond2       2483         48:b0:2d:18:92:c1
-49        7     br_default     static        bond3       2350         4a:b0:2d:02:31:28                            30
-50        2352  br_default     static        bond3       2352         4a:b0:2d:2d:51:76                            30
-51        40    br_default     static        bond3       1432         48:b0:2d:2d:51:76                            30
-52        2483  br_default     permanent     bond3       2483         48:b0:2d:3a:04:a8
-53                             permanent     br_default               00:00:5E:00:01:30
-54                             permanent     br_default               00:00:5E:00:01:10
-55                             permanent     br_default               00:00:5E:00:01:20
-56        2482  br_default     permanent     br_default  2482         00:00:5E:00:01:20                            20
-57        2482  br_default     permanent     br_default  2482         44:38:39:22:01:0b                            20
-58        2482  br_default     permanent     br_default  2482         00:00:5E:00:01:10                            10
-59        2482  br_default     permanent     br_default  2482         44:38:39:22:01:0b                            10
-60        2482  br_default     permanent     br_default  2482         00:00:5E:00:01:30                            30
-61        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            30
-62        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            1
-63        2483  br_default     permanent     br_default  2483         44:38:39:22:01:0b                            
+entry-id  MAC address        vlan  interface   remote-dst       src-vni  entry-type    last-update  age    
+--------  -----------------  ----  ----------  ---------------  -------  ------------  -----------  -------
+1         b2:4d:13:67:ec:27  10    vxlan48                               extern_learn  0:55:13      0:55:13
+2         d6:01:19:44:f0:30  30    vxlan48                               extern_learn  0:55:18      0:55:18
+3         6e:17:91:96:7b:06  20    vxlan48                               extern_learn  0:55:22      0:55:22
+4         4a:b0:2d:6b:40:85  20    vxlan48                               extern_learn  0:55:37      0:55:37
+5         4a:b0:2d:86:31:3d  30    vxlan48                               extern_learn  0:55:37      0:55:37
+6         4a:b0:2d:63:b0:e1  10    vxlan48                               extern_learn  0:55:37      0:55:37
+7         4a:b0:2d:ca:6a:e7  30    vxlan48                               extern_learn  0:55:37      0:55:37
+8         4a:b0:2d:6e:6d:20  10    vxlan48                               extern_learn  0:55:37      0:55:37
+9         4a:b0:2d:02:84:c8  20    vxlan48                               extern_learn  0:55:37      0:55:37
+10        44:38:39:22:01:81  10    vxlan48                               extern_learn  0:55:48      0:55:48
+11        44:38:39:22:01:81  30    vxlan48                               extern_learn  0:55:48      0:55:48
+12        44:38:39:22:01:81  20    vxlan48                               extern_learn  0:55:48      0:55:48
+13        44:38:39:22:01:80  10    vxlan48                               extern_learn  0:55:48      0:55:48
+14        44:38:39:22:01:80  30    vxlan48                               extern_learn  0:55:08      0:55:48
+15        44:38:39:22:01:80  20    vxlan48                               extern_learn  0:55:48      0:55:48
+16        44:38:39:22:01:7f  10    vxlan48                               extern_learn  0:55:48      0:55:48
+17        44:38:39:22:01:7f  30    vxlan48                               extern_learn  0:55:48      0:55:48
+18        44:38:39:22:01:7f  20    vxlan48                               extern_learn  0:01:52      0:55:48
+19        86:31:65:d7:2c:9b        vxlan48                               permanent     0:55:53      0:55:53
+20        44:38:39:22:01:80        vxlan48     10.10.10.3       10       extern_learn  0:55:48      0:55:48
+21        4a:b0:2d:ca:6a:e7        vxlan48     nhid: 536870916  30       extern_learn  0:55:37      0:55:37
+22        b2:4d:13:67:ec:27        vxlan48     nhid: 536870920  10       extern_learn  0:55:13      0:55:13
+23        44:38:39:22:01:7f        vxlan48     10.10.10.2       30       extern_learn  0:55:48      0:55:48
+24        00:00:00:00:00:00        vxlan48     224.1.1.10       10       permanent     0:00:43      0:55:53
+25        00:00:00:00:00:00        vxlan48     224.1.1.20       20       permanent     0:00:14      0:55:53
+26        44:38:39:22:01:81        vxlan48     10.10.10.4       20       extern_learn  0:55:48      0:55:48
+27        44:38:39:22:01:7f        vxlan48     10.10.10.2       10       extern_learn  0:55:48      0:55:48
+28        44:38:39:22:01:81        vxlan48     10.10.10.4       30       extern_learn  0:55:48      0:55:48
+29        4a:b0:2d:63:b0:e1        vxlan48     nhid: 536870920  10       extern_learn  0:55:37      0:55:37
+30        4a:b0:2d:6e:6d:20        vxlan48     nhid: 536870920  10       extern_learn  0:55:37      0:55:37
+31        6e:17:91:96:7b:06        vxlan48     nhid: 536870919  20       extern_learn  0:55:22      0:55:22
+32        44:38:39:22:01:7f        vxlan48     10.10.10.2       20       extern_learn  0:01:52      0:55:48
+33        44:38:39:22:01:80        vxlan48     10.10.10.3       30       extern_learn  0:55:14      0:55:48
+34        4a:b0:2d:02:84:c8        vxlan48     nhid: 536870919  20       extern_learn  0:55:37      0:55:37
+35        44:38:39:22:01:80        vxlan48     10.10.10.3       20       extern_learn  0:55:48      0:55:48
+36        00:00:00:00:00:00        vxlan48     224.1.1.30       30       permanent     0:00:06      0:55:53
+37        4a:b0:2d:6b:40:85        vxlan48     nhid: 536870919  20       extern_learn  0:55:37      0:55:37
+38        4a:b0:2d:86:31:3d        vxlan48     nhid: 536870916  30       extern_learn  0:55:37      0:55:37
+39        d6:01:19:44:f0:30        vxlan48     nhid: 536870916  30       extern_learn  0:55:18      0:55:18
+40        44:38:39:22:01:81        vxlan48     10.10.10.4       10       extern_learn  0:55:48      0:55:48
+41        e2:6f:e8:32:21:67  10    bond1                                 static        0:42:37      0:02:02
+42        4a:b0:2d:fb:be:cc  10    bond1                                 static        0:55:37      0:55:37
+43        4a:b0:2d:fb:0c:5b  10    bond1                                 static        0:55:37      0:00:06
+44        48:b0:2d:f5:c4:15        bond1                                 permanent     0:55:53      0:55:53
+45        4a:f6:4e:c2:15:1e  20    bond2                                 static        0:55:21      0:01:52
+46        4a:b0:2d:d0:d2:9a  20    bond2                                 static        0:55:37      0:55:37
+47        4a:b0:2d:82:e9:54  20    bond2                                 static        0:55:37      0:00:06
+48        48:b0:2d:df:29:b6        bond2                                 permanent     0:55:53      0:55:53
+49        42:9c:fc:ed:2b:61  30    bond3                                 static        0:27:27      0:01:46
+50        4a:b0:2d:3a:01:d5  30    bond3                                 static        0:55:37      0:55:37
+51        4a:b0:2d:ab:52:15  30    bond3                                 static        0:55:37      0:00:06
+52        48:b0:2d:e6:69:b6        bond3                                 permanent     0:55:53      0:55:53
+53        00:00:5e:00:01:30        br_default                            permanent                         
+54        00:00:5e:00:01:10        br_default                            permanent                         
+55        00:00:5e:00:01:20        br_default                            permanent                         
+56        00:00:5e:00:01:20  20    br_default                            permanent     0:55:52      0:55:52
+57        44:38:39:22:01:7e  20    br_default                            permanent     0:55:52      0:55:52
+58        00:00:5e:00:01:10  10    br_default                            permanent     0:55:52      0:55:52
+59        44:38:39:22:01:7e  10    br_default                            permanent     0:55:52      0:55:52
+60        00:00:5e:00:01:30  30    br_default                            permanent     0:55:52      0:55:52
+61        44:38:39:22:01:7e  30    br_default                            permanent     0:55:52      0:55:52
+62        44:38:39:22:01:7e  1     br_default                            permanent     0:55:53      0:55:53
+63        44:38:39:22:01:7e        br_default                            permanent     0:55:53      0:55:53
 ```
 Verify that `zero MAC` address is present for each L2-VNI and pointing to its BUM flooding multicast group:
 ```bash
@@ -1702,15 +1702,15 @@ In case you want to make configuration changes or re-apply all/partial original 
 ```bash
 ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
 ```
-3. Make sure you are on the `evpn_demo_nvue_5.15` branch:
+3. Make sure you are on the `evpn_demo_nvue_5.16` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.15
-On branch evpn_demo_nvue_5.15
-Your branch is up to date with 'origin/evpn_demo_nvue_5.15'.
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.16
+On branch evpn_demo_nvue_5.16
+Your branch is up to date with 'origin/evpn_demo_nvue_5.16'.
 ```
-*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.15` branch*
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.16` branch*
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.16
 ```
 4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
 ```bash

@@ -1,6 +1,8 @@
+<!-- AIR:tour -->
+
 # Topology
 
-![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
+![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.16/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
 
 # Layer 2 Extension with EVPN ControI Plane
 
@@ -177,183 +179,6 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp53          | swp6            | spine03           |
 |           | swp54          | swp6            | spine04           |
 
-## Automation
-
-### Ansible
-
-To configure the topology to EVPN Layer 2 Extension inter-subnet routing make sure to start the Cumulus Linux Reference Topology.<br>
-Then follow the below steps from a shell session on the ansible server (`oob-mgmt-server` if in NVIDIA Air)
-
-1) Clone the `cumulus_ansible_modules` repo into `Cumulus-Linux-demo` folder:
-```
-ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
-```
-
-2) Navigate to the `evpn_demo_nvue_5.15` branch:
-```bash
-ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
-```
-
-3) Test ansible server and topology devices connectivity using the ansible `ping` module:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_l2only/hosts -m ping
-fw1 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-fw2 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server05 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server06 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server08 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server07 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-```
-
-3) Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_l2only/hosts --diff
-```
-
-### Playbook Structure
-
-The playbooks have the following important structure:
-* Variables and inventories are stored in the same directory `inventories/`
-* Backup configurations are stored in the `configs``/` folder of the inventory 
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ cd inventories/evpn_l2only/config
-```
-
 ## Network Configuration and Connectivity Validation
 
 ### Device Access
@@ -410,7 +235,7 @@ Log into `server01`:
 ```bash
 ubuntu@server:~$ ssh server01
 ubuntu@server01's password:
-Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.16.1-124-generic x86_64)
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
 
  * Documentation:  https://help.ubuntu.com
  * Management:     https://landscape.canonical.com
@@ -419,21 +244,18 @@ Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.16.1-124-generic x86_64)
 
 Expanded Security Maintenance for Applications is not enabled.
 
-189 updates can be applied immediately.
-143 of these updates are standard security updates.
+176 updates can be applied immediately.
+153 of these updates are standard security updates.
 To see these additional updates run: apt list --upgradable
 
-Enable ESM Apps to receive additional future security updates.
-See https://ubuntu.com/esm or run: sudo pro status
+9 additional security updates can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
 
 
 The list of available updates is more than a week old.
 To check for new updates run: sudo apt update
 
-#########################################################
-#      You are successfully logged in to: server01      #
-#########################################################
-Last login: Tue Aug 26 12:21:52 2025 from 192.168.200.1
+Last login: Sun Apr 19 17:55:02 UTC 2026 on ttyS0
 ubuntu@server01:~$ 
 ```
 
@@ -493,13 +315,13 @@ Configuration of `leaf01`:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show
 ```
-[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_l2only/config/leaf01/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.16/inventories/evpn_l2only/config/leaf01/startup.yaml)
 
 You can also check the exact CLI commands set into the system by using the `nv config show -o commands` command:
 ```bash
 cumulus@leaf01:mgmt:~$ nv config show -o commands
 ```
-[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_l2only/config/leaf01/startup_set.yaml)
+[Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.16/inventories/evpn_l2only/config/leaf01/startup_set.yaml)
 
 
 
@@ -982,15 +804,15 @@ In case you want to make configueration changes or re-apply all/partial original
 ```bash
 ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
 ```
-3. Make sure you are on the `evpn_demo_nvue_5.15` branch:
+3. Make sure you are on the `evpn_demo_nvue_5.16` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.15
-On branch evpn_demo_nvue_5.15
-Your branch is up to date with 'origin/evpn_demo_nvue_5.15'.
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.16
+On branch evpn_demo_nvue_5.16
+Your branch is up to date with 'origin/evpn_demo_nvue_5.16'.
 ```
-*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.15` branch*
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.16` branch*
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.16
 ```
 4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
 ```bash
