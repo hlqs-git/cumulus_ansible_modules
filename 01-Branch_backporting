@@ -1,0 +1,74 @@
+git checkout evpn_demo_nvue_5.11
+git pull
+git checkout -b backport-5.12-to-5.11
+
+git diff --name-status backport-5.12-to-5.11...evpn_demo_nvue_5.12
+
+git restore --source evpn_demo_nvue_5.12 -- .
+git restore --source evpn_demo_nvue_5.11 -- 'topology*'
+git restore --source evpn_demo_nvue_5.11 -- '**/startup*'
+git restore --source evpn_demo_nvue_5.11 -- '**/README*'
+git restore --source evpn_demo_nvue_5.11 -- 'roles/nvue/templates/'
+git restore --source evpn_demo_nvue_5.11 -- 'inventories/'
+git restore --source evpn_demo_nvue_5.12 -- 'inventories/**/group_vars/all/services.yml'
+git restore --source evpn_demo_nvue_5.12 -- 'topology.json'
+sed -i 's/cumulus-vx-5.12.1/cumulus-vx-5.11.5/g' topology.json
+
+grep -rnIE '\b5\.(4|5|6|7|8|9|10|12|13|14|15)\b' . --exclude-dir=.git --exclude='startup.yaml' --exclude='startup_set.yaml'
+grep -rnIE '\b5\.(11)\b' . --exclude-dir=.git --exclude='startup.yaml' --exclude='startup_set.yaml' --exclude='*.dot'
+grep -rnIE '\b5\.(11)\.5\b' . --exclude-dir=.git --exclude='startup.yaml' --exclude='startup_set.yaml' --exclude='*.dot'
+
+find . -type f -name "ansible_vars" -exec sed -i 's/vx_version: 5\.11\.0/vx_version: 5.11/g' {} +
+find . -type f -name "common.yml" -exec sed -i 's/vx_version: 5\.11\.0/vx_version: 5.11/g' {} +
+find . -type f -name "README.md" -exec sed -i 's/vx_version: 5\.10\.0/vx_version: 5.11.5/g' {} +
+find . -type f -name "README*.md" -exec sed -i 's/5\.11\.5/5.11.0/g' {} + 
+find . -type f -name "README.md" -exec sed -i 's/5\.5\.0/5.11.5/g' {} + 
+grep -rnIE '\bcumulus-linux-5\.[0-9]+\b' . --include='README*.md'
+grep -rnIE '\bleaf01\/etc\/nvue\.d\/startup\.yaml\b' . --include='README*.md' --exclude-dir=.git | grep -v 'cumulus-linux-511'
+find . -type f -name "README*.md" -exec sed -i 's/cumulus\-linux\-51\//cumulus-linux-511\//g' {} + 
+find . -type f -name "README*.md" -exec sed -i 's/leaf01\/etc\/nvue\.d\/startup\.yaml/leaf01\/startup.yaml/g' {} +
+
+grep -rnIE '\bconfig\/leaf01startup\.yaml\b' . --include='README*.md'
+find . -type f -name "README*.md" -exec sed -i 's/config\/leaf01startup\.yaml/leaf01\/startup.yaml/g' {} + 
+
+
+find . -type f -exec sed -i 's/5\.5/5.11/g' {} +
+find . -type f -exec sed -i 's/5\.4/5.11/g' {} +
+find . -type f -exec sed -i 's/5.11.0/5.11.5/g' {} +
+find . -type f -exec sed -i 's/5.10.1/5.11.5/g' {} +
+git restore --source evpn_demo_nvue_5.12 -- 'CL5.14_Workshop_Lab-Guide.pdf'
+git restore --source evpn_demo_nvue_5.12 -- 'CL_demo_reference_topology.svg'
+git restore --source evpn_demo_nvue_5.15 -- 'doc_update_test.py'
+
+git rm -r '**/startup.yaml' '**/startup_set.yaml'
+git commit -m "Remove all startup.yaml and startup_set.yaml files"
+git push
+
+git diff evpn_demo_nvue_5.12..evpn_demo_nvue_5.13 -- roles/backup/tasks/main.yml
+#commit
+git add .
+git commit -m "backporting changes from 5.12 to 5.11"
+#swap branches-1
+git checkout evpn_demo_nvue_5.12
+git branch -m evpn_demo_nvue_5.11 backup_5.11
+git branch -D evpn_demo_nvue_5.11
+git branch -m backport-5.12-to-5.11 evpn_demo_nvue_5.11
+#swap branches-2 copy
+git checkout evpn_demo_nvue_5.12
+git branch -m evpn_demo_nvue_5.11 backup_5.11
+git branch -m backport-5.12-to-5.11 evpn_demo_nvue_5.11
+
+
+git push origin backup_5.11
+
+git push --force-with-lease origin evpn_demo_nvue_5.11
+git branch --set-upstream-to=origin/evpn_demo_nvue_5.11 evpn_demo_nvue_5.11
+
+
+
+cd /home/ubuntu/Cumulus-Linux-demo/
+export repo_path=$PWD
+export username=berkinkartal
+export user_token=glpat-YDR6-BfjanKfgyOMB9lyHW86MQp1OjhsZXc2Cw.01.120snad2d
+export gitlab_email=berkinkartal@gmail.com
+/usr/bin/ansible-playbook playbooks/nvue.yml -i inventories/$EVPN_DEMO_ENV/hosts

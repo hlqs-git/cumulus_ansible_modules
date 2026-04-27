@@ -1,0 +1,99 @@
+graph "Cumulus Linux demo reference topology" {
+  "oob-mgmt-server"  [function="oob-server" cpu="2" memory="1536" os="generic/ubuntu2204"]
+  "oob-mgmt-switch"  [function="oob-switch"  mgmt_ip="192.168.200.251"]
+  "spine01" [function="spine" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.2" ztp="helper_files/cumulus-ztp"]
+  "spine02" [function="spine" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.3" ztp="helper_files/cumulus-ztp"]
+  "spine03" [function="spine" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.4" ztp="helper_files/cumulus-ztp"]
+  "spine04" [function="spine" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.5" ztp="helper_files/cumulus-ztp"]
+  "leaf01" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.6" ztp="helper_files/cumulus-ztp"]
+  "leaf02" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.7" ztp="helper_files/cumulus-ztp"]
+  "leaf03" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.8" ztp="helper_files/cumulus-ztp"]
+  "leaf04" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.9" ztp="helper_files/cumulus-ztp"]
+  "border01" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.16" ztp="helper_files/cumulus-ztp"]
+  "border02" [function="leaf" os="cumulus-vx-5.10.1" mgmt_ip="192.168.200.17" ztp="helper_files/cumulus-ztp"]
+  "server01" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.10" cpu="1"]
+  "server02" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.11" cpu="1"]
+  "server03" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.12" cpu="1"]
+  "server04" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.13" cpu="1"]
+  "server05" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.14" cpu="1"]
+  "server06" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.15" cpu="1"]
+  "server07" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.18" cpu="1"]
+  "server08" [function="host" memory="1024" cpu="1" os="generic/ubuntu2204" mgmt_ip="192.168.200.19" cpu="1"]
+  "fw1" [function="leaf" os="generic/ubuntu2204" mgmt_ip="192.168.200.20"]
+  "fw2" [function="leaf" os="generic/ubuntu2204" mgmt_ip="192.168.200.21"]
+  "netq-ts" [os="netq-ts-cloud-4.5.0" mgmt_ip="192.168.200.250"]
+    "leaf01":"swp49" -- "leaf02":"swp49"
+    "leaf01":"swp50" -- "leaf02":"swp50"
+    "leaf03":"swp49" -- "leaf04":"swp49"
+    "leaf03":"swp50" -- "leaf04":"swp50"
+    "leaf01":"swp51" -- "spine01":"swp1"
+    "leaf01":"swp52" -- "spine02":"swp1"
+    "leaf01":"swp53" -- "spine03":"swp1"
+    "leaf01":"swp54" -- "spine04":"swp1"
+    "spine01":"swp2" -- "leaf02":"swp51"
+    "leaf02":"swp52" -- "spine02":"swp2"
+    "leaf02":"swp53" -- "spine03":"swp2"
+    "leaf02":"swp54" -- "spine04":"swp2"
+    "leaf03":"swp51" -- "spine01":"swp3"
+    "leaf03":"swp52" -- "spine02":"swp3"
+    "leaf03":"swp53" -- "spine03":"swp3"
+    "leaf04":"swp51" -- "spine01":"swp4"
+    "leaf04":"swp52" -- "spine02":"swp4"
+    "leaf03":"swp54" -- "spine04":"swp3"
+    "leaf04":"swp53" -- "spine03":"swp4"
+    "leaf04":"swp54" -- "spine04":"swp4"
+    "server02":"eth1" -- "leaf01":"swp2"
+    "server02":"eth2" -- "leaf02":"swp2"
+    "server01":"eth2" -- "leaf02":"swp1"
+    "server01":"eth1" -- "leaf01":"swp1"
+    "server03":"eth1" -- "leaf01":"swp3"
+    "server03":"eth2" -- "leaf02":"swp3"
+    "server04":"eth1" -- "leaf03":"swp1"
+    "server04":"eth2" -- "leaf04":"swp1"
+    "server05":"eth1" -- "leaf03":"swp2"
+    "server05":"eth2" -- "leaf04":"swp2"
+    "server06":"eth1" -- "leaf03":"swp3"
+    "server06":"eth2" -- "leaf04":"swp3"
+    "border01":"swp51" -- "spine01":"swp5"
+    "border01":"swp52" -- "spine02":"swp5"
+    "spine03":"swp5" -- "border01":"swp53"
+    "border01":"swp54" -- "spine04":"swp5"
+    "server07":"eth1" -- "border01":"swp1"
+    "server08":"eth1" -- "border01":"swp2"
+    "border01":"swp3" -- "fw1":"eth1"
+    "border01":"swp4" -- "fw2":"eth1"
+    "spine01":"swp6" -- "border02":"swp51"
+    "spine02":"swp6" -- "border02":"swp52"
+    "border02":"swp53" -- "spine03":"swp6"
+    "spine04":"swp6" -- "border02":"swp54"
+    "server07":"eth2" -- "border02":"swp1"
+    "server08":"eth2" -- "border02":"swp2"
+    "border01":"swp49" -- "border02":"swp49"
+    "border01":"swp50" -- "border02":"swp50"
+    "border02":"swp3" -- "fw1":"eth2"
+    "border02":"swp4" -- "fw2":"eth2"
+
+   "oob-mgmt-server":"eth1" -- "oob-mgmt-switch":"swp1"
+   "server01":"eth0" -- "oob-mgmt-switch":"swp2" [left_mac="44:38:39:11:01:01"]
+   "server02":"eth0" -- "oob-mgmt-switch":"swp3" [left_mac="44:38:39:11:01:02"]
+   "server03":"eth0" -- "oob-mgmt-switch":"swp4" [left_mac="44:38:39:11:01:03"]
+   "server04":"eth0" -- "oob-mgmt-switch":"swp5" [left_mac="44:38:39:11:01:04"]
+   "server05":"eth0" -- "oob-mgmt-switch":"swp6" [left_mac="44:38:39:11:01:05"]
+   "server06":"eth0" -- "oob-mgmt-switch":"swp7" [left_mac="44:38:39:11:01:06"]
+   "server07":"eth0" -- "oob-mgmt-switch":"swp8" [left_mac="44:38:39:11:01:07"]
+   "server08":"eth0" -- "oob-mgmt-switch":"swp9" [left_mac="44:38:39:11:01:08"]
+   "leaf01":"eth0" -- "oob-mgmt-switch":"swp10" [left_mac="44:38:39:22:01:01"]
+   "leaf02":"eth0" -- "oob-mgmt-switch":"swp11" [left_mac="44:38:39:22:01:02"]
+   "leaf03":"eth0" -- "oob-mgmt-switch":"swp12" [left_mac="44:38:39:22:01:03"]
+   "leaf04":"eth0" -- "oob-mgmt-switch":"swp13" [left_mac="44:38:39:22:01:04"]
+   "spine01":"eth0" -- "oob-mgmt-switch":"swp14" [left_mac="44:38:39:22:01:05"]
+   "spine02":"eth0" -- "oob-mgmt-switch":"swp15" [left_mac="44:38:39:22:01:06"]
+   "spine03":"eth0" -- "oob-mgmt-switch":"swp16" [left_mac="44:38:39:22:01:07"]
+   "spine04":"eth0" -- "oob-mgmt-switch":"swp17" [left_mac="44:38:39:22:01:08"]
+   "border01":"eth0" -- "oob-mgmt-switch":"swp18" [left_mac="44:38:39:33:01:01"]
+   "border02":"eth0" -- "oob-mgmt-switch":"swp19" [left_mac="44:38:39:33:01:02"]
+   "fw1":"eth0" -- "oob-mgmt-switch":"swp20" [left_mac="44:38:39:33:01:03"]
+   "fw2":"eth0" -- "oob-mgmt-switch":"swp21" [left_mac="44:38:39:33:01:04"]
+   "netq-ts":"eth0" -- "oob-mgmt-switch":"swp22" [left_mac="44:38:39:33:01:05"]
+
+}

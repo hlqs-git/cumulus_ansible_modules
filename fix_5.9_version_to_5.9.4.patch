@@ -1,0 +1,788 @@
+diff --git a/inventories/evpn_centralized/README.md b/inventories/evpn_centralized/README.md
+index 86c10c4..864bb45 100644
+--- a/inventories/evpn_centralized/README.md
++++ b/inventories/evpn_centralized/README.md
+@@ -31,7 +31,7 @@ This repo includes the configuration of the following features and services:
+ 
+ ### Devices
+ 
+-The sample topology consists of 10 switches running Cumulus Linux 5.9.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
++The sample topology consists of 10 switches running Cumulus Linux 5.9.4, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+ 
+ | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
+ | -------- | ---------- | --------- | ---------- | ------------ |
+@@ -508,7 +508,7 @@ rtt min/avg/max/mdev = 2.052/2.375/2.845/0.340 ms
+ 
+ ### Switches Configuration
+ 
+-Although Cumulus Linux 5.9.1 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
++Although Cumulus Linux 5.9.4 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
+ 
+ In the verification steps below, we use the combination of NVUE, Linux and NCLU commands. We present all outputs on `leaf01`. As the border leaves are the default gateway VTEPs, they will host the SVI (and VRR) as subnets gateway which is advertised using the `nv set evpn route-advertise default-gateway on` command. 
+ 
+@@ -518,13 +518,13 @@ Login to `leaf01`:
+ ```bash
+ ubuntu@server:~$ ssh cumulus@leaf01
+ ####################################################################################
+-#  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++#  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+ #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+ #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
+ #  For any questions or technical support, visit our community site at:             #
+ #  https://www.nvidia.com/en-us/support                                             #
+ #####################################################################################
+-Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.10.179-1+cl5.9.1u25 (2023-08-04) x86_64
++Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.10.179-1+cl5.9.4u25 (2023-08-04) x86_64
+ #####################################################################################
+ #                     You are successfully logged in to: leaf01                     #
+ #####################################################################################
+@@ -539,7 +539,7 @@ cumulus@leaf01:mgmt:~$ nv config show
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -695,7 +695,7 @@ cumulus@leaf01:mgmt:~$ nv config show
+           #####################################################################################
+         pre-login: |-
+           #####################################################################################
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
+           #  For any questions or technical support, visit our community site at:             #
+@@ -868,7 +868,7 @@ nv set system message post-login '##############################################
+ #                     You are successfully logged in to: leaf01                     #
+ #####################################################################################'
+ nv set system message pre-login '#####################################################################################
+-#  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++#  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+ #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+ #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.     #
+ #  For any questions or technical support, visit our community site at:             #
+@@ -1044,7 +1044,7 @@ anycast-ip              10.0.1.12                  10.0.1.12                  -
+ bridge-priority         32768                      32768                      -
+ bridge-stp              on                         on                         -
+ bridge-type             vlan-aware                 vlan-aware                 -
+-clag-pkg-version        1.6.0-cl5.9.1u15           1.6.0-cl5.9.1u15           -
++clag-pkg-version        1.6.0-cl5.9.4u15           1.6.0-cl5.9.4u15           -
+ clag-protocol-version   1.6.1                      1.6.1                      -
+ peer-ip                 fe80::4ab0:2dff:fe8e:4901  fe80::4ab0:2dff:fe8e:4901  -
+ peerlink-bridge-member  Yes                        Yes                        -
+@@ -1609,12 +1609,12 @@ iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
+ ```
+ ```bash
+ ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
+-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.1 (Linux Kernel 5.10.179-1+cl5.9.1u25)"
++iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.4 (Linux Kernel 5.10.179-1+cl5.9.4u25)"
+ ```
+ You can examine all MIBs by running `snmpwalk` command:
+ ```bash
+ ubuntu@server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
+-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.1 (Linux Kernel 5.10.179-1+cl5.9.1u25)"
++iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.4 (Linux Kernel 5.10.179-1+cl5.9.4u25)"
+ iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
+ iso.3.6.1.2.1.1.3.0 = Timeticks: (1777064) 4:56:10.64
+ iso.3.6.1.2.1.1.4.0 = STRING: "root"
+diff --git a/inventories/evpn_centralized/README_AIR.md b/inventories/evpn_centralized/README_AIR.md
+index 106bec2..93cc70b 100644
+--- a/inventories/evpn_centralized/README_AIR.md
++++ b/inventories/evpn_centralized/README_AIR.md
+@@ -36,7 +36,7 @@ This demo includes the following features and services:
+ 
+ ### Devices
+ 
+-The topology consist of 10 switches running Cumulus Linux 5.9.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
++The topology consist of 10 switches running Cumulus Linux 5.9.4, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+ 
+ | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
+ | -------- | ---------- | --------- | ---------- | ------------ |
+@@ -332,7 +332,7 @@ rtt min/avg/max/mdev = 2.052/2.375/2.845/0.340 ms
+ 
+ ### Switches Configuration 
+ 
+-Althought Cumulus Linux 5.9.1 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
++Althought Cumulus Linux 5.9.4 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
+ 
+ In the verification steps below, we use the combination of NVUE, Linux and NCLU commands. We present all outputs on `leaf01`. As the border leaves are the default gateway VTEPs, they will host the SVI (and VRR) as subnets gateway which is advertised using the `nv set evpn route-advertise default-gateway on` command. 
+ 
+@@ -342,13 +342,13 @@ Login to `leaf01`:
+ ```bash
+ ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
+ ####################################################################################
+-#  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++#  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+ #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+ #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
+ #  For any questions or technical support, visit our community site at:             #
+ #  https://www.nvidia.com/en-us/support                                             #
+ #####################################################################################
+-Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.10.179-1+cl5.9.1u25 (2023-08-04) x86_64
++Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.10.179-1+cl5.9.4u25 (2023-08-04) x86_64
+ #####################################################################################
+ #                     You are successfully logged in to: leaf01                     #
+ #####################################################################################
+@@ -363,7 +363,7 @@ cumulus@leaf01:mgmt:~$ nv config show
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -519,7 +519,7 @@ cumulus@leaf01:mgmt:~$ nv config show
+           #####################################################################################
+         pre-login: |-
+           #####################################################################################
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
+           #  For any questions or technical support, visit our community site at:             #
+@@ -644,7 +644,7 @@ nv set system message post-login '##############################################
+ #                     You are successfully logged in to: leaf01                     #
+ #####################################################################################'
+ nv set system message pre-login '#####################################################################################
+-#  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            #
++#  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            #
+ #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
+ #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.     #
+ #  For any questions or technical support, visit our community site at:             #
+@@ -822,7 +822,7 @@ anycast-ip              10.0.1.12                  10.0.1.12                  -
+ bridge-priority         32768                      32768                      -
+ bridge-stp              on                         on                         -
+ bridge-type             vlan-aware                 vlan-aware                 -
+-clag-pkg-version        1.6.0-cl5.9.1u15           1.6.0-cl5.9.1u15           -
++clag-pkg-version        1.6.0-cl5.9.4u15           1.6.0-cl5.9.4u15           -
+ clag-protocol-version   1.6.1                      1.6.1                      -
+ peer-ip                 fe80::4ab0:2dff:fe8e:4901  fe80::4ab0:2dff:fe8e:4901  -
+ peerlink-bridge-member  Yes                        Yes                        -
+@@ -1390,12 +1390,12 @@ iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
+ ```
+ ```bash
+ ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
+-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.1 (Linux Kernel 5.10.179-1+cl5.9.1u25)"
++iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.4 (Linux Kernel 5.10.179-1+cl5.9.4u25)"
+ ```
+ You can examine all MIBs by running `snmpwalk` command:
+ ```bash
+ ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
+-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.1 (Linux Kernel 5.10.179-1+cl5.9.1u25)"
++iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.9.4 (Linux Kernel 5.10.179-1+cl5.9.4u25)"
+ iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
+ iso.3.6.1.2.1.1.3.0 = Timeticks: (1777064) 4:56:10.64
+ iso.3.6.1.2.1.1.4.0 = STRING: "root"
+diff --git a/inventories/evpn_centralized/config/border01/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/border01/etc/nvue.d/startup.yaml
+index 73ed135..5160f89 100755
+--- a/inventories/evpn_centralized/config/border01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/border01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -235,7 +235,7 @@
+           #######################################################################################
+         pre-login: |-
+           ####################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                              # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                              # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed         # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.       # 
+           #  For any questions or technical support, visit our community site at:               # 
+diff --git a/inventories/evpn_centralized/config/border02/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/border02/etc/nvue.d/startup.yaml
+index 3d74fbb..8e2dcb8 100755
+--- a/inventories/evpn_centralized/config/border02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/border02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -235,7 +235,7 @@
+           #######################################################################################
+         pre-login: |-
+           ####################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                              # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                              # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed         # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.       # 
+           #  For any questions or technical support, visit our community site at:               # 
+diff --git a/inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml
+index b9f1002..fcda1a5 100755
+--- a/inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/leaf01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -231,7 +231,7 @@
+           #####################################################################################
+         pre-login: |-
+           ##################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+           #  For any questions or technical support, visit our community site at:             # 
+diff --git a/inventories/evpn_centralized/config/leaf02/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/leaf02/etc/nvue.d/startup.yaml
+index 7adb051..9bf7a4e 100755
+--- a/inventories/evpn_centralized/config/leaf02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/leaf02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -231,7 +231,7 @@
+           #####################################################################################
+         pre-login: |-
+           ##################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+           #  For any questions or technical support, visit our community site at:             # 
+diff --git a/inventories/evpn_centralized/config/leaf03/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/leaf03/etc/nvue.d/startup.yaml
+index 71ef3af..e2968ac 100755
+--- a/inventories/evpn_centralized/config/leaf03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/leaf03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -231,7 +231,7 @@
+           #####################################################################################
+         pre-login: |-
+           ##################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+           #  For any questions or technical support, visit our community site at:             # 
+diff --git a/inventories/evpn_centralized/config/leaf04/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/leaf04/etc/nvue.d/startup.yaml
+index 282635d..b922b2e 100755
+--- a/inventories/evpn_centralized/config/leaf04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/leaf04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+@@ -231,7 +231,7 @@
+           #####################################################################################
+         pre-login: |-
+           ##################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                            # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                            # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+           #  For any questions or technical support, visit our community site at:             # 
+diff --git a/inventories/evpn_centralized/config/spine01/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/spine01/etc/nvue.d/startup.yaml
+index 785ee90..828e3dc 100755
+--- a/inventories/evpn_centralized/config/spine01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/spine01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+@@ -141,7 +141,7 @@
+           ######################################################################################
+         pre-login: |-
+           ###################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                             # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                             # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
+           #  For any questions or technical support, visit our community site at:              # 
+diff --git a/inventories/evpn_centralized/config/spine02/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/spine02/etc/nvue.d/startup.yaml
+index ffa05e8..dd9fe29 100755
+--- a/inventories/evpn_centralized/config/spine02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/spine02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+@@ -141,7 +141,7 @@
+           ######################################################################################
+         pre-login: |-
+           ###################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                             # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                             # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
+           #  For any questions or technical support, visit our community site at:              # 
+diff --git a/inventories/evpn_centralized/config/spine03/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/spine03/etc/nvue.d/startup.yaml
+index ecffbaa..4ffdcda 100755
+--- a/inventories/evpn_centralized/config/spine03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/spine03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+@@ -141,7 +141,7 @@
+           ######################################################################################
+         pre-login: |-
+           ###################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                             # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                             # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
+           #  For any questions or technical support, visit our community site at:              # 
+diff --git a/inventories/evpn_centralized/config/spine04/etc/nvue.d/startup.yaml b/inventories/evpn_centralized/config/spine04/etc/nvue.d/startup.yaml
+index e79b2bd..d98f554 100755
+--- a/inventories/evpn_centralized/config/spine04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_centralized/config/spine04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+@@ -141,7 +141,7 @@
+           ######################################################################################
+         pre-login: |-
+           ###################################################################################### 
+-          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.1                                             # 
++          #  Welcome to NVIDIA Cumulus VX (TM) 5.9.4                                             # 
+           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed        # 
+           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.      # 
+           #  For any questions or technical support, visit our community site at:              # 
+diff --git a/inventories/evpn_l2only/config/border01/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/border01/etc/nvue.d/startup.yaml
+index 87d36cc..c37bea4 100755
+--- a/inventories/evpn_l2only/config/border01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/border01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/border02/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/border02/etc/nvue.d/startup.yaml
+index e297201..5f028bd 100755
+--- a/inventories/evpn_l2only/config/border02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/border02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/leaf01/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/leaf01/etc/nvue.d/startup.yaml
+index c47a378..963d360 100755
+--- a/inventories/evpn_l2only/config/leaf01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/leaf01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/leaf02/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/leaf02/etc/nvue.d/startup.yaml
+index 81e3aa7..72c0438 100755
+--- a/inventories/evpn_l2only/config/leaf02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/leaf02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/leaf03/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/leaf03/etc/nvue.d/startup.yaml
+index 685c7b9..9eb8b80 100755
+--- a/inventories/evpn_l2only/config/leaf03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/leaf03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/leaf04/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/leaf04/etc/nvue.d/startup.yaml
+index dbba975..4ac8f5c 100755
+--- a/inventories/evpn_l2only/config/leaf04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/leaf04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_l2only/config/spine01/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/spine01/etc/nvue.d/startup.yaml
+index d29cfb4..bf5045a 100755
+--- a/inventories/evpn_l2only/config/spine01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/spine01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_l2only/config/spine02/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/spine02/etc/nvue.d/startup.yaml
+index 5d9b74e..9fcb346 100755
+--- a/inventories/evpn_l2only/config/spine02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/spine02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_l2only/config/spine03/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/spine03/etc/nvue.d/startup.yaml
+index 6f5be0c..5c2e547 100755
+--- a/inventories/evpn_l2only/config/spine03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/spine03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_l2only/config/spine04/etc/nvue.d/startup.yaml b/inventories/evpn_l2only/config/spine04/etc/nvue.d/startup.yaml
+index 7217793..488ae74 100755
+--- a/inventories/evpn_l2only/config/spine04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_l2only/config/spine04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_mh/config/border01/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/border01/etc/nvue.d/startup.yaml
+index bf92f23..0d89484 100755
+--- a/inventories/evpn_mh/config/border01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/border01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/border02/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/border02/etc/nvue.d/startup.yaml
+index b8713fd..41f2a29 100755
+--- a/inventories/evpn_mh/config/border02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/border02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml
+index e6cde8e..2a03c11 100755
+--- a/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/leaf01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/leaf02/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/leaf02/etc/nvue.d/startup.yaml
+index 43557da..6d9a3c1 100755
+--- a/inventories/evpn_mh/config/leaf02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/leaf02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/leaf03/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/leaf03/etc/nvue.d/startup.yaml
+index 85ef0e4..5a134cb 100755
+--- a/inventories/evpn_mh/config/leaf03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/leaf03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/leaf04/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/leaf04/etc/nvue.d/startup.yaml
+index d5d01dc..8cadf79 100755
+--- a/inventories/evpn_mh/config/leaf04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/leaf04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_mh/config/spine01/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/spine01/etc/nvue.d/startup.yaml
+index 359c56f..f551fc0 100755
+--- a/inventories/evpn_mh/config/spine01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/spine01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_mh/config/spine02/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/spine02/etc/nvue.d/startup.yaml
+index 1b71518..d5b18a9 100755
+--- a/inventories/evpn_mh/config/spine02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/spine02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_mh/config/spine03/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/spine03/etc/nvue.d/startup.yaml
+index 7a6f75e..8fd74a9 100755
+--- a/inventories/evpn_mh/config/spine03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/spine03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_mh/config/spine04/etc/nvue.d/startup.yaml b/inventories/evpn_mh/config/spine04/etc/nvue.d/startup.yaml
+index 4316449..f8dc033 100755
+--- a/inventories/evpn_mh/config/spine04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_mh/config/spine04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_symmetric/config/border01/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/border01/etc/nvue.d/startup.yaml
+index bc5b316..290c02c 100755
+--- a/inventories/evpn_symmetric/config/border01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/border01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/border02/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/border02/etc/nvue.d/startup.yaml
+index 8ffee0f..83ddc02 100755
+--- a/inventories/evpn_symmetric/config/border02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/border02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/leaf01/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/leaf01/etc/nvue.d/startup.yaml
+index aa7e51d..c2c904c 100755
+--- a/inventories/evpn_symmetric/config/leaf01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/leaf01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/leaf02/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/leaf02/etc/nvue.d/startup.yaml
+index 6d2aef5..06be0b2 100755
+--- a/inventories/evpn_symmetric/config/leaf02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/leaf02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/leaf03/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/leaf03/etc/nvue.d/startup.yaml
+index 54e98b2..32d5c4e 100755
+--- a/inventories/evpn_symmetric/config/leaf03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/leaf03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/leaf04/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/leaf04/etc/nvue.d/startup.yaml
+index c02245a..17f489f 100755
+--- a/inventories/evpn_symmetric/config/leaf04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/leaf04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     bridge:
+       domain:
+diff --git a/inventories/evpn_symmetric/config/spine01/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/spine01/etc/nvue.d/startup.yaml
+index d29cfb4..bf5045a 100755
+--- a/inventories/evpn_symmetric/config/spine01/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/spine01/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_symmetric/config/spine02/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/spine02/etc/nvue.d/startup.yaml
+index 5d9b74e..9fcb346 100755
+--- a/inventories/evpn_symmetric/config/spine02/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/spine02/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_symmetric/config/spine03/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/spine03/etc/nvue.d/startup.yaml
+index 6f5be0c..5c2e547 100755
+--- a/inventories/evpn_symmetric/config/spine03/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/spine03/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
+diff --git a/inventories/evpn_symmetric/config/spine04/etc/nvue.d/startup.yaml b/inventories/evpn_symmetric/config/spine04/etc/nvue.d/startup.yaml
+index 7217793..488ae74 100755
+--- a/inventories/evpn_symmetric/config/spine04/etc/nvue.d/startup.yaml
++++ b/inventories/evpn_symmetric/config/spine04/etc/nvue.d/startup.yaml
+@@ -2,7 +2,7 @@
+     model: VX
+     nvue-api-version: nvue_v1
+     rev-id: 1.0
+-    version: Cumulus Linux 5.9.1
++    version: Cumulus Linux 5.9.4
+ - set:
+     evpn:
+       enable: on
