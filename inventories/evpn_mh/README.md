@@ -49,7 +49,7 @@ This demo includes the following features and services:
 
 ### Devices
 
-The topology consists of 10 switches running Cumulus Linux 5.10.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consists of 10 switches running Cumulus Linux 5.10.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
 | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
 | -------- | ---------- | --------- | ---------- | ------------ |
@@ -211,10 +211,10 @@ Then follow the below steps from a shell session on the ansible server (`oob-mgm
 ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
 ```
 
-2) Navigate to the `evpn_demo_nvue_5.x` branch:
+2) Navigate to the `evpn_demo_nvue_5.10` branch:
 ```bash
 ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.10
 ```
 
 3) Test ansible server and topology devices connectivity using the ansible `ping` module:
@@ -567,7 +567,7 @@ rtt min/avg/max/mdev = 1.918/2.350/3.133/0.557 ms
 
 ### Switches Configuration 
 
-Although Cumulus Linux 5.10.1 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
+Although Cumulus Linux 5.10.0 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
 
 In the verification steps below, we use the combination of NVUE, Linux and NCLU commands. We present all outputs on `leaf01` as a reference. The border leaves serve as the Multicast Rendezvous Points (RP), they have additional PIM configuration and will be presented on the `border01`.
 
@@ -575,14 +575,14 @@ Login to `leaf01`:
 ```bash
 ubuntu@server:~$ ssh cumulus@leaf01
 #####################################################################################
-#  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                         #
+#  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                         #
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
 #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
 #  For any questions or technical support, visit our community site at:             #
 #  https://www.nvidia.com/en-us/support                                             #
 #####################################################################################
-Linux leaf01 5.10.1-cl-1-amd64 
-#1 SMP Debian 5.10.179-1+cl5.10.1u25 (2023-08-04) x86_64
+Linux leaf01 5.10.0-cl-1-amd64 
+#1 SMP Debian 5.10.079-1+cl5.10.0u25 (2023-08-04) x86_64
 #####################################################################################
 #                     You are successfully logged in to: leaf01                     #
 #####################################################################################
@@ -598,7 +598,7 @@ cumulus@leaf01:mgmt:~$ nv config show
     model: VX
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.10.1
+    version: Cumulus Linux 5.10.0
 - set:
     bridge:
       domain:
@@ -815,7 +815,7 @@ cumulus@leaf01:mgmt:~$ nv config show
           #####################################################################################
         pre-login: |-
           #####################################################################################
-          #  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                            #
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                            #
           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
           #  For any questions or technical support, visit our community site at:             #
@@ -1021,7 +1021,7 @@ nv set system message post-login '##############################################
 #                     You are successfully logged in to: leaf01                     #
 #####################################################################################'
 nv set system message pre-login '#####################################################################################
-#  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                            #
+#  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                            #
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.     #
 #  For any questions or technical support, visit our community site at:             #
@@ -2265,12 +2265,12 @@ iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
 ```
 ```bash
 ubuntu@server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.1 (Linux Kernel 5.10.179-1+cl5.10.1u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.0 (Linux Kernel 5.10.079-1+cl5.10.0u25)"
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
 ubuntu@server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.1 (Linux Kernel 5.10.179-1+cl5.10.1u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.0 (Linux Kernel 5.10.079-1+cl5.10.0u25)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
 iso.3.6.1.2.1.1.3.0 = Timeticks: (1029673) 2:51:36.73
 iso.3.6.1.2.1.1.4.0 = STRING: "root"
