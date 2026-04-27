@@ -2,7 +2,7 @@
     model: vx
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.13.0
+    version: Cumulus Linux 5.13.1
 - set:
     bridge:
       domain:
@@ -37,14 +37,23 @@
     interface:
       bond1:
         bond:
-          lacp-bypass: on
           member:
             swp1: {}
-          mode: lacp
         bridge:
           domain:
             br_default:
               access: 10
+        evpn:
+          multihoming:
+            segment:
+              local-id: 1
+      bond1-3:
+        bond:
+          lacp-bypass: on
+          mode: lacp
+        bridge:
+          domain:
+            br_default:
               stp:
                 admin-edge: on
                 auto-edge: on
@@ -53,57 +62,34 @@
           multihoming:
             segment:
               enable: on
-              local-id: 1
               mac-address: 44:38:39:BE:EF:BB
         link:
           mtu: 9216
         type: bond
       bond2:
         bond:
-          lacp-bypass: on
           member:
             swp2: {}
-          mode: lacp
         bridge:
           domain:
             br_default:
               access: 20
-              stp:
-                admin-edge: on
-                auto-edge: on
-                bpdu-guard: on
         evpn:
           multihoming:
             segment:
-              enable: on
               local-id: 2
-              mac-address: 44:38:39:BE:EF:BB
-        link:
-          mtu: 9216
-        type: bond
       bond3:
         bond:
-          lacp-bypass: on
           member:
             swp3: {}
-          mode: lacp
         bridge:
           domain:
             br_default:
               access: 30
-              stp:
-                admin-edge: on
-                auto-edge: on
-                bpdu-guard: on
         evpn:
           multihoming:
             segment:
-              enable: on
               local-id: 3
-              mac-address: 44:38:39:BE:EF:BB
-        link:
-          mtu: 9216
-        type: bond
       eth0:
         ip:
           address:
@@ -119,108 +105,58 @@
             address-family:
               ipv4-unicast:
                 use-source: 10.10.10.4
-            enable: on
         type: loopback
-      swp51:
+      lo,swp51-54,vlan10,20,30:
+        router:
+          pim:
+            enable: on
+      swp51-54:
         evpn:
           multihoming:
             uplink: on
         link:
           state:
             up: {}
-        router:
-          pim:
-            enable: on
-        type: swp
-      swp52:
-        evpn:
-          multihoming:
-            uplink: on
-        link:
-          state:
-            up: {}
-        router:
-          pim:
-            enable: on
-        type: swp
-      swp53:
-        evpn:
-          multihoming:
-            uplink: on
-        link:
-          state:
-            up: {}
-        router:
-          pim:
-            enable: on
-        type: swp
-      swp54:
-        evpn:
-          multihoming:
-            uplink: on
-        link:
-          state:
-            up: {}
-        router:
-          pim:
-            enable: on
         type: swp
       vlan10:
         ip:
           address:
             10.1.10.5/24: {}
-          igmp:
-            enable: on
-          vrf: RED
           vrr:
             address:
               10.1.10.1/24: {}
-            enable: on
             mac-address: 00:00:00:00:00:10
+        vlan: 10
+      vlan10,20:
+        ip:
+          vrf: RED
+      vlan10,20,30:
+        ip:
+          igmp:
+            enable: on
+          vrr:
+            enable: on
             state:
               up: {}
-        router:
-          pim:
-            enable: on
         type: svi
-        vlan: 10
       vlan20:
         ip:
           address:
             10.1.20.5/24: {}
-          igmp:
-            enable: on
-          vrf: RED
           vrr:
             address:
               10.1.20.1/24: {}
-            enable: on
             mac-address: 00:00:00:00:00:20
-            state:
-              up: {}
-        router:
-          pim:
-            enable: on
-        type: svi
         vlan: 20
       vlan30:
         ip:
           address:
             10.1.30.5/24: {}
-          igmp:
-            enable: on
           vrf: BLUE
           vrr:
             address:
               10.1.30.1/24: {}
-            enable: on
             mac-address: 00:00:00:00:00:30
-            state:
-              up: {}
-        router:
-          pim:
-            enable: on
-        type: svi
         vlan: 30
     nve:
       vxlan:
@@ -288,7 +224,7 @@
         user:
           cumulus:
             full-name: cumulus
-            hashed-password: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+            hashed-password: '*'
             role: system-admin
       api:
         state: enabled
@@ -305,17 +241,18 @@
         anycast-mac: 44:38:39:BE:EF:BB
       hostname: leaf04
       message:
-        post-login: "#####################################################################################\
-          \ \n#                     You are successfully logged in to: leaf04    \
-          \                 # \n#####################################################################################"
-        pre-login: "#####################################################################################\
-          \ \n#  Welcome to NVIDIA Cumulus VX (TM) 5.13.0                        \
-          \                    # \n#  NVIDIA Cumulus VX (TM) is a community supported\
-          \ virtual appliance designed       # \n#  for experiencing, testing and\
-          \ prototyping NVIDIA Cumulus' latest technology.     # \n#  For any questions\
-          \ or technical support, visit our community site at:             # \n# \
-          \ https://www.nvidia.com/en-us/support                                 \
-          \            # \n#####################################################################################"
+        post-login: |-
+          ##################################################################################### 
+          #                     You are successfully logged in to: leaf04                     # 
+          #####################################################################################
+        pre-login: |-
+          ##################################################################################### 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.13.1                                            # 
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+          #  For any questions or technical support, visit our community site at:             # 
+          #  https://www.nvidia.com/en-us/support                                             # 
+          #####################################################################################
       reboot:
         mode: cold
       snmp-server:
