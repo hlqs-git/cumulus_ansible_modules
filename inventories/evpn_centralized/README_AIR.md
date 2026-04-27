@@ -249,32 +249,33 @@ Default switch credentials are:
 Log into `server01`:
 ```bash
 ubuntu@oob-mgmt-server:~$ ssh server01
-ubuntu@server01s password:
-Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-164-generic x86_64)
+ubuntu@server01's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-174-generic x86_64)
 
  * Documentation:  https://help.ubuntu.com
  * Management:     https://landscape.canonical.com
  * Support:        https://ubuntu.com/pro
 
+ * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
+   just raised the bar for easy, resilient and secure K8s cluster deployment.
+
+   https://ubuntu.com/engage/secure-kubernetes-at-the-edge
 
 Expanded Security Maintenance for Applications is not enabled.
 
-115 updates can be applied immediately.
-103 of these updates are standard security updates.
+24 updates can be applied immediately.
 To see these additional updates run: apt list --upgradable
 
 Enable ESM Apps to receive additional future security updates.
 See https://ubuntu.com/esm or run: sudo pro status
 
-New release '24.04.4 LTS' available.
-Run 'do-release-upgrade' to upgrade to it.
 
-
+*** System restart required ***
 #########################################################
 #      You are successfully logged in to: server01      #
 #########################################################
-Last login: Thu Apr 16 12:53:07 2026 from 192.168.200.1
-ubuntu@server01:~$ 
+Last login: Thu Apr 16 14:09:31 2026 from 192.168.200.1
+ubuntu@server01:~$ ^C
 ```
 
 Check `server04` reachability to validate L2 intra-VLAN connectivity:
@@ -340,12 +341,12 @@ In the verification steps below, we use the combination of NVUE, Linux and NCLU 
 
 Configuration of `leaf01`: 
 ```bash
-cumulus@leaf01:mgmt:~$ nv config show
+cumulus@leaf01:~$ nv config show
 ```
-[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_centralized/config/leaf01/startup.yaml)
+[Configuration backup](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.15/inventories/evpn_centralized/config/leaf01/startup.yaml)
 Border leaf extra configuration (VLAN gateway and routing):
 ```bash
-cumulus@border01:mgmt:~$ nv config show
+cumulus@border01:~$ nv config show
 - set:
 ...
 ...
@@ -395,13 +396,13 @@ cumulus@border01:mgmt:~$ nv config show
 You can also check the exact CLI commands set into the system by using the `nv config show -o commands` command:
 
 ```bash
-cumulus@leaf01:mgmt:~$ nv config show -o commands
+cumulus@leaf01:~$ nv config show -o commands
 ```
 [Configuration backup of nv set config](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/blob/evpn_demo_nvue_5.x/inventories/evpn_centralized/config/leaf01/startup_set.yaml)
 
 
 ```bash
-cumulus@border01:mgmt:~$ nv config show -o commands
+cumulus@border01:~$ nv config show -o commands
 ...
 ...
 nv set evpn route-advertise default-gateway on

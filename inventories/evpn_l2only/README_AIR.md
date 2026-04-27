@@ -1,3 +1,5 @@
+<!-- AIR:tour -->
+
 # Topology
 
 ![air_simulation](https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules/-/raw/evpn_demo_nvue_5.15/CL_demo_reference_topology.png?ref_type=heads&inline=false) 
@@ -177,183 +179,6 @@ __Hostname__| __Local Port__ | __Remote Port__ | __Remote Device__ |
 |           | swp53          | swp6            | spine03           |
 |           | swp54          | swp6            | spine04           |
 
-## Automation
-
-### Ansible
-
-To configure the topology to EVPN Layer 2 Extension inter-subnet routing make sure to start the Cumulus Linux Reference Topology.<br>
-Then follow the below steps from a shell session on the ansible server (`oob-mgmt-server` if in NVIDIA Air)
-
-1) Clone the `cumulus_ansible_modules` repo into `Cumulus-Linux-demo` folder:
-```
-ubuntu@server:~$ git clone https://gitlab.com/cumulus-consulting/goldenturtle/cumulus_ansible_modules /home/ubuntu/Cumulus-Linux-demo
-```
-
-2) Navigate to the `evpn_demo_nvue_5.15` branch:
-```bash
-ubuntu@server:~$ cd Cumulus-Linux-demo/
-ubuntu@server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.15
-```
-
-3) Test ansible server and topology devices connectivity using the ansible `ping` module:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible pod1 -i inventories/evpn_l2only/hosts -m ping
-fw1 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-fw2 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-border02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-spine02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-leaf02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server02 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server01 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server03 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server04 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server05 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server06 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server08 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-server07 | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python"
-    },
-    "changed": false,
-    "ping": "pong"
-}
-```
-
-3) Run `nvue.yaml` ansible playbook to deploy the demo on the fabric:
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ ansible-playbook playbooks/nvue.yml -i inventories/evpn_l2only/hosts --diff
-```
-
-### Playbook Structure
-
-The playbooks have the following important structure:
-* Variables and inventories are stored in the same directory `inventories/`
-* Backup configurations are stored in the `configs``/` folder of the inventory 
-```bash
-ubuntu@server:~/Cumulus-Linux-demo$ cd inventories/evpn_l2only/config
-```
-
 ## Network Configuration and Connectivity Validation
 
 ### Device Access
@@ -410,7 +235,7 @@ Log into `server01`:
 ```bash
 ubuntu@server:~$ ssh server01
 ubuntu@server01's password:
-Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-174-generic x86_64)
 
  * Documentation:  https://help.ubuntu.com
  * Management:     https://landscape.canonical.com
@@ -419,8 +244,7 @@ Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-124-generic x86_64)
 
 Expanded Security Maintenance for Applications is not enabled.
 
-189 updates can be applied immediately.
-143 of these updates are standard security updates.
+19 updates can be applied immediately.
 To see these additional updates run: apt list --upgradable
 
 Enable ESM Apps to receive additional future security updates.
@@ -433,8 +257,7 @@ To check for new updates run: sudo apt update
 #########################################################
 #      You are successfully logged in to: server01      #
 #########################################################
-Last login: Tue Aug 26 12:21:52 2025 from 192.168.200.1
-ubuntu@server01:~$ 
+Last login: Thu Apr 16 14:43:58 2026 from 192.168.200.1
 ```
 
 Check `server04` reachability to validate L2 intra-VLAN connectivity:
@@ -831,7 +654,7 @@ entry-id  MAC address        vlan  interface   remote-dst  src-vni  entry-type  
 
 Verify all underlay routes and VTEP IPs are learned over the default VRF:
 ```bash
-cumulus@leaf01:~$ sudo vtysh -c 'show ip bgp vrf default ipv4'
+cumulus@leaf01:~$   
 BGP table version is 20, local router ID is 10.10.10.1, vrf id 0
 Default local pref 100, local AS 65101
 Status codes:  s suppressed, d damped, h history, u unsorted, * valid, > best, = multipath, + multipath nhg,
