@@ -1299,4 +1299,3 @@ ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ cd inventories/evpn_centralized/con
 ```
 
 <!-- AIR:tour -->
-?cache=8
