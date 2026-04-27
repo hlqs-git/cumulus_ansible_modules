@@ -27,17 +27,7 @@
         ipv4:
           address:
             10.10.10.63/32: {}
-            10.10.100.100/32: {}
-        router:
-          pim:
-            address-family:
-              ipv4-unicast:
-                use-source: 10.10.10.63
         type: loopback
-      lo,swp51-54:
-        router:
-          pim:
-            state: enabled
       swp1-4,51-54:
         link:
           state:
@@ -65,10 +55,6 @@
         graceful-restart:
           mode: helper-only
         state: enabled
-      pim:
-        state: enabled
-        timers:
-          keepalive: 3600
     system:
       aaa:
         class:
@@ -114,6 +100,8 @@
             inbound: {}
           acl-default-whitelist:
             inbound: {}
+      date-time:
+        timezone: Etc/UTC
       dns:
         server:
           1.1.1.1:
@@ -245,21 +233,6 @@
                   profile: bgp-underlay-bfd
                 remote-as: external
             router-id: 10.10.10.63
-            state: enabled
-          pim:
-            address-family:
-              ipv4:
-                rp:
-                  10.10.100.100:
-                    group-range:
-                      224.1.1.0/24: {}
-            ecmp:
-              state: enabled
-            msdp-mesh-group:
-              rpmesh:
-                member-address:
-                  10.10.10.64: {}
-                source-address: 10.10.10.63
             state: enabled
       mgmt:
         router:
