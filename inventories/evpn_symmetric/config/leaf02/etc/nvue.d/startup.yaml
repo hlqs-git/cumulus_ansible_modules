@@ -2,7 +2,7 @@
     model: VX
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.9.1
+    version: Cumulus Linux 5.9.4
 - set:
     bridge:
       domain:
