@@ -38,7 +38,7 @@ This demo includes the following features and services:
 
 ### Devices
 
-The topology consist of 10 switches running Cumulus Linux 5.10.1, 8 Ubuntu servers and 2 firewalls (Ubuntu).
+The topology consist of 10 switches running Cumulus Linux 5.10.0, 8 Ubuntu servers and 2 firewalls (Ubuntu).
 
 | __Leaf__ | __Border__ | __Spine__ | __Server__ | __Firewall__ | 
 | -------- | ---------- | --------- | ---------- | ------------ |
@@ -397,7 +397,7 @@ rtt min/avg/max/mdev = 1.429/1.748/2.329/0.413 ms
 
 ### Switches Configuration 
 
-Althought Cumulus Linux 5.10.1 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
+Althought Cumulus Linux 5.10.0 uses NVUE `configuration` commands, still not all `show` commands were implemented. Thus, as for now, to verify switch configuration, present states and get information, you can use the old NCLU `show` commands. In future Cumulus releases, NCLU `show` commands will no longer be available and will be replaced with the new NVUE commands.
 
 In the verification steps below, we use the combination of NVUE, Linux and NCLU commands. We present all outputs on `leaf01` as a reference.  
 
@@ -405,13 +405,13 @@ Login to `leaf01`:
 ```bash
 ubuntu@oob-mgmt-server:~$ ssh cumulus@leaf01
 #####################################################################################
-#  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                            #
+#  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                            #
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
 #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
 #  For any questions or technical support, visit our community site at:             #
 #  https://www.nvidia.com/en-us/support                                             #
 #####################################################################################
-Linux leaf01 5.10.1-cl-1-amd64 #1 SMP Debian 5.10.162-1+cl5.10.1u31 (2023-05-02) x86_64
+Linux leaf01 5.10.0-cl-1-amd64 #1 SMP Debian 5.10.062-1+cl5.10.0u31 (2023-05-02) x86_64
 #####################################################################################
 #                     You are successfully logged in to: leaf01                     #
 #####################################################################################
@@ -426,7 +426,7 @@ cumulus@leaf01:mgmt:~$ nv config show
     model: VX
     nvue-api-version: nvue_v1
     rev-id: 1.0
-    version: Cumulus Linux 5.10.1
+    version: Cumulus Linux 5.10.0
 - set:
     bridge:
       domain:
@@ -626,7 +626,7 @@ cumulus@leaf01:mgmt:~$ nv config show
           #####################################################################################
         pre-login: |-
           #####################################################################################
-          #  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                            #
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                            #
           #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
           #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     #
           #  For any questions or technical support, visit our community site at:             #
@@ -808,7 +808,7 @@ nv set system message post-login '##############################################
 #                     You are successfully logged in to: leaf01                     #
 #####################################################################################'
 nv set system message pre-login '#####################################################################################
-#  Welcome to NVIDIA Cumulus VX (TM) 5.10.1                                            #
+#  Welcome to NVIDIA Cumulus VX (TM) 5.10.0                                            #
 #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       #
 #  for experiencing, testing and prototyping NVIDIA Cumulus'"'"' latest technology.     #
 #  For any questions or technical support, visit our community site at:             #
@@ -986,7 +986,7 @@ anycast-ip              10.0.1.12                  10.0.1.12                  -
 bridge-priority         32768                      32768                      -
 bridge-stp              on                         on                         -
 bridge-type             vlan-aware                 vlan-aware                 -
-clag-pkg-version        1.6.0-cl5.10.1u15           1.6.0-cl5.10.1u15           -
+clag-pkg-version        1.6.0-cl5.10.0u15           1.6.0-cl5.10.0u15           -
 clag-protocol-version   1.6.1                      1.6.1                      -
 peer-ip                 fe80::4ab0:2dff:fe89:f45f  fe80::4ab0:2dff:fe89:f45f  -
 peerlink-bridge-member  Yes                        Yes                        -
@@ -1415,12 +1415,12 @@ iso.3.6.1.2.1.1.5.0 = STRING: "leaf01"
 ```
 ```bash
 ubuntu@oob-mgmt-server:~$ snmpget -v2c -c public 192.168.200.6 iso.3.6.1.2.1.1.1.0
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.1 (Linux Kernel 5.10.179-1+cl5.10.1u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.0 (Linux Kernel 5.10.079-1+cl5.10.0u25)"
 ```
 You can examine all MIBs by running `snmpwalk` command:
 ```bash
 ubuntu@oob-mgmt-server:~$ snmpwalk -v2c -c public 192.168.200.6 | head
-iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.1 (Linux Kernel 5.10.179-1+cl5.10.1u25)"
+iso.3.6.1.2.1.1.1.0 = STRING: "Cumulus-Linux 5.10.0 (Linux Kernel 5.10.079-1+cl5.10.0u25)"
 iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.40310
 iso.3.6.1.2.1.1.3.0 = Timeticks: (1777064) 4:56:10.64
 iso.3.6.1.2.1.1.4.0 = STRING: "root"
@@ -1671,15 +1671,15 @@ In case you want to make configueration changes or re-apply all/partial original
 ```bash
 ubuntu@oob-mgmt-server:~$ cd Cumulus-Linux-demo/
 ```
-3. Make sure you are on the `evpn_demo_nvue_5.x` branch:
+3. Make sure you are on the `evpn_demo_nvue_5.10` branch:
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.x
-On branch evpn_demo_nvue_5.x
-Your branch is up to date with 'origin/evpn_demo_nvue_5.x'.
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git status | grep evpn_demo_nvue_5.10
+On branch evpn_demo_nvue_5.10
+Your branch is up to date with 'origin/evpn_demo_nvue_5.10'.
 ```
-*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.x` branch*
+*In case you are on another branch, use the `git checkout` command to move the `evpn_demo_nvue_5.10` branch*
 ```bash
-ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.x
+ubuntu@oob-mgmt-server:~/Cumulus-Linux-demo$ git checkout evpn_demo_nvue_5.10
 ```
 4. Verify `oob-mgmt-server` still can connect to all topology devices using the ansible `ping` module:
 ```bash
