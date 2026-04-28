@@ -11,22 +11,13 @@
           vlan:
             '10':
               vni:
-                '10':
-                  flooding:
-                    multicast-group: 224.1.1.10
-                    state: enabled
+                '10': {}
             '20':
               vni:
-                '20':
-                  flooding:
-                    multicast-group: 224.1.1.20
-                    state: enabled
+                '20': {}
             '30':
               vni:
-                '30':
-                  flooding:
-                    multicast-group: 224.1.1.30
-                    state: enabled
+                '30': {}
     evpn:
       multihoming:
         startup-delay: 10
@@ -101,16 +92,7 @@
         ipv4:
           address:
             10.10.10.2/32: {}
-        router:
-          pim:
-            address-family:
-              ipv4-unicast:
-                use-source: 10.10.10.2
         type: loopback
-      lo,swp51-54:
-        router:
-          pim:
-            state: enabled
       swp51-54:
         evpn:
           multihoming:
@@ -176,10 +158,6 @@
         graceful-restart:
           mode: helper-only
         state: enabled
-      pim:
-        state: enabled
-        timers:
-          keepalive: 3600
       vrr:
         state: enabled
     system:
@@ -227,6 +205,8 @@
             inbound: {}
           acl-default-whitelist:
             inbound: {}
+      date-time:
+        timezone: Etc/UTC
       dns:
         server:
           1.1.1.1:
@@ -358,16 +338,6 @@
                   profile: bgp-underlay-bfd
                 remote-as: external
             router-id: 10.10.10.2
-            state: enabled
-          pim:
-            address-family:
-              ipv4:
-                rp:
-                  10.10.100.100:
-                    group-range:
-                      224.1.1.0/24: {}
-            ecmp:
-              state: enabled
             state: enabled
       mgmt:
         router:
