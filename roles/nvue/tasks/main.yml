@@ -10,6 +10,9 @@
   template:
     src: "nvue.j2"
     dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}/startup_j2.yaml'
+    owner: ubuntu
+    group: ubuntu
+    mode: 0644
   delegate_to: localhost
 
 - name: nvue config replace
