@@ -10,7 +10,7 @@
   template:
     src: "nvue.j2"
     dest: '{{ backup.path|default("../inventories/" + fabric_name + "/config/" + inventory_hostname) }}/startup_j2.yaml'
-    delegate_to: localhost
+  delegate_to: localhost
 
 - name: nvue config replace
   ansible.builtin.shell: nv config replace /etc/nvue.d/startup.yaml
