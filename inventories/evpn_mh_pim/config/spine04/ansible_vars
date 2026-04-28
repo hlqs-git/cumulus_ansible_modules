@@ -151,26 +151,32 @@ interfaces:
     options:
         extras:
         - alias to leaf
+        pim: true
 -   name: swp2
     options:
         extras:
         - alias to leaf
+        pim: true
 -   name: swp3
     options:
         extras:
         - alias to leaf
+        pim: true
 -   name: swp4
     options:
         extras:
         - alias to leaf
+        pim: true
 -   name: swp5
     options:
         extras:
         - alias to leaf
+        pim: true
 -   name: swp6
     options:
         extras:
         - alias to leaf
+        pim: true
 inventory_dir: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_mh
 inventory_file: /home/ubuntu/Cumulus-Linux-demo/inventories/evpn_mh/hosts
 inventory_hostname: spine04
@@ -179,10 +185,13 @@ leaf_spine_interface:
     evpn_mh_uplink: true
     extras:
     - alias to spine
+    pim: true
 loopback:
     igmp: true
     ips:
     - 10.10.10.104/32
+    pim:
+        source: 10.10.10.104
 mac_prefix: 00:00:00:00:00
 netq:
     agent_server: 192.168.200.250
@@ -204,6 +213,14 @@ ntp:
     - 1.cumulusnetworks.pool.ntp.org
     - 2.cumulusnetworks.pool.ntp.org
     - 3.cumulusnetworks.pool.ntp.org
+pim:
+    address_family:
+    -   name: ipv4
+    ecmp: true
+    keepalive: 3600
+    rp_mcast_range: 224.1.1.0/24
+    rpaddr: 10.10.100.100/32
+    source: 10.10.10.104
     timezone: Etc/UTC
 playbook_dir: /home/ubuntu/Cumulus-Linux-demo/playbooks
 snmp_server:
@@ -216,6 +233,7 @@ snmp_server:
 spine_leaf_interface:
     extras:
     - alias to leaf
+    pim: true
 ssh:
     motd: '#########################################################
 

@@ -3,7 +3,10 @@ es_df_pref: 1
 loopback:
   ips:
     - "{{ vxlan_local_loopback }}"
+    - "{{ pim.rpaddr }}"
   vxlan_local_tunnel_ip: "{{ vxlan_local_loopback | ipaddr('address') }}"
+  pim:
+    source: "{{ pim.source }}"
   igmp: true
 eth0:
   ips:

@@ -2,6 +2,8 @@
 loopback:
   ips:
     - "{{ vxlan_local_loopback }}"
+  pim:
+    source: "{{ pim.source }}"
   igmp: true
 eth0:
   ips:
