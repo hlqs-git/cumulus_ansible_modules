@@ -1,10 +1,7 @@
 nv set bridge domain br_default type vlan-aware
-nv set bridge domain br_default vlan 10 vni 10 flooding multicast-group 224.1.1.10
-nv set bridge domain br_default vlan 10 vni 10 flooding state enabled
-nv set bridge domain br_default vlan 20 vni 20 flooding multicast-group 224.1.1.20
-nv set bridge domain br_default vlan 20 vni 20 flooding state enabled
-nv set bridge domain br_default vlan 30 vni 30 flooding multicast-group 224.1.1.30
-nv set bridge domain br_default vlan 30 vni 30 flooding state enabled
+nv set bridge domain br_default vlan 10 vni 10
+nv set bridge domain br_default vlan 20 vni 20
+nv set bridge domain br_default vlan 30 vni 30
 nv set evpn multihoming startup-delay 10
 nv set evpn multihoming state enabled
 nv set evpn route-advertise svi-ip enabled
@@ -33,9 +30,7 @@ nv set interface eth0 ipv4 dhcp-client state enabled
 nv set interface eth0 type eth
 nv set interface eth0 vrf mgmt
 nv set interface lo ipv4 address 10.10.10.1/32
-nv set interface lo router pim address-family ipv4-unicast use-source 10.10.10.1
 nv set interface lo type loopback
-nv set interface lo,swp51-54 router pim state enabled
 nv set interface swp51-54 evpn multihoming uplink enabled
 nv set interface swp51-54 link state up
 nv set interface swp51-54 type swp
@@ -66,8 +61,6 @@ nv set router bfd profile bgp-underlay-bfd min-tx-interval 300
 nv set router bfd state enabled
 nv set router bgp graceful-restart mode helper-only
 nv set router bgp state enabled
-nv set router pim state enabled
-nv set router pim timers keepalive 3600
 nv set router vrr state enabled
 nv set system aaa class nvapply action allow
 nv set system aaa class nvapply command-path / permission all
@@ -86,6 +79,7 @@ nv set system api state enabled
 nv set system config auto-save state enabled
 nv set system control-plane acl acl-default-dos inbound
 nv set system control-plane acl acl-default-whitelist inbound
+nv set system date-time timezone Etc/UTC
 nv set system dns server 1.1.1.1 vrf mgmt
 nv set system dns server 8.8.8.8 vrf mgmt
 nv set system docker state enabled
@@ -150,8 +144,5 @@ nv set vrf default router bgp peer-group underlay bfd profile bgp-underlay-bfd
 nv set vrf default router bgp peer-group underlay remote-as external
 nv set vrf default router bgp router-id 10.10.10.1
 nv set vrf default router bgp state enabled
-nv set vrf default router pim address-family ipv4 rp 10.10.100.100 group-range 224.1.1.0/24
-nv set vrf default router pim ecmp state enabled
-nv set vrf default router pim state enabled
 nv set vrf mgmt router static 0.0.0.0/0 address-family ipv4-unicast
 nv set vrf mgmt router static 0.0.0.0/0 via 192.168.200.1 type ipv4-address
