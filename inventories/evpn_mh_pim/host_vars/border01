@@ -1,0 +1,16 @@
+---
+id: 63
+eth0_id: 16
+sysmac: FF
+es_df_pref: 50000
+msdp_member: border02
+netq_agent_conf:
+  latency: 632
+  buffer_occ: 10
+graceful_restart:
+  mode: helper-only
+bfd:
+  detect_multiplier: 3
+  min_rx_interval: 300
+  min_tx_interval: 300
+  profile: bgp-underlay-bfd

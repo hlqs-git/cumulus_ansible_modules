@@ -1,0 +1,380 @@
+- header:
+    model: vx
+    nvue-api-version: nvue_v1
+    rev-id: 1.0
+    version: Cumulus Linux 5.16.1
+- set:
+    bridge:
+      domain:
+        br_default:
+          type: vlan-aware
+          vlan:
+            '10':
+              vni:
+                '10':
+                  flooding:
+                    multicast-group: 224.1.1.10
+                    state: enabled
+            '20':
+              vni:
+                '20':
+                  flooding:
+                    multicast-group: 224.1.1.20
+                    state: enabled
+            '30':
+              vni:
+                '30':
+                  flooding:
+                    multicast-group: 224.1.1.30
+                    state: enabled
+    evpn:
+      multihoming:
+        startup-delay: 10
+        state: enabled
+      route-advertise:
+        svi-ip: enabled
+      state: enabled
+    interface:
+      bond1:
+        bond:
+          member:
+            swp1: {}
+        bridge:
+          domain:
+            br_default:
+              access: 10
+        evpn:
+          multihoming:
+            segment:
+              local-id: 1
+      bond1-3:
+        bond:
+          lacp-bypass: enabled
+          mode: lacp
+        bridge:
+          domain:
+            br_default:
+              stp:
+                admin-edge: enabled
+                auto-edge: enabled
+                bpdu-guard: enabled
+        evpn:
+          multihoming:
+            segment:
+              df-preference: 50000
+              mac-address: 44:38:39:BE:EF:AA
+              state: enabled
+        link:
+          mtu: 9216
+        type: bond
+      bond2:
+        bond:
+          member:
+            swp2: {}
+        bridge:
+          domain:
+            br_default:
+              access: 20
+        evpn:
+          multihoming:
+            segment:
+              local-id: 2
+      bond3:
+        bond:
+          member:
+            swp3: {}
+        bridge:
+          domain:
+            br_default:
+              access: 30
+        evpn:
+          multihoming:
+            segment:
+              local-id: 3
+      eth0:
+        ipv4:
+          dhcp-client:
+            set-hostname: enabled
+            state: enabled
+        type: eth
+        vrf: mgmt
+      lo:
+        ipv4:
+          address:
+            10.10.10.1/32: {}
+        router:
+          pim:
+            address-family:
+              ipv4-unicast:
+                use-source: 10.10.10.1
+        type: loopback
+      lo,swp51-54:
+        router:
+          pim:
+            state: enabled
+      swp51-54:
+        evpn:
+          multihoming:
+            uplink: enabled
+        link:
+          state:
+            up: {}
+        type: swp
+      vlan10:
+        ipv4:
+          address:
+            10.1.10.2/24: {}
+          vrr:
+            address:
+              10.1.10.1/24: {}
+            mac-address: 00:00:5e:00:01:10
+        vlan: 10
+      vlan10,20:
+        vrf: RED
+      vlan10,20,30:
+        ipv4:
+          igmp:
+            state: enabled
+          vrr:
+            state: enabled
+            vrr-state:
+              up: {}
+        type: svi
+      vlan20:
+        ipv4:
+          address:
+            10.1.20.2/24: {}
+          vrr:
+            address:
+              10.1.20.1/24: {}
+            mac-address: 00:00:5e:00:01:20
+        vlan: 20
+      vlan30:
+        ipv4:
+          address:
+            10.1.30.2/24: {}
+          vrr:
+            address:
+              10.1.30.1/24: {}
+            mac-address: 00:00:5e:00:01:30
+        vlan: 30
+        vrf: BLUE
+    nve:
+      vxlan:
+        arp-nd-suppress: enabled
+        source:
+          address: 10.10.10.1
+        state: enabled
+    router:
+      bfd:
+        profile:
+          bgp-underlay-bfd:
+            detect-multiplier: 3
+            min-rx-interval: 300
+            min-tx-interval: 300
+        state: enabled
+      bgp:
+        graceful-restart:
+          mode: helper-only
+        state: enabled
+      pim:
+        state: enabled
+        timers:
+          keepalive: 3600
+      vrr:
+        state: enabled
+    system:
+      aaa:
+        class:
+          nvapply:
+            action: allow
+            command-path:
+              /:
+                permission: all
+          nvshow:
+            action: allow
+            command-path:
+              /:
+                permission: ro
+          sudo:
+            action: allow
+            command-path:
+              /:
+                permission: all
+        role:
+          nvue-admin:
+            class:
+              nvapply: {}
+          nvue-monitor:
+            class:
+              nvshow: {}
+          system-admin:
+            class:
+              nvapply: {}
+              sudo: {}
+        user:
+          cumulus:
+            full-name: cumulus
+            hashed-password: '*'
+            role: system-admin
+      api:
+        state: enabled
+      config:
+        auto-save:
+          state: enabled
+      control-plane:
+        acl:
+          acl-default-dos:
+            inbound: {}
+          acl-default-whitelist:
+            inbound: {}
+      dns:
+        server:
+          1.1.1.1:
+            vrf: mgmt
+          8.8.8.8:
+            vrf: mgmt
+      docker:
+        state: enabled
+        vrf: mgmt
+      hostname: leaf01
+      message:
+        post-login: |-
+          ##################################################################################### 
+          #                     You are successfully logged in to: leaf01                     # 
+          #####################################################################################
+        pre-login: |-
+          ##################################################################################### 
+          #  Welcome to NVIDIA Cumulus VX (TM) 5.16.1                                            # 
+          #  NVIDIA Cumulus VX (TM) is a community supported virtual appliance designed       # 
+          #  for experiencing, testing and prototyping NVIDIA Cumulus' latest technology.     # 
+          #  For any questions or technical support, visit our community site at:             # 
+          #  https://www.nvidia.com/en-us/support                                             # 
+          #####################################################################################
+      ntp:
+        server:
+          0.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          1.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          2.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+          3.cumulusnetworks.pool.ntp.org:
+            iburst: enabled
+        vrf: mgmt
+      snmp-server:
+        listening-address:
+          all:
+            vrf: mgmt
+          all-v6:
+            vrf: mgmt
+        readonly-community:
+          $nvsec$9cb7a999fcb470bcd67cf6b040983cbc:
+            access:
+              any: {}
+        state: enabled
+        system-location: evpn_mh
+      ssh-server:
+        state: enabled
+      syslog:
+        server:
+          192.168.200.1:
+            vrf: mgmt
+      wjh:
+        channel:
+          forwarding:
+            trigger:
+              l2: {}
+              l3: {}
+              tunnel: {}
+        state: enabled
+    vrf:
+      BLUE:
+        evpn:
+          state: enabled
+          vni:
+            '4002': {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                redistribute:
+                  connected:
+                    state: enabled
+                state: enabled
+              l2vpn-evpn:
+                state: enabled
+            autonomous-system: 65101
+            router-id: 10.10.10.1
+            state: enabled
+      RED:
+        evpn:
+          state: enabled
+          vni:
+            '4001': {}
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                redistribute:
+                  connected:
+                    state: enabled
+                state: enabled
+              l2vpn-evpn:
+                state: enabled
+            autonomous-system: 65101
+            router-id: 10.10.10.1
+            state: enabled
+      default:
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                redistribute:
+                  connected:
+                    state: enabled
+                state: enabled
+              l2vpn-evpn:
+                state: enabled
+            autonomous-system: 65101
+            neighbor:
+              swp51:
+                peer-group: underlay
+                type: unnumbered
+              swp52:
+                peer-group: underlay
+                type: unnumbered
+              swp53:
+                peer-group: underlay
+                type: unnumbered
+              swp54:
+                peer-group: underlay
+                type: unnumbered
+            peer-group:
+              underlay:
+                address-family:
+                  l2vpn-evpn:
+                    state: enabled
+                bfd:
+                  profile: bgp-underlay-bfd
+                remote-as: external
+            router-id: 10.10.10.1
+            state: enabled
+          pim:
+            address-family:
+              ipv4:
+                rp:
+                  10.10.100.100:
+                    group-range:
+                      224.1.1.0/24: {}
+            ecmp:
+              state: enabled
+            state: enabled
+      mgmt:
+        router:
+          static:
+            0.0.0.0/0:
+              address-family: ipv4-unicast
+              via:
+                192.168.200.1:
+                  type: ipv4-address

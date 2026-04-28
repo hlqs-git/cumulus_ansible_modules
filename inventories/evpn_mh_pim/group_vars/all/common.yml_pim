@@ -1,0 +1,32 @@
+---
+fabric_name: evpn_mh
+bgp_asn_prefix: 651
+id: 9999
+vxlan_local_loopback: "10.10.10.{{ id }}/32"
+evpn_mh_sysmac_prefix: 44:38:39:BE:EF
+eth0_subnet: 192.168.200.0/24
+eth0_ip: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}/{{ eth0_subnet | ipaddr('prefix') }}"
+eth0_ip_snmp: "{{ eth0_subnet | nthhost( eth0_id | default( id ) ) }}"
+vx_version: 5.16.1
+cumulus_user: cumulus
+cumulus_hashed_passord: $5$.bZqNaSoq2PqQPCV$LKR8zu5u7whr1F8YRLYtOrO7NaF9kE7EEHw.ER3ylO4
+
+pim:
+  address_family:
+    - name: ipv4
+  source: "{{ bgp.router_id|default() }}"
+  ecmp: true
+  keepalive: 3600
+  rp_mcast_range: 224.1.1.0/24
+  rpaddr: 10.10.100.100/32
+
+  timezone: Etc/UTC
+snmp_server:
+  listening_address:
+    - "all"
+    - "all-v6"
+  rocommunity: public
+  rocommunity_access: any
+  vrf: mgmt
+  system-location: "{{ fabric_name }}"
+  
