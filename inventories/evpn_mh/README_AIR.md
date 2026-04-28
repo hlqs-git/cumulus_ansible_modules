@@ -504,7 +504,7 @@ segment
   identifier     1
   mac-address    44:38:39:be:ef:aa  44:38:39:BE:EF:AA
   df-preference                     50000
-cumulus@leaf01:mgmt:~$
+
 cumulus@leaf01:mgmt:~$ nv show int bond2 evpn multihoming
                  operational        applied
 ---------------  -----------------  -----------------
