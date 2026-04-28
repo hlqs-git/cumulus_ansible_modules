@@ -416,9 +416,9 @@ To view the startup-configuration, you can print the `startup.yaml` file by `sud
 
 Verify bridge `br_default` is configured correctly:
 ```bash
-cumulus@leaf01:mgmt:~$ nv show bridge domain br_default
-Bridge info:
-    mac-address         : 44:38:39:22:01:0b
+cumulus@leaf01:~$ nv show bridge domain br_default
+Bridge info: 
+    mac-address         : 44:38:39:22:01:7e
     type                : vlan-aware
     encap               : 802.1Q
     ageing              : 1800
@@ -426,19 +426,18 @@ Bridge info:
     vlan-vni-offset     : 0
 
 Bridge Vlan Info :
-untagged      tagged
+untagged      tagged                                            
 ------------- ---------------------------------------------------
-1             10,20,30
+1             10,20,30,4006,4063
 
 Bridge Port Info:
-Port           State
--------------- ---------------
-bond1          forwarding
-bond2          forwarding
-bond3          forwarding
-vxlan48        forwarding
-
-cumulus@leaf01:mgmt:~$
+Port           State           
+-------------- --------------- 
+bond1          forwarding      
+bond2          forwarding      
+bond3          forwarding      
+peerlink       forwarding      
+vxlan48        forwarding   
 ```
 Verify MLAG operational state:
 ```bash
